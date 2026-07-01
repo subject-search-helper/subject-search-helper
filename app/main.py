@@ -1,0 +1,1 @@
+'''Główny start aplikacji'''

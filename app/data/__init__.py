@@ -1,0 +1,1 @@
+'''Tutaj możemy dać wszystkie modele, adresy uczelni itd'''
