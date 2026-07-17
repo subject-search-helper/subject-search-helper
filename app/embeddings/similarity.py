@@ -1,0 +1,1 @@
+"""Porównuje wektory embeddingów i wylicza stopień dopasowania między przedmiotami."""

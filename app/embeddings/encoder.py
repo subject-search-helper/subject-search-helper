@@ -1,0 +1,1 @@
+"""Ładuje lokalny model embeddingowy i zamienia teksty na wektory liczbowe."""

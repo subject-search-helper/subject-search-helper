@@ -1,0 +1,1 @@
+"""Zapisuje i wczytuje policzone wcześniej embeddingi, żeby uniknąć ich ponownego liczenia."""

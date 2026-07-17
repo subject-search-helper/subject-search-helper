@@ -1,0 +1,1 @@
+"""Przechowuje ustawienia modelu embeddingowego: nazwę, urządzenie (GPU/CPU) i rozmiar batcha."""
