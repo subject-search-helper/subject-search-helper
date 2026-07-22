@@ -1,1 +1,1 @@
-"""Zapisuje i wczytuje policzone wcześniej embeddingi, żeby uniknąć ich ponownego liczenia."""
+"""Saves and loads previously calculated embeddings to avoid recalculation."""

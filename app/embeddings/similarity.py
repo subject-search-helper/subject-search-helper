@@ -1,1 +1,1 @@
-"""Porównuje wektory embeddingów i wylicza stopień dopasowania między przedmiotami."""
+"""Compares embedding vectors and calculates the degree of similarity between subjects."""
