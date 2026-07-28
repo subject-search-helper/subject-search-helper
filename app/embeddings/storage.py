@@ -1,1 +1,81 @@
 """Saves and loads previously calculated embeddings to avoid recalculation."""
+
+import hashlib
+import numpy as np
+import json
+from pathlib import Path
+
+def calculate_hash(anchors_data: dict, model_name: str) -> str:
+
+    """
+    Calculates hash based on anchors and name of the model.
+    If anchors and model did not change there is the same hash as before.
+
+    Args:
+        anchors_data: dict from anchors.json.
+        model_name: embedding model name.
+
+    Returns:
+        str: hash.
+    """
+
+    text = (json.dumps(anchors_data, sort_keys=True) + model_name).encode("utf-8")
+    hash = hashlib.md5(text).hexdigest()
+
+    return hash
+
+
+
+def save_anchor_vectors(vectors: np.ndarray, field_names: list[str], anchors_hash: str, path: Path) -> None:
+
+    """
+    Saves matrix of anchor vectors with field names and source hash to a file.
+
+    Args:
+        vectors: matrix (number_of_fields x embedding_dimension), one row per field.
+        field_names: list of field names in the same order as rows in vectors.
+        anchors_hash: hash calculated from current source data (from compute_anchors_hash).
+        path: path to the file where the cache is to be saved.
+    """
+    np.savez(path, vectors=vectors, field_names=np.array(field_names), anchors_hash=np.array(anchors_hash))
+
+
+
+def load_anchor_vectors(path: Path) -> dict | None:
+
+    """
+    Loads matrix of anchor vectors from a file.
+
+    Args:
+        path: path to the cache file.
+
+    Returns:
+        dict with keys "vectors", "field_names", "anchors_hash", or None,
+        if the file doesn't exist yet.
+    """
+    if not path.exists(): 
+        return None
+
+    data = np.load(path)
+    return {
+        "vectors": data["vectors"],
+        "field_names": data["field_names"].tolist(),
+        "anchors_hash": str(data["anchors_hash"])
+    }
+
+
+def is_cache_fresh(cached_hash: str, current_hash: str) -> bool:
+
+    """
+    Checks if the previously saved hash matches the currently calculated hash.
+
+    Args:
+        cached_hash: hash read from the cache file.
+        current_hash: hash calculated now from the current source data.
+
+    Returns:
+        bool: True, if the cache is up to date and can be used safely.
+    """
+
+    return cached_hash == current_hash
+    

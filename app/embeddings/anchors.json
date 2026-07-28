@@ -1,0 +1,82 @@
+{
+  "nazwa_kursu": {
+    "pl": ["nazwa przedmiotu", "tytuł kursu", "nazwa kursu"],
+    "en": ["course title", "course name", "subject name"],
+    "de": ["titel der lehrveranstaltung", "kursname", "name des moduls"],
+    "es": ["nombre de la asignatura", "titulo del curso"],
+    "fr": ["intitule du cours", "nom du cours"],
+    "it": ["titolo del corso", "nome dell'insegnamento"],
+    "pt": ["nome da disciplina", "titulo do curso"],
+    "nl": ["naam van de cursus", "vaknaam"]
+  },
+  "opis_kursu": {
+    "pl": ["opis przedmiotu", "opis kursu", "treści programowe"],
+    "en": ["course description", "course content", "syllabus description"],
+    "de": ["kursbeschreibung", "modulbeschreibung", "inhalt der lehrveranstaltung"],
+    "es": ["descripcion de la asignatura", "contenido del curso"],
+    "fr": ["description du cours", "contenu de l'enseignement"],
+    "it": ["descrizione del corso", "contenuto dell'insegnamento"],
+    "pt": ["descricao da disciplina", "conteudo programatico"],
+    "nl": ["cursusomschrijving", "inhoud van het vak"]
+  },
+  "ects": {
+    "pl": ["punkty ects", "liczba punktow ects"],
+    "en": ["ects credits", "ects points", "credit points"],
+    "de": ["ects-punkte", "leistungspunkte", "credit points"],
+    "es": ["creditos ects", "puntos ects"],
+    "fr": ["credits ects", "points ects"],
+    "it": ["crediti ects", "cfu"],
+    "pt": ["creditos ects", "pontos ects"],
+    "nl": ["ects-punten", "studiepunten"]
+  },
+  "jezyk_wykladowy": {
+    "pl": ["jezyk wykladowy", "jezyk prowadzenia zajec"],
+    "en": ["language of instruction", "teaching language"],
+    "de": ["unterrichtssprache", "sprache der lehrveranstaltung"],
+    "es": ["idioma de docencia", "idioma de impartición"],
+    "fr": ["langue d'enseignement", "langue du cours"],
+    "it": ["lingua di insegnamento", "lingua del corso"],
+    "pt": ["lingua de ensino", "idioma da disciplina"],
+    "nl": ["voertaal", "taal van het onderwijs"]
+  },
+  "poziom": {
+    "pl": ["poziom studiow", "stopien studiow"],
+    "en": ["level of study", "degree level", "study cycle"],
+    "de": ["studienniveau", "studienstufe"],
+    "es": ["nivel de estudios", "ciclo de estudios"],
+    "fr": ["niveau d'etudes", "cycle d'etudes"],
+    "it": ["livello di studio", "ciclo di studi"],
+    "pt": ["nivel de estudos", "ciclo de estudos"],
+    "nl": ["studieniveau", "opleidingsniveau"]
+  },
+  "semestr": {
+    "pl": ["semestr", "okres nauczania"],
+    "en": ["semester", "term", "teaching period"],
+    "de": ["semester", "unterrichtsperiode"],
+    "es": ["semestre", "periodo lectivo"],
+    "fr": ["semestre", "periode d'enseignement"],
+    "it": ["semestre", "periodo didattico"],
+    "pt": ["semestre", "periodo letivo"],
+    "nl": ["semester", "onderwijsperiode"]
+  },
+  "wymagania_wstepne": {
+    "pl": ["wymagania wstepne", "warunki wstepne"],
+    "en": ["prerequisites", "entry requirements"],
+    "de": ["voraussetzungen", "teilnahmevoraussetzungen"],
+    "es": ["requisitos previos", "condiciones de acceso"],
+    "fr": ["prerequis", "conditions prealables"],
+    "it": ["prerequisiti", "requisiti di accesso"],
+    "pt": ["pre-requisitos", "requisitos previos"],
+    "nl": ["voorkennis", "toelatingseisen"]
+  },
+  "forma_zaliczenia": {
+    "pl": ["forma zaliczenia", "sposob zaliczenia przedmiotu"],
+    "en": ["assessment method", "form of examination"],
+    "de": ["prufungsform", "leistungsnachweis"],
+    "es": ["metodo de evaluacion", "forma de evaluacion"],
+    "fr": ["mode d'evaluation", "forme d'examen"],
+    "it": ["modalita di valutazione", "forma d'esame"],
+    "pt": ["metodo de avaliacao", "forma de avaliacao"],
+    "nl": ["toetsvorm", "beoordelingswijze"]
+  }
+}
