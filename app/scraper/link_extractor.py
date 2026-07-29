@@ -1,6 +1,6 @@
 '''First tier of scrapping to safe resources.'''
 #uv run python -m app.scraper.link_extractor
-from crawl4ai import AsyncUrlSeeder, SeedingConfig, AsyncWebCrawler
+from crawl4ai import AsyncUrlSeeder, SeedingConfig, AsyncWebCrawler, CrawlerRunConfig, DefaultMarkdownGenerator
 import os
 import asyncio
 import json
@@ -18,6 +18,8 @@ class Link_extract:
         self.main_subpages_links = await self.subpages_run()
         self.crt_links = await self.crt_run()
         self.links = self.crt_links + self.sitemap_links + self.main_subpages_links
+        # self.links = self.main_subpages_links
+        # self.links = self.sitemap_links
         return self.links, len(self.links) > 0
 
     async def sitemap_run(self, source="sitemap", pattern="*", extract_head=True,
@@ -39,22 +41,23 @@ class Link_extract:
     async def subpages_run(self):
         async with AsyncWebCrawler() as crawler:
             result = await crawler.arun(self.link)
-            links = [{"url": link["href"], "status": "valid"}
-                     for link in result.links.get("internal", [])]
+            links = [link for link in result.links["internal"]] 
         return links
 
     async def crt_run(self):
         return []
 
+
 class Url_filter:
     def __init__(self, og_link, link_list):
         with open(os.path.join(SCRAPER_DIR, "keywords.json"), encoding="utf-8") as f:
-            keywords = json.load(f)
+            self.keywords = json.load(f)
         with open(os.path.join(SCRAPER_DIR, "anty_keywords.json"), encoding="utf-8") as f:
-            anty_keywords = json.load(f)
-        languages = list(keywords.keys())
-        language = self.extract_laguage(og_link, languages)
-        self.filtered_urls = self.exclude_unrelevant(link_list, anty_keywords, language)
+            self.anty_keywords = json.load(f)
+        languages = list(self.keywords.keys())
+        self.language = self.extract_laguage(og_link, languages)
+        self.link_list = link_list
+        # self.filtered_urls = self.exclude_unrelevant(link_list, anty_keywords, language)
 
     def extract_laguage(self, og_link, languages):
         labels = re.split(r"[./\-]+", og_link)
@@ -63,9 +66,43 @@ class Url_filter:
                 return language
         return "fallback"
     
-    def exclude_unrelevant(self, link_list, anty_keywords, language):
-        filtered_urls = [link for link in link_list if link["status"] == 'valid' and not any(keyword in link["url"].lower() for keyword in (anty_keywords.get(language, []) + anty_keywords.get("fallback", []))) ]
-        return filtered_urls
+    def exclude_unrelevant(self):
+        # filtered_urls = [link for link in self.link_list if link["status"] == 'valid' and not any(keyword in link["url"].lower() for keyword in (self.anty_keywords.get(self.language, []) + self.anty_keywords.get("fallback", []))) ]
+        filtered_urls = [link for link in self.link_list if not any (keyword in ((link.get("href") or '').lower() or (link.get('title') or '').lower() if link.get("href") else (link["url"].lower() or (link['head_data'].get('title') or '').lower())) for keyword in (self.anty_keywords.get(self.language, []) + self.anty_keywords.get("fallback", []))) ]
+        with open(os.path.join(SCRAPER_DIR, "links_metadata.txt"), 'w', encoding="utf-8") as f:
+                for link in filtered_urls:
+                    if link.get('url'):
+                        f.write(f'{link['url']}\n{link['head_data'].get('title')}')
+                    else:
+                        f.write(f'{link['href']}\n{link['title']}')
+        return filtered_urls, len(filtered_urls) > 0
+
+
+class Page_analysis:
+    def __init__(self, link_list):
+        self.link_list = link_list
+        self.config = CrawlerRunConfig(
+            excluded_tags=['footer', 'nav', 'style'],
+            exclude_all_images=True,   
+            exclude_social_media_links=True,
+            only_text=True,
+            exclude_external_links=True, 
+            flatten_shadow_dom=True,
+
+        )
+        asyncio.run(self.run())
+
+    async def run(self):
+        async with AsyncWebCrawler() as crawler:
+            for link in self.link_list:
+                result = await crawler.arun(link.get('href', link.get('url')), config = self.config)
+                if result.success:
+                    with open(os.path.join(SCRAPER_DIR, "links", 'links.txt'), "a", encoding="utf-8") as f:
+                        f.write(result.markdown.raw_markdown)
+
+
+
+
 
 
 class Crawl:
@@ -77,13 +114,18 @@ class Crawl:
         if found:
             url_filter = Url_filter(self.link, urls)
             #debug
-            print(f"before: {len(urls)}  after: {len(url_filter.filtered_urls)}")
-            with open("courses.txt", "w") as file:
-                for url in url_filter.filtered_urls:
-                    file.write(f'{url["url"]}\n')
-            with open("courses_raw.txt", "w") as file:
-                for url in url_filter.filtered_urls:
-                    file.write(f'{url["url"]}\n')
+            # print(f"before: {len(urls)}  after: {len(url_filter.filtered_urls)}")
+            # with open("courses_raw.txt", "w") as file:
+            #     for url in urls:
+            #         file.write(f'{url["url"]}\n')
+            self.filtered_urls, filtered_found = url_filter.exclude_unrelevant()
+            if filtered_found:
+                with open("courses.txt", "w") as file:
+                    for url in self.filtered_urls:
+                        file.write(f'{url.get("url") or url.get("href")}\n')
+                analysis = Page_analysis(self.filtered_urls)
+
+
 
     def strip_link(self, og_link):
         parsed = urlparse(og_link if "//" in og_link else "//" + og_link, scheme="https")
