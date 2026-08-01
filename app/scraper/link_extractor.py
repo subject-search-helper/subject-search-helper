@@ -1,11 +1,14 @@
 '''First tier of scrapping to safe resources.'''
 #uv run python -m app.scraper.link_extractor
 from crawl4ai import AsyncUrlSeeder, SeedingConfig, AsyncWebCrawler, CrawlerRunConfig, DefaultMarkdownGenerator
+from crawl4ai.content_filter_strategy import PruningContentFilter
 import os
 import asyncio
 import json
 import re
 from urllib.parse import urlparse
+from dataclasses import dataclass, asdict
+from typing import Optional
 
 SCRAPER_DIR = os.path.dirname(__file__)
 
@@ -17,8 +20,8 @@ class Link_extract:
         self.sitemap_links = await self.sitemap_run()
         self.main_subpages_links = await self.subpages_run()
         self.crt_links = await self.crt_run()
-        self.links = self.crt_links + self.sitemap_links + self.main_subpages_links
-        # self.links = self.main_subpages_links
+        # self.links = self.crt_links + self.sitemap_links + self.main_subpages_links
+        self.links = self.main_subpages_links
         # self.links = self.sitemap_links
         return self.links, len(self.links) > 0
 
@@ -41,7 +44,7 @@ class Link_extract:
     async def subpages_run(self):
         async with AsyncWebCrawler() as crawler:
             result = await crawler.arun(self.link)
-            links = [link for link in result.links["internal"]] 
+            links = [link for link in result.links.get("internal")] 
         return links
 
     async def crt_run(self):
@@ -83,28 +86,30 @@ class Page_analysis:
         self.link_list = link_list
         self.config = CrawlerRunConfig(
             excluded_tags=['footer', 'nav', 'style'],
-            exclude_all_images=True,   
+            exclude_all_images=True,
             exclude_social_media_links=True,
             only_text=True,
-            exclude_external_links=True, 
+            exclude_external_links=True,
             flatten_shadow_dom=True,
-
+            markdown_generator=DefaultMarkdownGenerator(),
         )
         asyncio.run(self.run())
 
     async def run(self):
         async with AsyncWebCrawler() as crawler:
+            candidates = []
             for link in self.link_list:
-                result = await crawler.arun(link.get('href', link.get('url')), config = self.config)
+                link_str = link.get('href', link.get('url'))
+                result = await crawler.arun(link_str, config = self.config)
                 if result.success:
-                    with open(os.path.join(SCRAPER_DIR, "links", 'links.txt'), "a", encoding="utf-8") as f:
-                        f.write(result.markdown.raw_markdown)
+                    # with open(os.path.join(SCRAPER_DIR, "links", 'links.txt'), "a", encoding="utf-8") as f:
+                    #     f.write(f'NAZWA STRONY: {link_str}\n RAW MARKDOWN:\n{result.markdown.raw_markdown}')
+                    page_candidate = Page_candidate(url = link_str, text = result.markdown.raw_markdown)                 
+                    candidates.append(page_candidate)
 
-
-
-
-
-
+                    with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), "a", encoding="utf-8") as f:
+                        f.write(json.dumps(asdict(page_candidate), ensure_ascii=False) + "\n")
+            
 class Crawl:
     def __init__(self, raw_link):
         self.link = self.strip_link(raw_link)
@@ -131,6 +136,13 @@ class Crawl:
         parsed = urlparse(og_link if "//" in og_link else "//" + og_link, scheme="https")
         return f"{parsed.scheme}://{parsed.netloc}"               
     
+
+@dataclass
+class Page_candidate:
+    url: str
+    text: str
+    cosine_similarity: Optional[float] = None
+
 
 if __name__ == '__main__':
     crawl = Crawl("https://www.pg.edu.pl/")
