@@ -7,8 +7,9 @@ import asyncio
 import json
 import re
 from urllib.parse import urlparse
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from typing import Optional
+from collections import Counter
 
 SCRAPER_DIR = os.path.dirname(__file__)
 
@@ -91,13 +92,29 @@ class Page_analysis:
             only_text=True,
             exclude_external_links=True,
             flatten_shadow_dom=True,
-            markdown_generator=DefaultMarkdownGenerator(),
+            markdown_generator=DefaultMarkdownGenerator(
+                options={
+                    "body_width": 100,
+                    "escape_html":True,
+                    "skip_internal_links":True,
+                    "ignore_links": True,
+
+                },            
+                content_filter = PruningContentFilter(
+                threshold = 0.5,
+                threshold_type= "dynamic"
+                )
+            ),
         )
-        asyncio.run(self.run())
+        raw_candidates = asyncio.run(self.run())
+        self.candidates = asyncio.run(self.filter(raw_candidates))
+        self.save(self.candidates)
+
 
     async def run(self):
         async with AsyncWebCrawler() as crawler:
             candidates = []
+            f = open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), "w", encoding="utf-8")
             for link in self.link_list:
                 link_str = link.get('href', link.get('url'))
                 result = await crawler.arun(link_str, config = self.config)
@@ -106,10 +123,39 @@ class Page_analysis:
                     #     f.write(f'NAZWA STRONY: {link_str}\n RAW MARKDOWN:\n{result.markdown.raw_markdown}')
                     page_candidate = Page_candidate(url = link_str, text = result.markdown.raw_markdown)                 
                     candidates.append(page_candidate)
+                    # with open(os.path.join(SCRAPER_DIR, "links", "links.html"), 'a', encoding="utf-8") as f:
+                    #             f.write(f'HTML {page_candidate.url}:\n {result.html}\nCLEANED:\n{result.cleaned_html}')      
+                    f.write(json.dumps(asdict(page_candidate), ensure_ascii=False) + "\n")
+                    
+            return candidates
+        
+    async def filter(self, raw_candidates):
+        repeated_blocks = self.find_repeated_blocks(raw_candidates)
+        candidates = [self.strip_repeated(candidate, repeated_blocks) for candidate in raw_candidates]
+        return [candidate for candidate in candidates if candidate.text]
 
-                    with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), "a", encoding="utf-8") as f:
-                        f.write(json.dumps(asdict(page_candidate), ensure_ascii=False) + "\n")
-            
+    def strip_repeated(self, candidate, repeated_blocks):
+        blocks = [block.strip() for block in candidate.text.split("\n\n") if block.strip()]
+        return replace(candidate, text="\n\n".join(b for b in blocks if b not in repeated_blocks))
+
+    def save(self, candidates, filename='links_clean.jsonl'):
+        with open(os.path.join(SCRAPER_DIR, "links", filename), 'w', encoding="utf-8") as f:
+            for candidate in candidates:
+                f.write(json.dumps(asdict(candidate), ensure_ascii=False) + "\n")
+
+    def block_document_freq(self, raw_candidates):
+        freq = Counter()
+        for candidate in raw_candidates:
+            freq.update({block.strip() for block in candidate.text.split("\n\n") if block.strip()})
+        return freq
+
+    def find_repeated_blocks(self, raw_candidates, threshold=0.2):
+        df = self.block_document_freq(raw_candidates)
+        pages = len(raw_candidates)
+        return {block for block, count in df.items() if (count/pages) >= threshold}
+
+
+   #todo - add antybot handling         
 class Crawl:
     def __init__(self, raw_link):
         self.link = self.strip_link(raw_link)
@@ -145,4 +191,20 @@ class Page_candidate:
 
 
 if __name__ == '__main__':
-    crawl = Crawl("https://www.pg.edu.pl/")
+    crawl = Crawl("pg.edu.pl")
+    
+    #DEBUG
+    # l = []
+    # with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
+    #     links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
+    # page = Page_analysis(l)
+    # repeated = page.find_repeated_blocks(links)
+    # print(f'stron: {len(links)}, powtarzajacych sie blokow: {len(repeated)}')
+    # clean = asyncio.run(page.filter(links))
+    # before = sum(len(c.text) for c in links)
+    # after = sum(len(c.text) for c in clean)
+    # print(f'stron przed: {len(before)}, '
+    #       f'stron po odsiewie: {len(clean)}')
+    # page.save(clean)
+
+
