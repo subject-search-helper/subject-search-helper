@@ -3,6 +3,9 @@
 from sentence_transformers import SentenceTransformer
 import torch
 from .config import MODELS, ACTIVE_MODELS
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class Encoder:
 
@@ -26,7 +29,17 @@ class Encoder:
 
 
 def get_encoder(task_type: str) -> Encoder:
-    """Creates an Encoder for a given task type based on ACTIVE_MODELS."""
+
+    """
+    Creates an Encoder for a given task type based on ACTIVE_MODELS.
+    
+    Args:  
+        task_type: string with name of the task from config.py.
+
+    Returns:
+        Encoder: Encoder for a given task type.
+    """
+
     model_key = ACTIVE_MODELS.get(task_type)
     if not model_key:
         raise ValueError(f"Unknown task type: {task_type}")
