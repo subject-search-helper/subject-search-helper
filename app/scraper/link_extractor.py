@@ -130,29 +130,46 @@ class Page_analysis:
             return candidates
         
     async def filter(self, raw_candidates):
-        repeated_blocks = self.find_repeated_blocks(raw_candidates)
-        candidates = [self.strip_repeated(candidate, repeated_blocks) for candidate in raw_candidates]
+        candidates = self.strip_blocks(raw_candidates)
+        candidates = self.strip_lines(candidates)
         return [candidate for candidate in candidates if candidate.text]
-
-    def strip_repeated(self, candidate, repeated_blocks):
-        blocks = [block.strip() for block in candidate.text.split("\n\n") if block.strip()]
-        return replace(candidate, text="\n\n".join(b for b in blocks if b not in repeated_blocks))
 
     def save(self, candidates, filename='links_clean.jsonl'):
         with open(os.path.join(SCRAPER_DIR, "links", filename), 'w', encoding="utf-8") as f:
             for candidate in candidates:
                 f.write(json.dumps(asdict(candidate), ensure_ascii=False) + "\n")
 
-    def block_document_freq(self, raw_candidates):
-        freq = Counter()
-        for candidate in raw_candidates:
-            freq.update({block.strip() for block in candidate.text.split("\n\n") if block.strip()})
-        return freq
+    def has_letter(self, text):
+        return any(char.isalpha() for char in text)
 
-    def find_repeated_blocks(self, raw_candidates, threshold=0.2):
-        df = self.block_document_freq(raw_candidates)
-        pages = len(raw_candidates)
-        return {block for block, count in df.items() if (count/pages) >= threshold}
+    def find_repeated(self, candidates, separator, threshold):
+        freq = Counter()
+        for candidate in candidates:
+            freq.update({unit.strip() for unit in candidate.text.split(separator) if unit.strip()})
+        pages = len(candidates)
+        return {unit for unit, count in freq.items() if (count/pages) >= threshold}
+
+    def strip_blocks(self, candidates, threshold=0.2):
+        repeated = self.find_repeated(candidates, "\n\n", threshold)
+        stripped = []
+        for candidate in candidates:
+            blocks = [block for block in (b.strip() for b in candidate.text.split("\n\n"))
+                      if block and block not in repeated and self.has_letter(block)]
+            stripped.append(replace(candidate, text="\n\n".join(blocks)))
+        return stripped
+
+    def strip_lines(self, candidates, threshold=0.2):
+        repeated = self.find_repeated(candidates, "\n", threshold)
+        stripped = []
+        for candidate in candidates:
+            blocks = []
+            for block in candidate.text.split("\n\n"):
+                lines = [line for line in (l.strip() for l in block.split("\n"))
+                         if line and line not in repeated and self.has_letter(line)]
+                if lines:
+                    blocks.append("\n".join(lines))
+            stripped.append(replace(candidate, text="\n\n".join(blocks)))
+        return stripped
 
 
    #todo - add antybot handling         
@@ -191,20 +208,18 @@ class Page_candidate:
 
 
 if __name__ == '__main__':
-    crawl = Crawl("pg.edu.pl")
+    crawl = Crawl("https://www.uni-sofia.bg/")
     
     #DEBUG
     # l = []
     # with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
     #     links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
     # page = Page_analysis(l)
-    # repeated = page.find_repeated_blocks(links)
-    # print(f'stron: {len(links)}, powtarzajacych sie blokow: {len(repeated)}')
     # clean = asyncio.run(page.filter(links))
     # before = sum(len(c.text) for c in links)
     # after = sum(len(c.text) for c in clean)
-    # print(f'stron przed: {len(before)}, '
-    #       f'stron po odsiewie: {len(clean)}')
+    # print(f'stron: {len(links)} -> {len(clean)}, '
+    #       f'tekst: {before/1000:.0f}k -> {after/1000:.0f}k znakow ({100*(before-after)/before:.0f}% mniej)')
     # page.save(clean)
 
 
