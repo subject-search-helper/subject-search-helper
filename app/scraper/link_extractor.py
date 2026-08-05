@@ -12,6 +12,7 @@ from typing import Optional
 from collections import Counter
 
 SCRAPER_DIR = os.path.dirname(__file__)
+LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
 
 class Link_extract:
     def __init__(self, link):
@@ -106,6 +107,7 @@ class Page_analysis:
                 )
             ),
         )
+        os.makedirs(LINKS_DIR, exist_ok=True)
         raw_candidates = asyncio.run(self.run())
         self.candidates = asyncio.run(self.filter(raw_candidates))
         self.save(self.candidates)
@@ -114,28 +116,29 @@ class Page_analysis:
     async def run(self):
         async with AsyncWebCrawler() as crawler:
             candidates = []
-            f = open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), "w", encoding="utf-8")
-            for link in self.link_list:
-                link_str = link.get('href', link.get('url'))
-                result = await crawler.arun(link_str, config = self.config)
-                if result.success:
-                    # with open(os.path.join(SCRAPER_DIR, "links", 'links.txt'), "a", encoding="utf-8") as f:
-                    #     f.write(f'NAZWA STRONY: {link_str}\n RAW MARKDOWN:\n{result.markdown.raw_markdown}')
-                    page_candidate = Page_candidate(url = link_str, text = result.markdown.raw_markdown)                 
-                    candidates.append(page_candidate)
-                    # with open(os.path.join(SCRAPER_DIR, "links", "links.html"), 'a', encoding="utf-8") as f:
-                    #             f.write(f'HTML {page_candidate.url}:\n {result.html}\nCLEANED:\n{result.cleaned_html}')      
-                    f.write(json.dumps(asdict(page_candidate), ensure_ascii=False) + "\n")
-                    
+            with open(os.path.join(LINKS_DIR, 'links.jsonl'), "w", encoding="utf-8") as f:
+                for link in self.link_list:
+                    link_str = link.get('href', link.get('url'))
+                    result = await crawler.arun(link_str, config = self.config)
+                    if result.success:
+                        # with open(os.path.join(LINKS_DIR, 'links.txt'), "a", encoding="utf-8") as f:
+                        #     f.write(f'NAZWA STRONY: {link_str}\n RAW MARKDOWN:\n{result.markdown.raw_markdown}')
+                        page_candidate = Page_candidate(url = link_str, text = result.markdown.raw_markdown)
+                        candidates.append(page_candidate)
+                        # with open(os.path.join(LINKS_DIR, "links.html"), 'a', encoding="utf-8") as f:
+                        #             f.write(f'HTML {page_candidate.url}:\n {result.html}\nCLEANED:\n{result.cleaned_html}')
+                        f.write(json.dumps(asdict(page_candidate), ensure_ascii=False) + "\n")
+
             return candidates
         
     async def filter(self, raw_candidates):
         candidates = self.strip_blocks(raw_candidates)
         candidates = self.strip_lines(candidates)
+        candidates = self.clean(candidates)
         return [candidate for candidate in candidates if candidate.text]
 
     def save(self, candidates, filename='links_clean.jsonl'):
-        with open(os.path.join(SCRAPER_DIR, "links", filename), 'w', encoding="utf-8") as f:
+        with open(os.path.join(LINKS_DIR, filename), 'w', encoding="utf-8") as f:
             for candidate in candidates:
                 f.write(json.dumps(asdict(candidate), ensure_ascii=False) + "\n")
 
@@ -158,7 +161,7 @@ class Page_analysis:
             stripped.append(replace(candidate, text="\n\n".join(blocks)))
         return stripped
 
-    def strip_lines(self, candidates, threshold=0.2):
+    def strip_lines(self, candidates, threshold=0.35):
         repeated = self.find_repeated(candidates, "\n", threshold)
         stripped = []
         for candidate in candidates:
@@ -171,6 +174,12 @@ class Page_analysis:
             stripped.append(replace(candidate, text="\n\n".join(blocks)))
         return stripped
 
+    def clean(self, candidates):
+        cleaned = []
+        for candidate in candidates:
+            text = re.sub(r'\n', ' ', candidate.text)
+            cleaned.append(replace(candidate, text = text))
+        return cleaned
 
    #todo - add antybot handling         
 class Crawl:
