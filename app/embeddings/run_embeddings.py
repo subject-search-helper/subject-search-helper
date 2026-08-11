@@ -1,5 +1,9 @@
 from .encoder import get_encoder
 from .similarity import get_similarity
+import logging
+from app import logging_config
+
+logger = logging.getLogger(__name__)
 
 #uv run python -m app.embeddings.run_embeddings
 
@@ -14,4 +18,4 @@ if __name__ == "__main__":
 
     is_similar = get_similarity(vector_a, vector_b)
 
-    print(is_similar)
+    logger.info(f"Similarity score:\n{is_similar}")
