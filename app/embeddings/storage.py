@@ -4,6 +4,9 @@ import hashlib
 import numpy as np
 import json
 from pathlib import Path
+import logging
+
+logger = logging.getLogger(__name__)
 
 def calculate_hash(anchors_data: dict, model_name: str) -> str:
 
@@ -21,6 +24,7 @@ def calculate_hash(anchors_data: dict, model_name: str) -> str:
 
     text = (json.dumps(anchors_data, sort_keys=True) + model_name).encode("utf-8")
     hash = hashlib.md5(text).hexdigest()
+    logger.debug(f"Calculated hash for model '{model_name}'")
 
     return hash
 
@@ -37,6 +41,7 @@ def save_anchor_vectors(vectors: np.ndarray, field_names: list[str], anchors_has
         anchors_hash: hash calculated from current source data (from compute_anchors_hash).
         path: path to the file where the cache is to be saved.
     """
+    logger.info(f"Saving anchor vectors to {path}")
     np.savez(path, vectors=vectors, field_names=np.array(field_names), anchors_hash=np.array(anchors_hash))
 
 
@@ -53,7 +58,9 @@ def load_anchor_vectors(path: Path) -> dict | None:
         dict with keys "vectors", "field_names", "anchors_hash", or None,
         if the file doesn't exist yet.
     """
+    logger.info(f"Loading anchor vectors from {path}")
     if not path.exists(): 
+        logger.warning(f"Cache file {path} not found.")
         return None
 
     data = np.load(path)
@@ -76,6 +83,7 @@ def is_cache_fresh(cached_hash: str, current_hash: str) -> bool:
     Returns:
         bool: True, if the cache is up to date and can be used safely.
     """
-
-    return cached_hash == current_hash
+    is_fresh = cached_hash == current_hash
+    logger.debug(f"Cache fresh: {is_fresh} (Cached: {cached_hash}, Current: {current_hash})")
+    return is_fresh
     
