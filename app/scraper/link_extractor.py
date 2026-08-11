@@ -1,6 +1,9 @@
 '''First tier of scrapping to safe resources.'''
 #uv run python -m app.scraper.link_extractor
-from crawl4ai import AsyncUrlSeeder, SeedingConfig, AsyncWebCrawler, CrawlerRunConfig, DefaultMarkdownGenerator
+from crawl4ai import (AsyncUrlSeeder, SeedingConfig, AsyncWebCrawler, BrowserConfig,
+                      CrawlerRunConfig, CacheMode, DefaultMarkdownGenerator)
+from crawl4ai.deep_crawling import BFSDeepCrawlStrategy
+from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
 from crawl4ai.content_filter_strategy import PruningContentFilter
 import os
 import asyncio
@@ -10,6 +13,7 @@ from urllib.parse import urlparse
 from dataclasses import dataclass, asdict, replace
 from typing import Optional
 from collections import Counter
+from app.embeddings.run_embeddings import run_embeddings
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
@@ -19,7 +23,7 @@ class Link_extract:
         self.link = link
 
     async def run(self):
-        self.sitemap_links = await self.sitemap_run()
+        # self.sitemap_links = await self.sitemap_run()
         self.main_subpages_links = await self.subpages_run()
         self.crt_links = await self.crt_run()
         # self.links = self.crt_links + self.sitemap_links + self.main_subpages_links
@@ -43,11 +47,33 @@ class Link_extract:
             urls = await seeder.urls(self.link, self.config)
         return urls
 
-    async def subpages_run(self):
-        async with AsyncWebCrawler() as crawler:
-            result = await crawler.arun(self.link)
-            links = [link for link in result.links.get("internal")] 
-        return links
+    async def subpages_run(self, max_pages=500, concurrency=4):
+        config = CrawlerRunConfig(
+        deep_crawl_strategy=BFSDeepCrawlStrategy(
+            max_depth=1,
+            include_external=False,
+            max_pages=max_pages,
+        ),
+        scraping_strategy=LXMLWebScrapingStrategy(),
+        stream=True,
+        semaphore_count=concurrency,
+        cache_mode=CacheMode.BYPASS,
+        exclude_all_images=True,
+        verbose=True,
+        max_retries=1,
+        check_robots_txt=True,
+    )
+        browser_config = BrowserConfig(headless=True, text_mode=True, light_mode=True)
+        async with AsyncWebCrawler(config=browser_config) as crawler:
+            links = {}
+            async for result in await crawler.arun(self.link, config = config):
+                if not result.success:
+                    continue
+                for link in result.links.get("internal", []):
+                    href = link.get("href")
+                    if href and href not in links:
+                        links[href] = {"href": href, "title": link.get("title")}
+        return list(links.values())
 
     async def crt_run(self):
         return []
@@ -77,7 +103,7 @@ class Url_filter:
         with open(os.path.join(SCRAPER_DIR, "links_metadata.txt"), 'w', encoding="utf-8") as f:
                 for link in filtered_urls:
                     if link.get('url'):
-                        f.write(f'{link['url']}\n{link['head_data'].get('title')}')
+                        f.write((f'{link['url']}\n{link['head_data'].get('title')}'))
                     else:
                         f.write(f'{link['href']}\n{link['title']}')
         return filtered_urls, len(filtered_urls) > 0
@@ -108,8 +134,14 @@ class Page_analysis:
             ),
         )
         os.makedirs(LINKS_DIR, exist_ok=True)
-        raw_candidates = asyncio.run(self.run())
-        self.candidates = asyncio.run(self.filter(raw_candidates))
+        # raw_candidates = asyncio.run(self.run())
+        # self.candidates = asyncio.run(self.filter(raw_candidates))
+        with open(os.path.join(SCRAPER_DIR, "links", 'links_clean.jsonl'), 'r', encoding='utf-8') as f:
+            links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
+        #DEBUG
+        run_embeddings(links)
+
+        # run_embeddings(self.candidates)
         self.save(self.candidates)
 
 
@@ -197,7 +229,7 @@ class Crawl:
             #         file.write(f'{url["url"]}\n')
             self.filtered_urls, filtered_found = url_filter.exclude_unrelevant()
             if filtered_found:
-                with open("courses.txt", "w") as file:
+                with open("courses.txt", "w", encoding="utf-8") as file:
                     for url in self.filtered_urls:
                         file.write(f'{url.get("url") or url.get("href")}\n')
                 analysis = Page_analysis(self.filtered_urls)
@@ -217,13 +249,13 @@ class Page_candidate:
 
 
 if __name__ == '__main__':
-    crawl = Crawl("https://www.uni-sofia.bg/")
+    # crawl = Crawl("https://ug.edu.pl/")
     
     #DEBUG
-    # l = []
-    # with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
-    #     links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
-    # page = Page_analysis(l)
+    l = []
+    with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
+        links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
+    page = Page_analysis(l)
     # clean = asyncio.run(page.filter(links))
     # before = sum(len(c.text) for c in links)
     # after = sum(len(c.text) for c in clean)
