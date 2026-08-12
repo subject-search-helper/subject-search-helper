@@ -7,7 +7,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def get_similarity(vector_a, vector_b):
+def get_similarity(vector_a: np.ndarray, vector_b: np.ndarray) -> np.ndarray:
 
     """
     Takes two numpy arrays, two lists of vectors,
@@ -19,8 +19,7 @@ def get_similarity(vector_a, vector_b):
         vector_b (np.ndarray): Array of vectors.
     
     Returns:
-        np.ndarray: 2D numpy array where each row i contains the cosine similarities
-        between vectors.
+        np.ndarray: numpy array of cosine similarities
     """
 
     if vector_a.ndim == 1:

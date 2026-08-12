@@ -19,17 +19,33 @@ class Encoder:
         self.model = SentenceTransformer(model_name, device=self.device)
         self.uses_prefixes = uses_prefixes
 
-    def encode(self, texts, mode="passage: "):
+    def encode(self, texts, is_query, batch_size = None, show_progress_bar=True):
+
         is_string = isinstance(texts, str)
         if is_string:
             texts = [texts]
         if self.uses_prefixes:
+            if is_query:
+                mode = "query: "
+            else:
+                mode = "passage: "
             texts = [mode + text for text in texts]
-        vectors = self.model.encode(texts)
+        vectors = self.model.encode(texts, batch_size=batch_size, show_progress_bar=show_progress_bar, device=self.device)
         if is_string:
             vectors = vectors[0]
         return vectors
 
+    def encode_fragments(self, fragments: list[dict], is_query: bool, batch_size: int) -> list[dict]:
+
+        texts = [f.text for f in fragments]
+
+        vectors = self.encode(texts, is_query, batch_size=batch_size)
+        zipped = zip(fragments, vectors)
+
+        for (page, vec) in zipped:
+            page.vector = vec
+
+        return fragments    
 
 def get_encoder(task_type: str) -> Encoder:
 

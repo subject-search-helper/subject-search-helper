@@ -16,5 +16,5 @@ MODELS = {
 # Active models for a given task (initially LaBSE for testing)
 ACTIVE_MODELS = {
     "field_recognition": "labse",
-    "matching": "labse",
+    "matching": "e5",
 }
