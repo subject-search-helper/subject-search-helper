@@ -151,7 +151,7 @@
     },
     "content_description": {
       "en": ["course content", "course description", "syllabus content", "topics covered"],
-      "pl": ["tresci programowe", "opis przedmiotu", "zakres tematyczny"],
+      "pl": ["tresci programowe", "tresci przedmiotu", "cel przedmiotu", "opis przedmiotu", "zakres tematyczny"],
       "de": ["lehrinhalte", "inhalt der lehrveranstaltung"],
       "fr": ["contenu du cours", "programme du cours"],
       "it": ["contenuti del corso", "programma"],
@@ -184,6 +184,24 @@
       "el": ["τροπος αξιολογησης"],
       "sv": ["examinationsform"],
       "hr": ["nacin ocjenjivanja"]
+    },
+    "field_of_study": {
+      "en": ["field of study", "study programme", "study program", "degree programme", "programme", "program"],
+      "pl": ["kierunek studiow", "kierunek", "program studiow"],
+      "de": ["studiengang", "studienfach", "studienrichtung"],
+      "fr": ["filiere", "domaine d'etudes", "formation", "mention"],
+      "it": ["corso di laurea", "corso di studi", "campo di studio"],
+      "es": ["titulacion", "grado", "campo de estudio", "carrera"],
+      "pt": ["curso", "area de estudo", "licenciatura"],
+      "bg": ["специалност", "направление"],
+      "nl": ["studierichting", "opleiding"],
+      "cs": ["studijni obor", "studijni program"],
+      "sk": ["studijny odbor", "studijny program"],
+      "hu": ["szak", "kepzesi program"],
+      "ro": ["domeniul de studii", "programul de studii", "specializare"],
+      "el": ["τμημα", "προγραμμα σπουδων"],
+      "sv": ["utbildningsprogram", "amnesomrade"],
+      "hr": ["studijski smjer", "studij"]
     }
   },
 
@@ -206,7 +224,7 @@
       "sv": "\\btermin\\b",
       "hr": "\\bsemestar\\b"
     },
-    "course_code_generic_regex": "\\b[A-Z]{2,6}[a-z]?[-_]?\\d{2,4}[A-Za-z]?\\b",
+    "course_code_regex": "\\b[A-Z]{2,6}[a-z]?[-_]?\\d{2,4}[A-Za-z]?\\b",
     "ects_value_regex": "\\d{1,2}(?:[.,]\\d)?\\s*(?:ects|cfu|kredyt(?:y|ow)?|credits?|credit(?:o|i)s?|creditos?|kredity|kreditek|credite|studiepunten|hogskolepoang|hp|ects\\s*bodovi|πιστωτικες)"
   },
 
