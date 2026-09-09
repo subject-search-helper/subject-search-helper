@@ -134,12 +134,12 @@ class Page_analysis:
             ),
         )
         os.makedirs(LINKS_DIR, exist_ok=True)
-        # raw_candidates = asyncio.run(self.run())
-        # self.candidates = asyncio.run(self.filter(raw_candidates))
-        with open(os.path.join(SCRAPER_DIR, "links", 'links_clean.jsonl'), 'r', encoding='utf-8') as f:
-            links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
-        #DEBUG
-        run_embeddings(links)
+        raw_candidates = asyncio.run(self.run())
+        self.candidates = asyncio.run(self.filter(raw_candidates))
+        # with open(os.path.join(SCRAPER_DIR, "links", 'links_clean.jsonl'), 'r', encoding='utf-8') as f:
+        #     links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
+        # #DEBUG
+        # run_embeddings(links)
 
         # run_embeddings(self.candidates)
         self.save(self.candidates)
@@ -249,14 +249,15 @@ class Page_candidate:
 
 
 if __name__ == '__main__':
-    # crawl = Crawl("https://ug.edu.pl/")
+    crawl = Crawl("https://erasmus.cut.ac.cy/")
     
     #DEBUG
-    l = []
-    with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
-        links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
-    page = Page_analysis(l)
+    # l = []
+    # with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
+    #     links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
+    # page = Page_analysis(l)
     # clean = asyncio.run(page.filter(links))
+
     # before = sum(len(c.text) for c in links)
     # after = sum(len(c.text) for c in clean)
     # print(f'stron: {len(links)} -> {len(clean)}, '
