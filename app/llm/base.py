@@ -1,14 +1,19 @@
-from asyncio import taskgroups
 import os 
-from groq import Groq
 from app.config import *
-from app.llm.prompts import *
+from app.llm.prompts import PROMPTS, get_prompt, get_system_prompt
+import json
+from openai import OpenAI
 
 class Llm():
-    def __init__(self, model, student_info):
-        self.model = model
-        self.client = Groq(api_key=os.environ["GROQ_API_KEY"])
-        self.student_info = student_info
+    def __init__(self, model, task, **data):
+        self.model = model["model"]
+        self.base_url = model["base_url"]
+        self.client = OpenAI(
+            base_url=self.base_url,
+            api_key="not-needed"
+        )
+        self.task = task
+        self.data = data
     
     def system_message(self):
         try:            
@@ -16,15 +21,15 @@ class Llm():
                 messages=[
                     {
                         "role": "system",
-                        "content": system_prompt
+                        "content": get_system_prompt(self.task)
                     },
                     {
                         "role": "user",
-                        "content": get_prompt(self.student_info, "user")
+                        "content": get_prompt(self.task, **self.data)
                     }
                 ],
                 model=self.model,
-                max_tokens=int(os.getenv("GROQ_MAX_TOKENS")),
+                max_tokens=int(os.getenv("MAX_TOKENS")),
                 temperature=1,
                 top_p=1,
                 stop=None

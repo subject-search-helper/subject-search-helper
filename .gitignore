@@ -22,3 +22,4 @@ app/scraper/links/
 app/scraper/pdf/
 app/scraper/labels/
 *npz
+*.gguf
