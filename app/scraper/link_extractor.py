@@ -25,7 +25,7 @@ class Link_extract:
     async def run(self):
         # self.sitemap_links = await self.sitemap_run()
         self.main_subpages_links = await self.subpages_run()
-        self.crt_links = await self.crt_run()
+        # self.crt_links = await self.crt_run()
         # self.links = self.crt_links + self.sitemap_links + self.main_subpages_links
         self.links = self.main_subpages_links
         # self.links = self.sitemap_links
@@ -47,15 +47,16 @@ class Link_extract:
             urls = await seeder.urls(self.link, self.config)
         return urls
 
-    async def subpages_run(self, max_pages=500, concurrency=4):
+    async def subpages_run(self, max_pages=1500, concurrency=1):
         config = CrawlerRunConfig(
         deep_crawl_strategy=BFSDeepCrawlStrategy(
-            max_depth=1,
+            max_depth=5,
             include_external=False,
             max_pages=max_pages,
         ),
         scraping_strategy=LXMLWebScrapingStrategy(),
         stream=True,
+        mean_delay = 2.0,
         semaphore_count=concurrency,
         cache_mode=CacheMode.BYPASS,
         exclude_all_images=True,
@@ -75,8 +76,8 @@ class Link_extract:
                         links[href] = {"href": href, "title": link.get("title")}
         return list(links.values())
 
-    async def crt_run(self):
-        return []
+    # async def crt_run(self):
+    #     return []
 
 
 class Url_filter:
@@ -249,7 +250,7 @@ class Page_candidate:
 
 
 if __name__ == '__main__':
-    crawl = Crawl("https://erasmus.cut.ac.cy/")
+    crawl = Crawl("https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-i-stopnia/wykaz-kierunkow")
     
     #DEBUG
     # l = []

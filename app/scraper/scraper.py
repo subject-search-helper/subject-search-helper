@@ -12,24 +12,41 @@ from urllib.parse import urlparse
 from dataclasses import dataclass, asdict, replace
 from typing import Optional
 from collections import Counter
-from app.embeddings.run_embeddings import run_embeddings
-from operator import attrgetter
+from itertools import zip_longest
+from app.embeddings.run_embeddings import run_embeddings, rerank
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
 
+
+def host_of(url):
+    return urlparse(url).netloc.lower().removeprefix("www.")
+
+def normalize(url):
+    p = urlparse(url)
+    return p._replace(netloc=host_of(url), path=p.path.rstrip("/") or "/", fragment="").geturl()
+
+
+@dataclass
+class Page_candidate:
+    url: str
+    text: str
+    depth: int
+    parent: Optional[str] = None
+    keyword_score: Optional[float] = 0.0
+    cosine_similarity: Optional[float] = None
+    rerank_score: Optional[float] = None
+    heuristic_score: Optional[float] = None
+
+    
 class Link_extract:
     def __init__(self, link, depth=0):
         self.link = link
-        self.depth = depth  # depth of the page being expanded; its links get depth + 1
-        self.host = self.host_of(link)
-
-    @staticmethod
-    def host_of(url):
-        return urlparse(url).netloc.lower().removeprefix("www.")
+        self.depth = depth
+        self.host = host_of(link)
 
     def same_host(self, href):
-        host = self.host_of(href)
+        host = host_of(href)
         return host == self.host or host.endswith("." + self.host)
 
     async def run(self):
@@ -55,19 +72,16 @@ class Link_extract:
 
 
 class Url_filter:
-    def __init__(self, og_link, link_list):
+    def __init__(self, og_link):
         with open(os.path.join(SCRAPER_DIR, "keywords.json"), encoding="utf-8") as f:
             keywords = json.load(f)
         with open(os.path.join(SCRAPER_DIR, "anty_keywords.json"), encoding="utf-8") as f:
             anty_keywords = json.load(f)
-        self.language = self.extract_laguage(og_link, list(keywords.keys()))
-        # flat lists for the detected language (+ fallback), ready for `in` checks
+        self.language = self.extract_language(og_link, list(keywords.keys()))
         self.keywords = self.for_language(keywords)
         self.anty_keywords = self.for_language(anty_keywords)
-        self.link_list = link_list
 
-    def extract_laguage(self, og_link, languages):
-        # only the host: a path segment like /it/ or /no/ must not be taken for a language
+    def extract_language(self, og_link, languages):
         labels = urlparse(og_link).netloc.lower().split(".")
         for language in languages:
             if language in labels:
@@ -75,30 +89,30 @@ class Url_filter:
         return "fallback"
 
     def for_language(self, table):
-        # dedupe: a word present in both the language list and fallback must count once
         return list(dict.fromkeys(table.get(self.language, []) + table.get("fallback", [])))
 
-    def exclude_unrelevant(self):
-        filtered_urls = []
-        for link in self.link_list:
-            text = f"{link['href']} {link.get('title') or ''}".lower()
-            if not any(keyword in text for keyword in self.anty_keywords):
-                filtered_urls.append(link)
-        with open(os.path.join(SCRAPER_DIR, "links_metadata.txt"), 'w', encoding="utf-8") as f:
-            for link in filtered_urls:
-                f.write(f"{link['href']}\n{link.get('title')}\n")
-        return filtered_urls, len(filtered_urls) > 0
+    # def exclude_unrelevant(self):
+    #     filtered_urls = []
+    #     for link in self.link_list:
+    #         text = f"{link['href']} {link.get('title') or ''}".lower()
+    #         if not any(keyword in text for keyword in self.anty_keywords):
+    #             filtered_urls.append(link)
+    #     with open(os.path.join(SCRAPER_DIR, "links_metadata.txt"), 'w', encoding="utf-8") as f:
+    #         for link in filtered_urls:
+    #             f.write(f"{link['href']}\n{link.get('title')}\n")
+    #     return filtered_urls, len(filtered_urls) > 0
 
 
 class Page_analysis:
-    def __init__(self, link_list, keywords):
-        self.link_list = link_list
+    """Scrapes, cleans and grades one batch of links. Holds no per-batch state,
+    so a single instance serves every level of the crawl."""
+    def __init__(self, keywords, anty_keywords):
         self.keywords = keywords
+        self.anty_keywords = anty_keywords
         self.config = CrawlerRunConfig(
             excluded_tags=['footer', 'nav', 'style'],
             exclude_all_images=True,
             exclude_social_media_links=True,
-            only_text=True,
             exclude_external_links=True,
             flatten_shadow_dom=True,
             markdown_generator=DefaultMarkdownGenerator(
@@ -116,53 +130,52 @@ class Page_analysis:
             ),
         )
         os.makedirs(LINKS_DIR, exist_ok=True)
-        raw_candidates = asyncio.run(self.run())
-        self.candidates = asyncio.run(self.filter(raw_candidates))
-        self.grade()
-        # with open(os.path.join(SCRAPER_DIR, "links", 'links_clean.jsonl'), 'r', encoding='utf-8') as f:
-        #     links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
-        # #DEBUG
-        # run_embeddings(links)
 
-        # run_embeddings(self.candidates)
-        self.save(self.candidates)
+#TODO - zmiana filtra bo zmiana algorytmu
 
+    def analyse(self, link_list, raw_filename=None):
+        raw_candidates = asyncio.run(self.run(link_list))
+        if raw_filename:
+            self.save(raw_candidates, raw_filename)
+        candidates = self.filter(raw_candidates)
+        self.grade(candidates)
+        return candidates
 
-    async def run(self):
+    async def run(self, link_list):
         async with AsyncWebCrawler() as crawler:
             candidates = []
-            with open(os.path.join(LINKS_DIR, 'links.jsonl'), "w", encoding="utf-8") as f:
-                for link in self.link_list:
-                    link_str = link['href']
-                    result = await crawler.arun(link_str, config = self.config)
-                    if result.success:
-                        # with open(os.path.join(LINKS_DIR, 'links.txt'), "a", encoding="utf-8") as f:
-                        #     f.write(f'NAZWA STRONY: {link_str}\n RAW MARKDOWN:\n{result.markdown.raw_markdown}')
-                        page_candidate = Page_candidate(url = link_str, text = result.markdown.raw_markdown, depth = link['depth'])
-                        candidates.append(page_candidate)
-                        # with open(os.path.join(LINKS_DIR, "links.html"), 'a', encoding="utf-8") as f:
-                        #             f.write(f'HTML {page_candidate.url}:\n {result.html}\nCLEANED:\n{result.cleaned_html}')
-
-                        f.write(json.dumps(asdict(page_candidate), ensure_ascii=False) + "\n")
+            for link in link_list:
+                link_str = link['href']
+                result = await crawler.arun(link_str, config = self.config)
+                if result.success:
+                    text = result.markdown.fit_markdown or result.markdown.raw_markdown
+                    candidates.append(Page_candidate(url = link_str, text = text,
+                                                     depth = link['depth'], parent = link.get('parent')))
             return candidates
-        
-    async def filter(self, raw_candidates):
+
+    def filter(self, raw_candidates):
         candidates = self.strip_blocks(raw_candidates)
         candidates = self.strip_lines(candidates)
         candidates = self.clean(candidates)
         return [candidate for candidate in candidates if candidate.text]
 
-    def grade(self):
-        run_embeddings(self.candidates)
-        self.grade_keywords()
-        for candidate in self.candidates:
+    def grade(self, candidates):
+        run_embeddings(candidates)
+        rerank(candidates)
+        self.grade_keywords(candidates)
+        for candidate in candidates:
             candidate.heuristic_score = candidate.cosine_similarity + candidate.keyword_score
-        self.candidates.sort(key=attrgetter("heuristic_score"))
+        candidates.sort(key=self.rank_key, reverse=True)
 
-    def grade_keywords(self):
-        for candidate in self.candidates:
+    @staticmethod
+    def rank_key(candidate):
+        reranked = candidate.rerank_score is not None
+        return (reranked, candidate.rerank_score if reranked else candidate.heuristic_score)
+
+    def grade_keywords(self, candidates):
+        for candidate in candidates:
             text = candidate.text.lower()
-            candidate.keyword_score = float(sum(keyword in text for keyword in self.keywords))
+            candidate.keyword_score = float(sum(keyword in text for keyword in self.keywords)) - float(sum(keyword in text for keyword in self.anty_keywords))
 
 
     def save(self, candidates, filename='links_clean.jsonl'):
@@ -171,14 +184,14 @@ class Page_analysis:
                 f.write(json.dumps(asdict(candidate), ensure_ascii=False) + "\n")
 
     def has_letter(self, text):
-        return any(char.isalpha() for char in text)
+        return any(char.isalnum() for char in text)
 
     def find_repeated(self, candidates, separator, threshold):
         freq = Counter()
         for candidate in candidates:
             freq.update({unit.strip() for unit in candidate.text.split(separator) if unit.strip()})
         pages = len(candidates)
-        return {unit for unit, count in freq.items() if (count/pages) >= threshold}
+        return {unit for unit, count in freq.items() if (count/pages) >= threshold and count >=2}
 
     def strip_blocks(self, candidates, threshold=0.2):
         repeated = self.find_repeated(candidates, "\n\n", threshold)
@@ -209,48 +222,83 @@ class Page_analysis:
             cleaned.append(replace(candidate, text = text))
         return cleaned
 
-   #todo - add antybot handling         
+   #todo - add antybot handling
 class Crawl:
-    def __init__(self, link):
-        self.link = link
-        seeder = Link_extract(self.link, depth=0)
-        urls, found = asyncio.run(seeder.run())
-        print(len(urls))
-        if found:
-            url_filter = Url_filter(self.link, urls)
-            #debug
-            # print(f"before: {len(urls)}  after: {len(url_filter.filtered_urls)}")
-            # with open("courses_raw.txt", "w") as file:
-            #     for url in urls:
-            #         file.write(f'{url["href"]}\n')
-            self.filtered_urls, filtered_found = url_filter.exclude_unrelevant()
-            if filtered_found:
-                with open("courses.txt", "w", encoding="utf-8") as file:
-                    for url in self.filtered_urls:
-                        file.write(f'{url["href"]}\n')
-                analysis = Page_analysis(self.filtered_urls, url_filter.keywords)
+    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500):
+        self.og_link = og_link
+        self.beam = beam
+        self.max_depth = max_depth
+        self.max_pages = max_pages
+        self.url_filter = Url_filter(og_link)
+        self.analysis = Page_analysis(self.url_filter.keywords, self.url_filter.anty_keywords)
+        self.roots = [[og_link]]          # roots used at each level, kept for inspection
+        self.visited = {normalize(og_link)}
+        self.all_candidates = []
+        self.pages_scraped = 0
+        self.depth = 0
 
+    def run(self):
+        while True:
+            links = self.expand(self.roots[-1])
+            if not links:
+                reason = "frontier empty"
+                break
+            links = links[:self.max_pages - self.pages_scraped]
+            self.pages_scraped += len(links)
 
+            candidates = self.analysis.analyse(links, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
+            if not candidates:
+                reason = "no candidates survived filtering"
+                break
+            self.depth += 1
+            self.all_candidates.extend(candidates)
+            self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
+            self.roots.append([candidate.url for candidate in candidates[:self.beam]])
+            print(f"poziom {self.depth}: {len(links)} linkow -> {len(candidates)} kandydatow, "
+                  f"najlepszy: {candidates[0].url}")
 
-@dataclass
-class Page_candidate:
-    url: str
-    text: str
-    depth: int
-    keyword_score: Optional[float] = 0.0
-    cosine_similarity: Optional[float] = None
-    heuristic_score: Optional[float] = None
+            if self.depth >= self.max_depth:
+                reason = "max_depth"
+                break
+            if self.pages_scraped >= self.max_pages:
+                reason = "max_pages"
+                break
+
+        self.all_candidates.sort(key=Page_analysis.rank_key, reverse=True)
+        self.analysis.save(self.all_candidates)
+        print(f"stop: {reason} (poziomow: {self.depth}, stron: {self.pages_scraped}, "
+              f"kandydatow: {len(self.all_candidates)})")
+        return self.all_candidates
+
+    def expand(self, roots):
+        per_root, seen = [], set()
+        for root in roots:
+            seeder = Link_extract(root, depth=self.depth)
+            found_links, found = asyncio.run(seeder.run())
+            if not found:
+                continue
+            fresh = []
+            for link in found_links:
+                key = normalize(link["href"])
+                if key not in self.visited and key not in seen:
+                    seen.add(key)
+                    fresh.append({**link, "parent": root})
+            per_root.append(fresh)
+        links = [link for row in zip_longest(*per_root) for link in row if link is not None]
+        self.visited.update(seen)
+        return links
 
 
 if __name__ == '__main__':
-    crawl = Crawl("https://www.uah.es/es/estudios/")
+    crawl = Crawl("https://www.tuwien.at/studium/zulassung?pk_campaign=Aufnahmeverfahren&utm_source=google&utm_campaign={campaign}&utm_adgroup={adgroup}&gad_source=1&gad_campaignid=20039355811&gbraid=0AAAAABVBMKHqcsGzStVvG1SuBD_E9k9fr&gclid=Cj0KCQjwxKfWBhDkARIsAMKwkNa-SLnNfok-5EkFsHSVemjRK8_xCWYxqXpYWB7zsci6UtlbI-0pbXIaAic4EALw_wcB")
+    crawl.run()
     
     #DEBUG
     # l = []
     # with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
     #     links = [Page_candidate(**json.loads(line)) for line in f if line.strip()]
-    # page = Page_analysis(l)
-    # clean = asyncio.run(page.filter(links))
+    # page = Page_analysis(keywords=[])
+    # clean = page.filter(links)
 
     # before = sum(len(c.text) for c in links)
     # after = sum(len(c.text) for c in clean)
