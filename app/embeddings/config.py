@@ -1,4 +1,4 @@
-"""Stores configuration for embedding models: model name, device (GPU/CPU) and batch size."""
+"""Stores configuration for embedding and reranker models: model name, device (GPU/CPU) and batch size."""
 
 MODELS = {
     "labse": {
@@ -13,7 +13,17 @@ MODELS = {
     },
 }
 
-# Active models for a given task (initially LaBSE for testing)
+RERANKER_MODELS = {
+    "bge": {
+        "name": "BAAI/bge-reranker-v2-m3",
+        "max_length": 512,
+        "top_k": 50,
+    }
+}
+
+ACTIVE_RERANKER = "bge"
+RERANKER = RERANKER_MODELS["bge"]
+
 ACTIVE_MODELS = {
     "field_recognition": "labse",
     "matching": "e5",
