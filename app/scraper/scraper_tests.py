@@ -4,6 +4,7 @@ from crawl4ai.__version__ import __version__ as CRAWL4AI_VERSION
 import os
 import gzip
 import json
+from dataclasses import asdict
 from datetime import datetime
 from app.embeddings.run_embeddings import COMPARISON_TEXT
 from app.scraper.scraper import Crawl
@@ -37,13 +38,15 @@ class Corpus:
         self.run_id = run_id
         self.enabled = enabled
         self.compress = compress
-        self.root = os.path.join(CORPUS_DIR, host, run_id)   # every crawl keeps its own corpus
+        self.root = os.path.join(CORPUS_DIR, host, run_id)
         self.pages_dir = os.path.join(self.root, "pages")
         self.manifest_path = os.path.join(self.root, "manifest.jsonl")
+        self.pdfs_path = os.path.join(self.root, "pdfs.jsonl")
         self.saved = 0
         if self.enabled:
             os.makedirs(self.pages_dir, exist_ok=True)
-            open(self.manifest_path, "w", encoding="utf-8").close()  # fresh run
+            open(self.manifest_path, "w", encoding="utf-8").close() # fresh run
+            open(self.pdfs_path, "w", encoding="utf-8").close()
 
     def page_path(self, key):
         return os.path.join(self.pages_dir, f"{key}.json" + (".gz" if self.compress else ""))
@@ -89,6 +92,15 @@ class Corpus:
         self.saved += 1
         return entry
 
+    def save_pdf(self, pdf):
+        if not self.enabled:
+            return
+        entry = asdict(pdf)
+        entry["host"] = self.host
+        entry["fetched_at"] = now()
+        with open(self.pdfs_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
     def write_run_metadata(self, fields):
         if not self.enabled:
             return
@@ -101,23 +113,7 @@ class Corpus:
             json.dump(metadata, f, ensure_ascii=False, indent=2, default=str)
 
 
-def iter_corpus(host, forms=None, run=None):
-    """Reads a frozen corpus back (run=None: the latest crawl). forms=('fit_md',) keeps
-    only what you need in memory - the html form alone runs 100-500 kB per page."""
-    root = run_dir(host, run)
-    with open(os.path.join(root, "manifest.jsonl"), encoding="utf-8") as f:
-        entries = [json.loads(line) for line in f if line.strip()]
-    for entry in entries:
-        path = os.path.join(root, entry["file"])
-        opener = gzip.open if path.endswith(".gz") else open
-        with opener(path, "rt", encoding="utf-8") as f:
-            record = json.load(f)
-        if forms is not None:
-            record["forms"] = {name: record["forms"].get(name, "") for name in forms}
-        yield record
-
-
-def frozen_crawl(og_link, beam=5, max_depth=5, max_pages=500, freeze=True, compress=False):
+def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, freeze=True, compress=False):
     host = host_of(og_link)
     started_at = now()
     run_id = datetime.fromisoformat(started_at).strftime("%Y-%m-%d_%H%M%S")
@@ -148,6 +144,6 @@ if __name__ == '__main__':
         UNIVERSITIES = [uni["link"] for uni in json.load(file)]
     for og_link in UNIVERSITIES:
         print(f"\n=== {og_link} ===")
-        corpus = frozen_crawl(og_link)
+        corpus = build_corpus(og_link)
         if corpus.saved:
             export_labels(corpus.host, run=corpus.run_id)

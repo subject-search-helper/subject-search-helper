@@ -6,3 +6,4 @@ env/
 logs/
 app/scraper/corpus/
 app/scraper/links/
+app/scraper/pdf/

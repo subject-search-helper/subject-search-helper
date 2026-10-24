@@ -36,6 +36,12 @@ def run_dir(host, run=None):
 def load_manifest(host, run=None):
     return {entry["key"]: entry for entry in read_jsonl(os.path.join(run_dir(host, run), "manifest.jsonl"))}
 
+def load_pdfs(host, run=None):
+    path = os.path.join(run_dir(host, run), "pdfs.jsonl")
+    if not os.path.exists(path):
+        return {}
+    return {canonical(entry["url"]): entry for entry in read_jsonl(path)}
+
 def groups_of(manifest):
     groups = {}
     for key, entry in manifest.items():
@@ -116,6 +122,9 @@ def export_labels(host, run=None):
     groups = groups_of(manifest)
     crawl_ranking = load_crawl_ranking(host, manifest, run)
     pool = {page: "corpus" for page in groups}
+    pdfs = load_pdfs(host, run)
+    for page in pdfs:
+        pool.setdefault(page, "pdf")
     existing = load_labels(host)
     rank = {key: position for position, key in enumerate(crawl_ranking)}
 
@@ -131,6 +140,8 @@ def export_labels(host, run=None):
             key = min(groups[page], key=lambda k: rank.get(k, len(rank)))
             entry = manifest[key]
             row = {"key": key, "url": page, "title": entry.get("title") or "", "depth": entry["depth"]}
+        elif page in pdfs:
+            row = {"key": pdfs[page]["key"], "url": page, "title": "", "depth": pdfs[page]["depth"]}
         else:
             row = {field: old[field] for field in ("key", "url", "title", "depth")}
         row["source"] = old.get("source") or pool.get(page, "manual")

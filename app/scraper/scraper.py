@@ -8,17 +8,18 @@ import os
 import asyncio
 import json
 import re
+import httpx
 from urllib.parse import urlparse
 from dataclasses import dataclass, asdict, replace
 from typing import Optional
 from collections import Counter
-from itertools import zip_longest
 from app.embeddings.run_embeddings import run_embeddings, rerank
-from app.scraper.helpers import host_of, strip_noise, normalize, url_key
+from app.scraper.helpers import host_of, strip_noise, normalize, url_key, is_pdf, pdf_filename
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
 KEYWORDS_DIR = os.path.join(SCRAPER_DIR, "keywords")
+PDF_DIR = os.path.join(SCRAPER_DIR, "pdf")
 
 
 @dataclass
@@ -31,8 +32,17 @@ class Page_candidate:
     cosine_similarity: Optional[float] = None
     rerank_score: Optional[float] = None
     heuristic_score: Optional[float] = None
-    key: Optional[str] = None          # links a candidate back to its frozen page
+    key: Optional[str] = None #tests
 
+@dataclass
+class Pdf_candidate:
+    url: str
+    pdf_path: str
+    depth: int
+    parent: Optional[str] = None
+    university_url: Optional[str] = None
+    score: Optional[float] = None
+    key: Optional[str] = None
 
 class Link_extract:
     def __init__(self, link, depth=0):
@@ -68,6 +78,46 @@ class Link_extract:
         return list(links.values()), len(links) > 0
 
 
+class Pdf_download:
+    def __init__(self, university_url, directory=PDF_DIR):
+        self.university_url = university_url
+        self.directory = os.path.join(directory, host_of(university_url))
+        os.makedirs(self.directory, exist_ok=True)
+
+    async def run(self, links):
+        pdfs = []
+        async with httpx.AsyncClient(follow_redirects=True, timeout=30) as client:
+            for link in links:
+                pdf = await self.download(client, link)
+                if pdf:
+                    pdfs.append(pdf)
+        return pdfs
+
+    def candidate(self, link, path):
+        return Pdf_candidate(url=link['href'], pdf_path=path, depth=link['depth'],
+                             parent=link.get('parent'), university_url=self.university_url,
+                             key=url_key(link['href']))
+
+    async def download(self, client, link):
+        url = link['href']
+        path = os.path.join(self.directory, pdf_filename(url))
+        if os.path.exists(path):
+            return self.candidate(link, path)
+        try:
+            response = await client.get(url)
+            response.raise_for_status()
+        except httpx.HTTPError as e:
+            print(f"pdf failed: {url} ({e})")
+            return None
+        if not response.content.startswith(b"%PDF"):
+            return None
+        with open(path, "wb") as f:
+            f.write(response.content)
+        candidate = self.candidate(link, path)
+        print(candidate)
+        return candidate
+
+
 class Url_filter:
     def __init__(self, og_link):
         with open(os.path.join(KEYWORDS_DIR, "keywords.json"), encoding="utf-8") as f:
@@ -101,8 +151,7 @@ class Url_filter:
 
 
 class Page_analysis:
-    """Scrapes, cleans and grades one batch of links. Holds no per-batch state,
-    so a single instance serves every level of the crawl.
+    """Scrapes, cleans and grades one batch of links.
     corpus (for tests) gets every fetched page before any filtering, so the frozen
     forms stay untouched by the batch-dependent stripping below."""
     def __init__(self, keywords, anty_keywords, corpus=None):
@@ -232,12 +281,14 @@ class Crawl:
         self.beam = beam
         self.max_depth = max_depth
         self.max_pages = max_pages
+        self.corpus = corpus
         self.url_filter = Url_filter(og_link)
         self.analysis = Page_analysis(self.url_filter.keywords, self.url_filter.anty_keywords,
                                       corpus=corpus)
-        self.roots = [[og_link]]          # roots used at each level, kept for inspection
+        self.roots = [[og_link]]
         self.visited = {normalize(og_link)}
         self.all_candidates = []
+        self.all_pdfs = []
         self.pages_scraped = 0
         self.depth = 0
         self.stop_reason = None
@@ -248,10 +299,21 @@ class Crawl:
             if not links:
                 reason = "frontier empty"
                 break
-            links = links[:self.max_pages - self.pages_scraped]
-            self.pages_scraped += len(links)
+            pdf_links = [link for link in links if is_pdf(link['href'])]
+            page_links = [link for link in links if not is_pdf(link['href'])]
+            page_links = page_links[:self.max_pages - self.pages_scraped]
+            self.pages_scraped += len(page_links)
 
-            candidates = self.analysis.analyse(links, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
+            pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links))
+            self.all_pdfs.extend(pdfs)
+            self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
+            if self.corpus:
+                for pdf in pdfs:
+                    self.corpus.save_pdf(pdf)
+            #TODO - hand pdfs over to grading (zosia)
+
+            candidates = (self.analysis.analyse(page_links, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
+                          if page_links else [])
             if not candidates:
                 reason = "no candidates survived filtering"
                 break
@@ -259,8 +321,7 @@ class Crawl:
             self.all_candidates.extend(candidates)
             self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
             self.roots.append(self.pick_roots(candidates))
-            print(f"poziom {self.depth}: {len(links)} linkow -> {len(candidates)} kandydatow, "
-                  f"najlepszy: {candidates[0].url}")
+            print(f"level {self.depth}, number of links: {len(links)}, number of candidates: {len(candidates)}, best: {candidates[0].url}")
 
             if self.depth >= self.max_depth:
                 reason = "max_depth"
@@ -272,8 +333,8 @@ class Crawl:
         self.stop_reason = reason
         self.all_candidates.sort(key=Page_analysis.rank_key, reverse=True)
         self.analysis.save(self.all_candidates)
-        print(f"stop: {reason} (poziomow: {self.depth}, stron: {self.pages_scraped}, "
-              f"kandydatow: {len(self.all_candidates)})")
+        self.analysis.save(self.all_pdfs, "pdfs.jsonl")
+        print(f"stop: {reason} (leves: {self.depth}, pages: {self.pages_scraped}, candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)})")
         return self.all_candidates
 
     def pick_roots(self, candidates):
@@ -284,6 +345,7 @@ class Crawl:
                 roots.append(candidate.url)
             if len(roots) == self.beam:
                 break
+                #TODO: add handling of page=x for second crawler run
         return roots
 
     def expand(self, roots):
@@ -298,15 +360,21 @@ class Crawl:
                 key = normalize(link["href"])
                 if key not in self.visited and key not in seen:
                     seen.add(key)
-                    fresh.append({**link, "parent": root})
+                    link["parent"] = root
+                    fresh.append(link)
             per_root.append(fresh)
-        links = [link for row in zip_longest(*per_root) for link in row if link is not None]
+        links = []
+        longest_links = max((len(row) for row in per_root), default=0)
+        for i in range(longest_links):
+            for row in per_root:
+                if i < len(row):
+                    links.append(row[i])
         self.visited.update(seen)
         return links
 
 
 if __name__ == '__main__':
-    crawl = Crawl("https://www.tuwien.at/studium/zulassung?pk_campaign=Aufnahmeverfahren&utm_source=google&utm_campaign={campaign}&utm_adgroup={adgroup}&gad_source=1&gad_campaignid=20039355811&gbraid=0AAAAABVBMKHqcsGzStVvG1SuBD_E9k9fr&gclid=Cj0KCQjwxKfWBhDkARIsAMKwkNa-SLnNfok-5EkFsHSVemjRK8_xCWYxqXpYWB7zsci6UtlbI-0pbXIaAic4EALw_wcB")
+    crawl = Crawl("https://web.unican.es/estudios/asignaturas?pi=124&c=2026&ga=N", beam = 10, max_depth= 5, max_pages= 600)
     crawl.run()
     
     #DEBUG

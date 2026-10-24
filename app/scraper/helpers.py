@@ -28,6 +28,12 @@ def normalize(url):
 def url_key(url):
     return hashlib.sha1(normalize(url).encode("utf-8")).hexdigest()[:16]
 
+def is_pdf(url):
+    return urlparse(url).path.lower().endswith(".pdf")
+
+def pdf_filename(url):
+    return urlparse(url).path.strip("/").replace("/", "_")
+
 def canonical(url):
     p = urlparse(normalize(url))
     return p._replace(query=urlencode(sorted(parse_qsl(p.query, keep_blank_values=True)))).geturl()
