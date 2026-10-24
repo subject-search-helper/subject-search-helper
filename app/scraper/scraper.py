@@ -14,17 +14,11 @@ from typing import Optional
 from collections import Counter
 from itertools import zip_longest
 from app.embeddings.run_embeddings import run_embeddings, rerank
+from app.scraper.helpers import host_of, strip_noise, normalize, url_key
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
-
-
-def host_of(url):
-    return urlparse(url).netloc.lower().removeprefix("www.")
-
-def normalize(url):
-    p = urlparse(url)
-    return p._replace(netloc=host_of(url), path=p.path.rstrip("/") or "/", fragment="").geturl()
+KEYWORDS_DIR = os.path.join(SCRAPER_DIR, "keywords")
 
 
 @dataclass
@@ -37,8 +31,9 @@ class Page_candidate:
     cosine_similarity: Optional[float] = None
     rerank_score: Optional[float] = None
     heuristic_score: Optional[float] = None
+    key: Optional[str] = None          # links a candidate back to its frozen page
 
-    
+
 class Link_extract:
     def __init__(self, link, depth=0):
         self.link = link
@@ -66,6 +61,8 @@ class Link_extract:
         links = {}
         for link in result.links.get("internal", []):
             href = link.get("href")
+            if href:
+                href = strip_noise(href)
             if href and href not in links and self.same_host(href):
                 links[href] = {"href": href, "title": link.get("title"), "depth": self.depth + 1}
         return list(links.values()), len(links) > 0
@@ -73,9 +70,9 @@ class Link_extract:
 
 class Url_filter:
     def __init__(self, og_link):
-        with open(os.path.join(SCRAPER_DIR, "keywords.json"), encoding="utf-8") as f:
+        with open(os.path.join(KEYWORDS_DIR, "keywords.json"), encoding="utf-8") as f:
             keywords = json.load(f)
-        with open(os.path.join(SCRAPER_DIR, "anty_keywords.json"), encoding="utf-8") as f:
+        with open(os.path.join(KEYWORDS_DIR, "anty_keywords.json"), encoding="utf-8") as f:
             anty_keywords = json.load(f)
         self.language = self.extract_language(og_link, list(keywords.keys()))
         self.keywords = self.for_language(keywords)
@@ -105,10 +102,13 @@ class Url_filter:
 
 class Page_analysis:
     """Scrapes, cleans and grades one batch of links. Holds no per-batch state,
-    so a single instance serves every level of the crawl."""
-    def __init__(self, keywords, anty_keywords):
+    so a single instance serves every level of the crawl.
+    corpus (for tests) gets every fetched page before any filtering, so the frozen
+    forms stay untouched by the batch-dependent stripping below."""
+    def __init__(self, keywords, anty_keywords, corpus=None):
         self.keywords = keywords
         self.anty_keywords = anty_keywords
+        self.corpus = corpus
         self.config = CrawlerRunConfig(
             excluded_tags=['footer', 'nav', 'style'],
             exclude_all_images=True,
@@ -148,9 +148,12 @@ class Page_analysis:
                 link_str = link['href']
                 result = await crawler.arun(link_str, config = self.config)
                 if result.success:
+                    if self.corpus:
+                        self.corpus.save_page(result, link)
                     text = result.markdown.fit_markdown or result.markdown.raw_markdown
                     candidates.append(Page_candidate(url = link_str, text = text,
-                                                     depth = link['depth'], parent = link.get('parent')))
+                                                     depth = link['depth'], parent = link.get('parent'),
+                                                     key = url_key(link_str)))
             return candidates
 
     def filter(self, raw_candidates):
@@ -224,18 +227,20 @@ class Page_analysis:
 
    #todo - add antybot handling
 class Crawl:
-    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500):
+    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, corpus=None):
         self.og_link = og_link
         self.beam = beam
         self.max_depth = max_depth
         self.max_pages = max_pages
         self.url_filter = Url_filter(og_link)
-        self.analysis = Page_analysis(self.url_filter.keywords, self.url_filter.anty_keywords)
+        self.analysis = Page_analysis(self.url_filter.keywords, self.url_filter.anty_keywords,
+                                      corpus=corpus)
         self.roots = [[og_link]]          # roots used at each level, kept for inspection
         self.visited = {normalize(og_link)}
         self.all_candidates = []
         self.pages_scraped = 0
         self.depth = 0
+        self.stop_reason = None
 
     def run(self):
         while True:
@@ -253,7 +258,7 @@ class Crawl:
             self.depth += 1
             self.all_candidates.extend(candidates)
             self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
-            self.roots.append([candidate.url for candidate in candidates[:self.beam]])
+            self.roots.append(self.pick_roots(candidates))
             print(f"poziom {self.depth}: {len(links)} linkow -> {len(candidates)} kandydatow, "
                   f"najlepszy: {candidates[0].url}")
 
@@ -264,11 +269,22 @@ class Crawl:
                 reason = "max_pages"
                 break
 
+        self.stop_reason = reason
         self.all_candidates.sort(key=Page_analysis.rank_key, reverse=True)
         self.analysis.save(self.all_candidates)
         print(f"stop: {reason} (poziomow: {self.depth}, stron: {self.pages_scraped}, "
               f"kandydatow: {len(self.all_candidates)})")
         return self.all_candidates
+
+    def pick_roots(self, candidates):
+        roots, texts = [], set()
+        for candidate in candidates:
+            if candidate.text not in texts:
+                texts.add(candidate.text)
+                roots.append(candidate.url)
+            if len(roots) == self.beam:
+                break
+        return roots
 
     def expand(self, roots):
         per_root, seen = [], set()

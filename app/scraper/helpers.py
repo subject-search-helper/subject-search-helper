@@ -1,0 +1,40 @@
+"Helper functions used across scraping logic"
+import hashlib
+from urllib.parse import urlparse, parse_qsl, urlencode
+from datetime import datetime, timezone
+import json
+
+NOISE_PARAMS = {"fontsize", "contrast", "returnto", "gclid", "fbclid", "gbraid", "wbraid",
+                "pk_campaign", "pk_kwd"}
+NOISE_PREFIXES = ("utm_", "gad_")
+
+
+def host_of(url):
+    return urlparse(url).netloc.lower().removeprefix("www.")
+
+def strip_noise(url):
+    p = urlparse(url)
+    params = parse_qsl(p.query, keep_blank_values=True)
+    query = [(k, v) for k, v in params
+             if k.lower() not in NOISE_PARAMS and not k.lower().startswith(NOISE_PREFIXES)]
+    if len(query) == len(params):
+        return url
+    return p._replace(query=urlencode(query)).geturl()
+
+def normalize(url):
+    p = urlparse(strip_noise(url))
+    return p._replace(netloc=host_of(url), path=p.path.rstrip("/") or "/", fragment="").geturl()
+
+def url_key(url):
+    return hashlib.sha1(normalize(url).encode("utf-8")).hexdigest()[:16]
+
+def canonical(url):
+    p = urlparse(normalize(url))
+    return p._replace(query=urlencode(sorted(parse_qsl(p.query, keep_blank_values=True)))).geturl()
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+def read_jsonl(path):
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
