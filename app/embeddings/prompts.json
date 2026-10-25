@@ -1,0 +1,350 @@
+{
+  "pl": {
+    "language": "Polish",
+    "prompt": "Karta przedmiotu i sylabus: nazwa przedmiotu, punkty ECTS, efekty uczenia się, treści programowe, wykłady, ćwiczenia, wymagania wstępne i formy zaliczenia.",
+    "anchors": [
+      "karta przedmiotu",
+      "sylabus",
+      "efekty uczenia się",
+      "punkty ects",
+      "treści programowe",
+      "wymagania wstępne",
+      "forma zaliczenia",
+      "literatura podstawowa"
+    ],
+    "content_prompt": "Karta przedmiotu i sylabus: nazwa przedmiotu, punkty ECTS, efekty uczenia się, treści programowe, wykłady, ćwiczenia, wymagania wstępne i formy zaliczenia.",
+    "linking_prompt": "Strona internetowa z wykazem przedmiotów, programem studiów lub siatką zajęć z odnośnikami do kart przedmiotów, sylabusów i plików PDF."
+  },
+  "en": {
+    "language": "English",
+    "prompt": "Course syllabus and subject description: course title, ECTS credits, intended learning outcomes, course contents, syllabus topics, lectures, prerequisites, and examination methods.",
+    "anchors": [
+      "course syllabus",
+      "learning outcomes",
+      "ects credits",
+      "course description",
+      "prerequisites",
+      "assessment methods",
+      "course contents",
+      "reading list"
+    ],
+    "content_prompt": "Course syllabus and subject description: course title, ECTS credits, intended learning outcomes, course contents, syllabus topics, lectures, prerequisites, and examination methods.",
+    "linking_prompt": "Web page listing university courses, curriculum subjects or study programme modules, with links to downloadable course description documents, syllabi or course card PDFs."
+  },
+  "es": {
+    "language": "Spanish",
+    "prompt": "Guía docente de la asignatura: programa de estudios, créditos ECTS, temario, competencias, resultados de aprendizaje, evaluación y bibliografía.",
+    "anchors": [
+      "guía docente",
+      "ficha de la asignatura",
+      "créditos ects",
+      "resultados de aprendizaje",
+      "competencias",
+      "evaluación",
+      "temario",
+      "bibliografía"
+    ],
+    "content_prompt": "Guía docente de la asignatura: programa de estudios, créditos ECTS, temario, competencias, resultados de aprendizaje, evaluación y bibliografía.",
+    "linking_prompt": "Página web con listado de asignaturas, plan de estudios o catálogo de cursos con enlaces para descargar guías docentes, fichas de asignaturas y documentos PDF."
+  },
+  "de": {
+    "language": "German",
+    "prompt": "Lehrveranstaltung und Modulbeschreibung: Titel der Lehrveranstaltung, ECTS-Punkte, Lernergebnisse, Lehrinhalte, Vorlesungsthemen, Voraussetzungen und Prüfungsmethode.",
+    "anchors": [
+      "lehrveranstaltung",
+      "modulbeschreibung",
+      "ects-punkte",
+      "lernergebnisse",
+      "lehrinhalte",
+      "voraussetzungen",
+      "prüfungsmethode",
+      "literatur"
+    ],
+    "content_prompt": "Lehrveranstaltung und Modulbeschreibung: Titel der Lehrveranstaltung, ECTS-Punkte, Lernergebnisse, Lehrinhalte, Vorlesungsthemen, Voraussetzungen und Prüfungsmethode.",
+    "linking_prompt": "Webseite mit Liste der Lehrveranstaltungen, Studienplan oder Modulübersicht mit Links zu herunterladbaren Modulbeschreibungen, Lehrveranstaltungskarten und PDFs."
+  },
+  "it": {
+    "language": "Italian",
+    "prompt": "Scheda dell'insegnamento e programma del corso: crediti formativi CFU ed ECTS, obiettivi formativi, contenuti del corso, prerequisiti, modalità di verifica e testi consigliati.",
+    "anchors": [
+      "scheda dell'insegnamento",
+      "programma del corso",
+      "crediti formativi",
+      "obiettivi formativi",
+      "prerequisiti",
+      "modalità di verifica",
+      "cfu",
+      "testi consigliati"
+    ],
+    "content_prompt": "Scheda dell'insegnamento e programma del corso: crediti formativi CFU ed ECTS, obiettivi formativi, contenuti del corso, prerequisiti, modalità di verifica e testi consigliati.",
+    "linking_prompt": "Pagina web con elenco degli insegnamenti, piano di studi o catalogo corsi con link per scaricare le schede degli insegnamenti, programmi del corso e documenti PDF."
+  },
+  "fr": {
+    "language": "French",
+    "prompt": "Fiche de cours et syllabus: intitulé du cours, crédits ECTS, objectifs pédagogiques, programme détaillé, prérequis, modalités d'évaluation et bibliographie.",
+    "anchors": [
+      "fiche de cours",
+      "syllabus",
+      "crédits ects",
+      "objectifs pédagogiques",
+      "programme détaillé",
+      "prérequis",
+      "modalités d'évaluation",
+      "bibliographie"
+    ],
+    "content_prompt": "Fiche de cours et syllabus: intitulé du cours, crédits ECTS, objectifs pédagogiques, programme détaillé, prérequis, modalités d'évaluation et bibliographie.",
+    "linking_prompt": "Page web listant les cours universitaires, maquette pédagogique ou modules avec des liens vers les fiches de cours, syllabus et documents PDF téléchargeables."
+  },
+  "pt": {
+    "language": "Portuguese",
+    "prompt": "Ficha da unidade curricular e programa da disciplina: créditos ECTS, objetivos de aprendizagem, conteúdos programáticos, pré-requisitos, metodologia de avaliação e bibliografia.",
+    "anchors": [
+      "ficha da unidade curricular",
+      "programa da disciplina",
+      "créditos ects",
+      "objetivos de aprendizagem",
+      "conteúdos programáticos",
+      "avaliação",
+      "bibliografia"
+    ],
+    "content_prompt": "Ficha da unidade curricular e programa da disciplina: créditos ECTS, objetivos de aprendizagem, conteúdos programáticos, pré-requisitos, metodologia de avaliação e bibliografia.",
+    "linking_prompt": "Página web com lista de unidades curriculares, plano de estudos ou catálogo de cursos com hiperligações para descarregar fichas de disciplinas, programas e ficheiros PDF."
+  },
+  "lt": {
+    "language": "Lithuanian",
+    "prompt": "Dalyko aprašas ir studijų programos modulis: dalyko pavadinimas, ECTS kreditai, studijų rezultatai, dalyko turinys, reikalavimai, vertinimo tvarka ir literatūra.",
+    "anchors": [
+      "dalyko aprašas",
+      "studijų programos modulis",
+      "ects kreditai",
+      "studijų rezultatai",
+      "dalyko turinys",
+      "vertinimo tvarka",
+      "literatūra"
+    ],
+    "content_prompt": "Dalyko aprašas ir studijų programos modulis: dalyko pavadinimas, ECTS kreditai, studijų rezultatai, dalyko turinys, reikalavimai, vertinimo tvarka ir literatūra.",
+    "linking_prompt": "Tinklalapis su studijų programos dalykų sąrašu, modulių planu ir nuorodomis į parsisiunčiamus dalykų aprašus, programų korteles bei PDF dokumentus."
+  },
+  "tr": {
+    "language": "Turkish",
+    "prompt": "Ders izlencesi ve ders tanıtım formu: dersin adı, AKTS kredisi, öğrenme çıktıları, ders içeriği, önkoşullar, değerlendirme sistemi ve kaynaklar.",
+    "anchors": [
+      "ders izlencesi",
+      "ders tanıtım formu",
+      "akts kredisi",
+      "öğrenme çıktıları",
+      "ders içeriği",
+      "önkoşullar",
+      "değerlendirme sistemi",
+      "kaynaklar"
+    ],
+    "content_prompt": "Ders izlencesi ve ders tanıtım formu: dersin adı, AKTS kredisi, öğrenme çıktıları, ders içeriği, önkoşullar, değerlendirme sistemi ve kaynaklar.",
+    "linking_prompt": "Ders listesi, lisans programı müfredatı ve ders izlenceleri ile indirilebilir ders tanıtım formu PDF belgelerine bağlantılar içeren web sayfası."
+  },
+  "el": {
+    "language": "Greek",
+    "prompt": "Περίγραμμα μαθήματος και οδηγός σπουδών: τίτλος μαθήματος, πιστωτικές μονάδες ECTS, μαθησιακά αποτελέσματα, περιεχόμενο μαθήματος, προαπαιτούμενα και τρόπος αξιολόγησης.",
+    "anchors": [
+      "περίγραμμα μαθήματος",
+      "πιστωτικές μονάδες ects",
+      "μαθησιακά αποτελέσματα",
+      "περιεχόμενο μαθήματος",
+      "προαπαιτούμενα",
+      "τρόπος αξιολόγησης"
+    ],
+    "content_prompt": "Περίγραμμα μαθήματος και οδηγός σπουδών: τίτλος μαθήματος, πιστωτικές μονάδες ECTS, μαθησιακά αποτελέσματα, περιεχόμενο μαθήματος, προαπαιτούμενα και τρόπος αξιολόγησης.",
+    "linking_prompt": "Ιστοσελίδα με κατάλογο μαθημάτων, πρόγραμμα σπουδών και συνδέσμους για λήψη περιγραμμάτων μαθημάτων, οδηγών σπουδών και εγγράφων PDF."
+  },
+  "nl": {
+    "language": "Dutch",
+    "prompt": "Cursushandleiding en vakbeschrijving: cursustitel, ECTS-studiepunten, leerdoelen, cursusinhoud, ingangseisen, toetsing en literatuur.",
+    "anchors": [
+      "cursushandleiding",
+      "vakbeschrijving",
+      "ects-studiepunten",
+      "leerdoelen",
+      "cursusinhoud",
+      "ingangseisen",
+      "toetsing",
+      "literatuur"
+    ],
+    "content_prompt": "Cursushandleiding en vakbeschrijving: cursustitel, ECTS-studiepunten, leerdoelen, cursusinhoud, ingangseisen, toetsing en literatuur.",
+    "linking_prompt": "Webpagina met overzicht van vakken, opleidingsprogramma of cursussen met links naar downloadbare vakbeschrijvingen, studiegidsen en PDF-documenten."
+  },
+  "cs": {
+    "language": "Czech",
+    "prompt": "Sylabus předmětu a anotace: název předmětu, kredity ECTS, výstupy z učení, obsah předmětu, prerekvizity, způsob ukončení a doporučená literatura.",
+    "anchors": [
+      "sylabus předmětu",
+      "kredity ects",
+      "výstupy z učení",
+      "obsah předmětu",
+      "prerekvizity",
+      "způsob ukončení",
+      "literatura"
+    ],
+    "content_prompt": "Sylabus předmětu a anotace: název předmětu, kredity ECTS, výstupy z učení, obsah předmětu, prerekvizity, způsob ukončení a doporučená literatura.",
+    "linking_prompt": "Webová stránka se seznamem předmětů, studijním plánem a odkazy ke stažení sylabů předmětů, anotací a dokumentů PDF."
+  },
+  "sk": {
+    "language": "Slovak",
+    "prompt": "Informačný list predmetu a sylabus: názov predmetu, kredity ECTS, vzdelávacie výstupy, stručná osnova predmetu, podmienky na absolvovanie a odporúčaná literatúra.",
+    "anchors": [
+      "informačný list predmetu",
+      "sylabus",
+      "kredity ects",
+      "vzdelávacie výstupy",
+      "osnova predmetu",
+      "podmienky na absolvovanie",
+      "literatúra"
+    ],
+    "content_prompt": "Informačný list predmetu a sylabus: názov predmetu, kredity ECTS, vzdelávacie výstupy, stručná osnova predmetu, podmienky na absolvovanie a odporúčaná literatúra.",
+    "linking_prompt": "Webová stránka so zoznamom predmetov, študijným plánom a odkazmi na stiahnutie informačných listov predmetov, sylabov a dokumentov PDF."
+  },
+  "hu": {
+    "language": "Hungarian",
+    "prompt": "Tantárgyi adatlap és kurzustematika: tantárgy neve, ECTS kreditérték, elsajátítandó kompetenciák, tananyag leírása, előkövetelmények és számonkérési mód.",
+    "anchors": [
+      "tantárgyi adatlap",
+      "kurzustematika",
+      "ects kredit",
+      "elsajátítandó kompetenciák",
+      "tananyag leírása",
+      "előkövetelmények",
+      "számonkérés"
+    ],
+    "content_prompt": "Tantárgyi adatlap és kurzustematika: tantárgy neve, ECTS kreditérték, elsajátítandó kompetenciák, tananyag leírása, előkövetelmények és számonkérési mód.",
+    "linking_prompt": "Tantárgylista, tanterv és kurzuskínálat weboldala letölthető tantárgyi adatlapokra, tematikákra és PDF dokumentumokra mutató linkekkel."
+  },
+  "ro": {
+    "language": "Romanian",
+    "prompt": "Fișa disciplinei și programa analitică: denumirea disciplinei, credite ECTS, competențe și rezultate ale învățării, conținutul cursului, condiții prealabile și metode de evaluare.",
+    "anchors": [
+      "fișa disciplinei",
+      "programa analitică",
+      "credite ects",
+      "rezultatele învățării",
+      "conținutul cursului",
+      "condiții prealabile",
+      "evaluare"
+    ],
+    "content_prompt": "Fișa disciplinei și programa analitică: denumirea disciplinei, credite ECTS, competențe și rezultate ale învățării, conținutul cursului, condiții prealabile și metode de evaluare.",
+    "linking_prompt": "Pagină web cu lista disciplinelor, planul de învățământ și linkuri pentru descărcarea fișelor disciplinelor, programei analitice și documentelor PDF."
+  },
+  "bg": {
+    "language": "Bulgarian",
+    "prompt": "Учебна програма на дисциплината: наименование на дисциплината, ECTS кредити, очаквани резултати, учебно съдържание, предварителни изисквания и начин на оценяване.",
+    "anchors": [
+      "учебна програма",
+      "ects кредити",
+      "очаквани резултати",
+      "учебно съдържание",
+      "предварителни изисквания",
+      "оценяване"
+    ],
+    "content_prompt": "Учебна програма на дисциплината: наименование на дисциплината, ECTS кредити, очаквани резултати, учебно съдържание, предварителни изисквания и начин на оценяване.",
+    "linking_prompt": "Уеб страница със списък на учебните дисциплини, учебен план и връзки за изтегляне на учебни програми, конспекти и PDF документи."
+  },
+  "hr": {
+    "language": "Croatian",
+    "prompt": "Izvedbeni plan nastave i opis kolegija: naziv kolegija, ECTS bodovi, ishodi učenja, sadržaj kolegija, preduvjeti za upis i načini ocjenjivanja.",
+    "anchors": [
+      "izvedbeni plan",
+      "opis kolegija",
+      "ects bodovi",
+      "ishodi učenja",
+      "sadržaj kolegija",
+      "preduvjeti",
+      "ocjenjivanje"
+    ],
+    "content_prompt": "Izvedbeni plan nastave i opis kolegija: naziv kolegija, ECTS bodovi, ishodi učenja, sadržaj kolegija, preduvjeti za upis i načini ocjenjivanja.",
+    "linking_prompt": "Web stranica s popisom kolegija, nastavnim planom i poveznicama za preuzimanje izvedbenih planova, silabusa i PDF dokumenata."
+  },
+  "sl": {
+    "language": "Slovenian",
+    "prompt": "Učni načrt predmeta: ime predmeta, ECTS kreditne točke, učni izidi, vsebina predmeta, pogoji za vključitev v delo in načini ocenjevanja.",
+    "anchors": [
+      "učni načrt",
+      "ects kreditne točke",
+      "učni izidi",
+      "vsebina predmeta",
+      "pogoji za vključitev",
+      "načini ocenjevanja"
+    ],
+    "content_prompt": "Učni načrt predmeta: ime predmeta, ECTS kreditne točke, učni izidi, vsebina predmeta, pogoji za vključitev v delo in načini ocenjevanja.",
+    "linking_prompt": "Spletna stran s seznamom predmetov, študijskim programom in povezavami za prenos učnih načrtov, opisov predmetov in dokumentov PDF."
+  },
+  "sv": {
+    "language": "Swedish",
+    "prompt": "Kursplan och kursbeskrivning: kursnamn, högskolepoäng ECTS, förväntade studieresultat, kursinnehåll, förkunskapskrav och examinationsformer.",
+    "anchors": [
+      "kursplan",
+      "högskolepoäng",
+      "förväntade studieresultat",
+      "kursinnehåll",
+      "förkunskapskrav",
+      "examinationsformer"
+    ],
+    "content_prompt": "Kursplan och kursbeskrivning: kursnamn, högskolepoäng ECTS, förväntade studieresultat, kursinnehåll, förkunskapskrav och examinationsformer.",
+    "linking_prompt": "Webbsida med kurslista, utbildningsplan eller kurskatalog med länkar för att ladda ner kursplaner, kursbeskrivningar och PDF-dokument."
+  },
+  "da": {
+    "language": "Danish",
+    "prompt": "Kursusbeskrivelse og studieordning: kursustitel, ECTS-point, læringsmål, kursusindhold, forudsætninger, undervisningsform og prøveform.",
+    "anchors": [
+      "kursusbeskrivelse",
+      "studieordning",
+      "ects-point",
+      "læringsmål",
+      "kursusindhold",
+      "forudsætninger",
+      "prøveform"
+    ],
+    "content_prompt": "Kursusbeskrivelse og studieordning: kursustitel, ECTS-point, læringsmål, kursusindhold, forudsætninger, undervisningsform og prøveform.",
+    "linking_prompt": "Webside med liste over kurser, studieordning eller fagkatalog med links til download af kursusbeskrivelser og PDF-dokumenter."
+  },
+  "fi": {
+    "language": "Finnish",
+    "prompt": "Opintojakson kuvaus ja opetussuunnitelma: opintojakson nimi, opintopisteet ECTS, osaamistavoitteet, opintojakson sisältö, esitiedot ja arviointiasteikko.",
+    "anchors": [
+      "opintojakson kuvaus",
+      "opetussuunnitelma",
+      "opintopisteet",
+      "osaamistavoitteet",
+      "opintojakson sisältö",
+      "esitiedot",
+      "arviointi"
+    ],
+    "content_prompt": "Opintojakson kuvaus ja opetussuunnitelma: opintojakson nimi, opintopisteet ECTS, osaamistavoitteet, opintojakson sisältö, esitiedot ja arviointiasteikko.",
+    "linking_prompt": "Verkkosivu, joka sisältää opintojaksojen listan, opetussuunnitelman sekä linkit ladattaviin opintojaksokuvauksiin ja PDF-asiakirjoihin."
+  },
+  "et": {
+    "language": "Estonian",
+    "prompt": "Ainekava ja õppeaine kirjeldus: õppeaine nimetus, ECTS ainepunktid, õpiväljundid, aine sisu, eeldusained ja hindamiskriteeriumid.",
+    "anchors": [
+      "ainekava",
+      "õppeaine kirjeldus",
+      "ainepunktid ects",
+      "õpiväljundid",
+      "aine sisu",
+      "eeldusained",
+      "hindamiskriteeriumid"
+    ],
+    "content_prompt": "Ainekava ja õppeaine kirjeldus: õppeaine nimetus, ECTS ainepunktid, õpiväljundid, aine sisu, eeldusained ja hindamiskriteeriumid.",
+    "linking_prompt": "Veebileht õppeainete nimekirja, õppekava ja linkidega allalaaditavatele ainekavadele, ainekaartidele ning PDF-dokumentidele."
+  },
+  "lv": {
+    "language": "Latvian",
+    "prompt": "Studiju kursa apraksts: kursa nosaukums, ECTS kredītpunkti, studiju rezultāti, kursa saturs, priekšzināšanas, pārbaudījumu veidi un literatūra.",
+    "anchors": [
+      "kursa apraksts",
+      "kredītpunkti ects",
+      "studiju rezultāti",
+      "kursa saturs",
+      "priekšzināšanas",
+      "pārbaudījumu veidi"
+    ],
+    "content_prompt": "Studiju kursa apraksts: kursa nosaukums, ECTS kredītpunkti, studiju rezultāti, kursa saturs, priekšzināšanas, pārbaudījumu veidi un literatūra.",
+    "linking_prompt": "Tīmekļa vietne ar studiju kursu sarakstu, studiju plānu un saitēm uz lejupielādējamiem studiju kursu aprakstiem un PDF dokumentiem."
+  }
+}
