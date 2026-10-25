@@ -6,7 +6,7 @@ import gzip
 import json
 from dataclasses import asdict
 from datetime import datetime
-from app.embeddings.run_embeddings import COMPARISON_TEXT
+from app.embeddings.run_embeddings import get_comparison_text
 from app.scraper.scraper import Crawl
 from app.scraper.val_data import export_labels, run_dir
 from app.scraper.helpers import host_of, normalize, url_key, now
@@ -106,7 +106,7 @@ class Corpus:
             return
         metadata = {"host": self.host, "pages_saved": self.saved,
                     "crawl4ai_version": CRAWL4AI_VERSION,
-                    "comparison_text": COMPARISON_TEXT,
+                    "comparison_text": get_comparison_text(),
                     "forms": list(FORM_NAMES)}
         metadata.update(fields)
         with open(os.path.join(self.root, "run.json"), "w", encoding="utf-8") as f:
