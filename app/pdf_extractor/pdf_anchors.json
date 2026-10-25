@@ -114,7 +114,7 @@
       "hr": ["semestar"]
     },
     "prerequisites": {
-      "en": ["prerequisites", "entry requirements", "required prior knowledge"],
+      "en": ["prerequisites", "prerequisite", "pre-requisites", "pre-requisite", "entry requirements", "required prior knowledge"],
       "pl": ["wymagania wstepne", "wymagania poczatkowe"],
       "de": ["voraussetzungen", "teilnahmevoraussetzungen"],
       "fr": ["prerequis", "conditions d'acces"],
@@ -132,7 +132,7 @@
       "hr": ["preduvjeti"]
     },
     "learning_outcomes": {
-      "en": ["learning outcomes", "intended learning outcomes", "course objectives"],
+      "en": ["learning outcomes", "intended learning outcomes", "course objectives", "teaching aims"],
       "pl": ["efekty uczenia sie", "efekty ksztalcenia"],
       "de": ["lernergebnisse", "qualifikationsziele"],
       "fr": ["acquis d'apprentissage", "objectifs pedagogiques"],
@@ -150,7 +150,7 @@
       "hr": ["ishodi ucenja"]
     },
     "content_description": {
-      "en": ["course content", "course description", "syllabus content", "topics covered"],
+      "en": ["course content", "course description", "syllabus content", "topics covered", "course outline"],
       "pl": ["tresci programowe", "tresci przedmiotu", "cel przedmiotu", "opis przedmiotu", "zakres tematyczny"],
       "de": ["lehrinhalte", "inhalt der lehrveranstaltung"],
       "fr": ["contenu du cours", "programme du cours"],
@@ -168,7 +168,7 @@
       "hr": ["sadrzaj kolegija"]
     },
     "assessment_method": {
-      "en": ["assessment method", "examination", "grading", "form of assessment"],
+      "en": ["assessment method", "assesment method", "assessment", "assesment", "examination", "grading", "form of assessment"],
       "pl": ["forma zaliczenia", "sposob zaliczenia", "egzamin"],
       "de": ["prufungsform", "leistungsnachweis"],
       "fr": ["modalites d'evaluation", "controle des connaissances"],
