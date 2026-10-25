@@ -1,0 +1,48 @@
+from .check_pdf import PDFChecker, PDF, check_pdf
+from .get_subject_card import SubjectCard
+from .get_program import Program
+import pymupdf
+from pathlib import Path
+import logging
+import sys
+
+
+def run_pdf_checker(filenames: list) -> list:
+    '''Run pdf checker for a list of filenames.
+
+    Args:
+        filenames: list of filenames
+    '''
+    logging.basicConfig(level=logging.INFO)
+    sys.stdout.reconfigure(encoding='utf-8')
+
+    results = []
+    is_card = False
+    pdf_checker = PDFChecker()
+
+    for path in filenames:
+        path = Path(path)
+        if not path.exists():
+            continue
+        pdf = PDF(path)
+        doc = pymupdf.open(path)
+        res = pdf_checker.classify_pdf(doc, lang=pdf.lang, pdf=pdf)
+        results.append({"file": path.name, "lang": pdf.lang, **res})
+        is_card = res['is_card']
+
+    return results
+
+if __name__ == "__main__":
+    filenames = [
+        Path(__file__).parent / "677d40db-3487-47ea-b15d-86769bed7c96.pdf",
+        Path(__file__).parent / "Podstawy-cybernetyki-363003.pdf",
+        Path(__file__).parent / "FKST UPlan BCSCe EN.pdf",
+        Path(__file__).parent / "catalogue-international-bachelor-mechanical-materials-and-aerospace-engineering-2025-2026.pdf"
+    ]
+
+    run_pdf_checker(filenames)
+
+    # to check pdfs for scraper
+
+    is_card = check_pdf(filenames[0])
+    print(is_card)
