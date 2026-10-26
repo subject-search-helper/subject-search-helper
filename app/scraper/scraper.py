@@ -15,11 +15,44 @@ from typing import Optional
 from collections import Counter
 from app.embeddings.run_embeddings import run_embeddings, rerank
 from app.scraper.helpers import host_of, strip_noise, normalize, url_key, is_pdf, pdf_filename
+from app.pdf_extractor import PDFChecker
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
 KEYWORDS_DIR = os.path.join(SCRAPER_DIR, "keywords")
 PDF_DIR = os.path.join(SCRAPER_DIR, "pdf")
+
+
+INIT_JS = r"""
+{
+  const s = {inflight: 0, lastMut: performance.now()};
+  window.__c4a = s;
+
+  const originalFetch = window.fetch;
+  window.fetch = (...args) => {
+    s.inflight++;
+    return originalFetch(...args).finally(() => s.inflight--);
+  };
+
+  const originalSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function (...args) {
+    s.inflight++;
+    this.addEventListener('loadend', () => s.inflight--);
+    return originalSend.apply(this, args);
+  };
+
+  const observer = new MutationObserver(() => { s.lastMut = performance.now(); });
+  observer.observe(document, {childList: true, subtree: true, characterData: true});
+}
+"""
+
+QUIET_WAIT = """js:() => {
+  const s = window.__c4a;
+  if (!s) return true;
+  const quietFor = performance.now() - s.lastMut;
+  return s.inflight === 0 && quietFor > 500;
+}"""
+QUIET_TIMEOUT = 10000
 
 
 @dataclass
@@ -62,8 +95,10 @@ class Link_extract:
             verbose=True,
             max_retries=1,
             check_robots_txt=True,
+            wait_for=QUIET_WAIT,
+            wait_for_timeout=QUIET_TIMEOUT,
         )
-        browser_config = BrowserConfig(headless=True, text_mode=True, light_mode=True)
+        browser_config = BrowserConfig(headless=True, text_mode=True, light_mode=True, init_scripts=[INIT_JS])
         async with AsyncWebCrawler(config=browser_config) as crawler:
             result = await crawler.arun(self.link, config=config)
         if not result.success:
@@ -164,6 +199,8 @@ class Page_analysis:
             exclude_social_media_links=True,
             exclude_external_links=True,
             flatten_shadow_dom=True,
+            wait_for=QUIET_WAIT,
+            wait_for_timeout=QUIET_TIMEOUT,
             markdown_generator=DefaultMarkdownGenerator(
                 options={
                     "body_width": 100,
@@ -191,7 +228,7 @@ class Page_analysis:
         return candidates
 
     async def run(self, link_list):
-        async with AsyncWebCrawler() as crawler:
+        async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
             candidates = []
             for link in link_list:
                 link_str = link['href']
@@ -292,6 +329,7 @@ class Crawl:
         self.pages_scraped = 0
         self.depth = 0
         self.stop_reason = None
+        self.pdf_checker= PDFChecker()
 
     def run(self):
         while True:
@@ -305,11 +343,12 @@ class Crawl:
             self.pages_scraped += len(page_links)
 
             pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links))
+            self.grade_pdfs(pdfs)
             self.all_pdfs.extend(pdfs)
             self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
-            if self.corpus:
-                for pdf in pdfs:
-                    self.corpus.save_pdf(pdf)
+            # if self.corpus:
+            #     for pdf in pdfs:
+            #         self.corpus.save_pdf(pdf)
             #TODO - hand pdfs over to grading (zosia)
 
             candidates = (self.analysis.analyse(page_links, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
@@ -336,6 +375,12 @@ class Crawl:
         self.analysis.save(self.all_pdfs, "pdfs.jsonl")
         print(f"stop: {reason} (leves: {self.depth}, pages: {self.pages_scraped}, candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)})")
         return self.all_candidates
+
+    def grade_pdfs(self, pdfs):
+        for pdf in pdfs:
+            pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
+            if self.corpus:
+                self.corpus.save_pdf(pdf)
 
     def pick_roots(self, candidates):
         roots, texts = [], set()
@@ -374,7 +419,7 @@ class Crawl:
 
 
 if __name__ == '__main__':
-    crawl = Crawl("https://web.unican.es/estudios/asignaturas?pi=124&c=2026&ga=N", beam = 10, max_depth= 5, max_pages= 600)
+    crawl = Crawl("https://ects.pg.edu.pl/pl/", beam = 10, max_depth= 5, max_pages= 600)
     crawl.run()
     
     #DEBUG
