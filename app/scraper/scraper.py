@@ -322,7 +322,7 @@ class Page_analysis:
 
    #todo - add antybot handling
 class Crawl:
-    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, corpus=None):
+    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, corpus=None, rerun = False):
         self.og_link = og_link
         self.beam = beam
         self.max_depth = max_depth
@@ -339,6 +339,9 @@ class Crawl:
         self.depth = 0
         self.stop_reason = None
         self.pdf_checker= PDFChecker()
+        self.goal_pages = []
+        self.target_templates = []
+        self.parent_templates = []
 
     def run(self):
         while True:
@@ -387,6 +390,43 @@ class Crawl:
         templates = self.create_templates(goal_sites)
         return templates
 
+    def rerun(self, max_pages):
+        roots = list(dict.fromkeys(goal_page.parent for goal_page in self.goal_pages if goal_page.parent))
+        fetched = set(roots)
+        known_pages = {normalize(pdf.url) for pdf in self.all_pdfs}
+        self.visited = {normalize(root) for root in roots}
+        new_goals = []
+        pages = 0
+        while True:
+            if not roots:
+                reason = "frontier empty"
+                break
+            if pages >= max_pages:
+                reason = "max_pages"
+                break
+            roots = roots[:max_pages - pages]
+            pages += len(roots)
+            links = self.expand(roots)
+            new_goals.extend(link for link in links 
+                             if self.match_template(link['href']) and normalize(link['href']) not in known_pages)
+            # roots = [link['href'] for link in links
+                     #TODO
+                    #  if self.match_parent(link['href']) and link['href'] not in fetched]
+            # fetched.update(roots)
+        pdfs = asyncio.run(Pdf_download(self.og_link).run(new_goals))
+        self.grade_pdfs(pdfs)
+        self.all_pdfs.extend(pdfs)
+        print(f"rerun stop: {reason} (parent pages: {pages}, new goals: {len(new_goals)}, "
+              f"actual goals: {sum(pdf.score == 2 for pdf in pdfs)} from {len(pdfs)})")
+        return pdfs
+
+    def match_template(self, url):
+        return any(template.matches(url) for template in self.target_templates)
+
+    def match_parent(self, url):
+        return any(template.matches(url) for template in self.parent_templates)
+
+
     def grade_pdfs(self, pdfs):
         for pdf in pdfs:
             pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
@@ -431,6 +471,7 @@ class Crawl:
     def evaluate_links(self, page_candidates, pdf_candidates):
         #TODO: eval for page candidates!!!
         goal_sites = []
+
         for pdf_candidate in pdf_candidates:
             if pdf_candidate.score == 2:
                 goal_sites.append(pdf_candidate.url)
@@ -441,12 +482,12 @@ class Crawl:
         return goal_sites
 
 
+
 if __name__ == '__main__':
-    crawl = Crawl("https://ects.pg.edu.pl/pl/", beam = 10, max_depth= 5, max_pages= 600)
-    page_candidates, pdf_candidates = load_candidates("ects.pg.edu.pl")
+    crawl = Crawl("https://stojantiesiems.ktu.edu/programmes/b/", beam = 10, max_depth= 6, max_pages= 600)
+    crawl.run()
+    page_candidates, pdf_candidates = load_candidates("stojantiesiems.ktu.edu")
     goal_sites = crawl.evaluate_links( page_candidates, pdf_candidates)
-    # crawl.run()
-    
     #DEBUG
     # l = []
     # with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
