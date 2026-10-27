@@ -14,11 +14,12 @@ from dataclasses import dataclass, asdict, replace
 from typing import Optional
 from collections import Counter
 from app.embeddings.run_embeddings import run_embeddings, rerank
-from app.scraper.helpers import host_of, strip_noise, normalize, url_key, is_pdf, pdf_filename
+from app.scraper.helpers import host_of, strip_noise, normalize, url_key, is_pdf, pdf_filename, read_jsonl
 from app.pdf_extractor import PDFChecker
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
+CORPUS_DIR = os.path.join(SCRAPER_DIR, "corpus")
 KEYWORDS_DIR = os.path.join(SCRAPER_DIR, "keywords")
 PDF_DIR = os.path.join(SCRAPER_DIR, "pdf")
 
@@ -76,6 +77,13 @@ class Pdf_candidate:
     university_url: Optional[str] = None
     score: Optional[float] = None
     key: Optional[str] = None
+
+
+def load_candidates(host):
+    host_dir = os.path.join(CORPUS_DIR, host)
+    pdf_candidates = [Pdf_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "pdfs.jsonl"))]
+    page_candidates = [Page_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "links_clean.jsonl"))]
+    return page_candidates, pdf_candidates
 
 class Link_extract:
     def __init__(self, link, depth=0):
@@ -267,8 +275,9 @@ class Page_analysis:
             candidate.keyword_score = float(sum(keyword in text for keyword in self.keywords)) - float(sum(keyword in text for keyword in self.anty_keywords))
 
 
-    def save(self, candidates, filename='links_clean.jsonl'):
-        with open(os.path.join(LINKS_DIR, filename), 'w', encoding="utf-8") as f:
+    def save(self, candidates, filename='links_clean.jsonl', directory=LINKS_DIR):
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, filename), 'w', encoding="utf-8") as f:
             for candidate in candidates:
                 f.write(json.dumps(asdict(candidate), ensure_ascii=False) + "\n")
 
@@ -374,7 +383,9 @@ class Crawl:
         self.analysis.save(self.all_candidates)
         self.analysis.save(self.all_pdfs, "pdfs.jsonl")
         print(f"stop: {reason} (leves: {self.depth}, pages: {self.pages_scraped}, candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)})")
-        return self.all_candidates
+        goal_sites = self.evaluate_links(self.all_candidates, self.all_pdfs)
+        templates = self.create_templates(goal_sites)
+        return templates
 
     def grade_pdfs(self, pdfs):
         for pdf in pdfs:
@@ -417,10 +428,24 @@ class Crawl:
         self.visited.update(seen)
         return links
 
+    def evaluate_links(self, page_candidates, pdf_candidates):
+        #TODO: eval for page candidates!!!
+        goal_sites = []
+        for pdf_candidate in pdf_candidates:
+            if pdf_candidate.score == 2:
+                goal_sites.append(pdf_candidate.url)
+                print(f'{pdf_candidate.url} {pdf_candidate.score}\n')
+        return goal_sites
+
+    def create_templates(self, goal_sites):
+        return goal_sites
+
 
 if __name__ == '__main__':
     crawl = Crawl("https://ects.pg.edu.pl/pl/", beam = 10, max_depth= 5, max_pages= 600)
-    crawl.run()
+    page_candidates, pdf_candidates = load_candidates("ects.pg.edu.pl")
+    goal_sites = crawl.evaluate_links( page_candidates, pdf_candidates)
+    # crawl.run()
     
     #DEBUG
     # l = []
