@@ -79,6 +79,7 @@ def strip_diacritics(text: str) -> str:
         'đ': 'd', 'Đ': 'D',
         'ß': 'ss',
         'æ': 'ae', 'Æ': 'AE',
+        'ı': 'i',
     })
     text = text.translate(special_map)
     nfkd = unicodedata.normalize('NFKD', text)
