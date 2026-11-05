@@ -37,7 +37,7 @@ class Program:
         sub_doc.insert_pdf(self.doc, from_page=start_page, to_page=end_page)
         desc = "\n".join(self.doc[p].get_text() for p in range(start_page, end_page + 1))
         card = SubjectCard(SubPDF(sub_doc), sub_doc, self.anchors, lang=self.lang, description=desc)
-        if title and not card.tittle: card.tittle = title
+        if title and not card.title: card.title = title
         return card
 
     def extract_by_toc(self):

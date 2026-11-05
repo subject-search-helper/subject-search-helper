@@ -26,10 +26,10 @@ class SubjectCard():
         self.semester = self.extract_field('semester', regex=SEM_REGEX)
         self.language = self.extract_field('language_of_instruction')
         self.study_field = self.extract_field('field_of_study')
-        self.tittle = self.extract_field('course_name')
-        if not self.tittle:
+        self.title = self.extract_field('course_name')
+        if not self.title:
             m = re.search(r'(?i)\b(?:code|kod)\s*[:\-]?\s*([A-Za-z0-9\-_./]+)', self.text)
-            if m: self.tittle = m.group(1).strip()
+            if m: self.title = m.group(1).strip()
         self.description = description if description is not None else self.get_description(doc)
         self.learning_outcomes = self.extract_section('learning_outcomes')
         self.content = self.extract_section('content_description')
@@ -80,7 +80,7 @@ class SubjectCard():
     @property
     def comparison_text(self) -> str:
         parts = []
-        if self.tittle: parts.append(f"Subject: {self.tittle}")
+        if self.title: parts.append(f"Subject: {self.title}")
         if self.ects: parts.append(f"ECTS: {self.ects}")
         if self.learning_outcomes: parts.append(f"Learning outcomes: {self.learning_outcomes}")
         if self.content: parts.append(f"Content: {self.content}")
@@ -95,7 +95,7 @@ class SubjectCard():
 
     def to_dict(self) -> dict:
         return {
-            "title": self.tittle,
+            "title": self.title,
             "ects": self.ects,
             "semester": self.semester,
             "field_of_study": self.study_field,
