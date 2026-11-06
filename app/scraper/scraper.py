@@ -1,9 +1,9 @@
 '''First tier of scrapping to safe resources.'''
 #uv run python -m app.scraper.scraper
 from crawl4ai import (AsyncWebCrawler, BrowserConfig,
-                      CrawlerRunConfig, CacheMode, DefaultMarkdownGenerator)
+                      CrawlerRunConfig, CacheMode, DefaultMarkdownGenerator, PruningContentFilterLXML)
 from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
-from crawl4ai.content_filter_strategy import PruningContentFilter
+# from crawl4ai.content_filter_strategy import PruningContentFilterLXML
 import os
 import asyncio
 import json
@@ -15,7 +15,11 @@ from typing import Optional
 from collections import Counter
 from app.embeddings.run_embeddings import run_embeddings, rerank
 from app.scraper.helpers import host_of, strip_noise, normalize, url_key, is_pdf, pdf_filename, read_jsonl
-from app.pdf_extractor import PDFChecker
+from app.pdf_extractor import PDFChecker, PageChecker, PageContent
+from app.scraper.handle_js import *
+from app.scraper.url_templates import level_templates
+import numpy as np
+from numpy import ndarray
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
@@ -23,37 +27,6 @@ CORPUS_DIR = os.path.join(SCRAPER_DIR, "corpus")
 KEYWORDS_DIR = os.path.join(SCRAPER_DIR, "keywords")
 PDF_DIR = os.path.join(SCRAPER_DIR, "pdf")
 
-
-INIT_JS = r"""
-{
-  const s = {inflight: 0, lastMut: performance.now()};
-  window.__c4a = s;
-
-  const originalFetch = window.fetch;
-  window.fetch = (...args) => {
-    s.inflight++;
-    return originalFetch(...args).finally(() => s.inflight--);
-  };
-
-  const originalSend = XMLHttpRequest.prototype.send;
-  XMLHttpRequest.prototype.send = function (...args) {
-    s.inflight++;
-    this.addEventListener('loadend', () => s.inflight--);
-    return originalSend.apply(this, args);
-  };
-
-  const observer = new MutationObserver(() => { s.lastMut = performance.now(); });
-  observer.observe(document, {childList: true, subtree: true, characterData: true});
-}
-"""
-
-QUIET_WAIT = """js:() => {
-  const s = window.__c4a;
-  if (!s) return true;
-  const quietFor = performance.now() - s.lastMut;
-  return s.inflight === 0 && quietFor > 500;
-}"""
-QUIET_TIMEOUT = 10000
 
 
 @dataclass
@@ -64,9 +37,16 @@ class Page_candidate:
     parent: Optional[str] = None
     keyword_score: Optional[float] = 0.0
     cosine_similarity: Optional[float] = None
+    vector: Optional[ndarray] = None
     rerank_score: Optional[float] = None
     heuristic_score: Optional[float] = None
+    raw_md: Optional[str] = None
+    score: Optional[float] = None
     key: Optional[str] = None #tests
+
+    def __post_init__(self):
+        if isinstance(self.vector, list):
+            self.vector = np.asarray(self.vector, dtype=np.float32)
 
 @dataclass
 class Pdf_candidate:
@@ -217,7 +197,7 @@ class Page_analysis:
                     "ignore_links": True,
 
                 },            
-                content_filter = PruningContentFilter(
+                content_filter = PruningContentFilterLXML(
                 threshold = 0.5,
                 threshold_type= "dynamic"
                 )
@@ -245,7 +225,7 @@ class Page_analysis:
                     if self.corpus:
                         self.corpus.save_page(result, link)
                     text = result.markdown.fit_markdown or result.markdown.raw_markdown
-                    candidates.append(Page_candidate(url = link_str, text = text,
+                    candidates.append(Page_candidate(url = link_str, text = text, raw_md=result.markdown.raw_markdown,
                                                      depth = link['depth'], parent = link.get('parent'),
                                                      key = url_key(link_str)))
             return candidates
@@ -279,7 +259,10 @@ class Page_analysis:
         os.makedirs(directory, exist_ok=True)
         with open(os.path.join(directory, filename), 'w', encoding="utf-8") as f:
             for candidate in candidates:
-                f.write(json.dumps(asdict(candidate), ensure_ascii=False) + "\n")
+                entry = asdict(candidate)
+                if isinstance(entry.get("vector"), ndarray):
+                    entry["vector"] = entry["vector"].tolist()
+                f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
     def has_letter(self, text):
         return any(char.isalnum() for char in text)
@@ -322,11 +305,12 @@ class Page_analysis:
 
    #todo - add antybot handling
 class Crawl:
-    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, corpus=None, rerun = False):
+    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, goals_needed = 10, corpus=None):
         self.og_link = og_link
         self.beam = beam
         self.max_depth = max_depth
         self.max_pages = max_pages
+        self.goals_needed = goals_needed
         self.corpus = corpus
         self.url_filter = Url_filter(og_link)
         self.analysis = Page_analysis(self.url_filter.keywords, self.url_filter.anty_keywords,
@@ -336,19 +320,24 @@ class Crawl:
         self.all_candidates = []
         self.all_pdfs = []
         self.pages_scraped = 0
+        self.goals_found = 0
         self.depth = 0
         self.stop_reason = None
         self.pdf_checker= PDFChecker()
+        self.page_checker = PageChecker()
         self.goal_pages = []
         self.target_templates = []
-        self.parent_templates = []
+        self.level_templates = []
 
     def run(self):
+        self.stop_reason = self.explore()
+        return self.finish()
+
+    def explore(self, rerun = False):
         while True:
             links = self.expand(self.roots[-1])
             if not links:
-                reason = "frontier empty"
-                break
+                return "frontier empty"
             pdf_links = [link for link in links if is_pdf(link['href'])]
             page_links = [link for link in links if not is_pdf(link['href'])]
             page_links = page_links[:self.max_pages - self.pages_scraped]
@@ -358,80 +347,62 @@ class Crawl:
             self.grade_pdfs(pdfs)
             self.all_pdfs.extend(pdfs)
             self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
-            # if self.corpus:
-            #     for pdf in pdfs:
-            #         self.corpus.save_pdf(pdf)
-            #TODO - hand pdfs over to grading (zosia)
 
             candidates = (self.analysis.analyse(page_links, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
                           if page_links else [])
             if not candidates:
-                reason = "no candidates survived filtering"
-                break
+                return "no candidates survived filtering"
             self.depth += 1
+            self.grade_site(candidates)
             self.all_candidates.extend(candidates)
             self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
-            self.roots.append(self.pick_roots(candidates))
-            print(f"level {self.depth}, number of links: {len(links)}, number of candidates: {len(candidates)}, best: {candidates[0].url}")
+            if rerun:
+                self.roots.append(self.match_template(candidates))
+            else:
+                self.roots.append(self.pick_roots(candidates))
+                print(f"level {self.depth}, number of links: {len(links)}, number of candidates: {len(candidates)}, best: {candidates[0].url}, goals: {self.goals_found}")
 
+            if self.goals_found >= self.goals_needed:
+                return "goals_satisfied"
             if self.depth >= self.max_depth:
-                reason = "max_depth"
-                break
+                return "max_depth"
             if self.pages_scraped >= self.max_pages:
-                reason = "max_pages"
-                break
+                return "max_pages"
 
-        self.stop_reason = reason
+    def finish(self):
+        reason = self.stop_reason
         self.all_candidates.sort(key=Page_analysis.rank_key, reverse=True)
-        self.analysis.save(self.all_candidates)
-        self.analysis.save(self.all_pdfs, "pdfs.jsonl")
+        self.analysis.save(self.all_candidates, directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
+        self.analysis.save(self.all_pdfs, "pdfs.jsonl", directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
         print(f"stop: {reason} (leves: {self.depth}, pages: {self.pages_scraped}, candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)})")
+        from app.scraper.goal_template import create_templates   # goal_template imports this module
         goal_sites = self.evaluate_links(self.all_candidates, self.all_pdfs)
-        templates = self.create_templates(goal_sites)
+        pages_by_url = {page.url: page for page in self.all_candidates}
+        templates = create_templates(goal_sites, pages_by_url)
         return templates
 
-    def rerun(self, max_pages):
-        roots = list(dict.fromkeys(goal_page.parent for goal_page in self.goal_pages if goal_page.parent))
-        fetched = set(roots)
-        known_pages = {normalize(pdf.url) for pdf in self.all_pdfs}
-        self.visited = {normalize(root) for root in roots}
-        new_goals = []
-        pages = 0
-        while True:
-            if not roots:
-                reason = "frontier empty"
-                break
-            if pages >= max_pages:
-                reason = "max_pages"
-                break
-            roots = roots[:max_pages - pages]
-            pages += len(roots)
-            links = self.expand(roots)
-            new_goals.extend(link for link in links 
-                             if self.match_template(link['href']) and normalize(link['href']) not in known_pages)
-            # roots = [link['href'] for link in links
-                     #TODO
-                    #  if self.match_parent(link['href']) and link['href'] not in fetched]
-            # fetched.update(roots)
-        pdfs = asyncio.run(Pdf_download(self.og_link).run(new_goals))
-        self.grade_pdfs(pdfs)
-        self.all_pdfs.extend(pdfs)
-        print(f"rerun stop: {reason} (parent pages: {pages}, new goals: {len(new_goals)}, "
-              f"actual goals: {sum(pdf.score == 2 for pdf in pdfs)} from {len(pdfs)})")
-        return pdfs
 
-    def match_template(self, url):
-        return any(template.matches(url) for template in self.target_templates)
 
-    def match_parent(self, url):
-        return any(template.matches(url) for template in self.parent_templates)
-
+    def rerun(self, max_pages, templates):
+        pass
 
     def grade_pdfs(self, pdfs):
+        '''Heiristic grading without embeddings'''        
         for pdf in pdfs:
             pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
+            if pdf.score == 2:
+                self.goals_found += 1
             if self.corpus:
                 self.corpus.save_pdf(pdf)
+
+    def grade_site(self, sites):
+        '''Heiristic grading without embeddings'''
+        for site in sites:
+            page = PageContent.from_markdown(site.raw_md or site.text, url=site.url)
+            site.score = 2 if self.page_checker.check_page(page) else 0
+            if site.score == 2:
+                self.goal_pages.append(site)
+                self.goals_found += 1
 
     def pick_roots(self, candidates):
         roots, texts = [], set()
@@ -443,6 +414,14 @@ class Crawl:
                 break
                 #TODO: add handling of page=x for second crawler run
         return roots
+
+    def match_template(self, candidates):
+        valid = []
+        tolerance = 0.1
+        for candidate in candidates:
+            if candidate.vector >= (self.templates[candidate.depth] - tolerance) and candidate.vector <= (self.templates[candidate.depth] + tolerance):
+                valid.append(candidate)
+        return candidates
 
     def expand(self, roots):
         per_root, seen = [], set()
@@ -469,16 +448,11 @@ class Crawl:
         return links
 
     def evaluate_links(self, page_candidates, pdf_candidates):
-        #TODO: eval for page candidates!!!
-        goal_sites = []
-
-        for pdf_candidate in pdf_candidates:
-            if pdf_candidate.score == 2:
-                goal_sites.append(pdf_candidate.url)
-                print(f'{pdf_candidate.url} {pdf_candidate.score}\n')
-        return goal_sites
-
-    def create_templates(self, goal_sites):
+        '''Collects candidates already graded in grade_site / grade_pdfs (goals_found is counted there).'''
+        goal_sites = ([page for page in page_candidates if page.score == 2] +
+                      [pdf for pdf in pdf_candidates if pdf.score == 2])
+        for goal_site in goal_sites:
+            print(f'{goal_site.url} {goal_site.score}')
         return goal_sites
 
 
