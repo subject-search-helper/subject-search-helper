@@ -28,7 +28,6 @@ KEYWORDS_DIR = os.path.join(SCRAPER_DIR, "keywords")
 PDF_DIR = os.path.join(SCRAPER_DIR, "pdf")
 
 
-
 @dataclass
 class Page_candidate:
     url: str
@@ -183,6 +182,8 @@ class Page_analysis:
         self.corpus = corpus
         self.config = CrawlerRunConfig(
             excluded_tags=['footer', 'nav', 'style'],
+            excluded_selector= ".cky-modal, .cky-btn-revisit-wrapper",
+            remove_consent_popups=True,
             exclude_all_images=True,
             exclude_social_media_links=True,
             exclude_external_links=True,

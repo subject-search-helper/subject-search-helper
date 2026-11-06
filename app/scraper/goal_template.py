@@ -76,7 +76,7 @@ def create_refrence_vector(members, depth=None):
     mean = vectors.mean(axis=0)
     ref_vector = mean / np.linalg.norm(mean)
     # print(f"\n[goal_template] level {depth}: members={len(members)}, ref_vector: {vector_preview(ref_vector)}")
-    tolerance = 0
+    tolerance = 0.1
     for member in members:
         distance = angle_between(member.vector, ref_vector)
         # print(f"  distance={distance:.4f} rad ({np.degrees(distance):.2f} deg) {member.url}")

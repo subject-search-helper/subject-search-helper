@@ -1,6 +1,6 @@
 from crawl4ai import (AsyncWebCrawler, BrowserConfig,
                       CrawlerRunConfig, CacheMode, DefaultMarkdownGenerator, PruningContentFilterLXML)
-from crawl4ai.content_scraping_strategy import LXMLWeb
+from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
 
 INIT_JS = r"""
 {
