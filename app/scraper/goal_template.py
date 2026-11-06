@@ -37,20 +37,21 @@ def create_templates(goal_sites, pages_by_url, heuristic = "embedding", goal_onl
             ref_vector = create_refrence_vector(goal_sites)
             templates[0].vector = ref_vector
         else:
-            log_goal_sites(goal_sites)
+            # log_goal_sites(goal_sites)
             for goal_site in goal_sites:
-                if goal_site.url in seen:
+                if (0, goal_site.url) in seen:
                     continue
-                seen.add(goal_site.url)
+                seen.add((0, goal_site.url))
                 if getattr(goal_site, "vector", None) is not None:
-                    templates[goal_site.depth].members.append(goal_site)
+                    templates[0].members.append(goal_site)
                 page = goal_site
                 for _ in range(goal_site.depth, 1, -1):
                     page = pages_by_url.get(page.parent)
-                    if page is None or page.url in seen:
+                    height = goal_site.depth - page.depth if page else None
+                    if page is None or (height, page.url) in seen:
                         break
-                    seen.add(page.url)
-                    templates[page.depth].members.append(page)
+                    seen.add((height, page.url))
+                    templates[height].members.append(page)
 
         for depth, template in sorted(templates.items()):
             template.vector, template.tolerance = create_refrence_vector(template.members, depth=depth)
@@ -66,22 +67,22 @@ def log_goal_sites(goal_sites):
     print(f"\n[goal_template] goal_sites: {len(goal_sites)}")
     for goal_site in goal_sites:
         kind = "pdf" if isinstance(goal_site, Pdf_candidate) else "page"
-        print(f"  {kind:<4} depth={goal_site.depth} {goal_site.url}\n"
-              f"       vector: {vector_preview(getattr(goal_site, 'vector', None))}")
+        # print(f"  {kind:<4} depth={goal_site.depth} {goal_site.url}\n"
+        #       f"       vector: {vector_preview(getattr(goal_site, 'vector', None))}")
 
 def create_refrence_vector(members, depth=None):
     vectors = np.stack([m.vector for m in members])
     vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
     mean = vectors.mean(axis=0)
     ref_vector = mean / np.linalg.norm(mean)
-    print(f"\n[goal_template] level {depth}: members={len(members)}, ref_vector: {vector_preview(ref_vector)}")
+    # print(f"\n[goal_template] level {depth}: members={len(members)}, ref_vector: {vector_preview(ref_vector)}")
     tolerance = 0
     for member in members:
         distance = angle_between(member.vector, ref_vector)
-        print(f"  distance={distance:.4f} rad ({np.degrees(distance):.2f} deg) {member.url}")
+        # print(f"  distance={distance:.4f} rad ({np.degrees(distance):.2f} deg) {member.url}")
         if distance > tolerance:
             tolerance = distance
-    print(f"  tolerance={tolerance:.4f} rad ({np.degrees(tolerance):.2f} deg)")
+    # print(f"  tolerance={tolerance:.4f} rad ({np.degrees(tolerance):.2f} deg)")
     return ref_vector, tolerance
 
 def angle_between(v1, v2):

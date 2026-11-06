@@ -17,9 +17,9 @@ from app.embeddings.run_embeddings import run_embeddings, rerank
 from app.scraper.helpers import host_of, strip_noise, normalize, url_key, is_pdf, pdf_filename, read_jsonl
 from app.pdf_extractor import PDFChecker, PageChecker, PageContent
 from app.scraper.handle_js import *
-from app.scraper.url_templates import level_templates
 import numpy as np
 from numpy import ndarray
+
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
@@ -109,7 +109,7 @@ class Pdf_download:
 
     async def run(self, links):
         pdfs = []
-        async with httpx.AsyncClient(follow_redirects=True, timeout=30) as client:
+        async with httpx.AsyncClient(follow_redirects=True, timeout=30, verify=False) as client:
             for link in links:
                 pdf = await self.download(client, link)
                 if pdf:
@@ -333,7 +333,7 @@ class Crawl:
         self.stop_reason = self.explore()
         return self.finish()
 
-    def explore(self, rerun = False):
+    def explore(self, templates=None):
         while True:
             links = self.expand(self.roots[-1])
             if not links:
@@ -356,11 +356,8 @@ class Crawl:
             self.grade_site(candidates)
             self.all_candidates.extend(candidates)
             self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
-            if rerun:
-                self.roots.append(self.match_template(candidates))
-            else:
-                self.roots.append(self.pick_roots(candidates))
-                print(f"level {self.depth}, number of links: {len(links)}, number of candidates: {len(candidates)}, best: {candidates[0].url}, goals: {self.goals_found}")
+            self.roots.append(self.next_roots(candidates, templates))
+            print(f"level {self.depth}, number of links: {len(links)}, number of candidates: {len(candidates)}, best: {candidates[0].url}, goals: {self.goals_found}")
 
             if self.goals_found >= self.goals_needed:
                 return "goals_satisfied"
@@ -381,10 +378,18 @@ class Crawl:
         templates = create_templates(goal_sites, pages_by_url)
         return templates
 
+    def rerun(self, templates, max_pages=1000):
+        self.roots = [[self.og_link]]
+        self.visited = {normalize(self.og_link)}
+        self.all_candidates, self.all_pdfs, self.goal_pages = [], [], []
+        self.pages_scraped = self.goals_found = self.depth = 0
+        self.max_pages = max_pages
+        self.goals_needed = float("inf")
+        self.stop_reason = self.explore(templates)
 
-
-    def rerun(self, max_pages, templates):
-        pass
+        print(f"rerun stop: {self.stop_reason} (levels: {self.depth}, pages: {self.pages_scraped}, goals: {self.goals_found})")
+        goal_pdfs = [pdf for pdf in self.all_pdfs if pdf.score == 2]
+        return self.goal_pages, goal_pdfs
 
     def grade_pdfs(self, pdfs):
         '''Heiristic grading without embeddings'''        
@@ -412,16 +417,24 @@ class Crawl:
                 roots.append(candidate.url)
             if len(roots) == self.beam:
                 break
+        print(fr'chosen roots: {[url for url in roots]}')
                 #TODO: add handling of page=x for second crawler run
         return roots
 
-    def match_template(self, candidates):
+    def next_roots(self, candidates, templates):
+        if templates is None:
+            return self.pick_roots(candidates) #beam
+        return [page.url for page in self.match_template(candidates, templates)] #bfs with cutting out irrelevant
+
+    def match_template(self, candidates, templates, margin=0.05):
+        from app.scraper.goal_template import angle_between
         valid = []
-        tolerance = 0.1
         for candidate in candidates:
-            if candidate.vector >= (self.templates[candidate.depth] - tolerance) and candidate.vector <= (self.templates[candidate.depth] + tolerance):
+            heights = [height for height, template in templates.items()
+                       if height > 0 and angle_between(candidate.vector, template.vector) <= template.tolerance + margin]
+            if heights and candidate.depth + min(heights) <= self.max_depth:
                 valid.append(candidate)
-        return candidates
+        return valid
 
     def expand(self, roots):
         per_root, seen = [], set()
@@ -462,6 +475,15 @@ if __name__ == '__main__':
     crawl.run()
     page_candidates, pdf_candidates = load_candidates("stojantiesiems.ktu.edu")
     goal_sites = crawl.evaluate_links( page_candidates, pdf_candidates)
+    # def to_json(c):
+    #     d = asdict(c)
+    #     d["vector"] = c.vector.tolist() if c.vector is not None else None
+    #     return d
+
+    # with open(os.path.join(SCRAPER_DIR, "goal_pages.json"), "w", encoding="utf-8") as f:
+    #     json.dump([to_json(g) for g in goal_sites], f, ensure_ascii=False, indent=2,
+    #               default=lambda o: o.item() if isinstance(o, np.generic) else str(o))
+
     #DEBUG
     # l = []
     # with open(os.path.join(SCRAPER_DIR, "links", 'links.jsonl'), 'r', encoding='utf-8') as f:
