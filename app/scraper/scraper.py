@@ -329,6 +329,7 @@ class Crawl:
         self.goal_pages = []
         self.target_templates = []
         self.level_templates = []
+        self.page_cache = {}
 
     def run(self):
         self.stop_reason = self.explore()
@@ -348,12 +349,16 @@ class Crawl:
             self.all_pdfs.extend(pdfs)
             self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
 
-            candidates = (self.analysis.analyse(page_links, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
-                          if page_links else [])
+            cached_links = [self.page_cache[url_key(link['href'])] for link in page_links if url_key(link['href']) in self.page_cache]
+            new_links = [link for link in page_links if url_key(link['href']) not in self.page_cache]
+            candidates = (self.analysis.analyse(new_links, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
+                          if new_links else [])
+            self.grade_site(candidates)
+            candidates += self.reuse_cached(cached_links, page_links)
             if not candidates:
                 return "no candidates survived filtering"
+            candidates.sort(key=Page_analysis.rank_key, reverse=True)
             self.depth += 1
-            self.grade_site(candidates)
             self.all_candidates.extend(candidates)
             self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
             self.roots.append(self.next_roots(candidates, templates))
@@ -379,6 +384,8 @@ class Crawl:
         return templates
 
     def rerun(self, templates, max_pages=1000):
+        # pages seen in the first pass keep their text/vector/score, so they are not fetched or embedded again
+        self.page_cache = {url_key(page.url): page for page in self.all_candidates}
         self.roots = [[self.og_link]]
         self.visited = {normalize(self.og_link)}
         self.all_candidates, self.all_pdfs, self.goal_pages = [], [], []
@@ -414,6 +421,18 @@ class Crawl:
             if site.score == 2:
                 self.goal_pages.append(site)
                 self.goals_found += 1
+
+    def reuse_cached(self, cached, page_links):
+        links_by_key = {url_key(link['href']): link for link in page_links}
+        reused = []
+        for page in cached:
+            link = links_by_key[url_key(page.url)]
+            site = replace(page, depth=link['depth'], parent=link.get('parent'))
+            if site.score == 2:
+                self.goal_pages.append(site)
+                self.goals_found += 1
+            reused.append(site)
+        return reused
 
     def pick_roots(self, candidates):
         roots, texts = [], set()
