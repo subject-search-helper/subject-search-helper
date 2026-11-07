@@ -9,10 +9,12 @@ import asyncio
 import json
 import re
 import httpx
-from urllib.parse import urlparse
+import lxml.html
+import lxml.etree
+from urllib.parse import urlparse, urljoin
 from dataclasses import dataclass, asdict, replace
 from typing import Optional
-from collections import Counter
+from collections import Counter, defaultdict
 from app.embeddings.run_embeddings import run_embeddings, rerank
 from app.scraper.helpers import host_of, strip_noise, normalize, url_key, is_pdf, pdf_filename, read_jsonl
 from app.pdf_extractor import PDFChecker, PageChecker, PageContent
@@ -26,7 +28,7 @@ LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
 CORPUS_DIR = os.path.join(SCRAPER_DIR, "corpus")
 KEYWORDS_DIR = os.path.join(SCRAPER_DIR, "keywords")
 PDF_DIR = os.path.join(SCRAPER_DIR, "pdf")
-
+SKIP_HREF = ("javascript:", "mailto:", "tel:", "#")
 
 @dataclass
 class Page_candidate:
@@ -41,6 +43,7 @@ class Page_candidate:
     heuristic_score: Optional[float] = None
     raw_md: Optional[str] = None
     score: Optional[float] = None
+    dom_paths: Optional[list] = None
     key: Optional[str] = None #tests
 
     def __post_init__(self):
@@ -56,6 +59,7 @@ class Pdf_candidate:
     university_url: Optional[str] = None
     score: Optional[float] = None
     key: Optional[str] = None
+    dom_paths: Optional[list] = None
 
 
 def load_candidates(host):
@@ -63,6 +67,13 @@ def load_candidates(host):
     pdf_candidates = [Pdf_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "pdfs.jsonl"))]
     page_candidates = [Page_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "links_clean.jsonl"))]
     return page_candidates, pdf_candidates
+
+
+def dom_token(node):
+    classes = (node.get("class") or "").split() #example: <div class="course ui-widget" id="main">
+    ident = (node.get("id") or "").strip()
+    return node.tag + ("." + " ".join(classes) if classes else "") + ("#" + ident if ident else "")
+
 
 class Link_extract:
     def __init__(self, link, depth=0):
@@ -90,14 +101,39 @@ class Link_extract:
             result = await crawler.arun(self.link, config=config)
         if not result.success:
             return [], False
+        paths = self.get_dom_path_to_link(result.html, result.redirected_url or self.link)
         links = {}
         for link in result.links.get("internal", []):
             href = link.get("href")
-            if href:
-                href = strip_noise(href)
             if href and href not in links and self.same_host(href):
-                links[href] = {"href": href, "title": link.get("title"), "depth": self.depth + 1}
+                href = strip_noise(href)
+                links[href] = {"href": href, "title": link.get("title"), "depth": self.depth + 1,
+                               "dom_paths": paths.get(url_key(href), [])}
         return list(links.values()), len(links) > 0
+
+    def get_dom_path_to_link(self, html, base_url):
+        paths = defaultdict(list)
+        if not html:
+            return paths
+        try:
+            tree = lxml.html.fromstring(html)
+        except:
+            return paths
+        for link_tag in tree.xpath("//a | //area | //frame | //iframe"):
+            relative_link = (link_tag.get("href") or link_tag.get("src") or "").strip()
+            if not relative_link or relative_link.lower().startswith(SKIP_HREF):
+                continue
+            steps = []
+            for node in reversed(list(link_tag.iterancestors())):
+                steps.append(dom_token(node))
+            steps.append(dom_token(link_tag))
+            try:
+                key = url_key(urljoin(base_url, relative_link))
+            except:
+                continue
+            if steps not in paths[key]:
+                paths[key].append(steps)
+        return paths
 
 
 class Pdf_download:
@@ -118,7 +154,7 @@ class Pdf_download:
     def candidate(self, link, path):
         return Pdf_candidate(url=link['href'], pdf_path=path, depth=link['depth'],
                              parent=link.get('parent'), university_url=self.university_url,
-                             key=url_key(link['href']))
+                             key=url_key(link['href']), dom_paths=link.get('dom_paths'))
 
     async def download(self, client, link):
         url = link['href']
@@ -225,9 +261,11 @@ class Page_analysis:
                 if result.success:
                     if self.corpus:
                         self.corpus.save_page(result, link)
-                    text = result.markdown.fit_markdown or result.markdown.raw_markdown
+                    # text = result.markdown.fit_markdown or result.markdown.raw_markdown
+                    text = result.markdown.raw_markdown
                     candidates.append(Page_candidate(url = link_str, text = text, raw_md=result.markdown.raw_markdown,
                                                      depth = link['depth'], parent = link.get('parent'),
+                                                     dom_paths = link.get('dom_paths'),
                                                      key = url_key(link_str)))
             return candidates
 
@@ -384,7 +422,6 @@ class Crawl:
         return templates
 
     def rerun(self, templates, max_pages=1000):
-        # pages seen in the first pass keep their text/vector/score, so they are not fetched or embedded again
         self.page_cache = {url_key(page.url): page for page in self.all_candidates}
         self.roots = [[self.og_link]]
         self.visited = {normalize(self.og_link)}
@@ -427,7 +464,7 @@ class Crawl:
         reused = []
         for page in cached:
             link = links_by_key[url_key(page.url)]
-            site = replace(page, depth=link['depth'], parent=link.get('parent'))
+            site = replace(page, depth=link['depth'], parent=link.get('parent'), dom_paths=link.get('dom_paths'))
             if site.score == 2:
                 self.goal_pages.append(site)
                 self.goals_found += 1
