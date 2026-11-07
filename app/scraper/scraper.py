@@ -306,7 +306,7 @@ class Page_analysis:
 
    #todo - add antybot handling
 class Crawl:
-    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, goals_needed = 10, corpus=None):
+    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, goals_needed = 20, corpus=None):
         self.og_link = og_link
         self.beam = beam
         self.max_depth = max_depth
@@ -339,11 +339,10 @@ class Crawl:
             links = self.expand(self.roots[-1])
             if not links:
                 return "frontier empty"
-            pdf_links = [link for link in links if is_pdf(link['href'])]
-            page_links = [link for link in links if not is_pdf(link['href'])]
+            pdf_links = [link for link in links if is_pdf(link['href']) and self.is_relevant(link)]
+            page_links = [link for link in links if not is_pdf(link['href']) and self.is_relevant(link)]
             page_links = page_links[:self.max_pages - self.pages_scraped]
             self.pages_scraped += len(page_links)
-
             pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links))
             self.grade_pdfs(pdfs)
             self.all_pdfs.extend(pdfs)
@@ -391,6 +390,12 @@ class Crawl:
         print(f"rerun stop: {self.stop_reason} (levels: {self.depth}, pages: {self.pages_scraped}, goals: {self.goals_found})")
         goal_pdfs = [pdf for pdf in self.all_pdfs if pdf.score == 2]
         return self.goal_pages, goal_pdfs
+
+
+    def is_relevant(self, link):
+        text = f"{link['href']} {link.get('title') or ''}".lower()
+        return not any(keyword in text for keyword in self.url_filter.anty_keywords)
+
 
     def grade_pdfs(self, pdfs):
         '''Heiristic grading without embeddings'''        
