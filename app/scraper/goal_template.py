@@ -2,7 +2,7 @@ import re
 import sys
 import json
 import asyncio
-from collections import deque
+from collections import Counter
 import numpy as np
 from dataclasses import dataclass, field
 from typing import Union
@@ -29,7 +29,26 @@ class member:
     type: str
     vector: ndarray
 
-def create_templates(goal_sites, pages_by_url, heuristic = "embedding", goal_only = False):
+@dataclass
+class dom_cluster:
+    centroid: dict
+    weights_sums: int
+    all_links: set = field(default_factory=set)
+    goal_links: set = field(default_factory=set)
+    ancestor_links: set = field(default_factory=set)
+    expanded: set = field(default_factory=set)
+    @property
+    def goal_precision(self):
+        return len(self.goal_links) / len(self.all_links)
+
+
+@dataclass
+class dom_templates:
+    clusters: list
+    threshold: float = 0.75
+
+
+def create_templates(goal_sites, pages_by_url, heuristic = "embedding", goal_only = False, candidates = None):
     templates = defaultdict(level_template)
     seen = set()
     if heuristic == "embedding":
@@ -55,7 +74,27 @@ def create_templates(goal_sites, pages_by_url, heuristic = "embedding", goal_onl
 
         for depth, template in sorted(templates.items()):
             template.vector, template.tolerance = create_refrence_vector(template.members, depth=depth)
-    return templates
+        return templates
+
+    elif heuristic == "dom_route":
+        goal_links = set()
+        ancestors = set()
+        expanded = {candidate.parent for candidate in candidates}
+        for goal_site in goal_sites:
+            if goal_site.url in seen:
+                continue
+            seen.add(goal_site.url)
+            goal_links.add(goal_site.url)
+            page = goal_site
+            for _ in range(goal_site.depth, 1, -1):
+                page = pages_by_url.get(page.parent)
+                if page is None or page.url in seen:
+                    break
+                seen.add(page.url)
+                ancestors.add(page.url)
+        clusters = create_clusters(candidates, goal_links, ancestors, expanded)
+        return dom_templates(clusters)
+
 
 def vector_preview(vector, n=5):
     if vector is None:
@@ -87,3 +126,53 @@ def create_refrence_vector(members, depth=None):
 
 def angle_between(v1, v2):
     return np.arccos(np.clip(np.dot(v1, v2), -1.0, 1.0))
+
+
+def create_bigrams(path):
+    tokens = list(path) + ["[END]"]
+    bigrams = [tokens[i] + " / " + tokens[i + 1] for i in range(len(tokens) - 1)]
+    return bigrams
+
+
+def cosine(vector_a, vector_b):
+    if len(vector_a) > len(vector_b):
+        vector_a, vector_b = vector_b, vector_a
+    return sum(weight * vector_b.get(bigram, 0.0) for bigram, weight in vector_a.items())
+
+def unit(vector):
+    sum_of_squares = 0
+    for weight in vector.values():
+        sum_of_squares += weight * weight
+    length = np.sqrt(sum_of_squares)
+    normalized = {}
+    for bigram, weight in vector.items():
+        normalized[bigram] = weight / length
+    return normalized
+
+
+def path_vector(path):
+    return unit(Counter(create_bigrams(path)))
+
+
+def create_clusters(candidates, goal_links, ancestor_links, expanded):
+    clusters = []
+    for candidate in sorted(candidates, key=lambda candidate: candidate.url):
+        for path in candidate.dom_paths or []:
+            vector = path_vector(path)
+            closest_cluseter = max(clusters, key=lambda cluster: cosine(vector, cluster.centroid), default=None)
+            similarity = cosine(vector, closest_cluseter.centroid) if closest_cluseter else 0.0
+            if similarity >= 0.75:
+                closest_cluseter.weights_sums.update(vector)
+                closest_cluseter.centroid = unit(closest_cluseter.weights_sums)
+            else:
+                closest_cluseter = dom_cluster(centroid=vector, weights_sums=Counter(vector))
+                clusters.append(closest_cluseter)
+            closest_cluseter.all_links.add(candidate.url)
+            if candidate.url in goal_links:
+                closest_cluseter.goal_links.add(candidate.url)
+            if candidate.url in ancestor_links:
+                closest_cluseter.ancestor_links.add(candidate.url)
+            if candidate.url in expanded:
+                closest_cluseter.expanded.add(candidate.url)
+    
+    return clusters
