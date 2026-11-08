@@ -7,3 +7,7 @@ logs/
 app/scraper/corpus/
 app/scraper/links/
 app/scraper/pdf/
+app/scraper/labels/
+models/
+app/embeddings/finetuned_models/
+
