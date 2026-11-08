@@ -113,11 +113,21 @@ class Encoder:
 
 
 @lru_cache(maxsize=4)
+def _get_encoder_cached(model_key: str) -> Encoder:
+    model = MODELS[model_key]
+    logger.info(f"Selected model '{model['name']}' (key='{model_key}')")
+    return Encoder(
+        model_name=model["name"],
+        uses_prefixes=model["uses_prefixes"],
+    )
+
+
 def get_encoder(task_type: str) -> Encoder:
     """
     Creates/retrieves cached Encoder for a given task type or model key.
+    Resolves the model key before cache lookup so 'matching' and 'e5' share one instance.
 
-    Args:  
+    Args:
         task_type (str): name of the task ("matching", "field_recognition") or model key ("e5", "labse").
 
     Returns:
@@ -128,13 +138,7 @@ def get_encoder(task_type: str) -> Encoder:
         model_key = ACTIVE_MODELS.get(task_type) or (task_type if task_type in MODELS else None)
         if not model_key:
             raise ValueError(f"Unknown task type or model key: {task_type}")
-
-        model = MODELS[model_key]
-        logger.info(f"Selected model '{model['name']}' for '{task_type}'")
-        return Encoder(
-            model_name=model["name"],
-            uses_prefixes=model["uses_prefixes"],
-        )
+        return _get_encoder_cached(model_key)
     except Exception as e:
         logger.error(f"Failed to initialize encoder for '{task_type}': {e}", exc_info=True)
         raise

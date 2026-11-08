@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Optional, Any
 import numpy as np
 import torch
-from .config import RERANKER
+from .config import ACTIVE_RERANKER, RERANKER, USE_FINETUNED
 from .encoder import get_encoder
 from .reranker import get_reranker
 from .similarity import get_similarity
@@ -30,6 +30,41 @@ TLD_TO_LANG = {
 }
 
 PDF_ANCHORS_FILE = Path(__file__).parent.parent / "pdf_extractor" / "pdf_anchors.json"
+
+PDF_HREF = re.compile(r"\]\((https?://[^)\s]+?\.pdf[^)\s]*)\)|(https?://\S+?\.pdf\b)", re.IGNORECASE)
+
+
+def build_doc(page: Any, text: str | None, url: str = "", fmt: str = "headings") -> str | None:
+    """Builds the document representation passed to the reranker / E5.
+      plain     - raw text as-is (forms.<form>)
+      prod_like - 'URL: ...' + 'PDF Links: ...' (up to 5 from markdown) + text
+      headings  - title + markdown headings + link anchor texts + first 1000 chars of body"""
+    if not text:
+        return None
+    if fmt == "plain":
+        return text
+    if fmt == "prod_like":
+        pdfs = [m.group(1) or m.group(2) for m in PDF_HREF.finditer(text)][:5]
+        parts = ([f"URL: {url}"] if url else []) + ([f"PDF Links: {' '.join(pdfs)}"] if pdfs else []) + [text]
+        return "\n\n".join(parts)
+    if fmt == "headings":
+        heads = [l.strip() for l in text.splitlines() if re.match(r"^#{1,4}\s", l)]
+        anchors = list(dict.fromkeys(re.findall(r"\[([^\]]{3,80})\]\(", text)))
+        body = re.sub(r"\[([^\]]*)\]\(https?://[^)]*\)", r"\1", text)
+        body = re.sub(r"\(https?://[^)]*\)", "", body)[:1000]
+        if isinstance(page, dict):
+            title = page.get("title") or ""
+        else:
+            title = getattr(page, "title", None) or ""
+        parts = [
+            f"Title: {title}" if title else "",
+            ("Headings:\n" + "\n".join(heads[:30])) if heads else "",
+            ("Links: " + "; ".join(anchors[:40])) if anchors else "",
+            "Text: " + body,
+        ]
+        return "\n".join(x for x in parts if x)
+    raise ValueError(f"nieznany --doc-format: {fmt}")
+
 
 def load_prompts_dicts() -> tuple[dict[str, str], dict[str, str]]:
     content_map: dict[str, str] = {}
@@ -62,8 +97,10 @@ def load_prompts_dicts() -> tuple[dict[str, str], dict[str, str]]:
     }
     return default_content, default_linking
 
-PROMPTS_CONTENT, PROMPTS_LINKING =load_prompts_dicts()
-PROMPTS = PROMPTS_CONTENT 
+
+PROMPTS_CONTENT, PROMPTS_LINKING = load_prompts_dicts()
+PROMPTS = PROMPTS_CONTENT
+
 
 def load_course_anchors() -> dict[str, list[str]]:
     if PDF_ANCHORS_FILE.exists():
@@ -75,23 +112,27 @@ def load_course_anchors() -> dict[str, list[str]]:
             logger.warning(f"Could not load pdf_anchors.json: {e}")
     return {}
 
+
 COURSE_ANCHORS = load_course_anchors()
 
+
 def get_comparison_text(lang: str = "en") -> str:
-    """Returns syllabus content comparison text (for full course cards / PDF content)."""
+    """Returns syllabus content_prompt text (default English from prompts.json)."""
     if not lang:
         return PROMPTS_CONTENT.get("en", "")
     code = lang.strip().lower()
     code = TLD_TO_LANG.get(code, code[:2])
     return PROMPTS_CONTENT.get(code, PROMPTS_CONTENT.get("en", ""))
 
+
 def get_linking_prompt(lang: str = "en") -> str:
-    """Returns crawler linking prompt (for pages listing courses and linking to syllabi/PDFs)."""
+    """Returns crawler linking_prompt text."""
     if not lang:
         return PROMPTS_LINKING.get("en", "")
     code = lang.strip().lower()
     code = TLD_TO_LANG.get(code, code[:2])
     return PROMPTS_LINKING.get(code, PROMPTS_LINKING.get("en", ""))
+
 
 COMPARISON_TEXT = PROMPTS_CONTENT.get("en", "")
 
@@ -100,6 +141,8 @@ COMPARISON_TEXT = PROMPTS_CONTENT.get("en", "")
 class Candidate:
     text: str
     url: Optional[str] = None
+    title: Optional[str] = None
+    raw_md: Optional[str] = None
     cosine_similarity: Optional[float] = None
     rerank_score: Optional[float] = None
     vector: Optional[np.ndarray] = None
@@ -111,13 +154,6 @@ class Candidate:
 def evaluate_link_heuristics(text: str, links: Optional[list[dict]] = None, lang: str = "en") -> dict[str, Any]:
     """
     Detects if page has links pointing to course syllabus PDFs or matching course anchors.
-    
-    Returns:
-        dict with:
-            has_course_pdf_links (bool)
-            pdf_links (list[str])
-            link_score (float, 0.0 to 1.0)
-            is_catalog (bool)
     """
     pdf_urls: list[str] = []
     has_pdf = False
@@ -191,7 +227,6 @@ def evaluate_link_heuristics(text: str, links: Optional[list[dict]] = None, lang
 def extract_contextual_link_chunks(text: str, max_chunks: int = 15) -> list[str]:
     """
     Extracts short contextual fragments: anchor text + surrounding table row / line + nearest header.
-    Reranker performs best on short, focused fragments rather than full lengthy pages.
     """
     lines = text.split("\n")
     current_header = ""
@@ -220,15 +255,6 @@ def extract_contextual_link_chunks(text: str, max_chunks: int = 15) -> list[str]
 
 
 def split_by_headers(text: str) -> list[str]:
-    """
-    Splits Markdown text before occurrences of #, ##, or ###.
-    Handles double-space separated headers and strips empty chunks.
-    
-    Args:
-        text (str): Text to split.
-    Returns:
-        list[str]: List of chunks.
-    """
     text = re.sub(r'  (?=#)', '\n', text)
     text = "\n".join([line for line in text.split("\n") if line.strip()])
     raw_chunks = re.split(r'(?=^#{1,3}\s)', text, flags=re.MULTILINE)
@@ -237,14 +263,6 @@ def split_by_headers(text: str) -> list[str]:
 
 
 def flatten_to_chunks(candidates: list[Candidate]) -> list[Candidate]:
-    """
-    Flattens a list of candidate pages into individual header-based chunks.
-
-    Args:
-        candidates (list[Candidate]): List of candidates.
-    Returns:
-        list[Candidate]: List of flattened candidates.
-    """
     chunked = []
     for candidate in candidates:
         pieces = split_by_headers(candidate.text)
@@ -257,16 +275,22 @@ def run_embeddings(candidates: list[Candidate], query: Optional[str] = None, lan
     """
     Encodes candidates with the bi-encoder in batches and computes cosine similarity against query.
     Sets candidate.cosine_similarity and candidate.vector on each object.
-
-    Args:
-        candidates (list[Candidate]): List of candidates.
-        query (Optional[str]): Explicit query string or None to use default prompt.
-        lang (str): Language code (e.g. 'pl', 'en', 'es', 'de', 'it') if query is None.
-        batch_size (int): Batch size.
-    Returns:
-        list[Candidate]: List of candidates with cosine similarity.
     """
     if not candidates:
+        return candidates
+
+    if USE_FINETUNED:
+        try:
+            from .finetuned import get_finetuned
+            vectors, sims = get_finetuned("e5_ft").embed([format_rerank_document(c) for c in candidates], query,
+                                                         batch_size=min(batch_size, 16))
+            for candidate, vec, sim in zip(candidates, vectors, sims):
+                candidate.vector, candidate.cosine_similarity = vec, float(sim)
+        except Exception as e:
+            logger.error(f"Error in run_embeddings (e5_ft): {e}", exc_info=True)
+        finally:
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
         return candidates
 
     query_text = query if query is not None else get_comparison_text(lang)
@@ -297,54 +321,68 @@ def run_embeddings(candidates: list[Candidate], query: Optional[str] = None, lan
     return candidates
 
 
-def rerank(candidates: list[Candidate], query: Optional[str] = None, lang: str = "en", top_k: int = RERANKER["top_k"]) -> list[Candidate]:
-    """
-    Re-scores the top_k candidates by cosine similarity using a cross-encoder reranker.
-    Sets candidate.rerank_score on them.
+def format_rerank_document(candidate: Any, doc_format: str = "headings") -> str:
+    """Builds the document representation for a candidate using build_doc (defaults to 'headings' on raw_md)."""
+    raw_text = getattr(candidate, "raw_md", None) or getattr(candidate, "text", "") or ""
+    url = getattr(candidate, "url", "") or ""
+    return build_doc(candidate, raw_text, url, fmt=doc_format) or ""
 
-    Args:
-        candidates (list[Candidate]): List of candidates.
-        query (Optional[str]): Explicit query string or None to use default prompt.
-        lang (str): Language code (e.g. 'pl', 'en', 'es', 'de', 'it') if query is None.
-        top_k (int): Number of candidates to rerank.
-    Returns:
-        list[Candidate]: List of candidates with rerank score.
+
+def rerank(candidates: list[Any], query: Optional[str] = None, lang: str = "en", top_k: Optional[int] = RERANKER.get("top_k"), reranker_model: Optional[str] = None, doc_format: str = "headings", batch_size: int = 32, min_chars: int = 0) -> list[Any]:
     """
-    top = sorted(candidates, key=lambda c: (c.cosine_similarity or 0.0), reverse=True)[:top_k]
-    if not top:
+    Scores candidates with the cross-encoder (BGE FT when USE_FINETUNED, else the base reranker) and sets
+    candidate.rerank_score (raw logit). With top_k, only the top_k candidates by cosine_similarity are scored.
+    Page text: build_doc(fmt=doc_format) on raw_md (falls back to text).
+    """
+
+    if not candidates:
         return candidates
 
-    query_text = query if query is not None else get_comparison_text(lang)
+    if top_k is None:
+        target = list(candidates)
+    elif any(getattr(c, "cosine_similarity", None) is not None for c in candidates):
+        target = sorted(
+            candidates,
+            key=lambda c: c.cosine_similarity if c.cosine_similarity is not None else float("-inf"),
+            reverse=True,
+        )[:top_k]
+    else:
+        target = list(candidates[:top_k])
+    # the fine-tuned models were trained with the English query only
+    query_text = query if query is not None else get_comparison_text("en" if USE_FINETUNED else lang)
 
     try:
-        logger.info(f"Reranking top {len(top)} candidates with cross-encoder (lang={lang})")
-        reranker = get_reranker()
-        scores = reranker.predict(query=query_text, documents=[c.text for c in top])
-        for candidate, score in zip(top, scores):
-            candidate.rerank_score = float(score)
+        model_name = "bge_ft" if USE_FINETUNED else (reranker_model or ACTIVE_RERANKER)
+        reranker = None if USE_FINETUNED else get_reranker(model_name)
+        valid_cands = []
+        documents = []
+        for c in target:
+            raw_text = getattr(c, "raw_md", None) or getattr(c, "text", "") or ""
+            doc = format_rerank_document(c, doc_format=doc_format) if len(raw_text.strip()) >= min_chars else None
+            if doc and doc.strip():
+                valid_cands.append(c)
+                documents.append(doc)
+            else:
+                c.rerank_score = None
+
+        if documents:
+            logger.info(
+                f"Reranking {len(documents)}/{len(target)} candidates with cross-encoder '{model_name}' "
+                f"(doc_format={doc_format})"
+            )
+            if USE_FINETUNED:
+                from .finetuned import get_finetuned
+                scores = get_finetuned("bge_ft").score(documents, query_text, batch_size=min(batch_size, 16))
+            else:
+                scores = reranker.predict(query=query_text, documents=documents, batch_size=batch_size)
+            for candidate, score in zip(valid_cands, scores):
+                candidate.rerank_score = float(score) if score is not None and not np.isnan(score) else None
     except Exception as e:
         logger.error(f"Error in rerank: {e}", exc_info=True)
+        for c in target:
+            c.rerank_score = None
     finally:
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
 
     return candidates
-
-
-if __name__ == "__main__":
-
-    comparison_text = (
-        "Course syllabus and subject description: course title, ECTS credits, "
-        "intended learning outcomes, course contents, syllabus topics, lectures, "
-        "prerequisites, and examination methods."
-    )
-
-    sample_candidates = [
-        Candidate(url="https://pg.edu.pl/rekrutacja", text="# Rekrutacja na studia\nZasady naboru, terminy i opłaty."),
-        Candidate(url="https://pg.edu.pl/informatyka", text="# Karta przedmiotu: Algorytmy\nECTS: 6. Semestr: 2. Programowanie w C++."),
-        Candidate(text="# Karta przedmiotu: Bazy Danych\nProjektowanie relacyjnych baz danych, SQL, 4 ECTS."),
-        Candidate(url="https://pg.edu.pl/parking", text="# Regulamin parkingu\nOpłaty za wjazd i abonamenty dla pracowników."),
-    ]
-
-    run_embeddings(sample_candidates, query=comparison_text)
-    rerank(sample_candidates, query=comparison_text, top_k=3)
