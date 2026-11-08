@@ -1,4 +1,4 @@
-"""Stores configuration for embedding and reranker models: model name, device (GPU/CPU) and batch size."""
+"""Stores configuration for embedding and reranker models."""
 
 MODELS = {
     "labse": {
@@ -16,15 +16,22 @@ MODELS = {
 RERANKER_MODELS = {
     "bge": {
         "name": "BAAI/bge-reranker-v2-m3",
-        "max_length": 512,
-        "top_k": 50,
-    }
+        "max_length": 1024,
+        "top_k": None,
+    },
+    "jina": {
+        "name": "jinaai/jina-reranker-v2-base-multilingual",
+        "max_length": 1024,
+        "top_k": None,
+    },
 }
 
 ACTIVE_RERANKER = "bge"
-RERANKER = RERANKER_MODELS["bge"]
+RERANKER = RERANKER_MODELS[ACTIVE_RERANKER]
 
 ACTIVE_MODELS = {
     "field_recognition": "labse",
     "matching": "e5",
 }
+
+USE_FINETUNED = True
