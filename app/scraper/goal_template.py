@@ -37,15 +37,30 @@ class dom_cluster:
     goal_links: set = field(default_factory=set)
     ancestor_links: set = field(default_factory=set)
     expanded: set = field(default_factory=set)
+
     @property
     def goal_precision(self):
-        return len(self.goal_links) / len(self.all_links)
+        return len(self.goal_links) / len(self.all_links) if self.expanded else 0.0
+
+    @property
+    def ancestor_precision(self):
+        return len(self.ancestor_links) / len(self.expanded) if self.expanded else 0.0
+
 
 
 @dataclass
 class dom_templates:
     clusters: list
     threshold: float = 0.75
+
+    def match_vector(self, dom_path):
+        vector = path_vector(dom_path)
+        closest_cluseter = max(self.clusters, key=lambda cluster: cosine(vector, cluster.centroid), default=None)
+        similarity = cosine(vector, closest_cluseter.centroid) if closest_cluseter else 0.0
+        if similarity > self.threshold:
+            return closest_cluseter
+        return None
+
 
 
 def create_templates(goal_sites, pages_by_url, heuristic = "embedding", goal_only = False, candidates = None):
@@ -95,19 +110,6 @@ def create_templates(goal_sites, pages_by_url, heuristic = "embedding", goal_onl
         clusters = create_clusters(candidates, goal_links, ancestors, expanded)
         return dom_templates(clusters)
 
-
-def vector_preview(vector, n=5):
-    if vector is None:
-        return "brak wektora"
-    head = ", ".join(f"{x:.4f}" for x in vector[:n])
-    return f"[{head}, ...] dim={len(vector)} norm={np.linalg.norm(vector):.4f}"
-
-def log_goal_sites(goal_sites):
-    print(f"\n[goal_template] goal_sites: {len(goal_sites)}")
-    for goal_site in goal_sites:
-        kind = "pdf" if isinstance(goal_site, Pdf_candidate) else "page"
-        # print(f"  {kind:<4} depth={goal_site.depth} {goal_site.url}\n"
-        #       f"       vector: {vector_preview(getattr(goal_site, 'vector', None))}")
 
 def create_refrence_vector(members, depth=None):
     vectors = np.stack([m.vector for m in members])

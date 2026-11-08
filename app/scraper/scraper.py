@@ -374,6 +374,7 @@ class Crawl:
         return self.finish()
 
     def explore(self, templates=None):
+        from app.scraper.goal_template import dom_templates
         while True:
             links = self.expand(self.roots[-1])
             if not links:
@@ -381,6 +382,9 @@ class Crawl:
             pdf_links = [link for link in links if is_pdf(link['href']) and self.is_relevant(link)]
             page_links = [link for link in links if not is_pdf(link['href']) and self.is_relevant(link)]
             page_links = page_links[:self.max_pages - self.pages_scraped]
+            if isinstance(templates, dom_templates):
+                page_links = self.match_dom_template(page_links)
+                pdf_links = self.match_dom_template(pdf_links)
             self.pages_scraped += len(page_links)
             pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links))
             self.grade_pdfs(pdfs)
@@ -415,10 +419,10 @@ class Crawl:
         self.analysis.save(self.all_candidates, directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
         self.analysis.save(self.all_pdfs, "pdfs.jsonl", directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
         print(f"stop: {reason} (leves: {self.depth}, pages: {self.pages_scraped}, candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)})")
-        from app.scraper.goal_template import create_templates   # goal_template imports this module
+        from app.scraper.goal_template import create_templates
         goal_sites = self.evaluate_links(self.all_candidates, self.all_pdfs)
         pages_by_url = {page.url: page for page in self.all_candidates}
-        templates = create_templates(goal_sites, pages_by_url)
+        templates = create_templates(goal_sites, pages_by_url, candidates= self.all_candidates + self.all_pdfs)
         return templates
 
     def rerun(self, templates, max_pages=1000):
@@ -484,8 +488,11 @@ class Crawl:
         return roots
 
     def next_roots(self, candidates, templates):
+        from app.scraper.goal_template import dom_templates
         if templates is None:
             return self.pick_roots(candidates) #beam
+        if isinstance(templates, dom_templates):
+            return [candidate.url for candidate in self.match_dom_template(candidates, templates)]
         return [page.url for page in self.match_template(candidates, templates)] #bfs with cutting out irrelevant
 
     def match_template(self, candidates, templates, margin=0.05):
@@ -495,6 +502,18 @@ class Crawl:
             heights = [height for height, template in templates.items()
                        if height > 0 and angle_between(candidate.vector, template.vector) <= template.tolerance + margin]
             if heights and candidate.depth + min(heights) <= self.max_depth:
+                valid.append(candidate)
+        return valid
+
+    def match_dom_template(self, candidates, templates, margin = 0.2):
+        valid = []
+        for candidate in candidates:
+            cluster = max(templates.match_vector(dom_path or []) for dom_path in candidate.get("dom_paths"))
+            if cluster is None:
+                valid.append(candidate)
+            elif cluster.goal_precision >= margin:
+                    valid.append(candidate)
+            elif cluster.ancestor_precision >= margin:
                 valid.append(candidate)
         return valid
 
