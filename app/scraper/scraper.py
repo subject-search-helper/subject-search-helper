@@ -403,10 +403,10 @@ class Crawl:
                 return "frontier empty"
             pdf_links = [link for link in links if is_pdf(link['href']) and self.is_relevant(link)]
             page_links = [link for link in links if not is_pdf(link['href']) and self.is_relevant(link)]
-            page_links = page_links[:self.max_pages - self.pages_scraped]
             if isinstance(templates, dom_templates):
-                page_links = self.match_dom_template(page_links)
-                pdf_links = self.match_dom_template(pdf_links)
+                page_links = self.match_dom_template(page_links, templates)
+                pdf_links = self.match_dom_template(pdf_links, templates)
+            page_links = page_links[:self.max_pages - self.pages_scraped]
             self.pages_scraped += len(page_links)
             pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links))
             self.grade_pdfs(pdfs)
@@ -530,12 +530,14 @@ class Crawl:
     def match_dom_template(self, candidates, templates, margin = 0.2):
         valid = []
         for candidate in candidates:
-            cluster = max(templates.match_vector(dom_path or []) for dom_path in candidate.get("dom_paths"))
-            if cluster is None:
+            dom_paths = (candidate.get("dom_paths") if isinstance(candidate, dict)
+                         else candidate.dom_paths) or []
+            clusters = [cluster for cluster in (templates.match_vector(dom_path or []) for dom_path in dom_paths)
+                        if cluster is not None]
+            if not clusters:
                 valid.append(candidate)
-            elif cluster.goal_precision >= margin:
-                    valid.append(candidate)
-            elif cluster.ancestor_precision >= margin:
+            elif any(cluster.goal_precision >= margin or cluster.ancestor_precision >= margin
+                     for cluster in clusters):
                 valid.append(candidate)
         return valid
 

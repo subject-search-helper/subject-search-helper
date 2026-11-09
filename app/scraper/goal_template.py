@@ -40,7 +40,7 @@ class dom_cluster:
 
     @property
     def goal_precision(self):
-        return len(self.goal_links) / len(self.all_links) if self.expanded else 0.0
+        return len(self.goal_links) / len(self.all_links) if self.all_links else 0.0
 
     @property
     def ancestor_precision(self):
