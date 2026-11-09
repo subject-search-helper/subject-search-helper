@@ -16,7 +16,7 @@ from dataclasses import dataclass, asdict, replace
 from typing import Optional
 from collections import Counter, defaultdict
 from app.embeddings.run_embeddings import run_embeddings, rerank
-from app.scraper.helpers import host_of, strip_noise, normalize, url_key, is_pdf, pdf_filename, read_jsonl
+from app.scraper.helpers import *
 from app.pdf_extractor import PDFChecker, PageChecker, PageContent
 from app.scraper.handle_js import *
 import numpy as np
@@ -79,7 +79,7 @@ class Link_extract:
     def __init__(self, link, depth=0):
         self.link = link
         self.depth = depth
-        self.host = host_of(link)
+        self.host = get_site_domain(link)
 
     def same_host(self, href):
         host = host_of(href)
@@ -101,7 +101,7 @@ class Link_extract:
             result = await crawler.arun(self.link, config=config)
         if not result.success:
             return [], False
-        paths = self.get_dom_path_to_link(result.html, result.redirected_url or self.link)
+        paths, diff_node_links= self.get_dom_path_to_link(result.html, result.redirected_url or self.link)
         links = {}
         for link in result.links.get("internal", []):
             href = link.get("href")
@@ -109,39 +109,53 @@ class Link_extract:
             if href and href not in links and self.same_host(href):
                 links[href] = {"href": href, "title": link.get("title"), "depth": self.depth + 1,
                                "dom_paths": paths.get(url_key(href), [])}
+
+        for diff in diff_node_links:
+            href = diff_node_links[diff]
+            href = strip_noise(href)
+            if href and href not in links and self.same_host(href):
+                links[href] = {"href": href, "title": "", "depth": self.depth + 1,
+                            "dom_paths": paths[diff]}
         return list(links.values()), len(links) > 0
 
     def get_dom_path_to_link(self, html, base_url):
         paths = defaultdict(list)
+        diff_node_links = {}
         if not html:
-            return paths
+            return paths, diff_node_links
         try:
             tree = lxml.html.fromstring(html)
         except:
-            return paths
+            return paths, diff_node_links
         for link_tag in tree.xpath("//a | //area | //frame | //iframe | //*[@data-href]"):
             relative_link = (link_tag.get("href") or link_tag.get("src") or "").strip()
             data_node = (link_tag.get("data-href") or "").strip()
+            diff_link_node = False
             if data_node and not (link_tag.get("href") or link_tag.get("src")):
                 #handle situation of double nodes, taking only exterior
                 parent_node = link_tag.getparent()
                 if parent_node and (parent_node.get("data-href") or "").strip() == data_node:
                     continue
+                diff_link_node = True
                 relative_link = data_node
             if not relative_link or relative_link.lower().startswith(SKIP_HREF):
                 continue
-
             steps = []
             for node in reversed(list(link_tag.iterancestors())):
                 steps.append(dom_token(node))
             steps.append(dom_token(link_tag))
             try:
-                key = url_key(urljoin(base_url, relative_link))
+                absolute_url = urljoin(base_url, relative_link)
+                key = url_key(absolute_url)
             except:
                 continue
+            if link_tag.tag in ("area", "frame", "iframe"):
+                diff_link_node = True
+            if diff_link_node:
+                diff_node_links[key]  = absolute_url
             if steps not in paths[key]:
                 paths[key].append(steps)
-        return paths
+        return paths, diff_node_links
 
 
 class Pdf_download:
@@ -449,7 +463,7 @@ class Crawl:
 
 
     def is_relevant(self, link):
-        text = f"{link['href']} {link.get('title') or ''}".lower()
+        text = f"{link['href']} {link.get('text') or ''} {link.get('title') or ''}".lower()
         return not any(keyword in text for keyword in self.url_filter.anty_keywords)
 
 

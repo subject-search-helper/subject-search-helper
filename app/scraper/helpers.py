@@ -1,5 +1,6 @@
 "Helper functions used across scraping logic"
 import hashlib
+import tldextract
 from urllib.parse import urlparse, parse_qsl, urlencode
 from datetime import datetime, timezone
 import json
@@ -7,10 +8,22 @@ import json
 NOISE_PARAMS = {"fontsize", "contrast", "returnto", "gclid", "fbclid", "gbraid", "wbraid",
                 "pk_campaign", "pk_kwd"}
 NOISE_PREFIXES = ("utm_", "gad_")
-
+OFFLINE_SUFFIX_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
 
 def host_of(url):
     return urlparse(url).netloc.lower().removeprefix("www.")
+
+def get_site_domain(url):
+    ext = OFFLINE_SUFFIX_EXTRACT(url)
+    main_domain = ext.top_domain_under_public_suffix
+    if main_domain:
+        return main_domain
+    return host_of(url)
+
+def in_site(url, site):
+    host = host_of(url)
+    return host == site or host.endswith("." + site)
+
 
 def strip_noise(url):
     p = urlparse(url)
@@ -31,8 +44,12 @@ def url_key(url):
 def is_pdf(url):
     return urlparse(url).path.lower().endswith(".pdf")
 
-def pdf_filename(url):
-    return urlparse(url).path.strip("/").replace("/", "_")
+def pdf_filename(url, max_len=120):
+    name = urlparse(url).path.strip("/").replace("/", "_")
+    if len(name) <= max_len:
+        return name
+    compact = hashlib.sha1(url.encode("utf-8")).hexdigest()[:10]
+    return f"{name[:max_len - len(compact) - 5]}_{compact}.pdf"
 
 def canonical(url):
     p = urlparse(normalize(url))
