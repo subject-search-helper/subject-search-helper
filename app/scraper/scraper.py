@@ -105,8 +105,8 @@ class Link_extract:
         links = {}
         for link in result.links.get("internal", []):
             href = link.get("href")
+            href = strip_noise(href)
             if href and href not in links and self.same_host(href):
-                href = strip_noise(href)
                 links[href] = {"href": href, "title": link.get("title"), "depth": self.depth + 1,
                                "dom_paths": paths.get(url_key(href), [])}
         return list(links.values()), len(links) > 0
@@ -119,10 +119,18 @@ class Link_extract:
             tree = lxml.html.fromstring(html)
         except:
             return paths
-        for link_tag in tree.xpath("//a | //area | //frame | //iframe"):
+        for link_tag in tree.xpath("//a | //area | //frame | //iframe | //*[@data-href]"):
             relative_link = (link_tag.get("href") or link_tag.get("src") or "").strip()
+            data_node = (link_tag.get("data-href") or "").strip()
+            if data_node and not (link_tag.get("href") or link_tag.get("src")):
+                #handle situation of double nodes, taking only exterior
+                parent_node = link_tag.getparent()
+                if parent_node and (parent_node.get("data-href") or "").strip() == data_node:
+                    continue
+                relative_link = data_node
             if not relative_link or relative_link.lower().startswith(SKIP_HREF):
                 continue
+
             steps = []
             for node in reversed(list(link_tag.iterancestors())):
                 steps.append(dom_token(node))
