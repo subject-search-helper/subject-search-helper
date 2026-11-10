@@ -12,13 +12,10 @@ RESULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 
 # hf download scrapegraphai/sgai-qwen3-1.7b --local-dir MODEL_PATH
 
-def link_extract_data(page):
+def link_extract_data(page, model, tokenizer):
     compress = False
 
     model_path = MODEL_PATH
-
-    tokenizer = AutoTokenizer.from_pretrained(model_path)
-    model = AutoModelForCausalLM.from_pretrained(model_path, dtype=torch.bfloat16, attn_implementation="eager").to("cuda")
 
     schema = json.dumps({
         "type": "object",
