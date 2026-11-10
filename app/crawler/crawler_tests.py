@@ -139,7 +139,7 @@ def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_
         "run_config": crawl.analysis.config.dump(),
     })
     print(f"frozen websides: {corpus.saved}")
-    return corpus
+    return corpus, templates, crawl
 
 
 # UNIVERSITIES = [
@@ -155,6 +155,6 @@ if __name__ == '__main__':
         UNIVERSITIES = [uni["link"] for uni in json.load(file)]
     for og_link in UNIVERSITIES:
         print(f"\n=== {og_link} ===")
-        corpus = build_corpus(og_link)
+        corpus, templates, crawl = build_corpus(og_link)
         if corpus.saved:
             export_labels(corpus.host, run=corpus.run_id)

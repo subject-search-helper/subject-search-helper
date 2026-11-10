@@ -12,18 +12,26 @@ from typing import Optional
 from collections import Counter, defaultdict
 from app.crawler.crawler import Crawl, SCRAPER_DIR
 from app.crawler.helpers import host_of, normalize, url_key, is_pdf, now
+from app.crawler.crawler_tests import build_corpus, export_labels
 from app.scraper.generate_schema import link_extract_data
 from app.embeddings.run_embeddings import run_embeddings, rerank
 
-def pipeline(domains):
+def pipeline(domains, save_crawl=True):
     for domain in domains:
-        domain_handle(domain)
+        domain_handle(domain, save_crawl)
 
 
-def domain_handle(domain):
-    crawl = Crawl("https://erasmus.uni-sofia.bg/site/income/course-list-for-2026-2027-academic-year/", beam = 2, max_depth= 5, max_pages= 600)
-    templates = crawl.run()
-    goal_pages, pdfs = crawl.rerun(templates, max_pages=300)
+def domain_handle(og_link, save_crawl=True):
+    if save_crawl:
+        corpus, templates, crawl = build_corpus(og_link)
+        if corpus.saved:
+            export_labels(corpus.host, run=corpus.run_id)
+        goal_pages = crawl.goal_pages
+        pdfs = [pdf for pdf in crawl.all_pdfs if pdf.score == 2]
+    else:
+        crawl = Crawl(og_link, beam = 2, max_depth= 5, max_pages= 600)
+        templates = crawl.run()
+        goal_pages, pdfs = crawl.rerun(templates, max_pages=300)
     for page in goal_pages:
         link_extract_data(page)
 
@@ -40,4 +48,4 @@ def domain_handle(domain):
 
 
 if __name__ == '__main__':
-    domain_handle("cos")
+    domain_handle("https://catalogue.hanze.nl/nl/Home/Search", save_crawl = True)

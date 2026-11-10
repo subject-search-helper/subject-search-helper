@@ -63,7 +63,7 @@ class dom_templates:
 
 
 
-def create_templates(goal_sites, pages_by_url, heuristic = "embedding", goal_only = False, candidates = None):
+def create_templates(goal_sites, pages_by_url, heuristic = "dom_route", goal_only = False, candidates = None):
     templates = defaultdict(level_template)
     seen = set()
     if heuristic == "embedding":

@@ -1,15 +1,20 @@
+import os
 import time
 import torch
 import json
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
+from app.crawler.helpers import host_of
 
-%TODO - ogarnięcie ścieżki dla modelu
+# TODO - ogarnięcie ścieżki dla modelu
 MODEL_PATH = "/data/alesloms/sgai-qwen3-1.7b"
+RESULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 # MODEL_PATH = "/models"
 
 # hf download scrapegraphai/sgai-qwen3-1.7b --local-dir MODEL_PATH
 
 def link_extract_data(page):
+    compress = False
+
     model_path = MODEL_PATH
 
     tokenizer = AutoTokenizer.from_pretrained(model_path)
@@ -51,7 +56,12 @@ def link_extract_data(page):
 
     text = tokenizer.decode(out[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True)
     try:
+        host = host_of(page.url)
         data = json.loads(text)
+        path = os.path.join(RESULT_DIR, host)
+        os.makedirs(path, exist_ok=True)
+        with open(os.path.join(path, f"{page.key}.json"), "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2, default=str)
         print("OK:", data)
     except json.JSONDecodeError as e:
         print("Niepoprawny JSON:", e)
