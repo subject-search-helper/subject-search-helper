@@ -12,6 +12,7 @@ from typing import Optional
 from collections import Counter, defaultdict
 from app.crawler.crawler import Crawl, SCRAPER_DIR
 from app.crawler.helpers import host_of, normalize, url_key, is_pdf, now
+from app.scraper.generate_schema import link_extract_data
 from app.embeddings.run_embeddings import run_embeddings, rerank
 
 def pipeline(domains):
@@ -23,6 +24,8 @@ def domain_handle(domain):
     crawl = Crawl("https://erasmus.uni-sofia.bg/site/income/course-list-for-2026-2027-academic-year/", beam = 2, max_depth= 5, max_pages= 600)
     templates = crawl.run()
     goal_pages, pdfs = crawl.rerun(templates, max_pages=300)
+    for page in goal_pages:
+        link_extract_data(page)
 
     def to_json(c):
         d = asdict(c)
