@@ -1,5 +1,4 @@
 '''First tier of scrapping to safe resources.'''
-#uv run python -m app.scraper.scraper
 from crawl4ai import (AsyncWebCrawler, BrowserConfig,
                       CrawlerRunConfig, CacheMode, DefaultMarkdownGenerator, PruningContentFilterLXML)
 from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
@@ -16,9 +15,9 @@ from dataclasses import dataclass, asdict, replace
 from typing import Optional
 from collections import Counter, defaultdict
 from app.embeddings.run_embeddings import run_embeddings, rerank
-from app.scraper.helpers import *
+from app.crawler.helpers import *
 from app.pdf_extractor import PDFChecker, PageChecker, PageContent
-from app.scraper.handle_js import *
+from app.crawler.handle_js import *
 import numpy as np
 from numpy import ndarray
 
@@ -396,7 +395,7 @@ class Crawl:
         return self.finish()
 
     def explore(self, templates=None):
-        from app.scraper.goal_template import dom_templates
+        from app.crawler.goal_template import dom_templates
         while True:
             links = self.expand(self.roots[-1])
             if not links:
@@ -441,7 +440,7 @@ class Crawl:
         self.analysis.save(self.all_candidates, directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
         self.analysis.save(self.all_pdfs, "pdfs.jsonl", directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
         print(f"stop: {reason} (leves: {self.depth}, pages: {self.pages_scraped}, candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)})")
-        from app.scraper.goal_template import create_templates
+        from app.crawler.goal_template import create_templates
         goal_sites = self.evaluate_links(self.all_candidates, self.all_pdfs)
         pages_by_url = {page.url: page for page in self.all_candidates}
         templates = create_templates(goal_sites, pages_by_url, candidates= self.all_candidates + self.all_pdfs)
@@ -510,7 +509,7 @@ class Crawl:
         return roots
 
     def next_roots(self, candidates, templates):
-        from app.scraper.goal_template import dom_templates
+        from app.crawler.goal_template import dom_templates
         if templates is None:
             return self.pick_roots(candidates) #beam
         if isinstance(templates, dom_templates):
@@ -518,7 +517,7 @@ class Crawl:
         return [page.url for page in self.match_template(candidates, templates)] #bfs with cutting out irrelevant
 
     def match_template(self, candidates, templates, margin=0.05):
-        from app.scraper.goal_template import angle_between
+        from app.crawler.goal_template import angle_between
         valid = []
         for candidate in candidates:
             heights = [height for height, template in templates.items()

@@ -10,8 +10,8 @@ from urllib.parse import urlparse, parse_qsl
 from dataclasses import dataclass, field, asdict
 from typing import Optional
 from collections import Counter, defaultdict
-from app.scraper.scraper import Crawl, SCRAPER_DIR
-from app.scraper.helpers import host_of, normalize, url_key, is_pdf, now
+from app.crawler.crawler import Crawl, SCRAPER_DIR
+from app.crawler.helpers import host_of, normalize, url_key, is_pdf, now
 from app.embeddings.run_embeddings import run_embeddings, rerank
 
 def pipeline(domains):

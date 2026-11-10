@@ -4,10 +4,11 @@ venv/
 env/
 .env
 logs/
-app/scraper/corpus/
-app/scraper/links/
-app/scraper/pdf/
-app/scraper/labels/
+app/crawler/corpus/
+app/crawler/links/
+app/crawler/pdf/
+app/crawler/labels/
 models/
 app/embeddings/finetuned_models/
-
+tests
+tests_llm

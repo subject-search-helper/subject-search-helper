@@ -10,9 +10,9 @@ from urllib.parse import urlparse, parse_qsl, urljoin
 import lxml.html
 from crawl4ai import (AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode,
                       JsonCssExtractionStrategy, LLMConfig)
-from app.scraper.helpers import host_of, normalize, canonical, strip_noise, is_pdf
+from app.crawler.helpers import host_of, normalize, canonical, strip_noise, is_pdf
 from transformers import BertTokenizer, BertModel, AutoTokenizer, AutoModel
-from app.scraper.scraper import Page_candidate, Pdf_candidate
+from app.crawler.crawler import Page_candidate, Pdf_candidate
 from collections import defaultdict
 from numpy import ndarray
 from typing import Optional
