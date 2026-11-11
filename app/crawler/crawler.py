@@ -165,13 +165,15 @@ class Pdf_download:
         self.directory = os.path.join(directory, host_of(university_url))
         os.makedirs(self.directory, exist_ok=True)
 
-    async def run(self, links):
+    async def run(self, links, grade_pdf): 
         pdfs = []
         async with httpx.AsyncClient(follow_redirects=True, timeout=30, verify=False) as client:
             for link in links:
                 pdf = await self.download(client, link)
                 if pdf:
                     pdfs.append(pdf)
+                    if grade_pdf(pdf):
+                        break
         return pdfs
 
     def candidate(self, link, path):
@@ -267,29 +269,32 @@ class Page_analysis:
 
 #TODO - zmiana filtra bo zmiana algorytmu
 
-    def analyse(self, link_list, raw_filename=None):
-        raw_candidates = asyncio.run(self.run(link_list))
+    def analyse(self, link_list, grade_site, raw_filename=None):
+        raw_candidates = asyncio.run(self.run(link_list, grade_site))
         if raw_filename:
             self.save(raw_candidates, raw_filename)
         candidates = self.filter(raw_candidates)
         self.grade(candidates)
         return candidates
 
-    async def run(self, link_list):
+    async def run(self, link_list, grade_site):
         async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
             candidates = []
             for link in link_list:
                 link_str = link['href']
                 result = await crawler.arun(link_str, config = self.config)
                 if result.success:
-                    if self.corpus:
-                        self.corpus.save_page(result, link)
                     # text = result.markdown.fit_markdown or result.markdown.raw_markdown
                     text = result.markdown.raw_markdown
-                    candidates.append(Page_candidate(url = link_str, text = text, raw_md=result.markdown.raw_markdown,
+                    candidate = Page_candidate(url = link_str, text = text, raw_md=result.markdown.raw_markdown,
                                                      depth = link['depth'], parent = link.get('parent'),
                                                      dom_paths = link.get('dom_paths'),
-                                                     key = url_key(link_str)))
+                                                     key = url_key(link_str))
+                    candidates.append(candidate)
+                    if self.corpus:
+                        self.corpus.save_page(result, link)
+                    if grade_site(candidate):
+                        break
             return candidates
 
     def filter(self, raw_candidates):
@@ -408,17 +413,22 @@ class Crawl:
                 page_links = self.match_dom_template(page_links, templates)
                 pdf_links = self.match_dom_template(pdf_links, templates)
             page_links = page_links[:self.max_pages - self.pages_scraped]
-            self.pages_scraped += len(page_links)
-            pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links))
-            self.grade_pdfs(pdfs)
+            pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links, self.grade_pdf))
+            # self.grade_pdfs(pdfs)
             self.all_pdfs.extend(pdfs)
             self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
-
+            if self.is_goal_satified():
+                self.depth = self.depth +1
+                return "goals_satisfied"
             cached_links = [self.page_cache[url_key(link['href'])] for link in page_links if url_key(link['href']) in self.page_cache]
             new_links = [link for link in page_links if url_key(link['href']) not in self.page_cache]
-            candidates = (self.analysis.analyse(new_links, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
-                          if new_links else [])
-            self.grade_site(candidates)
+            if new_links:
+                candidates = self.analysis.analyse(new_links, self.grade_site, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
+            else:
+                candidates = []
+            # self.grade_sites(candidates)
+            self.goal_pages.extend(candidate for candidate in candidates if candidate.score == 2)
+            self.pages_scraped += len(candidates)
             candidates += self.reuse_cached(cached_links, page_links)
             if not candidates:
                 return "no candidates survived filtering"
@@ -429,12 +439,15 @@ class Crawl:
             self.roots.append(self.next_roots(candidates, templates))
             print(f"level {self.depth}, number of links: {len(links)}, number of candidates: {len(candidates)}, best: {candidates[0].url}, goals: {self.goals_found}")
 
-            if self.goals_found >= self.goals_needed:
+            if self.is_goal_satified():
                 return "goals_satisfied"
             if self.depth >= self.max_depth:
                 return "max_depth"
             if self.pages_scraped >= self.max_pages:
                 return "max_pages"
+
+    def is_goal_satified(self):
+        return self.goals_found >= self.goals_needed
 
     def finish(self):
         reason = self.stop_reason
@@ -468,24 +481,34 @@ class Crawl:
         return not any(keyword in text for keyword in self.url_filter.anty_keywords)
 
 
-    def grade_pdfs(self, pdfs):
-        '''Heiristic grading without embeddings'''        
-        for pdf in pdfs:
-            pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
-            if pdf.score == 2:
-                self.goals_found += 1
-                pdf.raw_md = pdf_to_markdown(pdf.pdf_path)
-            if self.corpus:
-                self.corpus.save_pdf(pdf)
+    # def grade_pdfs(self, pdfs):
+    #     '''Heiristic grading without embeddings'''        
+    #     for pdf in pdfs:
+    #         if self.grade_pdf(pdf):
+    #             pass
 
-    def grade_site(self, sites):
-        '''Heiristic grading without embeddings'''
-        for site in sites:
-            page = PageContent.from_markdown(site.raw_md or site.text, url=site.url)
-            site.score = 2 if self.page_checker.check_page(page) else 0
-            if site.score == 2:
-                self.goal_pages.append(site)
-                self.goals_found += 1
+    def grade_pdf(self, pdf):
+        pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
+        if pdf.score == 2:
+            self.goals_found += 1
+            pdf.raw_md = pdf_to_markdown(pdf.pdf_path)
+        if self.corpus:
+            self.corpus.save_pdf(pdf)
+        return self.is_goal_satified()
+
+
+    # def grade_sites(self, sites):
+    #     '''Heiristic grading without embeddings'''
+    #     for site in sites:
+    #         self.grade_site(site)
+
+    def grade_site(self, site):
+        page = PageContent.from_markdown(site.raw_md or site.text, url=site.url)
+        site.score = 2 if self.page_checker.check_page(page) else 0
+        if site.score == 2:
+            # self.goal_pages.append(site)
+            self.goals_found += 1
+        return self.is_goal_satified()        
 
     def reuse_cached(self, cached, page_links):
         links_by_key = {url_key(link['href']): link for link in page_links}
@@ -568,13 +591,12 @@ class Crawl:
         return links
 
     def evaluate_links(self, page_candidates, pdf_candidates):
-        '''Collects candidates already graded in grade_site / grade_pdfs (goals_found is counted there).'''
+        '''Collects candidates already graded in grade_sites / grade_pdfs (goals_found is counted there).'''
         goal_sites = ([page for page in page_candidates if page.score == 2] +
                       [pdf for pdf in pdf_candidates if pdf.score == 2])
         for goal_site in goal_sites:
             print(f'{goal_site.url} {goal_site.score}')
         return goal_sites
-
 
 
 if __name__ == '__main__':
