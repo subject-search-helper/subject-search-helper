@@ -57,7 +57,7 @@ def link_extract_data(page, model, tokenizer):
     streamer = TextStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)
 
     t0 = time.time()
-    out = model.generate(**inputs, max_new_tokens=1024, do_sample=False, streamer=streamer)
+    out = model.generate(**inputs, max_new_tokens= 300, do_sample=False, streamer=streamer)
 
     text = tokenizer.decode(out[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True)
     try:

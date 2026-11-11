@@ -10,5 +10,8 @@ app/crawler/pdf/
 app/crawler/labels/
 models/
 app/embeddings/finetuned_models/
+app/scraper/results
+app/scraper/pages
 tests
 tests_llm
+

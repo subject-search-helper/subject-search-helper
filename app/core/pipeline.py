@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 from app.crawler.crawler import Crawl, SCRAPER_DIR
 from app.crawler.helpers import host_of, normalize, url_key, is_pdf, now
 from app.crawler.crawler_tests import build_corpus, export_labels
-from app.scraper.generate_schema import link_extract_data, save_result, MODEL_PATH, PAGES_DIR
+from app.scraper.extract_course_data import link_extract_data, save_result, MODEL_PATH, PAGES_DIR
 from app.embeddings.run_embeddings import run_embeddings, rerank
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
 import torch
@@ -37,8 +37,9 @@ def domain_handle(og_link, tokenizer = None, model = None, save_crawl=True):
         corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 8, max_pages = 300, rerun = True, rerun_pages= 500, compress = False)
         if corpus.saved:
             export_labels(corpus.host, run=corpus.run_id)
-        goal_pages = crawl.goal_pages
+        pages = crawl.goal_pages
         pdfs = [pdf for pdf in crawl.all_pdfs if pdf.score == 2]
+        goal_pages = pdfs + pages
     else:
         crawl = Crawl(og_link, beam = 2, max_depth= 5, max_pages= 300)
         templates = crawl.run()

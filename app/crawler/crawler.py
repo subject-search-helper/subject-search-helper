@@ -2,6 +2,7 @@
 from crawl4ai import (AsyncWebCrawler, BrowserConfig,
                       CrawlerRunConfig, CacheMode, DefaultMarkdownGenerator, PruningContentFilterLXML)
 from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
+from crawl4ai.utils import normalize_url
 # from crawl4ai.content_filter_strategy import PruningContentFilterLXML
 import os
 import asyncio
@@ -63,7 +64,7 @@ class Pdf_candidate:
     raw_md: Optional[str] = None
 
 
-def load_candidates(host):
+def load_candidates(host: str) -> tuple[list[Page_candidate], list[Pdf_candidate]]:
     host_dir = os.path.join(CORPUS_DIR, host)
     pdf_candidates = [Pdf_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "pdfs.jsonl"))]
     page_candidates = [Page_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "links_clean.jsonl"))]
@@ -97,47 +98,53 @@ class Link_extract:
             wait_for=QUIET_WAIT,
             wait_for_timeout=QUIET_TIMEOUT,
         )
+        links = {}
         browser_config = BrowserConfig(headless=True, text_mode=True, light_mode=True, init_scripts=[INIT_JS])
         async with AsyncWebCrawler(config=browser_config) as crawler:
             result = await crawler.arun(self.link, config=config)
         if not result.success:
             return [], False
-        paths, diff_node_links= self.get_dom_path_to_link(result.html, result.redirected_url or self.link)
-        links = {}
-        for link in result.links.get("internal", []):
-            href = link.get("href")
+        paths, abs_links, titles= self.get_dom_path_to_link(result.html, result.redirected_url or self.link)
+        # for link in result.links.get("internal", []):
+        #     href = link.get("href")
+        #     href = strip_noise(href)
+        #     if href and href not in links and self.same_host(href):
+        #         links[href] = {"href": href, "title": link.get("title"), "depth": self.depth + 1,
+        #                        "dom_paths": paths.get(url_key(href), [])}
+        for link in abs_links.keys():
+            href = abs_links[link]
             href = strip_noise(href)
             if href and href not in links and self.same_host(href):
-                links[href] = {"href": href, "title": link.get("title"), "depth": self.depth + 1,
-                               "dom_paths": paths.get(url_key(href), [])}
-
-        for diff in diff_node_links:
-            href = diff_node_links[diff]
-            href = strip_noise(href)
-            if href and href not in links and self.same_host(href):
-                links[href] = {"href": href, "title": "", "depth": self.depth + 1,
-                            "dom_paths": paths[diff]}
+                links[href] = {"href": href, "title": titles[link], "depth": self.depth + 1,
+                            "dom_paths": paths[link]}
         return list(links.values()), len(links) > 0
 
     def get_dom_path_to_link(self, html, base_url):
-        paths = defaultdict(list)
-        diff_node_links = {}
+        dom_paths = defaultdict(list)
+        links = defaultdict(list)
+        titles = defaultdict(list)
+        # diff_node_links = {}
         if not html:
-            return paths, diff_node_links
+            return dom_paths, links, titles
         try:
             tree = lxml.html.fromstring(html)
         except:
-            return paths, diff_node_links
+            return dom_paths, links, titles
+        base_tags = tree.xpath("//head/base[@href]")
+        if base_tags:
+            base_tag = urljoin(base_url, base_tags[0].get("href").strip())
+        else:
+            base_tag = None
         for link_tag in tree.xpath("//a | //area | //frame | //iframe | //*[@data-href]"):
             relative_link = (link_tag.get("href") or link_tag.get("src") or "").strip()
             data_node = (link_tag.get("data-href") or "").strip()
-            diff_link_node = False
+            # diff_link_node = False
             if data_node and not (link_tag.get("href") or link_tag.get("src")):
                 #handle situation of double nodes, taking only exterior
                 parent_node = link_tag.getparent()
                 if parent_node and (parent_node.get("data-href") or "").strip() == data_node:
                     continue
-                diff_link_node = True
+                # diff_link_node = True
                 relative_link = data_node
             if not relative_link or relative_link.lower().startswith(SKIP_HREF):
                 continue
@@ -146,17 +153,21 @@ class Link_extract:
                 steps.append(dom_token(node))
             steps.append(dom_token(link_tag))
             try:
-                absolute_url = urljoin(base_url, relative_link)
+                if base_tag and base_tag is not None:
+                    absolute_url =  normalize_url(relative_link, base_tag)
+                else:
+                    absolute_url = normalize_url(relative_link, base_url)
                 key = url_key(absolute_url)
+                links[key]  = absolute_url
+                titles[key] = link_tag.get("title")
             except:
                 continue
-            if link_tag.tag in ("area", "frame", "iframe"):
-                diff_link_node = True
-            if diff_link_node:
-                diff_node_links[key]  = absolute_url
-            if steps not in paths[key]:
-                paths[key].append(steps)
-        return paths, diff_node_links
+            # if link_tag.tag in ("area", "frame", "iframe"):
+            #     diff_link_node = True
+            # if diff_link_node:
+            if steps not in dom_paths[key]:
+                dom_paths[key].append(steps)
+        return dom_paths, links, titles
 
 
 class Pdf_download:
