@@ -46,6 +46,11 @@ class dom_cluster:
     def ancestor_precision(self):
         return len(self.ancestor_links) / len(self.expanded) if self.expanded else 0.0
 
+    def keep_cluster(self, margin):
+        if wilson_upper_bound(len(self.goal_links), len(self.all_links)) >= margin:
+            return True
+        return bool(self.expanded) and wilson_upper_bound(len(self.ancestor_links), len(self.expanded)) >= margin
+
 
 
 @dataclass
@@ -154,6 +159,17 @@ def unit(vector):
 
 def path_vector(path):
     return unit(Counter(create_bigrams(path)))
+
+
+def wilson_upper_bound(goals, n, z = 1.645):
+    if n == 0:
+        return 1.0
+    p = goals/n
+    denominator = 1 + z**2/n
+    centre_adjusted_probability = p + z*z / (2*n)
+    adjusted_standard_deviation = np.sqrt((p*(1 - p) + z*z / (4*n)) / n)
+    upper_bound = (centre_adjusted_probability + z*adjusted_standard_deviation) / denominator
+    return upper_bound
 
 
 def create_clusters(candidates, goal_links, ancestor_links, expanded):

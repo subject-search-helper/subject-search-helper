@@ -563,7 +563,7 @@ class Crawl:
                 valid.append(candidate)
         return valid
 
-    def match_dom_template(self, candidates, templates, margin = 0.2):
+    def match_dom_template(self, candidates, templates, margin = 0.05):
         valid = []
         for candidate in candidates:
             dom_paths = (candidate.get("dom_paths") if isinstance(candidate, dict)
@@ -572,8 +572,7 @@ class Crawl:
                         if cluster is not None]
             if not clusters:
                 valid.append(candidate)
-            elif any(cluster.goal_precision >= margin or cluster.ancestor_precision >= margin
-                     for cluster in clusters):
+            elif any(cluster.keep_cluster(margin) for cluster in clusters):
                 valid.append(candidate)
         return valid
 
