@@ -18,7 +18,7 @@ from app.embeddings.run_embeddings import run_embeddings, rerank
 from app.crawler.helpers import *
 from app.pdf_extractor import PDFChecker, PageChecker, PageContent
 from app.crawler.handle_js import *
-from app.pdf_extractor.utils import pdf_to_text
+from app.pdf_extractor.utils import pdf_to_markdown
 import numpy as np
 from numpy import ndarray
 
@@ -474,7 +474,7 @@ class Crawl:
             pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
             if pdf.score == 2:
                 self.goals_found += 1
-                pdf.raw_md = pdf_to_text(pdf.pdf_path)
+                pdf.raw_md = pdf_to_markdown(pdf.pdf_path)
             if self.corpus:
                 self.corpus.save_pdf(pdf)
 

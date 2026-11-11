@@ -8,9 +8,17 @@ from app.crawler.helpers import host_of
 # TODO - ogarnięcie ścieżki dla modelu
 MODEL_PATH = "/data/alesloms/sgai-qwen3-1.7b"
 RESULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+PAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages")
 # MODEL_PATH = "/models"
 
 # hf download scrapegraphai/sgai-qwen3-1.7b --local-dir MODEL_PATH
+
+def save_result(page, data, out_dir=RESULT_DIR):
+    path = os.path.join(out_dir, host_of(page.url))
+    os.makedirs(path, exist_ok=True)
+    with open(os.path.join(path, f"{page.key}.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2, default=str)
+
 
 def link_extract_data(page, model, tokenizer):
     compress = False
@@ -24,7 +32,7 @@ def link_extract_data(page, model, tokenizer):
             "ECTS": {"type": "number"},
             "semester": {
                 "type": "string",
-                "enum": ["spring/summer", "fall/winter"],
+                "enum": ["spring/summer", "fall/winter", "both", "null"],
                 "description": "Semester of the current offering: W = fall/winter, S = spring/summer",
             },
             "course_description": {
@@ -53,16 +61,25 @@ def link_extract_data(page, model, tokenizer):
 
     text = tokenizer.decode(out[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True)
     try:
-        host = host_of(page.url)
         data = json.loads(text)
-        path = os.path.join(RESULT_DIR, host)
-        os.makedirs(path, exist_ok=True)
-        with open(os.path.join(path, f"{page.key}.json"), "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2, default=str)
+        save_result(page, {"url": page.url, **data})
         print("OK:", data)
     except json.JSONDecodeError as e:
         print("Niepoprawny JSON:", e)
+        save_result(page, {"url": page.url, "error": f"invalid json: {e}", "raw_output": text})
 
     n_new = out.shape[-1] - inputs["input_ids"].shape[-1]
     dt = time.time() - t0
     print(f"--- {n_new} tokenów w {dt:.1f} s ({n_new / dt:.1f} tok/s)")
+
+
+if __name__ == '__main__':
+    #uv run python -m app.scraper.generate_schema
+    from types import SimpleNamespace
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
+    model = AutoModelForCausalLM.from_pretrained(MODEL_PATH, dtype=torch.bfloat16, attn_implementation="eager").to("cuda")
+    for host in os.listdir(PAGES_DIR):
+        for name in os.listdir(os.path.join(PAGES_DIR, host)):
+            with open(os.path.join(PAGES_DIR, host, name), encoding="utf-8") as f:
+                page = SimpleNamespace(**json.load(f))
+            link_extract_data(page, model, tokenizer)
