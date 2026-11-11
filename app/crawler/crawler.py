@@ -18,6 +18,7 @@ from app.embeddings.run_embeddings import run_embeddings, rerank
 from app.crawler.helpers import *
 from app.pdf_extractor import PDFChecker, PageChecker, PageContent
 from app.crawler.handle_js import *
+from app.pdf_extractor.utils import pdf_to_text
 import numpy as np
 from numpy import ndarray
 
@@ -59,6 +60,7 @@ class Pdf_candidate:
     score: Optional[float] = None
     key: Optional[str] = None
     dom_paths: Optional[list] = None
+    raw_md: Optional[str] = None
 
 
 def load_candidates(host):
@@ -446,7 +448,7 @@ class Crawl:
         templates = create_templates(goal_sites, pages_by_url, candidates= self.all_candidates + self.all_pdfs)
         return templates
 
-    def rerun(self, templates, max_pages=1000):
+    def rerun(self, templates, max_pages=15000):
         self.page_cache = {url_key(page.url): page for page in self.all_candidates}
         self.roots = [[self.og_link]]
         self.visited = {normalize(self.og_link)}
@@ -472,6 +474,7 @@ class Crawl:
             pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
             if pdf.score == 2:
                 self.goals_found += 1
+                pdf.raw_md = pdf_to_text(pdf.pdf_path)
             if self.corpus:
                 self.corpus.save_pdf(pdf)
 

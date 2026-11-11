@@ -41,8 +41,8 @@ def domain_handle(og_link, tokenizer = None, model = None, save_crawl=True):
     else:
         crawl = Crawl(og_link, beam = 2, max_depth= 5, max_pages= 600)
         templates = crawl.run()
-        goal_pages, pdfs = crawl.rerun(templates, max_pages=300)
-    if models is not None and tokenizer is not None:
+        goal_pages, pdfs = crawl.rerun(templates, max_pages=15000)
+    if model is not None and tokenizer is not None:
         for page in goal_pages:
             link_extract_data(page, model, tokenizer)
 
@@ -60,5 +60,5 @@ def domain_handle(og_link, tokenizer = None, model = None, save_crawl=True):
 
 
 if __name__ == '__main__':
-    domains = ["https://catalogue.hanze.nl/nl/Home/Search"] 
+    domains = ["https://www.uio.no/studier/emner/matnat/ifi/IN5320/index.html"] 
     pipeline(domains, save_crawl = True)

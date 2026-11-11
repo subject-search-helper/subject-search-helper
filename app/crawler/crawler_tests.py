@@ -116,7 +116,7 @@ class Corpus:
             json.dump(metadata, f, ensure_ascii=False, indent=2, default=str)
 
 
-def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_pages=300,
+def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_pages=15000,
                  freeze=True, compress=False):
     host = host_of(og_link)
     started_at = now()

@@ -1,5 +1,7 @@
 import unicodedata
 import re
+import pymupdf
+import pymupdf4llm
 
 def search_tables_for_field(tables, anchors) -> str | None:
     '''
@@ -110,4 +112,13 @@ def clean_pdf_text(text: str) -> str:
     text = text.replace('<br>', ' ').replace('<br/>', ' ')
     text = re.sub(r'(\w+)-\n(\w+)', r'\1\2', text)
     text = re.sub(r'\n{3,}', '\n\n', text)
-    return text.strip()
+    return text.strip()
+
+
+def pdf_to_markdown(path, markdown=True):
+    with pymupdf.open(path) as pdf:
+        if markdown:
+            text = pymupdf4llm.to_markdown(pdf, show_progress=False)
+        else:
+            text = "\n".join(page.get_text() for page in doc)
+    return clean_pdf_text(text)
