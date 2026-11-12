@@ -46,10 +46,14 @@ class dom_cluster:
     def ancestor_precision(self):
         return len(self.ancestor_links) / len(self.expanded) if self.expanded else 0.0
 
-    def keep_cluster(self, margin):
-        if wilson_upper_bound(len(self.goal_links), len(self.all_links)) >= margin:
-            return True
+    def goal_evidence(self, margin):
+        return wilson_upper_bound(len(self.goal_links), len(self.all_links)) >= margin
+
+    def ancestor_evidence(self, margin):
         return bool(self.expanded) and wilson_upper_bound(len(self.ancestor_links), len(self.expanded)) >= margin
+
+    def keep_cluster(self, margin):
+        return self.goal_evidence(margin) or self.ancestor_evidence(margin)
 
 
 

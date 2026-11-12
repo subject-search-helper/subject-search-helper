@@ -45,7 +45,8 @@ class Page_candidate:
     raw_md: Optional[str] = None
     score: Optional[float] = None
     dom_paths: Optional[list] = None
-    key: Optional[str] = None #tests
+    key: Optional[str] = None
+    child_links: Optional[list] = None
 
     def __post_init__(self):
         if isinstance(self.vector, list):
@@ -98,26 +99,25 @@ class Link_extract:
             wait_for=QUIET_WAIT,
             wait_for_timeout=QUIET_TIMEOUT,
         )
-        links = {}
+
         browser_config = BrowserConfig(headless=True, text_mode=True, light_mode=True, init_scripts=[INIT_JS])
         async with AsyncWebCrawler(config=browser_config) as crawler:
             result = await crawler.arun(self.link, config=config)
         if not result.success:
             return [], False
-        paths, abs_links, titles= self.get_dom_path_to_link(result.html, result.redirected_url or self.link)
-        # for link in result.links.get("internal", []):
-        #     href = link.get("href")
-        #     href = strip_noise(href)
-        #     if href and href not in links and self.same_host(href):
-        #         links[href] = {"href": href, "title": link.get("title"), "depth": self.depth + 1,
-        #                        "dom_paths": paths.get(url_key(href), [])}
+        links = self.links_from_html(result.html, result.redirected_url or self.link)
+        return links, len(links) > 0
+
+    def links_from_html(self, html, base_url):
+        links = {}
+        paths, abs_links, titles= self.get_dom_path_to_link(html, base_url)
         for link in abs_links.keys():
             href = abs_links[link]
             href = strip_noise(href)
             if href and href not in links and self.same_host(href):
                 links[href] = {"href": href, "title": titles[link], "depth": self.depth + 1,
                             "dom_paths": paths[link]}
-        return list(links.values()), len(links) > 0
+        return list(links.values())
 
     def get_dom_path_to_link(self, html, base_url):
         dom_paths = defaultdict(list)
@@ -297,10 +297,12 @@ class Page_analysis:
                 if result.success:
                     # text = result.markdown.fit_markdown or result.markdown.raw_markdown
                     text = result.markdown.raw_markdown
+                    child_links = Link_extract(link_str, depth=link['depth']).links_from_html(
+                        result.html, result.redirected_url or link_str)
                     candidate = Page_candidate(url = link_str, text = text, raw_md=result.markdown.raw_markdown,
                                                      depth = link['depth'], parent = link.get('parent'),
                                                      dom_paths = link.get('dom_paths'),
-                                                     key = url_key(link_str))
+                                                     key = url_key(link_str), child_links = child_links)
                     candidates.append(candidate)
                     if self.corpus:
                         self.corpus.save_page(result, link)
@@ -340,6 +342,7 @@ class Page_analysis:
                 entry = asdict(candidate)
                 if isinstance(entry.get("vector"), ndarray):
                     entry["vector"] = entry["vector"].tolist()
+                entry.pop("child_links", None)
                 f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
     def has_letter(self, text):

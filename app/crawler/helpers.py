@@ -4,6 +4,8 @@ import tldextract
 from urllib.parse import urlparse, parse_qsl, urlencode
 from datetime import datetime, timezone
 import json
+import re
+import hashlib
 
 NOISE_PARAMS = {"fontsize", "contrast", "returnto", "gclid", "fbclid", "gbraid", "wbraid",
                 "pk_campaign", "pk_kwd"}
@@ -23,6 +25,14 @@ def get_site_domain(url):
 def in_site(url, site):
     host = host_of(url)
     return host == site or host.endswith("." + site)
+
+
+def url_shape(url):
+    p = urlparse(url)
+    path = re.sub(r"\d+", "#", p.path.rstrip("/"))
+    query = sorted((key, "#" if re.search(r"\d", value) else value)
+                   for key, value in parse_qsl(p.query, keep_blank_values=True))
+    return host_of(url), path, tuple(query)
 
 
 def strip_noise(url):
