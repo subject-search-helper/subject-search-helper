@@ -1,11 +1,10 @@
 "Helper functions used across scraping logic"
 import hashlib
 import tldextract
-from urllib.parse import urlparse, parse_qsl, urlencode
+from urllib.parse import urlparse, parse_qsl, urlencode, unquote_plus
 from datetime import datetime, timezone
 import json
 import re
-import hashlib
 
 NOISE_PARAMS = {"fontsize", "contrast", "returnto", "gclid", "fbclid", "gbraid", "wbraid",
                 "pk_campaign", "pk_kwd"}
@@ -26,13 +25,27 @@ def in_site(url, site):
     host = host_of(url)
     return host == site or host.endswith("." + site)
 
+def get_url_template(link):
+    parsed = urlparse(link)
+    template_path = re.sub(r"\d+", "#", parsed.path.rstrip("/"))
+    template_bigrams = get_link_bigrams(parsed.query)
+    return host_of(link), template_path, tuple(template_bigrams)
 
-def url_shape(url):
-    p = urlparse(url)
-    path = re.sub(r"\d+", "#", p.path.rstrip("/"))
-    query = sorted((key, "#" if re.search(r"\d", value) else value)
-                   for key, value in parse_qsl(p.query, keep_blank_values=True))
-    return host_of(url), path, tuple(query)
+# def match_url_template(link, template_link):
+#     link_host, link_path, link_bigrams = get_url_template(link)
+#     template_host, template_path, template_bigrams = get_url_template(template_link)
+#     return link_host == template_host and link_path == template_path and link_bigrams == template_bigrams
+
+
+def get_link_bigrams(link):
+    pairs = []
+    for part in link.split("&"):
+        if not part:
+            continue
+        key, _, value = part.partition("=")
+        value = unquote_plus(value)
+        pairs.append((unquote_plus(key), "#" if re.search(r"\d", value) else value))
+    return sorted(pairs)
 
 
 def strip_noise(url):

@@ -571,11 +571,15 @@ class Crawl:
         for candidate in candidates:
             dom_paths = (candidate.get("dom_paths") if isinstance(candidate, dict)
                          else candidate.dom_paths) or []
+            child_links = (candidate.get("child_links") if isinstance(candidate, dict)
+                           else candidate.child_links) or []
             clusters = [cluster for cluster in (templates.match_vector(dom_path or []) for dom_path in dom_paths)
                         if cluster is not None]
             if not clusters:
                 valid.append(candidate)
             elif any(cluster.keep_cluster(margin) for cluster in clusters):
+                valid.append(candidate)
+            elif templates.is_parent(child_links):
                 valid.append(candidate)
         return valid
 

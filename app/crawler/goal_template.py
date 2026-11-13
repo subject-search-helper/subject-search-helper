@@ -10,7 +10,7 @@ from urllib.parse import urlparse, parse_qsl, urljoin
 import lxml.html
 from crawl4ai import (AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode,
                       JsonCssExtractionStrategy, LLMConfig)
-from app.crawler.helpers import host_of, normalize, canonical, strip_noise, is_pdf
+from app.crawler.helpers import *
 from transformers import BertTokenizer, BertModel, AutoTokenizer, AutoModel
 from app.crawler.crawler import Page_candidate, Pdf_candidate
 from collections import defaultdict
@@ -37,6 +37,7 @@ class dom_cluster:
     goal_links: set = field(default_factory=set)
     ancestor_links: set = field(default_factory=set)
     expanded: set = field(default_factory=set)
+    goal_url_templates: set = field(default_factory=set)
 
     @property
     def goal_precision(self):
@@ -61,6 +62,7 @@ class dom_cluster:
 class dom_templates:
     clusters: list
     threshold: float = 0.75
+    margin: float = 0.05
 
     def match_vector(self, dom_path):
         vector = path_vector(dom_path)
@@ -69,6 +71,16 @@ class dom_templates:
         if similarity > self.threshold:
             return closest_cluseter
         return None
+
+    def match_goal_url(self, link):
+        link_template = get_url_template(link)
+        for cluster in self.clusters:
+            if link_template in cluster.goal_url_templates:
+                return True
+        return False
+
+    def is_parent(self, child_links, min_links=3):
+        return [self.match_goal_url(child["href"]) for child in child_links or []].count(True) >= min_links
 
 
 
@@ -192,6 +204,7 @@ def create_clusters(candidates, goal_links, ancestor_links, expanded):
             closest_cluseter.all_links.add(candidate.url)
             if candidate.url in goal_links:
                 closest_cluseter.goal_links.add(candidate.url)
+                closest_cluseter.goal_url_templates.add(get_url_template(candidate.url))
             if candidate.url in ancestor_links:
                 closest_cluseter.ancestor_links.add(candidate.url)
             if candidate.url in expanded:
