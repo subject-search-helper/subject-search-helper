@@ -1,9 +1,8 @@
-''' Extracts information about subject from a curriculum PDF'''
+""" Extracts information about subject from a curriculum PDF"""
 
 import re
 import io
 import pymupdf
-import pdfplumber as pdp
 from .utils import strip_diacritics, get_anchors_for_lang, clean_pdf_text
 from .get_subject_card import SubjectCard
 
@@ -16,7 +15,7 @@ class SubPDF:
         self.tables = []
 
 class Program:
-    def __init__(self, pdf: pdp.PDF, doc: pymupdf.Document, anchors: dict = None, lang: str = "en"):
+    def __init__(self, pdf, doc, anchors=None, lang="en"):
         self.pdf = pdf
         self.doc = doc
         self.anchors = anchors or {}
@@ -32,7 +31,7 @@ class Program:
         if len(courses) >= 2: return courses, "markdown_split"
         return [self.card_from_pages(0, self.doc.page_count - 1)], "fallback"
 
-    def card_from_pages(self, start_page: int, end_page: int, title: str = None) -> SubjectCard:
+    def card_from_pages(self, start_page, end_page, title=None):
         sub_doc = pymupdf.open()
         sub_doc.insert_pdf(self.doc, from_page=start_page, to_page=end_page)
         desc = "\n".join(self.doc[p].get_text() for p in range(start_page, end_page + 1))

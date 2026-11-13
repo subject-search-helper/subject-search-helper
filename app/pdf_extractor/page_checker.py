@@ -1,163 +1,303 @@
-'''Heuristic classifier deciding whether a web page is a course description card.'''
+"""Heuristic classifier deciding whether a web page is a course description card."""
 
 import re
 from collections import Counter
 from urllib.parse import urlsplit, unquote, parse_qsl
 
-from .text_classifier import TextClassifier, detect_lang
+from .text_classifier import TextClassifier, detect_lang, SECTIONS
 from .page_content import PageContent
 from .utils import strip_diacritics, get_anchors_for_lang
 
 import logging
 logger = logging.getLogger(__name__)
 
+MD_LINK = re.compile(r"\[([^\]]*)\]\(\s*(https?://[^)\s]+)")
+ECTS_MAX = 20
+TEMPLATE_VOTES = 2
+NUM = r'(\d{1,3}(?:[.,]\d{1,2})?)(?![\d.,]*\d)'
+DL_LABEL = re.compile(r'[^\W\d_][^|#*:\n]{0,40}')
+LIST_ITEM = re.compile(r'[*\-•]\s+\S')
+
 class PageChecker(TextClassifier):
     def __init__(self, anchors_path=None):
         super().__init__(anchors_path)
         ws = self.anchors["web_signals"]
-        self._detail = set(ws["url_detail_segments"])
-        self._listing = set(ws["url_listing_segments"])
-        self._irrelevant = set(ws["url_irrelevant_segments"])
-        self._query_listing = ws["url_query_listing_regex"]
-        self._front = set(ws["url_front_controllers"])
-        self._route_params = set(ws["url_route_params"])
-        self._id_params = set(ws["url_id_params"])
-        self._tabs = ws.get("tab_name_anchors", {})
+        self.detail = set(ws["url_detail_segments"])
+        self.listing = set(ws["url_listing_segments"])
+        self.irrelevant = set(ws["url_irrelevant_segments"])
+        self.query_listing = ws["url_query_listing_regex"]
+        self.front = set(ws["url_front_controllers"])
+        self.route_params = set(ws["url_route_params"])
+        self.id_params = set(ws["url_id_params"])
+        self.irrelevant_hosts = set(ws.get("url_irrelevant_host_labels", []))
+        self.tabs = ws.get("tab_name_anchors", {})
+        self.labels_cache: dict[tuple[str, str], frozenset[str]] = {}
+        self.template_verdicts: dict[str, list[bool]] = {}
 
     @staticmethod
-    def _clean_label(s: str) -> str:
+    def clean_label(s):
         s = re.sub(r'^[\s#*_>\-•|]+', '', s or "")
         s = re.sub(r'[\s*_:|]+$', '', s)
+        s = re.sub(r'(?:\s*\([^()]*\))+\s*$', '', s)
         return re.sub(r'\s+', ' ', strip_diacritics(s.lower()))
 
-    def _field_labels(self, field: str, lang: str) -> set[str]:
-        kws = list(get_anchors_for_lang(
-            self.anchors["field_presence_anchors"].get(field, {}), lang))
-        kws += get_anchors_for_lang(self._tabs.get(field, {}), lang)
-        return {self._clean_label(k) for k in kws}
+    def field_labels(self, field, lang):
+        key = (field, lang)
+        if key not in self.labels_cache:
+            kws = list(get_anchors_for_lang(
+                self.anchors["field_presence_anchors"].get(field, {}), lang))
+            kws += get_anchors_for_lang(self.tabs.get(field, {}), lang)
+            self.labels_cache[key] = frozenset(self.clean_label(k) for k in kws)
+        return self.labels_cache[key]
 
     @staticmethod
-    def _is_label(cand: str, labels: set[str], slack: int = 15) -> bool:
-        '''Whole candidate equals an anchor or starts with it plus a short remainder.
-        Short anchors (<4 chars, e.g. 'hp') require equality.'''
+    def is_label(cand, labels, slack=15, need_value=False):
         for a in labels:
-            if cand == a:
+            if cand == a and not need_value:
                 return True
+            if need_value and not cand.startswith(a + " "):
+                continue
             if len(a) >= 4 and cand.startswith(a) and len(cand) <= len(a) + slack:
                 return True
         return False
 
-    def label_candidates(self, page: PageContent) -> list[tuple[str, str]]:
+    def label_candidates(self, page):
         out = []
         for h in page.headings:
-            out.append(("heading", self._clean_label(h)))
+            out.append(("heading", self.clean_label(h)))
         for t in page.tables:
             if not t:
                 continue
             for c in t[0]:
-                out.append(("th", self._clean_label(c)))
+                out.append(("th", self.clean_label(c)))
             for row in t:    
                 if row and len(row) > 1:
-                    out.append(("kv", self._clean_label(row[0])))
+                    out.append(("kv", self.clean_label(row[0])))
         for line in page.text.splitlines():
             m = re.match(r'^\s*(?:[-*•]\s*)?(?:\*\*|__)?([^:|\n]{2,60}?)(?:\*\*|__)?\s*:(?:\*\*|__)?(?:\s|$)', line)
             if m:
-                out.append(("kv", self._clean_label(m.group(1))))
+                out.append(("kv", self.clean_label(m.group(1))))
             elif re.fullmatch(r'\s*(\*\*|__)[^*_\n]{2,60}(\*\*|__)\s*', line):
-                out.append(("bold", self._clean_label(line)))
+                out.append(("bold", self.clean_label(line)))
+            elif (re.fullmatch(r'[^\W\d_][^|#*:\n]{1,58}[^\s.,;!?)]', line.strip())
+                  and 2 <= len(line.split()) <= 8):
+                out.append(("line", self.clean_label(line)))
+        lines = [l.strip() for l in page.text.splitlines() if l.strip()]
+        for cur, nxt in zip(lines, lines[1:]):
+            if not (DL_LABEL.fullmatch(cur) and 1 <= len(cur.split()) <= 4
+                    and not cur.startswith(('#', '*', '-', '|'))):
+                continue
+            short_value = len(nxt) <= 40 and not nxt.startswith(('#', '*', '-', '|')) and len(nxt.split()) <= 5
+            list_value = LIST_ITEM.match(nxt) is not None
+            if short_value or list_value:
+                out.append(("dl", self.clean_label(cur)))
         return [(k, l) for k, l in out if l]
 
-    def label_hits(self, cands, lang: str) -> dict[str, bool]:
-        fields = set(self.anchors["field_presence_anchors"]) | set(self._tabs)
-        return {f: any(self._is_label(l, self._field_labels(f, lang)) for _, l in cands)
+    def label_hits(self, cands, lang):
+        fields = set(self.anchors["field_presence_anchors"]) | set(self.tabs)
+        return {f: any(self.is_label(l, self.field_labels(f, lang), need_value=(k == "line")) for k, l in cands)
                 for f in fields}
 
-    def repeated_sections(self, cands, lang: str) -> int:
-        '''Max number of repeats of a section heading. >=2 suggests several cards on one page.'''
+    def section_labels(self, page, cands):
+        out, prev, gap = [], None, ""
+        for line in page.text.splitlines():
+            m = re.match(r'^#{1,4}\s+(.+?)\s*#*\s*$', line)
+            b = re.fullmatch(r'\s*(\*\*|__)[^*_\n]{2,60}(\*\*|__)\s*', line)
+            c = re.fullmatch(r'\s*\|\s*([^|*#\n]{2,60}?)\s*', line)
+            if m or b or c:
+                lab = self.clean_label(m.group(1) if m else (c.group(1) if c else line))
+                if lab and not (lab == prev and not gap.strip()):
+                    out.append(lab)
+                prev, gap = lab, ""
+            else:
+                gap += line
+        if not out:  
+            out = [l for k, l in cands if k in ("heading", "bold")]
+        return out
+
+    def repeated_sections(self, page, cands, lang):
         counts = Counter()
-        for kind, l in cands:
-            if kind in ("heading", "bold"):
-                for f in self.SECTIONS:
-                    if self._is_label(l, self._field_labels(f, lang)):
-                        counts[f] += 1
-        return max(counts.values(), default=0)
+        for l in self.section_labels(page, cands):
+            for f in SECTIONS:
+                if self.is_label(l, self.field_labels(f, lang)):
+                    counts[(f, l)] += 1
+        per_field = Counter()
+        for (f, _), n in counts.items():
+            per_field[f] = max(per_field[f], n)
+        top = sorted(per_field.values(), reverse=True)
+        if not top:
+            return 0
+        return top[1] if len(top) >= 2 and top[1] >= 2 else min(top[0], 1)
 
-    def url_signal(self, url: str | None) -> float:
-        '''+1 (+0.5 bonus for a digit in the slug) for detail pages, -1 for listings/other, 0 unknown.
+    def ects_anchors(self):
+        if not hasattr(self, "ects_all"):
+            fp = self.anchors["field_presence_anchors"].get("ects", {})
+            self.ects_all = frozenset(self.clean_label(a) for v in fp.values() for a in v if self.clean_label(a))
+            alt = "|".join(re.escape(a) for a in sorted(self.ects_all, key=len, reverse=True))
+            self.ects_before = re.compile(r'(?<![\w.,])' + NUM + r'[\s*_(]{0,4}(?:' + alt + r')(?!\w)')
+            self.ects_after = re.compile(r'(?<!\w)(?:' + alt + r')(?!\w)[\s:|*_\-–()]{0,20}' + NUM)
+        return self.ects_all
 
-        Besides path segments it reads route parameters (e.g. ?r=course/view) and id parameters
-        (e.g. ?id=2548). The last path segment is split into tokens only when an id is present,
-        otherwise it may be a title slug and is matched as a whole.'''
+    def ects_values(self, page):
+        anchors = self.ects_anchors()
+        t = strip_diacritics(page.text.lower())
+        vals = self.ects_before.findall(t) + self.ects_after.findall(t)
+        for tab in page.tables:
+            for row, nxt in zip(tab, tab[1:] + [None]):
+                cells = [self.clean_label(c) for c in row]
+                for j, c in enumerate(cells):
+                    if c not in anchors:
+                        continue
+                    if j + 1 < len(row):                                    
+                        vals += re.findall(r'^\s*' + NUM, str(row[j + 1]))
+                    if nxt and j < len(nxt):                               
+                        vals += re.findall(r'^\s*' + NUM, str(nxt[j]))
+        return sorted({float(v.replace(',', '.')) for v in vals})
+
+    def out_of_scope_host(self, url):
+        return bool(url) and bool(self.irrelevant_hosts & set(urlsplit(url).netloc.lower().split('.')))
+
+    def url_signal(self, url):
         if not url:
             return 0.0
         parts = urlsplit(url)
         q = {k.lower(): v for k, v in parse_qsl(parts.query)}
         segs = [re.sub(r'\.(?:html?|php|aspx?)$', '', unquote(s).lower())
                 for s in parts.path.split('/') if s]
-        segs = [s for s in segs if s not in self._front]
+        segs = [s for s in segs if s not in self.front]
 
+        if self.out_of_scope_host(url):
+            return -1.0                                       
         if not segs and not q:
-            return -1.0                                       # home page
-        if parts.query and re.search(self._query_listing, "?" + parts.query.lower()):
-            return -1.0                                       # pagination, filters, sorting
-        if any(s in self._irrelevant for s in segs):
+            return -1.0                                       
+        if parts.query and re.search(self.query_listing, "?" + parts.query.lower()):
+            return -1.0                                       
+        if any(s in self.irrelevant for s in segs):
             return -1.0
 
-        has_id = bool(self._id_params & q.keys()) or any(re.fullmatch(r'\d{3,}', s) for s in segs)
+        has_id = bool(self.id_params & q.keys()) or any(re.fullmatch(r'\d{3,}', s) for s in segs)
 
         def toks(s):
             return [s] + re.split(r'[-_]', s)
 
         prefix = [t for s in segs[:-1] for t in toks(s)]
         last = toks(segs[-1]) if (segs and has_id) else segs[-1:]
-        route = [t for k in self._route_params & q.keys()
+        route = [t for k in self.route_params & q.keys()
                  for t in re.split(r'[/\-_.]', q[k].lower())]
         tail = last + route
 
-        listing_in_tail = any(t in self._listing for t in tail)
-        detail_in_prefix = any(t in self._detail for t in prefix)
-        detail_in_tail = any(t in self._detail for t in tail)
-        bonus = 0.5 if segs and re.search(r'\d', segs[-1]) else 0.0
+        listing_in_tail = any(t in self.listing for t in tail)
+        detail_in_prefix = any(t in self.detail for t in prefix)
+        detail_in_tail = any(t in self.detail for t in tail)
+        bonus = 0.5 if (segs and re.search(r'\d', segs[-1])) or (self.id_params & q.keys()) else 0.0
 
         if detail_in_prefix:
             return -1.0 if (listing_in_tail and not has_id) else 1.0 + bonus
         if listing_in_tail and not has_id:
             return -1.0
         if detail_in_tail:
-            return 1.0 + bonus if has_id else -1.0            # anchor without id => listing
+            return 1.0 + bonus if has_id else -1.0            
         return 0.0
 
-    def features(self, page: PageContent, lang: str | None = None) -> dict:
-        lang = lang or detect_lang(page.text)
+    @staticmethod
+    def label_text(page):
+        out = []
+        for line in page.text.splitlines():
+            s = re.sub(r'^[\s#*_>\-•|]+|[\s*_:|]+$', '', line)
+            if s and '](' not in line and len(s.split()) <= 4 and re.search(r'[^\W\d_]{3}', s):
+                out.append(s)
+        return "\n".join(out)
+
+    def features(self, page, lang=None):
         cands = self.label_candidates(page)
-        hits = self.label_hits(cands, lang)
+        if lang:
+            hits = self.label_hits(cands, lang)
+        else:
+            lang = detect_lang(page.text)
+            hits = self.label_hits(cands, lang)
+            label_lang = detect_lang(self.label_text(page), default=lang)
+            if label_lang != lang:
+                alt = self.label_hits(cands, label_lang)
+                score = lambda h: (sum(h.get(s, False) for s in SECTIONS), sum(h[f] for f in self.anchors["field_presence_anchors"]))
+                if score(alt) > score(hits):
+                    lang, hits = label_lang, alt
+        ects_vals = self.ects_values(page)
+        ects_min = min(ects_vals) if ects_vals else None
         return {
             "lang": lang,
-            "sections": sum(hits.get(s, False) for s in self.SECTIONS),
+            "sections": sum(hits.get(s, False) for s in SECTIONS),
             "coverage": sum(hits[f] for f in self.anchors["field_presence_anchors"]),
             "url": self.url_signal(page.url),
-            "repeated_sections": self.repeated_sections(cands, lang),
+            "repeated_sections": self.repeated_sections(page, cands, lang),
+            "ects": hits.get("ects", False) and (ects_min is None or ects_min <= ECTS_MAX),
+            "ects_min": ects_min,
         }
 
-    def classify(self, page: PageContent, lang: str | None = None) -> dict:
-        '''Rule-based version, provisional thresholds (to be replaced by a fitted model).'''
+    def classify(self, page, lang=None):
         f = self.features(page, lang)
-        if f["repeated_sections"] >= 2 and f["sections"] >= 2:
+        if self.out_of_scope_host(page.url):
+            cat = "IRRELEVANT"         
+        elif f["repeated_sections"] >= 2 and f["sections"] >= 2:
             cat = "MULTI_CARD"
-        elif f["sections"] >= 2 and f["coverage"] >= 4 and f["url"] >= 0:
+        elif f["sections"] >= 2 and f["coverage"] >= 4 and (f["url"] > 0 or (f["url"] == 0 and f["ects"])):
             cat = "SINGLE_CARD"
-        elif f["coverage"] <= 1 and f["sections"] == 0:
+        elif f["url"] >= 1.5 and f["ects"] and f["sections"] <= 1:
+            cat = "STUB_CARD"
+        elif f["sections"] <= 1 and f["url"] < 1:
             cat = "IRRELEVANT"
         else:
             cat = "UNCERTAIN"
-        return {"category": cat, "is_card": cat == "SINGLE_CARD", "features": f}
+        links = self.pdf_links(page.text) if cat == "STUB_CARD" else []
+        return {"category": cat, "is_card": cat in ("SINGLE_CARD", "MULTI_CARD"), "links": links, "features": f}
 
-    
-    def check_page(self, page: PageContent, lang: str | None = None) -> bool:
-        return self.classify(page, lang)["is_card"]
+    @classmethod
+    def pdf_links(cls, md):
+        md = re.sub(r"-\n\s*", "-", md or "")
+        md = re.sub(r"\(([^()\s]*)\n\s*([^()\s]*)\)", r"(\1\2)", md)
+        out = []
+        for _, url in MD_LINK.findall(md):
+            if re.search(r"\.pdf(?:$|[?#])", url, re.I) and url not in out:
+                out.append(url)
+        return out
 
+    def url_template(self, url):
+        if not url:
+            return None
+        parts = urlsplit(url)
+        segs = [s for s in parts.path.lower().split('/') if s]
+        head = [re.sub(r'\d+', '#', s) for s in segs[:-1]] + (["*"] if segs else [])
+        q = sorted(f"{k}={re.sub(r'[0-9]+', '#', v)}" if k in self.route_params else k
+                   for k, v in ((k.lower(), v.lower()) for k, v in parse_qsl(parts.query)))
+        return parts.netloc.lower().removeprefix("www.") + "/" + "/".join(head) + ("?" + "&".join(q) if q else "")
 
-def check_page(markdown: str, url: str | None = None, lang: str | None = None) -> bool:
+    def inspect_page(self, page, lang=None, use_llm=True):
+        res = self.classify(page, lang)
+        out = {"category": res["category"], "is_card": res["is_card"], "links": res["links"]}
+        if res["category"] != "UNCERTAIN" or not use_llm:
+            return out
+        key = self.url_template(page.url)
+        votes = self.template_verdicts.get(key, []) if key else []
+        if len(votes) >= TEMPLATE_VOTES and len(set(votes)) == 1:
+            out["is_card"] = votes[0]
+            return out
+        title = page.headings[0] if page.headings else None
+        try:
+            from .llm_fallback import llm_is_card
+            verdict = llm_is_card(page.text, url=page.url, title=title)
+        except Exception:
+            verdict = None
+        if verdict is None:
+            out["is_card"] = False
+            return out
+        if key:
+            self.template_verdicts.setdefault(key, []).append(verdict)
+        out["is_card"] = verdict
+        return out
+
+    def check_page(self, page, lang=None, use_llm=True):
+        return self.inspect_page(page, lang, use_llm)["is_card"]
+
+def check_page(markdown, url=None, lang=None):
 
     if not markdown or not markdown.strip():
         return False

@@ -1,13 +1,10 @@
-'Extracts information from a pdf file which has course information'
-import pdfplumber as pdp
+"""Extracts information from a pdf file which has course information"""
 import pymupdf4llm
-import pymupdf
 import re
 from .utils import strip_diacritics, get_anchors_for_lang, search_tables_for_field, search_text_near_anchor, clean_pdf_text
 
 ECTS_REGEX = r"(?:\d{1,2}(?:[.,]\d)?\s*(?:ects|cfu|kredyt(?:y|ow)?|credits?|credit(?:o|i)s?|creditos?|kredity|kreditek|credite|studiepunten|hogskolepoang|hp|ects\s*bodovi|πιστωτικες)|(?:ects|cfu|credits?|kredyt(?:y|ow)?)\s*[:\-]?\s*(\d{1,2}(?:[.,]\d)?))"
-SEM_REGEX = (
-    r"(?:semestr(?:ze|u|alny)?|semester|semestre|cuatrimestre|semestrul|felev)"
+SEM_REGEX = (r"(?:semestr(?:ze|u|alny)?|semester|semestre|cuatrimestre|semestrul|felev)"
     r"\s*[:\-]?\s*(\d{1,2})"
     r"|"
     r"(\d{1,2})\s*(?:er|º|st|nd|rd|th)?\s*"
@@ -15,7 +12,7 @@ SEM_REGEX = (
 )
 
 class SubjectCard():
-    def __init__(self, pdf: pdp.PDF, doc: pymupdf.Document, anchors: dict, lang: str = "en", description: str = None):
+    def __init__(self, pdf, doc, anchors, lang="en", description=None):
         self.pages = pdf.pages
         self.tables = pdf.tables
         self.text = pdf.text
@@ -35,7 +32,7 @@ class SubjectCard():
         self.content = self.extract_section('content_description')
         self.prerequisites = self.extract_section('prerequisites')
 
-    def extract_field(self, field_name: str, regex: str | None = None) -> str | None:
+    def extract_field(self, field_name, regex=None):
         anchors = get_anchors_for_lang(self.anchors['field_presence_anchors'][field_name], self.lang)
         value = search_tables_for_field(self.tables, anchors)
         if value: 
@@ -46,7 +43,7 @@ class SubjectCard():
                 return match.group()
         return search_text_near_anchor(self.text, anchors)
 
-    def extract_section(self, target_field: str) -> str | None:
+    def extract_section(self, target_field):
         field_anchors = self.anchors.get('field_presence_anchors', {})
         if target_field not in field_anchors: return None
         target_kws = get_anchors_for_lang(field_anchors[target_field], self.lang)
@@ -78,7 +75,7 @@ class SubjectCard():
         return res if len(res) > 5 else None
 
     @property
-    def comparison_text(self) -> str:
+    def comparison_text(self):
         parts = []
         if self.title: parts.append(f"Subject: {self.title}")
         if self.ects: parts.append(f"ECTS: {self.ects}")
@@ -90,10 +87,10 @@ class SubjectCard():
             parts.append(clean[:1500])
         return "\n".join(parts)
 
-    def get_description(self, doc: pymupdf.Document) -> str:
+    def get_description(self, doc):
         return pymupdf4llm.to_markdown(doc)
 
-    def to_dict(self) -> dict:
+    def to_dict(self):
         return {
             "title": self.title,
             "ects": self.ects,

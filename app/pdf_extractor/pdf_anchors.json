@@ -8,7 +8,7 @@
       "de": ["modulbeschreibung", "modulhandbuch", "lehrveranstaltungsbeschreibung"],
       "fr": ["fiche de cours", "descriptif du cours", "fiche matiere", "fiche ue", "fiche module"],
       "it": ["scheda insegnamento", "programma del corso", "scheda del corso"],
-      "es": ["ficha de la asignatura", "guia docente", "programa de la asignatura"],
+      "es": ["ficha de la asignatura", "guia docente", "programa de la asignatura", "programa analitico", "programa sintetico"],
       "pt": ["ficha da unidade curricular", "programa da disciplina", "ficha de unidade curricular"],
       "bg": ["учебна програма", "конспект", "силабус"],
       "nl": ["studiegids", "cursusbeschrijving", "vakbeschrijving"],
@@ -79,11 +79,11 @@
       "de": ["titel der lehrveranstaltung", "modultitel"],
       "fr": ["intitule du cours", "nom du cours", "intitule de l'ue"],
       "it": ["titolo del corso", "denominazione insegnamento"],
-      "es": ["nombre de la asignatura", "titulo de la asignatura"],
+      "es": ["nombre de la asignatura", "titulo de la asignatura", "programa de"],
       "pt": ["nome da unidade curricular", "designacao da disciplina"],
       "bg": ["наименование на дисциплината", "предмет"],
       "nl": ["cursusnaam", "vaknaam"],
-      "cs": ["nazev predmetu", "nazev kurzu"],
+      "cs": ["nazev predmetu", "nazev kurzu", "kod predmetu"],
       "sk": ["nazov predmetu"],
       "hu": ["tantargy neve", "kurzus neve"],
       "ro": ["denumirea disciplinei", "numele cursului"],
@@ -226,7 +226,7 @@
       "de": ["voraussetzungen", "teilnahmevoraussetzungen"],
       "fr": ["prerequis", "conditions d'acces"],
       "it": ["prerequisiti", "propedeuticita"],
-      "es": ["requisitos previos", "prerrequisitos"],
+      "es": ["requisitos previos", "prerrequisitos", "asignaturas correlativas"],
       "pt": ["pre-requisitos", "requisitos previos"],
       "bg": ["предварителни изисквания"],
       "nl": ["voorkennis", "toelatingseisen"],
@@ -258,16 +258,16 @@
       "az": ["prerekvizit"]
     },
     "learning_outcomes": {
-      "en": ["learning outcomes", "intended learning outcomes", "course objectives", "teaching aims"],
+      "en": ["learning outcomes", "learning outcome", "intended learning outcomes", "course objectives", "teaching aims", "educational goals"],
       "pl": ["efekty uczenia sie", "efekty ksztalcenia"],
       "de": ["lernergebnisse", "qualifikationsziele", "kompetenzen", "lernziele"],
       "fr": ["acquis d'apprentissage", "objectifs pedagogiques"],
       "it": ["risultati di apprendimento", "obiettivi formativi"],
-      "es": ["resultados de aprendizaje", "competencias"],
+      "es": ["resultados de aprendizaje", "competencias", "objetivos"],
       "pt": ["resultados de aprendizagem", "objetivos de aprendizagem"],
       "bg": ["резултати от обучението"],
-      "nl": ["leerresultaten", "eindtermen"],
-      "cs": ["vystupy z uceni", "vysledky uceni"],
+      "nl": ["leerresultaten", "eindtermen", "leeruitkomsten"],
+      "cs": ["vystupy z uceni", "vysledky uceni", "cile studia", "cile predmetu", "cil predmetu", "vysledky studia"],
       "sk": ["vystupy vzdelavania", "vysledky vzdelavania"],
       "hu": ["tanulasi eredmenyek"],
       "ro": ["rezultate ale invatarii"],
@@ -302,11 +302,11 @@
       "de": ["lehrinhalte", "inhalt der lehrveranstaltung", "inhalte"],
       "fr": ["contenu du cours", "programme du cours"],
       "it": ["contenuti del corso", "programma"],
-      "es": ["contenidos", "temario"],
+      "es": ["contenidos", "temario", "programa analitico", "programa sintetico", "contenidos minimos"],
       "pt": ["conteudos programaticos", "programa da disciplina"],
       "bg": ["съдържание на курса", "учебно съдържание"],
       "nl": ["cursusinhoud", "inhoud van de cursus"],
-      "cs": ["obsah predmetu", "napln predmetu", "anotace", "osnova prednasek"],
+      "cs": ["obsah predmetu", "napln predmetu", "anotace", "osnova prednasek", "osnova cviceni", "osnova predmetu", "obsah kurzu"],
       "sk": ["obsah predmetu"],
       "hu": ["tantargy tartalma", "kurzus tartalma"],
       "ro": ["continutul cursului"],
@@ -321,7 +321,7 @@
       "lv": ["studiju kursa saturs", "kursa saturs", "anotacija"],
       "sl": ["vsebina", "vsebine ucne enote"],
       "is": ["kennsluhaettir"],
-      "no": ["faglig innhold", "mal og innhold"],
+      "no": ["faglig innhold", "mal og innhold", "kort om emnet", "beskrivelse av emnet"],
       "sq": ["permbajtja", "pershkrimi i lendes"],
       "bs": ["sadrzaj predmeta", "okvirni sadrzaj predmeta", "tematske jedinice", "sadrzaj kolegija"],
       "sr": ["садржај предмета", "садржај", "sadrzaj predmeta", "okvirni sadrzaj predmeta", "tematske jedinice", "sadrzaj kolegija"],
@@ -336,16 +336,16 @@
       "az": ["kursun təsviri", "kecilən movzularin məzmunu"]
     },
     "assessment_method": {
-      "en": ["assessment method", "assesment method", "assessment", "assesment", "examination", "grading", "form of assessment"],
+      "en": ["assessment method", "assesment method", "assessment", "assesment", "examination", "grading", "form of assessment", "knowledge control procedures"],
       "pl": ["forma zaliczenia", "sposob zaliczenia", "egzamin"],
       "de": ["prufungsform", "leistungsnachweis"],
       "fr": ["modalites d'evaluation", "controle des connaissances"],
       "it": ["modalita di verifica", "modalita d'esame"],
-      "es": ["sistema de evaluacion", "metodo de evaluacion"],
+      "es": ["sistema de evaluacion", "metodo de evaluacion", "mecanismo de evaluacion", "mecanismos de evaluacion", "condiciones de cursado y aprobacion", "evaluacion"],
       "pt": ["metodo de avaliacao", "forma de avaliacao"],
       "bg": ["форма на оценяване", "начин на изпитване"],
       "nl": ["toetsvorm", "beoordelingsvorm"],
-      "cs": ["zpusob hodnoceni", "forma zkousky", "zakonceni"],
+      "cs": ["zpusob hodnoceni", "forma zkousky", "zakonceni", "zpusob zakonceni", "hodnoceni"],
       "sk": ["sposob hodnotenia"],
       "hu": ["ertekeles modja", "szamonkeres modja"],
       "ro": ["modalitate de evaluare", "forma de examinare"],
@@ -360,7 +360,7 @@
       "lv": ["rezultatu vertesanas metodes", "vertesanas kriteriji", "parbaudijumi"],
       "sl": ["nacini ocenjevanja", "nacin ocenjevanja"],
       "is": ["namsmat"],
-      "no": ["vurderingsordning", "vurderingsformer"],
+      "no": ["vurderingsordning", "vurderingsformer", "eksamen"],
       "sq": ["metodat e vleresimit"],
       "bs": ["metode provjere", "nacin vrednovanja znanja", "oblici provjere znanja", "nacin provjere znanja", "nacin ocjenjivanja", "ocena znanja"],
       "sr": ["оцена знања", "врста евалуације рада студента", "metode provjere", "nacin vrednovanja znanja", "oblici provjere znanja", "nacin provjere znanja", "nacin ocjenjivanja", "ocena znanja", "предиспитне обавезе", "завршни испит", "predispitne obaveze", "zavrsni ispit"],
@@ -467,7 +467,8 @@
       "disciplina", "unidade-curricular", "uc",
       "vak", "cursus", "predmet", "kurz", "kolegij", "tantargy",
       "kurs", "kursplan",
-      "dalykas", "modulis", "ders", "bilgi-paketi", "ders-bilgi-paketi"
+      "dalykas", "modulis", "ders", "bilgi-paketi", "ders-bilgi-paketi",
+      "emne", "emner", "opintojakso", "karton_predmeta", "kursus"
     ],
     "url_listing_segments": [
       "programme", "program", "programs", "curriculum", "study-plan", "plan",
@@ -480,8 +481,9 @@
     ],
     "url_irrelevant_segments": [
       "news", "aktualnosci", "events", "wydarzenia", "contact", "kontakt",
-      "about", "o-nas", "admission", "rekrutacja", "apply", "login", "faq"
+      "about", "o-nas", "admission", "rekrutacja", "apply", "login", "faq", "admin"
     ],
+    "url_irrelevant_host_labels": ["posgrado", "escuela-doctorado", "doctorado", "doktorat", "phd"],
     "url_query_listing_regex": "[?&](page|offset|start|sort|filter|q)=",
     "url_front_controllers": ["index", "default", "main", "home"],
     "url_route_params": ["r", "route", "action", "view", "task", "do", "controller"],
@@ -496,17 +498,19 @@
         "it": ["risultati di apprendimento", "obiettivi"],
         "es": ["resultados de aprendizaje", "objetivos", "competencias"],
         "lt": ["studiju rezultatai"],
-        "tr": ["ogrenme ciktilari"]
+        "tr": ["ogrenme ciktilari"],
+        "nl": ["leeruitkomsten", "leerdoelen", "leerresultaten"]
       },
       "content_description": {
-        "en": ["content", "contents", "description", "topics", "syllabus", "outline"],
+        "en": ["content", "contents", "description", "topics", "syllabus", "outline", "summary"],
         "pl": ["tresci", "tresci programowe", "program", "opis", "zakres tematyczny"],
         "de": ["inhalt", "inhalte", "lehrinhalte", "beschreibung"],
         "fr": ["contenu", "programme", "description"],
         "it": ["contenuti", "programma", "descrizione"],
         "es": ["contenidos", "temario", "descripcion"],
         "lt": ["turinys", "dalyko turinys"],
-        "tr": ["icerik", "ders icerigi"]
+        "tr": ["icerik", "ders icerigi"],
+        "nl": ["inhoud", "beschrijving", "omschrijving"]
       },
       "assessment_method": {
         "en": ["assessment", "examination", "grading", "evaluation"],
@@ -516,7 +520,8 @@
         "it": ["verifica", "esame", "valutazione"],
         "es": ["evaluacion", "sistema de evaluacion"],
         "lt": ["vertinimas"],
-        "tr": ["degerlendirme"]
+        "tr": ["degerlendirme"],
+        "nl": ["toetsen", "toetsing", "beoordeling"]
       },
       "prerequisites": {
         "en": ["prerequisites", "requirements", "entry requirements"],
@@ -524,7 +529,16 @@
         "de": ["voraussetzungen", "teilnahmevoraussetzungen"],
         "fr": ["prerequis", "conditions"],
         "it": ["prerequisiti", "requisiti"],
-        "es": ["requisitos", "prerrequisitos"]
+        "es": ["requisitos", "prerrequisitos"],
+        "nl": ["voorkennis", "ingangseisen"]
+      },
+      "language_of_instruction": {
+        "en": ["language"],
+        "nl": ["taal"]
+      },
+      "ects": {
+        "es": ["creditos"],
+        "pt": ["creditos"]
       }
     }
   },
