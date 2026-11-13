@@ -26,5 +26,1150 @@
   {
     "name": "Universidad de Alcalá",
     "link": "https://www.uah.es/en/estudios/estudios-oficiales/grados/"
+  },
+  {
+    "name": "Vrije Universiteit Brussel",
+    "link": "https://we.vub.ac.be/caliweb/exch/ma/cs",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Sofia University St. Kliment Ohridski",
+    "link": "https://erasmus.uni-sofia.bg/site/income/course-list-for-2026-2027-academic-year/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "\"Angel Kanchev\" University of Ruse",
+    "link": "https://erasmus.uni-ruse.bg/en/?cmd=gsIndex",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Architecture, Civil Engineering and Geodesy (UACEG)",
+    "link": "https://uacg.bg/?p=419&l=2",
+    "link_type": "link"
+  },
+  {
+    "name": "Technical University of Sofia",
+    "link": "https://tu-sofia.bg/Erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Hong Kong",
+    "link": "https://intlaffairs.hku.hk/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Rijeka",
+    "link": "http://uniri.hr/en/about-university/international-relations-and-erasmus/english-home-pages-and-courses/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Split",
+    "link": "https://www.efst.unist.hr/en/programs-and-mobility/student-exchange-opportunities/course-catalog",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Frederick University",
+    "link": "https://www.frederick.ac.cy/mobility/index.php?option=com_content&view=article&id=6&Itemid=108",
+    "link_type": "link"
+  },
+  {
+    "name": "Cyprus University of Technology",
+    "link": "https://erasmus.cut.ac.cy/study_at_cut/academic-information/course-catalogue/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Cyprus",
+    "link": "https://www.ucy.ac.cy/ece/programmes-of-study/undergraduate-programmes/information/course-descriptions/?lang=en",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Technical University of Ostrava",
+    "link": "https://www.vsb.cz/en/study/exchange-students/erasmus-plus/courses/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Technical University of Liberec (TUL)",
+    "link": "https://www.tul.cz/en/erasmus-2/incoming-students/course-catalogue/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Czech University of Life Sciences Prague (CZU)",
+    "link": "https://www.czu.cz/en/r-9190-international-relations/r-14521-incoming-exchange-and-erasmus-students/r-20141-incoming-students-academic-year-2026-2027/r-20151-course-offer-26-27",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Pardubice",
+    "link": "https://portal.upce.cz/ects/kategorie/?lang=en",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Prague University of Economics and Business (VŠE)",
+    "link": "https://fm.vse.cz/english/?p=1626",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Czech Technical University in Prague",
+    "link": "https://intranet.fel.cvut.cz/en/admissions/courses-exchange.html",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Silesian University in Opava",
+    "link": "https://www.slu.cz/fvp/cz/coursecatalogue",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "VIA University College",
+    "link": "https://en.via.dk/programmes/exchange/software-engineering/course-catalogue-horsens",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Cairo University",
+    "link": "https://cu.edu.eg/Cairo-University-ScholarShips-161.html",
+    "link_type": "link"
+  },
+  {
+    "name": "Tampere University",
+    "link": "https://www.tuni.fi/en/study-with-us/exchange-studies/university-courses-for-exchange-students",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Turku University of Applied Sciences",
+    "link": "https://tuas.fi/en/study-tuas/exchange-students/courses",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Häme University of Applied Sciences (HAMK)",
+    "link": "https://hse.kazguu.kz/en/2018/03/28/erasmus-hame-university-of-applied-sciences-finland/",
+    "link_type": "link"
+  },
+  {
+    "name": "Université de Lorraine",
+    "link": "https://formations.univ-lorraine.fr/en/111-co-op-training-programs?p=2&page=5",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "University of Poitiers",
+    "link": "https://erasmusu.com/pl/erasmus-up-universite-de-poitiers",
+    "link_type": "link"
+  },
+  {
+    "name": "Centrale Lille",
+    "link": "https://syllabus.centralelille.fr/en/25_26",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "INSA Lyon",
+    "link": "https://exchange-student.insa-lyon.fr/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "IMT Atlantique",
+    "link": "https://info.gitlab-pages.imt-atlantique.fr/",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Sciences Po Lyon - IEP Lyon",
+    "link": "https://en.sciencespo-lyon.fr/?p=79",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Tours",
+    "link": "https://international.univ-tours.fr/english-version/admission-process-for-exchange-students/5-choose-courses-course-catalogue-international-relations-politics-courses-supervised-projects",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "ENSTA Bretagne",
+    "link": "https://www.ensta-bretagne.fr/en/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "L'Institut Agro Dijon",
+    "link": "https://institut-agro-dijon.com/programs/international-exchange-students",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "ENSA Nantes",
+    "link": "https://www.univ-nantes.fr/international/venir-a-nantes/erasmus-mobilite-internationale-de-credits",
+    "link_type": "link"
+  },
+  {
+    "name": "Grenoble National Higher School of Architecture",
+    "link": "https://erasmusu.com/fr/erasmus-ensag-national-school-of-architecture-of-grenoble",
+    "link_type": "link"
+  },
+  {
+    "name": "ISEN Méditerranée",
+    "link": "https://isen-mediterranee.fr/en/programmes-d-echanges/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Excelia Business School",
+    "link": "https://www.excelia-group.com/student-services/international-students/exchange-students/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Université Grenoble Alpes (UGA)",
+    "link": "https://international.univ-grenoble-alpes.fr/about/our-values-and-international-commitments/erasmus-/erasmus-an-exceptional-program-806851.kjsp",
+    "link_type": "link"
+  },
+  {
+    "name": "ESIGELEC School of Engineering",
+    "link": "https://eos.esigelec.fr/page/69/courses",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "National School of Engineering in Tarbes (ENIT)",
+    "link": "https://www.enit.fr/en/international-exchange.html",
+    "link_type": "link"
+  },
+  {
+    "name": "Toulouse INP",
+    "link": "https://formations.enseeiht.fr/enseeiht/en/index/diplome-d-ingenieur-FI/ingenieur-enseeiht-electronique-et-genie-electrique-M34HIZ9G/ingenieur-enseeiht-electronique-et-genie-electrique-M34HIZJJ/semestre-7-energy-nrj-M8FQ73FU.html",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "University of Montpellier",
+    "link": "https://sciences.edu.umontpellier.fr/en/relations-internationales/venir-etudier-a-la-faculte-des-sciences/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Centrale Nantes",
+    "link": "https://www.ec-nantes.fr/study-at-centrale-nantes/international-study-programmes/exchange-study-programme-engineering-programme-courses",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "ENSA Paris-Val de Seine",
+    "link": "https://erasmusu.com/pl/erasmus-ensapvs-national-school-of-architecture-paris-val-de-seine",
+    "link_type": "link"
+  },
+  {
+    "name": "Université Côte d'Azur",
+    "link": "https://univ-cotedazur.eu/european-projects/erasmus-projects",
+    "link_type": "link"
+  },
+  {
+    "name": "UniLaSalle Institute Polytechnic",
+    "link": "https://www.unilasalle.fr/en/erasmus-0",
+    "link_type": "link"
+  },
+  {
+    "name": "ENSA-Marseille",
+    "link": "https://www.univ-amu.fr/en",
+    "link_type": "manual"
+  },
+  {
+    "name": "University of Reims Champagne-Ardenne",
+    "link": "https://www.univ-reims.fr/ufrsciences/relations-internationales/incoming-students/incoming-students,22488,37499.html",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Conservatoire National des Arts et Métiers (CNAM)",
+    "link": "https://www.cnam.fr/formation/catalogue-national",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Technical University of Crete",
+    "link": "https://www.ece.tuc.gr/en/studies/international-studies/erasmus-program-2",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "National Technical University of Athens",
+    "link": "http://erasmus.ntua.gr/en/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of the Aegean",
+    "link": "https://erasmus.aegean.gr/el/node/82",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Democritus University of Thrace",
+    "link": "https://duth.gr/en/Education/Erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Hellenic Open University",
+    "link": "https://www.eap.gr/en/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Thessaly",
+    "link": "https://erasmus.uth.gr/en/studies-en/courses-en",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Patras",
+    "link": "https://www.ceid.upatras.gr/erasmus-en",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Athens University of Economics and Business",
+    "link": "https://www.dept.aueb.gr/en/node/3276",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Miguel Hernández University of Elche",
+    "link": "https://internacional.umh.es/en/movilidad/estudiantes/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "Technical University of Madrid (UPM)",
+    "link": "https://www.upm.es/FuturosEstudiantes/Movilidad/ProgramasInternacionales/Erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "University of the Basque Country",
+    "link": "https://ehu.eus/en/web/nazioarteko-harremanak/en-courses-taught-in-english-and-french",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Castilla-La Mancha",
+    "link": "https://www.uclm.es/misiones/internacional/movilidad/programa-erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "University of A Coruña",
+    "link": "https://www.udc.es/en/ori/entrantes/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Cantabria",
+    "link": "https://web.unican.es/en/Studying/academic-offer/undergraduate-courses",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Miguel Hernández University of Elche",
+    "link": "https://internacional.umh.es/movilidad/estudiantes/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "Universidad de La Laguna",
+    "link": "https://www.ull.es/portal/erasmus/erasmus-estudios-entrantes/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Santiago de Compostela",
+    "link": "https://www.usc.gal/en/services/area/international/student-mobility/erasmus-incoming",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Barcelona",
+    "link": "https://www.ub.edu/uri/ka107/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Huelva",
+    "link": "https://erasmusu.com/pl/erasmus-uhu-universidad-de-huelva",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Oviedo",
+    "link": "https://www.uniovi.es/estudia/movilidad/estudiantesuniovi/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Rey Juan Carlos University",
+    "link": "https://en.urjc.es/estudios",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Almeria",
+    "link": "https://www.ual.es/en/comunidad/international-students",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Malaga",
+    "link": "https://www.uma.es/cms/base/ver/section/document/43826/movilidad-erasmus/?set_language=en",
+    "link_type": "link"
+  },
+  {
+    "name": "Universidad Loyola",
+    "link": "https://www.uloyola.es/servicios/oficina-internacional/incoming-students/academic-offer",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Murcia",
+    "link": "https://erasmus.um.es/erasmus/ControlAlexErasmus?ayuda=&validado=S&opcion=informacion&idioma=I001&seccion=ALEX",
+    "link_type": "link"
+  },
+  {
+    "name": "Universidad Pablo de Olavide",
+    "link": "https://erasmusprogramme.com/review/universidad-pablo-de-olavide/",
+    "link_type": "link"
+  },
+  {
+    "name": "Universidad de Sevilla",
+    "link": "https://etsi.us.es/en/international-mobility/international-students",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Universitat Politècnica de València (UPV)",
+    "link": "https://instudentetsit.blogs.upv.es/?p=1764",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Universitat Rovira i Virgili (URV)",
+    "link": "https://erasmusu.com/en/erasmus-urv-universitat-rovira-i-virgili-universidad-de-tarragona/erasmus-experiences",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Valencia",
+    "link": "https://www.uv.es/uvweb/engineering/en/mobility-exchanges/incoming-students-other-universities/international-programmes/incoming/list-subjects-1286004905721.html",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Valladolid",
+    "link": "https://relint.uva.es/inicio/internacional/english/students/erasmus-plus-ka103-en/",
+    "link_type": "link"
+  },
+  {
+    "name": "Hanze University of Applied Sciences",
+    "link": "https://catalogue.hanze.nl/en",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "University College Dublin",
+    "link": "https://www.ucd.ie/global/learningabroad/exchanges/outboundexchange-students/otheropportunities/erasmusicm/",
+    "link_type": "link"
+  },
+  {
+    "name": "American University of Beirut (AUB)",
+    "link": "https://www.aub.edu.lb/oip/facultyandstaff/Pages/erasmus-mobility.aspx",
+    "link_type": "link"
+  },
+  {
+    "name": "Vilnius University",
+    "link": "https://www.vu.lt/en/university/structure/branches",
+    "link_type": "manual"
+  },
+  {
+    "name": "Latvia University of Life Sciences and Technologies",
+    "link": "https://www.lbtu.lv/en/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Kaunas University of Applied Engineering Science",
+    "link": "https://www.ktk.lt/en/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Mykolas Romeris University (MRU)",
+    "link": "https://www.mruni.eu/en/university/internationalization/erasmus-and-exchange-studies-incoming/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Vilnius Gediminas Technical University",
+    "link": "https://vilniustech.lt/for-international-students/for-exchange-students/studies/319312",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Kaunas University of Applied Engineering Science",
+    "link": "https://www.ktk.lt/mano-ktk/tarptautiskumas/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Riga Technical University",
+    "link": "https://erasmusu.com/pl/erasmus-rtu-rigas-tehniska-universitate",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Latvia",
+    "link": "https://lu.lv/gribustudet/arzemju-studentiem-eng/exchange/courses",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "BA School of Business and Finance (BASBF)",
+    "link": "https://www.ba.lv/studies/erasmus-opportunities/to-ba/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Malta",
+    "link": "https://www.um.edu.mt/studentlife/internationalopportunities/courselists",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Hamburg",
+    "link": "https://www.uni-hamburg.de/campuscenter/studienorganisation/semesterstart/vorlesungsverzeichnisse.html",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Esslingen University of Applied Sciences",
+    "link": "https://www.hs-esslingen.de/en/international/coming-to-esslingen-uas/study-exchange-semester",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Applied Sciences Ravensburg-Weingarten",
+    "link": "https://www.rwu.de/international/ins-ausland/finanzierung/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Karlsruhe Institute of Technology",
+    "link": "https://www.intl.kit.edu/istudies/3171.php",
+    "link_type": "link"
+  },
+  {
+    "name": "OTH Regensburg",
+    "link": "https://www.oth-regensburg.de/en/study/international-office/studying-in-regensburg/exchange-students/courses-in-english",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Kaiserslautern-Landau",
+    "link": "https://rptu.de/en/international/exchange/incoming/exchange-program-students",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "TH Köln – University of Applied Sciences",
+    "link": "https://www.th-koeln.de/internationales/auslandsstudium---sms_5432.php",
+    "link_type": "link"
+  },
+  {
+    "name": "Technische Hochschule Lübeck (TH)",
+    "link": "https://www.th-luebeck.de/en/international/incoming/exchange-studies/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Fachhochschule Dortmund. University of Applied Sciences and Arts",
+    "link": "https://www1.fh-dortmund.de/international/willkommen-in-dortmund/studieren-in-dortmund/austauschstudierende/course-offer-exchange-students.php?loc=en-US",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "TU Ilmenau",
+    "link": "https://www.tu-ilmenau.de/modultafeln/Mechatronik/Bachelor/2013/modul/12504/?L=english",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Fachhochschule Erfurt. University of Applied Sciences",
+    "link": "https://fh-erfurt.de/en/central-facilities/international-office/incoming-students",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Bamberg",
+    "link": "https://www.uni-bamberg.de/en/studies/exchange-students-eg-erasmus/what-can-i-study/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Heilbronn University of Applied Sciences",
+    "link": "https://hs-heilbronn.de/international-course-offer",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Duisburg-Essen (UDE)",
+    "link": "https://www.uni-due.de/politik/incoming_students_erasmus.php",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Wuppertal",
+    "link": "https://www.wiwi.uni-wuppertal.de/en/service/center-for-foreign-contacts/incoming-exchange-students/courses-for-exchange-students/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "TU Braunschweig",
+    "link": "https://www.tu-braunschweig.de/en/courses-in-english",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Koblenz University of Applied Sciences",
+    "link": "https://www.uni-koblenz.de/en/international-relations-office/outgoings/students/studying-abroad/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Berliner Hochschule für Technik (BHT)",
+    "link": "https://www.bht-berlin.de/EN/516",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Niederrhein University of Applied Sciences",
+    "link": "https://www.hs-niederrhein.com/international/exchange-students-outgoings/",
+    "link_type": "link"
+  },
+  {
+    "name": "TU Clausthal (TUC)",
+    "link": "https://www.studiengaenge.tu-clausthal.de/en/#c10645",
+    "link_type": "manual"
+  },
+  {
+    "name": "University of Stuttgart",
+    "link": "https://www.f05.uni-stuttgart.de/en/ei/international/Incoming-exchange-students/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Goethe University Frankfurt",
+    "link": "https://www.goethe-university-frankfurt.de/61313253/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Chemnitz University of Technology",
+    "link": "https://www.tu-chemnitz.de/international/incoming/erasmus/vlvz.php.en",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "HHL Leipzig Graduate School of Management",
+    "link": "https://www.hhl.de/experience/international/incomings/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Brandenburg University of Applied Sciences",
+    "link": "https://zis.th-brandenburg.de/auslandsaufenthalte/erasmus/?S=882&cHash=37a9d4c0f09f33a4f19cf6eba5c6a85b",
+    "link_type": "link"
+  },
+  {
+    "name": "RWTH Aachen University",
+    "link": "https://www.rwth-aachen.de/cms/root/studium/im-studium/internationales/outgoing/studium-im-ausland/~bqzd/erasmus-/",
+    "link_type": "link"
+  },
+  {
+    "name": "Hochschule Mannheim - University of Applied Sciences",
+    "link": "https://www.english.hs-mannheim.de/studying-with-us/courses.html",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Duisburg-Essen (UDE)",
+    "link": "https://erasmusu.com/de/erasmus-uni-duisburg-essen-universitat-duisburg-essen",
+    "link_type": "link"
+  },
+  {
+    "name": "Dresden University of Technology",
+    "link": "https://tu-dresden.de/ing/elektrotechnik/studium/internationales/plan-your-studies?set_language=en",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Bochum University of Applied Sciences",
+    "link": "https://www.hochschule-bochum.de/fbw/international/incoming-students/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "TU Dortmund University",
+    "link": "https://international.tu-dortmund.de/en/incomings/exchange-students/erasmus/courses/course-catalog/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Technical University of Munich",
+    "link": "https://www.global.tum.de/en/global/exchangestudents/",
+    "link_type": "manual"
+  },
+  {
+    "name": "University of Kassel",
+    "link": "https://www.uni-kassel.de/uni/studium/im-studium/studium-und-praktikum-im-ausland/auslandsstudium/auslandssemester-in-europa/erasmus/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Hochschule für Angewandte Wissenschaft und Kunst Hildesheim/Holzminden/Göttingen (HAWK)",
+    "link": "https://erasmusu.com/en/erasmus-hawk-hochschule-fur-angewandte-wissenschaft-und-kunst",
+    "link_type": "link"
+  },
+  {
+    "name": "Hochschule Bremen",
+    "link": "https://www.hs-bremen.de/studieren/im-studium/ins-ausland-gehen/erasmus-fuer-studierende/",
+    "link_type": "link"
+  },
+  {
+    "name": "Leibniz University Hannover",
+    "link": "https://www.uni-hannover.de/de/studium/im-studium/international/wege-ins-ausland/regionen/austauschprogramme-und-ansprechpartner/erasmus-plus",
+    "link_type": "link"
+  },
+  {
+    "name": "Norwegian University of Science and Technology (NTNU)",
+    "link": "https://www.ntnu.edu/studies/courses",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "University of Stavanger",
+    "link": "https://www.uis.no/en/student/collaboration/erasmus-programme",
+    "link_type": "link"
+  },
+  {
+    "name": "Bergen School of Architecture (BAS)",
+    "link": "https://bas.org/en/utveksling/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "Universidade de Lisboa (ULisboa)",
+    "link": "https://www.ulisboa.pt/en/info/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Polytechnic Institute of Bragança (IPB)",
+    "link": "https://portal3.ipb.pt/index.php/en/guiaects/course-units-in-english",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Politécnico do Porto",
+    "link": "https://www.ipp.pt/internacional/guia-ects",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Polytechnic Institute of Setubal (IPS)",
+    "link": "https://erasmusu.com/pl/erasmus-ips-instituto-politecnico-de-setubal",
+    "link_type": "link"
+  },
+  {
+    "name": "IPAM: Marketing Business School",
+    "link": "https://erasmusu.com/pl/erasmus-ipam-lisboa-instituto-portugues-de-administracao-de-marketing-lisboa",
+    "link_type": "link"
+  },
+  {
+    "name": "University of the Azores",
+    "link": "https://international.uac.pt/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "Politécnico de Leiria",
+    "link": "https://www.ipleiria.pt/en/international/studying-in-portugal/exchange-students/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Lusófona University",
+    "link": "https://erasmusu.com/pl/erasmus-ulp-universidade-lusofona-do-porto",
+    "link_type": "link"
+  },
+  {
+    "name": "Universidade de Aveiro (UAveiro)",
+    "link": "https://www.ua.pt/en/course-types",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "University of Madeira",
+    "link": "http://gpc.uma.pt/index.php?option=com_content&view=article&id=241&Itemid=129&lang=en",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Madeira",
+    "link": "https://erasmusu.com/pl/erasmus-uma-universidade-da-madeira",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Porto",
+    "link": "https://www.up.pt/fep/en/internationalisation/international-programmes/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Algarve",
+    "link": "https://www.ualg.pt/en/erasmus-mundus",
+    "link_type": "link"
+  },
+  {
+    "name": "IPAM - Marketing School for Business",
+    "link": "https://www.ipam.pt/en/exchange-programmes/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Coimbra",
+    "link": "https://www.uc.pt/en/fctuc/df/study-at-uc/erasmus-programme/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Coimbra",
+    "link": "https://www.uc.pt/en/iru/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Porto",
+    "link": "https://sigarra.up.pt/up/pt/web_base.gera_pagina?p_pagina=p%c3%a1gina%20est%c3%a1tica%20gen%c3%a9rica%202112",
+    "link_type": "link"
+  },
+  {
+    "name": "University St. Kliment Ohridski - Bitola",
+    "link": "https://uklo.edu.mk/erasmus/?lang=en",
+    "link_type": "link"
+  },
+  {
+    "name": "University American College Skopje (UACS)",
+    "link": "https://www.uacs.edu.mk/programs/undergraduate/school-of-business-economics-and-management",
+    "link_type": "manual"
+  },
+  {
+    "name": "University of KwaZulu-Natal (UKZN)",
+    "link": "https://ukzn.ac.za/tag/erasmus-staff-mobility-programme/",
+    "link_type": "link"
+  },
+  {
+    "name": "Durban University of Technology",
+    "link": "https://www.dut.ac.za/student-mobility-programmes/",
+    "link_type": "link"
+  },
+  {
+    "name": "Western University of Timișoara",
+    "link": "https://www.uvt.ro/international/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "Babeș-Bolyai University",
+    "link": "https://cci.ubbcluj.ro/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "University POLITEHNICA of Bucharest",
+    "link": "https://www.electro.upb.ro/?p=7636",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "\"Lucian Blaga\" University of Sibiu (ULBS)",
+    "link": "https://medicina.ulbsibiu.ro/ro/studenti/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "Polytechnic School in Timisoara",
+    "link": "https://www.upt.ro/international/Mobilitati-Si-Cooperari-Internationale_Academic-offer---COURSE-CATALOGUE-for-international-students_149_en.html",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "\"Ion Mincu\" University of Architecture and Urban Planning",
+    "link": "https://www.uauim.ro/en/faculties/urbanism/uat/compulsory-courses/ut-115",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "University of Nis",
+    "link": "https://www.ni.ac.rs/en/studije/studijski-programi",
+    "link_type": "manual"
+  },
+  {
+    "name": "University of Žilina",
+    "link": "https://www.uniza.sk/index.php/en/study/study-options/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Economics in Bratislava",
+    "link": "https://euba.sk/en/international-relations/incoming-employees/erasmus-in-eu",
+    "link_type": "link"
+  },
+  {
+    "name": "Pavol Jozef Šafárik University",
+    "link": "https://www.upjs.sk/en/information/international-relations/erasmus/calendar-catalogue/2026-2027/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Slovak University of Technology in Bratislava (STU)",
+    "link": "https://www.stuba.sk/en/students/studies/study-programmes",
+    "link_type": "manual"
+  },
+  {
+    "name": "Technical University of Košice",
+    "link": "https://erasmus.tuke.sk/en/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Ljubljana",
+    "link": "https://www.uni-lj.si/en/study/exchanges",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Maribor",
+    "link": "https://www.epf.um.si/en/internationalization/incoming-mobilities/for-students/academic-information/courses-in-english/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Linnaeus University",
+    "link": "https://lnu.se/en/medarbetare/support-and-service/internationalisation/finansiera-mobilitet/mobility-for-teaching-staff/erasmus-mobility/",
+    "link_type": "link"
+  },
+  {
+    "name": "Haliç University",
+    "link": "https://exchange.halic.edu.tr/",
+    "link_type": "link"
+  },
+  {
+    "name": "Gazi University",
+    "link": "https://mf-bm.gazi.edu.tr/view/page/269438",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Mersin University",
+    "link": "https://mersin.edu.tr/idari/dis-iliskiler-koordinatorlugu/faaliyetler/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Afyon Kocatepe University",
+    "link": "https://uim.aku.edu.tr/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "Sivas University of Science and Technology",
+    "link": "https://erasmus.sivas.edu.tr/",
+    "link_type": "link"
+  },
+  {
+    "name": "Yildiz Technical University",
+    "link": "https://erasmus.yildiz.edu.tr/",
+    "link_type": "link"
+  },
+  {
+    "name": "Eskisehir Osmangazi University",
+    "link": "https://bologna.ogu.edu.tr/Universitemiz/Detay/name-and-address/1",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Istanbul Okan University",
+    "link": "https://ois.okan.edu.tr/bilgipaketi/index/akademik/tip/YL/menu_id/3_22/ln/en",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Piri Reis University",
+    "link": "https://international.pirireis.edu.tr/erasmus-program/",
+    "link_type": "link"
+  },
+  {
+    "name": "Muğla Sıtkı Koçman University",
+    "link": "https://erasmus.mu.edu.tr/",
+    "link_type": "link"
+  },
+  {
+    "name": "Harran University",
+    "link": "https://erasmus.harran.edu.tr/en/",
+    "link_type": "link"
+  },
+  {
+    "name": "Bolu Abant İzzet Baysal University",
+    "link": "https://erasmus.ibu.edu.tr/en/",
+    "link_type": "link"
+  },
+  {
+    "name": "Osmaniye Korkut Ata University",
+    "link": "https://www.osmaniye.edu.tr/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Tarsus University",
+    "link": "https://erasmus.tarsus.edu.tr/en",
+    "link_type": "link"
+  },
+  {
+    "name": "Şırnak Üniversitesi",
+    "link": "https://erasmus.sirnak.edu.tr/tr",
+    "link_type": "link"
+  },
+  {
+    "name": "Izmir Institute of Technology (IZTECH)",
+    "link": "https://en.iyte.edu.tr/erasmus/",
+    "link_type": "link"
+  },
+  {
+    "name": "Recep Tayyip Erdogan University",
+    "link": "https://erasmus.erdogan.edu.tr/en",
+    "link_type": "link"
+  },
+  {
+    "name": "TOBB ETÜ University of Economics & Technology",
+    "link": "https://www.etu.edu.tr/en/bolum/elektrik-elektronik-muhendisligi/sayfa/erasmus",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Istanbul Topkapi University",
+    "link": "https://ois.topkapi.edu.tr/bilgipaketi/eobsakts/icerik/id/1/menu_id/1_1/ln/en",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Ege University",
+    "link": "https://obys.ege.edu.tr/ogrenci/ebp/name-address.htm",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Kafkas University",
+    "link": "https://www.kafkas.edu.tr/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Karadeniz Technical University",
+    "link": "https://www.ktu.edu.tr/obsen/informationontheinstitutionlanguageofinstruction",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Dokuz Eylül University (DEU)",
+    "link": "https://global.deu.edu.tr/erasmus-partnerships/",
+    "link_type": "link"
+  },
+  {
+    "name": "Ankara University",
+    "link": "https://www.erasmus.ankara.edu.tr/en/course-catalogues/",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Yildiz Technical University",
+    "link": "https://erasmus.yildiz.edu.tr/en",
+    "link_type": "link"
+  },
+  {
+    "name": "Gebze Technical University",
+    "link": "https://international.gtu.edu.tr/projeler/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Başkent University",
+    "link": "https://www.baskent.edu.tr/english/erasmus.php",
+    "link_type": "link"
+  },
+  {
+    "name": "Mimar Sinan Fine Arts University",
+    "link": "https://msgsu.edu.tr/international/erasmus-incoming-student-how-to-apply/",
+    "link_type": "link"
+  },
+  {
+    "name": "Izmir Institute of Technology (IZTECH)",
+    "link": "https://en.iyte.edu.tr/academic/undergraduate-programs/",
+    "link_type": "manual"
+  },
+  {
+    "name": "Tokat Gaziosmanpaşa University",
+    "link": "https://obs.gop.edu.tr/oibs/bologna/index.aspx?lang=en",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Amasya University",
+    "link": "https://erasmus.amasya.edu.tr/erasmus-plus.aspx",
+    "link_type": "link"
+  },
+  {
+    "name": "Dokuz Eylül University (DEU)",
+    "link": "https://international.deu.edu.tr/erasmus-anlasmalari/",
+    "link_type": "link"
+  },
+  {
+    "name": "National Technical University – Kharkiv Polytechnic Institute",
+    "link": "https://web.kpi.kharkov.ua/ait/en/about/documentse/curriculums/",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Alfred Nobel University",
+    "link": "https://old.duan.edu.ua/en/index.php?option=com_content&view=article&id=354&catid=13",
+    "link_type": "link"
+  },
+  {
+    "name": "Ivan Franko National University of Lviv",
+    "link": "https://international.lnu.edu.ua/incoming-mobility/erasmus-students/courses/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Lutsk National Technical University (LNTU)",
+    "link": "https://lntu.edu.ua/uk/erasmus-international-credit-mobility",
+    "link_type": "link"
+  },
+  {
+    "name": "Lesya Ukrainka Volyn National University",
+    "link": "https://vnu.edu.ua/uk/articles/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Széchenyi István University",
+    "link": "https://neptun.sze.hu/exchange-program-erasmus",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Eötvös Loránd University",
+    "link": "https://inf.elte.hu/en/erasmus-general-data",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Budapest Metropolitan University",
+    "link": "https://www.metubudapest.hu/erasmus-study-abroad",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Debrecen",
+    "link": "https://hirek.unideb.hu/en/hir/erasmus-mobility-program",
+    "link_type": "link"
+  },
+  {
+    "name": "Budapest University of Technology and Economics (BME)",
+    "link": "https://www.kth.bme.hu/en/for-students/exchange-students/course-offer/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Messina (UniME)",
+    "link": "https://international.unime.it/node/79",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Padua",
+    "link": "https://www.unipd.it/en/insegnamenti",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "University of Brescia",
+    "link": "https://www.unibs.it/it/internazionale/mobilita-allestero/programma-erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Kore University Enna",
+    "link": "https://uke.it/en/internazionale/incoming-mobility",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Cagliari",
+    "link": "https://web.unica.it/unica/it/ateneo_s04_ss01_sss01.page",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Campania \"Luigi Vanvitelli\"",
+    "link": "https://www.unicampania.it/index.php/international/studiare-all-estero/erasmus",
+    "link_type": "link"
+  },
+  {
+    "name": "Università degli Studi di Napoli Federico II",
+    "link": "https://erasmus.dieti.unina.it/index.php/en/incoming-students/our-courses",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Pavia",
+    "link": "https://en.unipv.it/en/education/bachelors-and-masters-degree-programs",
+    "link_type": "manual"
+  },
+  {
+    "name": "University of Foggia",
+    "link": "https://www.unifg.it/en/international/cooperazione-internazionale/erasmus-programme",
+    "link_type": "link"
+  },
+  {
+    "name": "Università Campus Bio-Medico di Roma",
+    "link": "https://www.unicampus.it/en/servizi/international/let-s-build-europe/",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Salerno",
+    "link": "https://web.unisa.it/unisa-rescue-page/profile/id/4523",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Catania",
+    "link": "https://www.unict.it/en/education/international-course-catalogue",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Università degli Studi di Udine",
+    "link": "https://uniud.it/it/international-area/studenti-mobilita-ingresso/approfondimenti/copy_of_shortlist-of-recommended-courses-2023-2024.pdf/view",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Genoa",
+    "link": "https://corsi.unige.it/en/corsi/11885/insegnamenti/",
+    "link_type": "katalog_pelny"
+  },
+  {
+    "name": "Politecnico di Milano",
+    "link": "https://www.polimi.it/en/campus-e-servizi/international-mobility/study-abroad/the-opportunities/erasmus-and-other-programmes",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Palermo",
+    "link": "https://unipa.it/mobilita/en/new-students/taught-subjects/",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "Politecnico di Torino",
+    "link": "https://www.polito.it/en/polito/international-campus/international-course-catalogue",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Turin",
+    "link": "https://erasmusu.com/pl/erasmus-unito-universita-degli-studi-di-torino",
+    "link_type": "link"
+  },
+  {
+    "name": "University of Bologna",
+    "link": "https://www.unibo.it/en/study/incoming-outgoing-international-mobility/incoming-exchange-students/exchange-students-unibo-finding-your-way",
+    "link_type": "katalog_exchange"
+  },
+  {
+    "name": "University of Modena and Reggio Emilia (Unimore)",
+    "link": "https://www.unimore.it/en/education/degree-programmes",
+    "link_type": "katalog_pelny"
   }
 ]
