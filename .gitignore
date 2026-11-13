@@ -14,4 +14,11 @@ app/scraper/results
 app/scraper/pages
 tests
 tests_llm
-
+models/
+app/embeddings/finetuned_models/
+app/pdf_extractor/pdf
+app/scraper/corpus/
+app/scraper/links/
+app/scraper/pdf/
+app/scraper/labels/
+*npz

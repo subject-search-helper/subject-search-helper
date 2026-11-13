@@ -1,0 +1,394 @@
+key,url,title,depth,source,label,note,title_translated
+c9c719447f15654a,https://alumni.vu.lt/,VU alumnų platforma,1,corpus,0,,VU alumni platform
+2f257fb4b62114cd,https://biblioteka.vu.lt/,Vilniaus universiteto biblioteka,1,corpus,0,,Vilnius University Library
+8324dfec54e89dbc,https://fsf.vu.lt/studentams/pedagogines-studijos-visos/dalyko-pedagogika-gretutines-studijos,Dalyko pedagogika – gretutinės studijos - VU Filosofijos fakultetas,2,corpus,1,,"Subject Pedagogy – Associate Degree - Faculty of Philosophy, Vilnius University"
+92cb95cb1e9df569,https://fsf.vu.lt/studentams/pedagogines-studijos-visos/mokyklos-pedagogika-profesines-studijos,"Mokyklos pedagogika, profesinės studijos - 1 metų - VU Filosofijos fakultetas",2,corpus,1,,"School pedagogy, professional studies - 1 year - Faculty of Philosophy, Vilnius University"
+8606a4aa462af2f2,https://fsf.vu.lt/studentams/pedagogines-studijos-visos/mokyklos-pedagogika-profesines-studijos-2-metu,"Mokyklos pedagogika, profesinės studijos - 2 metų - VU Filosofijos fakultetas",2,corpus,1,,"School pedagogy, professional studies - 2 years - Faculty of Philosophy, Vilnius University"
+f45624610211b94e,https://gmc.vu.lt/doktoranturos-mokykla/doktoranturos-studijos,Doktorantūros studijos,3,corpus,0,,Doctoral studies
+cd8cbdab18a120b6,https://id.vu.lt/idmgna,VU e. tapatybių valdymas,2,corpus,0,,VU e-identity management
+995fc1e590b26517,https://intranet.vu.lt/,Prisijungimas prie VU intraneto,1,corpus,0,,Connecting to the VU intranet
+fc4e54163e37fe6d,https://is.vu.lt/pls/klevas/apsauga.app_menu_stud?p_lang=,VU IS,1,corpus,0,,FROM IS
+d912b474272a41f5,https://is.vu.lt/pls/mg/isas.register,Priėmimo į antrosios pakopos studijas Internetinė Stojančiųjų Aptarnavimo Sistema (ISAS),3,corpus,0,,Online Admissions Service System (ISAS) for admission to second-cycle studies
+45c2aeb949fb4072,https://is.vu.lt/pls/pub/spk.plan_test?p_f=html&p_k=lt&p_str=24921,Studijų programos planas,3,corpus,1,,Study program plan
+c39cd3acde31e696,https://is.vu.lt/pls/pub/spk.plan_test?p_f=html&p_k=lt&p_str=25170,Studijų programos planas,3,corpus,1,,Study program plan
+a20f4defc981b622,https://is.vu.lt/vuis,VU IS,2,corpus,0,,FROM IS
+a9c7fc5b9fd3b134,https://knygynas.vu.lt/,Vilniaus universiteto leidykla,1,corpus,0,,Vilnius University Press
+57db7761ac78750f,https://mokykloms.vu.lt/,Mokykloms,1,corpus,0,,For schools
+790787a55023af67,https://mokykloms.vu.lt/modulines-studijos,Modulinės studijos,2,corpus,0,,Modular studies
+0f5331c681ba5d96,https://naujienos.vu.lt/ekspertu-sarasas,Vilniaus universitetas,1,corpus,0,,Vilnius University
+e86492b28f01a7d5,https://old.vu.lt/?no_redirect=1,Vilniaus universitetas,1,corpus,0,,Vilnius University
+6a8f0a213178d49f,https://old.vu.lt/apiemus/dokumentai,Veiklos dokumentai,1,corpus,0,,Operational documents
+a04e04bbb6ef3e9b,https://old.vu.lt/apiemus/korupcijos-prevencija?skip_redirect=1,Korupcijos prevencija,1,corpus,0,,Corruption prevention
+8c450cf8329b18ce,https://old.vu.lt/tarptautiniai-rysiai,Tarptautiniai ryšiai,1,corpus,0,,International relations
+383a92e3ae470115,https://partneriams.vu.lt/,Vilnius University – a partner for business and innovation.,1,corpus,0,,Vilnius University – a partner for business and innovation.
+7f6313d0dbf69662,https://sa.vu.lt/,Pradžia - VU Šiaulių akademija,3,corpus,0,,Home - VU Šiauliai Academy
+940efddc769736f5,https://sa.vu.lt/apie/apie-vusa,VU ŠA šiandien - VU Šiaulių akademija,3,corpus,0,,VU Šiauliai Academy today - VU Šiauliai Academy
+f973466cd0d35b8a,https://sa.vu.lt/apie/edukologijos-instituto-studentams,Edukologijos institutas - VU Šiaulių akademija,3,corpus,0,,Institute of Educational Sciences - VU Šiauliai Academy
+766f4145780a7560,https://sa.vu.lt/apie/edukologijos-instituto-studentams/kuruojamos-studiju-programos,Kuruojamos studijų programos - VU Šiaulių akademija,3,corpus,1,,Curated study programs - VU Šiauliai Academy
+da9f4f94ed2ba153,https://sa.vu.lt/apie/edukologijos-instituto-studentams/mokslas-ei,Mokslas  - VU Šiaulių akademija,3,corpus,0,,Science - VU Šiauliai Academy
+5160ebf3fbaa0aad,https://sa.vu.lt/apie/edukologijos-instituto-studentams/mokslas-ei/leidiniai,Leidiniai - VU Šiaulių akademija,3,corpus,0,,Publications - VU Šiauliai Academy
+054e8d3e86ee93a1,https://sa.vu.lt/apie/struktura,Struktūra - VU Šiaulių akademija,3,corpus,0,,Structure - VU Šiauliai Academy
+e29637737db12f42,https://sa.vu.lt/apie/struktura/administracija,Komitetai - VU Šiaulių akademija,3,corpus,0,,Committees - VU Šiauliai Academy
+64ca1d0492fcf8e8,https://sa.vu.lt/apie/struktura/darbo-taryba,Darbo taryba - VU Šiaulių akademija,3,corpus,0,,Work Council - VU Šiauliai Academy
+2fdb4671f7f5875e,https://sa.vu.lt/apie/struktura/direktoratas,Direktoratas - VU Šiaulių akademija,3,corpus,0,,Directorate - VU Šiauliai Academy
+ad58df9dcf3239c9,https://sa.vu.lt/apie/struktura/komisijos,Komisijos - VU Šiaulių akademija,3,corpus,0,,Commissions - VU Šiauliai Academy
+141c86914930bd92,https://sa.vu.lt/apie/struktura/taryba,Taryba - VU Šiaulių akademija,3,corpus,0,,Council - VU Šiauliai Academy
+9acee3dc9e369cba,https://sa.vu.lt/apie/struktura/taryba/tarybos-protokolai,VU ŠA Tarybos protokolai - VU Šiaulių akademija,3,corpus,0,,VU Šiauliai Academy Council Minutes - VU Šiauliai Academy
+a4ad9c9b5f07ce8e,https://sa.vu.lt/apie/struktura/taryba/vu-sa-tarybos-reglamentas,VU ŠA Tarybos reglamentas - VU Šiaulių akademija,3,corpus,0,,VU Šiauliai Academy Council Regulation - VU Šiauliai Academy
+f78b2d2ca5018132,https://sa.vu.lt/stojantiesiems/pedagogikos-profesines-studijos/pedagogika-pedagogikos-profesines-studijos-siekiantiems-igyti-pedagogo-kvalifikacija,"Pedagogika, pedagogikos profesinės studijos (siekiantiems įgyti pedagogo kvalifikaciją) - VU Šiaulių akademija",2,corpus,0,,"Pedagogy, professional studies in pedagogy (for those seeking to obtain a teacher qualification) - VU Šiauliai Academy"
+e7f21f303c4ef4a7,https://sa.vu.lt/stojantiesiems/pedagogikos-profesines-studijos/pedagogika-pedagogikos-profesines-studijos-siekiantiems-igyti-pedagogo-kvalifikacija-ir-mokomojo-dalyko-kompetencijas,"Pedagogika, pedagogikos profesinės studijos (siekiantiems įgyti pedagogo kvalifikaciją ir mokomojo dalyko kompetencijas) - VU Šiaulių akademija",2,corpus,0,,"Pedagogy, professional studies in pedagogy (for those seeking to acquire teacher qualifications and subject competencies) - VU Šiauliai Academy"
+2345f91715390783,https://tvarkarasciai.vu.lt/,VU tvarkaraščiai,1,corpus,0,,VU timetables
+347b59f11a478364,https://tvarkarasciai.vu.lt/chgf,VU tvarkaraščiai | CHGF | Grupių sąrašas,2,corpus,0,,VU timetables | CHGF | List of groups
+c5bae749cb0bd951,https://tvarkarasciai.vu.lt/evaf,VU tvarkaraščiai | EVAF | Grupių sąrašas,2,corpus,0,,VU timetables | EVAF | List of groups
+338225d237eec84a,https://tvarkarasciai.vu.lt/ff,VU tvarkaraščiai | FF | Grupių sąrašas,2,corpus,0,,VU timetables | FF | Group list
+591e2384036e66b1,https://tvarkarasciai.vu.lt/flf,VU tvarkaraščiai | FLF | Grupių sąrašas,2,corpus,0,,VU timetables | FLF | List of groups
+ffa487aec4621b1c,https://tvarkarasciai.vu.lt/fsf,VU tvarkaraščiai | FSF | Grupių sąrašas,2,corpus,0,,VU timetables | FSF | List of groups
+fd40b46aca3f4269,https://tvarkarasciai.vu.lt/gmc,VU tvarkaraščiai | GMC | Grupių sąrašas,2,corpus,0,,VU timetables | GMC | List of groups
+d2a55572e2c857fd,https://tvarkarasciai.vu.lt/kf,VU tvarkaraščiai | KF | Grupių sąrašas,2,corpus,0,,VU timetables | KF | List of groups
+b7bd7c9d33813d8a,https://tvarkarasciai.vu.lt/knf,VU tvarkaraščiai | KNF | Grupių sąrašas,2,corpus,0,,VU timetables | KNF | List of groups
+e6acd1e62ffb22d8,https://tvarkarasciai.vu.lt/login,Prisijungti prie Vilniaus universiteto tvarkaraščių administravimo aplinkos,2,corpus,0,,Log in to Vilnius University timetable administration environment
+232c63cf930ff915,https://tvarkarasciai.vu.lt/mf,VU tvarkaraščiai | MF | Grupių sąrašas,2,corpus,0,,VU timetables | MF | List of groups
+407903e08afd882f,https://tvarkarasciai.vu.lt/mif,VU tvarkaraščiai | MIF | Grupių sąrašas,2,corpus,0,,VU timetables | MIF | List of groups
+ebe675eadcc78929,https://tvarkarasciai.vu.lt/sa,VU tvarkaraščiai | ŠA | Grupių sąrašas,2,corpus,0,,VU timetables | ŠA | List of groups
+27ff1b632d75fb35,https://tvarkarasciai.vu.lt/tf,VU tvarkaraščiai | TF | Grupių sąrašas,2,corpus,0,,VU timetables | TF | List of groups
+c8e4afdfb5002ae7,https://tvarkarasciai.vu.lt/tspmi,VU tvarkaraščiai | TSPMI | Grupių sąrašas,2,corpus,0,,VU timetables | TSPMI | List of groups
+02d7de37d3b6840f,https://tvarkarasciai.vu.lt/vm,VU tvarkaraščiai | VM | Grupių sąrašas,2,corpus,0,,VU timetables | VM | List of groups
+38960a450b74f257,https://vu.lt/,Vilniaus universitetas,1,corpus,0,,Vilnius University
+faa4e913def682db,https://vu.lt/edukaciniu-kompetenciju-centras,Edukacinių kompetencijų centras,1,corpus,0,,Educational Competence Center
+7dbc552be274af29,https://vu.lt/ekstremaliu-situaciju-gidas,Ekstremalių situacijų gidas,1,corpus,0,,Emergency guide
+7ee1804feb4b9c44,https://vu.lt/it,VU informacinių technologijų paslaugų centras - VU ITPC,1,corpus,0,,VU Information Technology Service Center - VU ITPC
+2fba691056693042,https://vu.lt/it/epaslaugos,Universiteto ePaslaugos - VU ITPC,1,corpus,0,,University eServices - VU ITPC
+3843778ab53c0373,https://vu.lt/kontaktai,Kontaktai,1,corpus,0,,Contacts
+53290432b0937dca,https://vu.lt/mokslas,Mokslas,1,corpus,0,,Science
+a16d49b3e0937efa,https://vu.lt/mokslas/(drs@cr.vu.lt,,2,corpus,0,,#VALUE!
+f9bd4d7fd9b64bf8,https://vu.lt/mokslas/doktorantams,Studijų informacija doktorantams | VU,1,corpus,0,,Study information for doctoral students | VU
+644a97cc270e30aa,https://vu.lt/mokslas/doktorantams/disertacijos-gynimas,Disertacijos gynimas,2,corpus,0,,Dissertation defense
+a7c9958665ea91a9,https://vu.lt/mokslas/doktorantams/doktoranturos-studiju-dalykai,Doktorantūros studijų dalykai,2,corpus,0,,Doctoral study subjects
+f4b6842b8e2424ea,https://vu.lt/mokslas/doktorantams/mokymai,Mokymai,2,corpus,0,,Training
+21efb25198b3ea91,https://vu.lt/mokslas/mokslo-etika,,1,corpus,0,,#VALUE!
+cee507fde78bf796,https://vu.lt/mokslas/tyrejams,Tyrėjams,1,corpus,0,,For researchers
+ea4d078b546dd2b6,https://vu.lt/mokslas/ziniu-ir-technologiju-perdavimas,Žinių ir technologijų perdavimas,1,corpus,0,,Knowledge and technology transfer
+60881f1cc5a7fdda,https://vu.lt/naujienos,Naujienos,1,corpus,0,,News
+fc772dfff77bdd88,https://vu.lt/patalpu-nuoma,Patalpų nuoma renginiams | Vilniaus universitetas,1,corpus,0,,Event space rental | Vilnius University
+c892526799b96488,https://vu.lt/pek,Profesorių emeritų klubas,1,corpus,0,,Professors Emeritus Club
+e9d7c3d89372152f,https://vu.lt/politika,Vilniaus universiteto privatumo politika,3,corpus,0,,Vilnius University Privacy Policy
+c3b50d8a9a5b1beb,https://vu.lt/privatumo-politika,Vilniaus universiteto privatumo politika,1,corpus,0,,Vilnius University Privacy Policy
+c3daadcc9293efbd,https://vu.lt/skelbimai,Skelbimai,1,corpus,0,,Advertisements
+b78d82bfc606bf6e,https://vu.lt/stiliaus-knyga,Universiteto stiliaus knyga,1,corpus,0,,University style book
+a3d267925c5735bc,https://vu.lt/stojantiesiems,Stojantiesiems,1,corpus,0,,For those who are applying
+ef472ea36680a65d,https://vu.lt/stojantiesiems/bakalauro,Bakalauro ir vientisosios studijos studijų programos - Vilniaus Universitetas,1,corpus,1,,Bachelor's and integrated study programmes - Vilnius University
+93bd3a5411198432,https://vu.lt/stojantiesiems/bakalauro/akuserija,Akušerija - Vilniaus Universitetas,2,corpus,0,,Obstetrics - Vilnius University
+d5b7dfc7788e2db6,https://vu.lt/stojantiesiems/bakalauro/anglu-filologija,Anglų filologija - Vilniaus Universitetas,2,corpus,1,,English Philology - Vilnius University
+9034d5241a6ea2f6,https://vu.lt/stojantiesiems/bakalauro/anglu-filologija-ir-viesieji-rysiai-1,Anglų filologija ir viešieji ryšiai  - Vilniaus Universitetas,2,corpus,1,,English Philology and Public Relations - Vilnius University
+e45d11f0904f8ae1,https://vu.lt/stojantiesiems/bakalauro/anglu-ir-kita-uzsienio-ispanu-kalba,Anglų ir kita užsienio (ispanų) kalba - Vilniaus Universitetas,2,corpus,1,,English and another foreign language (Spanish) - Vilnius University
+95830086367320cb,https://vu.lt/stojantiesiems/bakalauro/anglu-ir-kita-uzsienio-prancuzu-kalba,Anglų ir kita užsienio (prancūzų) kalba - Vilniaus Universitetas,2,corpus,1,,English and another foreign language (French) - Vilnius University
+0120ceb0e3cdf2c5,https://vu.lt/stojantiesiems/bakalauro/anglu-ir-kita-uzsienio-vokieciu-kalba,Anglų ir kita užsienio (vokiečių) kalba - Vilniaus Universitetas,2,corpus,1,,English and another foreign language (German) - Vilnius University
+bcf979cc565bee3a,https://vu.lt/stojantiesiems/bakalauro/aplinkotyra-ir-aplinkosauga,Aplinkotyra ir aplinkosauga - Vilniaus Universitetas,2,corpus,1,,Environmental Science and Environmental Protection - Vilnius University
+7578f56de63b96b2,https://vu.lt/stojantiesiems/bakalauro/apskaita-ir-auditas,Apskaita ir auditas - Vilniaus Universitetas,2,corpus,1,,Accounting and Auditing - Vilnius University
+a2f2a8f8266006d2,https://vu.lt/stojantiesiems/bakalauro/apskaita-ir-auditas-1,Apskaita ir auditas  - Vilniaus Universitetas,2,corpus,1,,Accounting and Auditing - Vilnius University
+d5b5fd10cc1424e1,https://vu.lt/stojantiesiems/bakalauro/archeologija-1,Archeologija - Vilniaus Universitetas,2,corpus,1,,Archaeology - Vilnius University
+2b4f71bac7aca200,https://vu.lt/stojantiesiems/bakalauro/audiovizualinis-vertimas,Audiovizualinis vertimas - Vilniaus Universitetas,2,corpus,1,,Audiovisual translation - Vilnius University
+edf5cd8cc3a9a87c,https://vu.lt/stojantiesiems/bakalauro/audiovizualinis-vertimas-skaitmeninio-turinio-prieinamumas,Audiovizualinis vertimas: skaitmeninio turinio prieinamumas - Vilniaus Universitetas,2,corpus,1,,Audiovisual translation: accessibility of digital content - Vilnius University
+9ee8f8f596e71f29,https://vu.lt/stojantiesiems/bakalauro/aukstuju-technologiju-fizika-ir-verslas,Aukštųjų technologijų fizika ir verslas - Vilniaus Universitetas,2,corpus,1,,High-Tech Physics and Business - Vilnius University
+2976280f3da3d714,https://vu.lt/stojantiesiems/bakalauro/azijos-studijos-artimuju-rytu-studijos,Azijos studijos: Artimųjų Rytų studijos - Vilniaus Universitetas,2,corpus,1,,Asian Studies: Middle Eastern Studies - Vilnius University
+5afe5f63e8c2963b,https://vu.lt/stojantiesiems/bakalauro/azijos-studijos-indijos-ir-pietu-azijos-studijos,Azijos studijos: Indijos ir Pietų Azijos studijos - Vilniaus Universitetas,2,corpus,1,,Asian Studies: Indian and South Asian Studies - Vilnius University
+8b686c61d809ea8c,https://vu.lt/stojantiesiems/bakalauro/azijos-studijos-japonologija,Azijos studijos: Japonologija - Vilniaus Universitetas,2,corpus,1,,Asian Studies: Japanese Studies - Vilnius University
+8747a8f7c4ae9c3d,https://vu.lt/stojantiesiems/bakalauro/azijos-studijos-korejistika,Azijos studijos: Korėjistika - Vilniaus Universitetas,2,corpus,1,,Asian Studies: Korean Studies - Vilnius University
+906d1e8923a4ff83,https://vu.lt/stojantiesiems/bakalauro/azijos-studijos-sinologija,Azijos studijos: Sinologija - Vilniaus Universitetas,2,corpus,1,,Asian Studies: Sinology - Vilnius University
+25a6ebb011d93caf,https://vu.lt/stojantiesiems/bakalauro/biochemija,Biochemija - Vilniaus Universitetas,2,corpus,1,,Biochemistry - Vilnius University
+57be9a81c59b2020,https://vu.lt/stojantiesiems/bakalauro/bioinformatika,Bioinformatika - Vilniaus Universitetas,2,corpus,1,,Bioinformatics - Vilnius University
+01bef047dc8bd2c1,https://vu.lt/stojantiesiems/bakalauro/biologija,Biologija - Vilniaus Universitetas,2,corpus,1,,Biology - Vilnius University
+d817d3ed245f9b88,https://vu.lt/stojantiesiems/bakalauro/chemija,Chemija - Vilniaus Universitetas,2,corpus,1,,Chemistry - Vilnius University
+096ff7f01ffe9a8a,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-anglu-ir-kita-uzsienio-prancuzu-kalba,Dalyko pedagogika: anglų ir kita užsienio (prancūzų) kalba - Vilniaus Universitetas,2,corpus,1,,Subject pedagogy: English and another foreign language (French) - Vilnius University
+00b0df9112bdcd25,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-anglu-ir-kita-uzsienio-vokieciu-kalba,Dalyko pedagogika: anglų ir kita užsienio (vokiečių) kalba - Vilniaus Universitetas,2,corpus,1,,Subject pedagogy: English and another foreign language (German) - Vilnius University
+c1e05d10d3a943f2,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-filosofija-ir-etika,Dalyko pedagogika: filosofija ir etika - Vilniaus Universitetas,2,corpus,1,,Subject Pedagogy: Philosophy and Ethics - Vilnius University
+27ad528521e6b850,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-fizinis-ugdymas,Dalyko pedagogika: fizinis ugdymas - Vilniaus Universitetas,2,corpus,1,,Subject pedagogy: physical education - Vilnius University
+afcef5ac13c9a89c,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-gamtamokslinis-ugdymas-biologija,Dalyko pedagogika: gamtamokslinis ugdymas (biologija) - Vilniaus Universitetas,2,corpus,1,,Subject pedagogy: science education (biology) - Vilnius University
+7a5535acba699e76,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-istorija,Dalyko pedagogika: istorija - Vilniaus Universitetas,2,corpus,1,,Subject pedagogy: history - Vilnius University
+6758dbe3a95b8734,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-lenku-kalba-ir-uzsienio-anglu-kalba,Dalyko pedagogika: lenkų kalba ir užsienio (anglų) kalba - Vilniaus Universitetas,2,corpus,1,,Subject pedagogy: Polish and foreign language (English) - Vilnius University
+d739f6b0a1dcd454,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-lietuviu-kalba-ir-uzsienio-prancuzu-kalba,Dalyko pedagogika: lietuvių kalba ir užsienio (prancūzų) kalba - Vilniaus Universitetas,2,corpus,1,,Subject pedagogy: Lithuanian language and foreign (French) language - Vilnius University
+f8603a9945b6c31d,https://vu.lt/stojantiesiems/bakalauro/dalyko-pedagogika-lietuviu-kalba-ir-uzsienio-vokieciu-kalba,Dalyko pedagogika: lietuvių kalba ir užsienio (vokiečių) kalba - Vilniaus Universitetas,2,corpus,1,,Subject pedagogy: Lithuanian language and foreign language (German) - Vilnius University
+fd056274556312b4,https://vu.lt/stojantiesiems/bakalauro/daugiakalbyste-ir-skaitmenines-technologijos,Daugiakalbystė ir skaitmeninės technologijos - Vilniaus Universitetas,2,corpus,1,,Multilingualism and Digital Technologies - Vilnius University
+a8b4997c6959d15f,https://vu.lt/stojantiesiems/bakalauro/duomenu-mokslas,Duomenų mokslas - Vilniaus Universitetas,2,corpus,1,,Data Science - Vilnius University
+760e79b5ab1578e9,https://vu.lt/stojantiesiems/bakalauro/ekonomika-ir-finansai,Ekonomika ir finansai - Vilniaus Universitetas,2,corpus,1,,Economics and Finance - Vilnius University
+ce27e8041e539ea3,https://vu.lt/stojantiesiems/bakalauro/ekonomika-ir-finansai-anglu-kalba,Ekonomika ir finansai  - Vilniaus Universitetas,2,corpus,1,,Economics and Finance - Vilnius University
+95d2c2c0e4093896,https://vu.lt/stojantiesiems/bakalauro/ekonomika-ir-investavimas,Ekonomika ir investavimas - Vilniaus Universitetas,2,corpus,1,,Economics and Investment - Vilnius University
+c5bb2ade0469f906,https://vu.lt/stojantiesiems/bakalauro/ekonomika-ir-vadyba,Ekonomika ir vadyba - Vilniaus Universitetas,2,corpus,1,,Economics and Management - Vilnius University
+9e2a3801c66dfc17,https://vu.lt/stojantiesiems/bakalauro/ekonomika-ir-vadyba-anglu-kalba,Ekonomika ir vadyba - Vilniaus Universitetas,2,corpus,1,,Economics and Management - Vilnius University
+85b8ac43c2455a33,https://vu.lt/stojantiesiems/bakalauro/elektronika-ir-telekomunikaciju-technologijos,Elektronika ir telekomunikacijų technologijos - Vilniaus Universitetas,2,corpus,1,,Electronics and Telecommunications Technologies - Vilnius University
+c9cd897a0a839685,https://vu.lt/stojantiesiems/bakalauro/ergoterapija,Ergoterapija - Vilniaus Universitetas,2,corpus,1,,Occupational Therapy - Vilnius University
+2c27963cd325bec7,https://vu.lt/stojantiesiems/bakalauro/farmacija,Farmacija - Vilniaus Universitetas,2,corpus,1,,Pharmacy - Vilnius University
+61949d960bf5529f,https://vu.lt/stojantiesiems/bakalauro/filosofija,Filosofija - Vilniaus Universitetas,2,corpus,1,,Philosophy - Vilnius University
+64fb1d8e050809ef,https://vu.lt/stojantiesiems/bakalauro/finansu-analitika,Finansų analitika - Vilniaus Universitetas,2,corpus,1,,Financial Analytics - Vilnius University
+b8a222e5cab79480,https://vu.lt/stojantiesiems/bakalauro/finansu-ir-draudimo-matematika,Finansų ir draudimo matematika - Vilniaus Universitetas,2,corpus,1,,Financial and Insurance Mathematics - Vilnius University
+eb3bac49e13b60c1,https://vu.lt/stojantiesiems/bakalauro/fizika,Fizika - Vilniaus Universitetas,2,corpus,1,,Physics - Vilnius University
+fde06443bc09f35b,https://vu.lt/stojantiesiems/bakalauro/genetika,Genetika - Vilniaus Universitetas,2,corpus,1,,Genetics - Vilnius University
+cdd51e1be6c838c2,https://vu.lt/stojantiesiems/bakalauro/geografija,Geografija - Vilniaus Universitetas,2,corpus,1,,Geography - Vilnius University
+6020ec941f492146,https://vu.lt/stojantiesiems/bakalauro/geologija,Geologija - Vilniaus Universitetas,2,corpus,1,,Geology - Vilnius University
+f845d1c244abdf2e,https://vu.lt/stojantiesiems/bakalauro/germanistika,Germanistika - Vilniaus Universitetas,2,corpus,1,,German Studies - Vilnius University
+f57a9914d0092287,https://vu.lt/stojantiesiems/bakalauro/globali-rinkodara,Globali rinkodara - Vilniaus Universitetas,2,corpus,1,,Global Marketing - Vilnius University
+8070b765652872c1,https://vu.lt/stojantiesiems/bakalauro/globali-rinkodara-1,Globali rinkodara - Vilniaus Universitetas,2,corpus,1,,Global Marketing - Vilnius University
+0939c533f67037bc,https://vu.lt/stojantiesiems/bakalauro/globaliu-issukiu-politika,Globalių iššūkių politika - Vilniaus Universitetas,2,corpus,1,,Global Challenges Policy - Vilnius University
+9396a3c44e75bf96,https://vu.lt/stojantiesiems/bakalauro/ikimokyklinio-ugdymo-pedagogika-ir-priesmokyklinis-ugdymas,Ikimokyklinio ugdymo pedagogika ir priešmokyklinis ugdymas (turintiems aukštąjį universitetinį išsilavinimą arba koleginį išsilavinimą) - Vilniaus Universitetas,2,corpus,1,,Preschool education pedagogy and pre-school education (for those with higher university education or college education) - Vilnius University
+d5ce4f4520809dbe,https://vu.lt/stojantiesiems/bakalauro/informacijos-sistemos-ir-kibernetine-sauga,Informacijos sistemos ir kibernetinė sauga - Vilniaus Universitetas,2,corpus,1,,Information Systems and Cybersecurity - Vilnius University
+3d2f9d441c7d2f53,https://vu.lt/stojantiesiems/bakalauro/informacijos-sistemos-ir-kibernetine-sauga-anglu-kalba,Informacijos sistemos ir kibernetinė sauga - Vilniaus Universitetas,2,corpus,1,,Information Systems and Cybersecurity - Vilnius University
+4384875e571b4576,https://vu.lt/stojantiesiems/bakalauro/informacines-technologijos,Informacinės technologijos - Vilniaus Universitetas,2,corpus,1,,Information Technologies - Vilnius University
+fac8f4746173e9b5,https://vu.lt/stojantiesiems/bakalauro/informaciniu-sistemu-inzinerija,Informacinių sistemų inžinerija - Vilniaus Universitetas,2,corpus,1,,Information Systems Engineering - Vilnius University
+761c33155859e419,https://vu.lt/stojantiesiems/bakalauro/informatika,Informatika - Vilniaus Universitetas,2,corpus,1,,Informatics - Vilnius University
+121dee6bf9cbca47,https://vu.lt/stojantiesiems/bakalauro/inovatyvi-komunikacija-ir-antrepreneryste,Inovatyvi komunikacija ir antreprenerystė - Vilniaus Universitetas,2,corpus,1,,Innovative Communication and Entrepreneurship - Vilnius University
+9c01ecb088797cd0,https://vu.lt/stojantiesiems/bakalauro/ispanu-filologija,Ispanų filologija - Vilniaus Universitetas,2,corpus,1,,Spanish Philology - Vilnius University
+1c277f9f6104d3bd,https://vu.lt/stojantiesiems/bakalauro/ispanu-filologija-anglu-k,Ispanų filologija  - Vilniaus Universitetas,2,corpus,1,,Spanish Philology - Vilnius University
+db31db30e4d300fd,https://vu.lt/stojantiesiems/bakalauro/istorija-1,Istorija - Vilniaus Universitetas,2,corpus,1,,History - Vilnius University
+a6a87724592f3c02,https://vu.lt/stojantiesiems/bakalauro/italu-filologija-anglu-k,Italų filologija - Vilniaus Universitetas,2,corpus,1,,Italian Philology - Vilnius University
+109a3b0992e3e472,https://vu.lt/stojantiesiems/bakalauro/kalba-ir-dirbtinio-intelekto-valdymas,Kalba ir dirbtinio intelekto valdymas - Vilniaus Universitetas,2,corpus,1,,Language and Artificial Intelligence Control - Vilnius University
+e53398a988da12fa,https://vu.lt/stojantiesiems/bakalauro/kartografija-ir-geografines-informacijos-sistemos,Kartografija ir geografinės informacijos sistemos - Vilniaus Universitetas,2,corpus,1,,Cartography and Geographic Information Systems - Vilnius University
+0701e72af31c5347,https://vu.lt/stojantiesiems/bakalauro/kiekybine-ekonomika,Kiekybinė ekonomika - Vilniaus Universitetas,2,corpus,1,,Quantitative Economics - Vilnius University
+02076a57118ca0c3,https://vu.lt/stojantiesiems/bakalauro/kineziterapija,Kineziterapija - Vilniaus Universitetas,2,corpus,1,,Physiotherapy - Vilnius University
+96e21da92aa9c666,https://vu.lt/stojantiesiems/bakalauro/klasikine-lotynu-ir-senoves-graiku-filologija,Klasikinė (lotynų ir senovės graikų k.) filologija - Vilniaus Universitetas,2,corpus,1,,Classical (Latin and Ancient Greek) Philology - Vilnius University
+3e15f2d8d7d7f79e,https://vu.lt/stojantiesiems/bakalauro/klimatologija-ir-hidrologija,Klimatologija ir hidrologija - Vilniaus Universitetas,2,corpus,1,,Climatology and Hydrology - Vilnius University
+2fd3e956ca5ec4ac,https://vu.lt/stojantiesiems/bakalauro/kosmetine-chemija,Kosmetinė chemija - Vilniaus Universitetas,2,corpus,1,,Cosmetic Chemistry - Vilnius University
+40a044ef9dc55e92,https://vu.lt/stojantiesiems/bakalauro/kriminologija,Kriminologija - Vilniaus Universitetas,2,corpus,1,,Criminology - Vilnius University
+3daff8005d36a936,https://vu.lt/stojantiesiems/bakalauro/kulturos-istorija-ir-antropologija,Kultūros istorija ir antropologija - Vilniaus Universitetas,2,corpus,1,,Cultural History and Anthropology - Vilnius University
+b1f67f63a0177452,https://vu.lt/stojantiesiems/bakalauro/kuno-kulturos-ir-sporto-pedagogika-sesijine,Kūno kultūros ir sporto pedagogika - Vilniaus Universitetas,2,corpus,1,,Physical Education and Sports Pedagogy - Vilnius University
+24333b29bab18a53,https://vu.lt/stojantiesiems/bakalauro/kurybos-komunikacija,Kūrybos komunikacija - Vilniaus Universitetas,2,corpus,1,,Creative Communication - Vilnius University
+db075a5d0b9fab01,https://vu.lt/stojantiesiems/bakalauro/leidyba-ir-reklama,Leidyba ir reklama - Vilniaus Universitetas,2,corpus,1,,Publishing and Advertising - Vilnius University
+a20c7ac21a69ee80,https://vu.lt/stojantiesiems/bakalauro/lietuviu-filologija,Lietuvių filologija - Vilniaus Universitetas,2,corpus,1,,Lithuanian Philology - Vilnius University
+90ef916c9fcbc85f,https://vu.lt/stojantiesiems/bakalauro/lietuviu-filologija-ir-estu-kalba,Lietuvių filologija ir estų kalba - Vilniaus Universitetas,2,corpus,1,,Lithuanian Philology and Estonian Language - Vilnius University
+0ced968cbe983309,https://vu.lt/stojantiesiems/bakalauro/lietuviu-filologija-ir-latviu-kalba,Lietuvių filologija ir latvių kalba - Vilniaus Universitetas,2,corpus,1,,Lithuanian Philology and Latvian Language - Vilnius University
+1512abc8d0e9947a,https://vu.lt/stojantiesiems/bakalauro/lietuviu-filologija-ir-reklama,Lietuvių filologija ir reklama - Vilniaus Universitetas,2,corpus,1,,Lithuanian Philology and Advertising - Vilnius University
+04b2be4680defc9b,https://vu.lt/stojantiesiems/bakalauro/lietuviu-filologija-ir-reklama-kurybos-studijos,Lietuvių filologija ir reklama: kūrybos studijos - Vilniaus Universitetas,2,corpus,1,,Lithuanian Philology and Advertising: Creative Studies - Vilnius University
+319eb83b21338b96,https://vu.lt/stojantiesiems/bakalauro/lietuviu-filologija-ir-reklama-turinio-kurimas-ir-rinkodara,Lietuvių filologija ir reklama: turinio kūrimas ir rinkodara - Vilniaus Universitetas,2,corpus,1,,Lithuanian Philology and Advertising: Content Creation and Marketing - Vilnius University
+4f8d3ba76dcf37c2,https://vu.lt/stojantiesiems/bakalauro/lietuviu-filologija-kulturos-ir-mediju-studijos,Lietuvių filologija: kultūros ir medijų studijos - Vilniaus Universitetas,2,corpus,1,,Lithuanian Philology: Cultural and Media Studies - Vilnius University
+40d4603344b622b5,https://vu.lt/stojantiesiems/bakalauro/lietuviu-filologija-redagavimas,Lietuvių filologija: redagavimas - Vilniaus Universitetas,2,corpus,1,,Lithuanian Philology: Editing - Vilnius University
+106517de3f7b722a,https://vu.lt/stojantiesiems/bakalauro/lituanistines-studijos,Lithuanian studies | Lituanistinės studijos - Vilniaus Universitetas,2,corpus,1,,Lithuanian studies | Lithuanian studies - Vilnius University
+45d897965381ee06,https://vu.lt/stojantiesiems/bakalauro/marketingo-technologijos,Marketingo technologijos - Vilniaus Universitetas,2,corpus,1,,Marketing Technologies - Vilnius University
+b70f7b0f800db521,https://vu.lt/stojantiesiems/bakalauro/marketingo-technologijos-anglu-kalba,Marketingo technologijos - Vilniaus Universitetas,2,corpus,1,,Marketing Technologies - Vilnius University
+e9b5e99f3f9a8a83,https://vu.lt/stojantiesiems/bakalauro/matematika-ir-matematikos-taikymai,Matematika ir matematikos taikymai - Vilniaus Universitetas,2,corpus,1,,Mathematics and Applications of Mathematics - Vilnius University
+3be29c22f2b28445,https://vu.lt/stojantiesiems/bakalauro/matematikos-mokymas-ir-edukometrija,Matematikos mokymas ir edukometrija - Vilniaus Universitetas,2,corpus,1,,Mathematics Teaching and Educometrics - Vilnius University
+a0089dc23658293e,https://vu.lt/stojantiesiems/bakalauro/medicina,Medicina - Vilniaus Universitetas,2,corpus,1,,Medicine - Vilnius University
+00a6b4cb4ebdd783,https://vu.lt/stojantiesiems/bakalauro/mikrobiologija,Mikrobiologija - Vilniaus Universitetas,2,corpus,1,,Microbiology - Vilnius University
+df0db1fc1b8138cb,https://vu.lt/stojantiesiems/bakalauro/molekuline-biologija,Molekulinė biologija - Vilniaus Universitetas,2,corpus,1,,Molecular Biology - Vilnius University
+8d53d78db26d4201,https://vu.lt/stojantiesiems/bakalauro/molekuline-biotechnologija,Molekulinė biotechnologija - Vilniaus Universitetas,2,corpus,1,,Molecular Biotechnology - Vilnius University
+693504a31015cdd7,https://vu.lt/stojantiesiems/bakalauro/muzikos-pedagogika,Muzikos pedagogika - Vilniaus Universitetas,2,corpus,1,,Music Pedagogy - Vilnius University
+baef71ea03a7d9b8,https://vu.lt/stojantiesiems/bakalauro/nanomedziagu-chemija,Nanomedžiagų chemija - Vilniaus Universitetas,2,corpus,1,,Nanomaterials Chemistry - Vilnius University
+3cf72e72598ac0d0,https://vu.lt/stojantiesiems/bakalauro/neurobiofizika,Neurobiofizika - Vilniaus Universitetas,2,corpus,1,,Neurobiophysics - Vilnius University
+887c9205935273c0,https://vu.lt/stojantiesiems/bakalauro/odontologija,Odontologija - Vilniaus Universitetas,2,corpus,1,,Dentistry - Vilnius University
+b2835092bbd3cb94,https://vu.lt/stojantiesiems/bakalauro/optometrija,Optometrija - Vilniaus Universitetas,2,corpus,1,,Optometry - Vilnius University
+536538584e5ec4be,https://vu.lt/stojantiesiems/bakalauro/politikos-mokslai,Politikos mokslai - Vilniaus Universitetas,2,corpus,1,,Political Science - Vilnius University
+e7e5e842f69d5938,https://vu.lt/stojantiesiems/bakalauro/pradinio-ugdymo-pedagogika-ir-ikimokyklinis-ugdymas,Pradinio ugdymo pedagogika ir ikimokyklinis ugdymas - Vilniaus Universitetas,2,corpus,1,,Primary Education Pedagogy and Preschool Education - Vilnius University
+b1179947645511b1,https://vu.lt/stojantiesiems/bakalauro/pradinio-ugdymo-pedagogika-ir-ikimokyklinis-ugdymas-sesijines,Pradinio ugdymo pedagogika ir ikimokyklinis ugdymas - Vilniaus Universitetas,2,corpus,1,,Primary Education Pedagogy and Preschool Education - Vilnius University
+de4925aeb581f4a9,https://vu.lt/stojantiesiems/bakalauro/prancuzu-filologija,Prancūzų filologija - Vilniaus Universitetas,2,corpus,1,,French Philology - Vilnius University
+d925b2e7d0b86bda,https://vu.lt/stojantiesiems/bakalauro/programu-sistemos,Programų sistemos - Vilniaus Universitetas,2,corpus,1,,Program systems - Vilnius University
+1a9bb89b3f07a249,https://vu.lt/stojantiesiems/bakalauro/programu-sistemos-1,Programų sistemos - Vilniaus Universitetas,2,corpus,1,,Program systems - Vilnius University
+14ddf22e68982cb8,https://vu.lt/stojantiesiems/bakalauro/psichologija,Psichologija - Vilniaus Universitetas,2,corpus,1,,Psychology - Vilnius University
+65a2cbf330025c9c,https://vu.lt/stojantiesiems/bakalauro/psichologija-s,Psichologija (turintiems universitetinį aukštajį išsilavinimą) - Vilniaus Universitetas,2,corpus,1,,Psychology (for those with university higher education) - Vilnius University
+471e0d60aea90825,https://vu.lt/stojantiesiems/bakalauro/skandinavistika-danu,Skandinavistika (danų) - Vilniaus Universitetas,2,corpus,1,,Scandinavian Studies (Danish) - Vilnius University
+f22a5cd4c71c487d,https://vu.lt/stojantiesiems/bakalauro/skandinavistika-norvegu,Skandinavistika (norvegų) - Vilniaus Universitetas,2,corpus,1,,Scandinavian Studies (Norwegian) - Vilnius University
+bfd4beef0a6c6fc9,https://vu.lt/stojantiesiems/bakalauro/skandinavistika-suomiu,Skandinavistika (suomių) - Vilniaus Universitetas,2,corpus,1,,Scandinavian Studies (Finnish) - Vilnius University
+d8ffbce5f3d76285,https://vu.lt/stojantiesiems/bakalauro/skandinavistika-svedu,Skandinavistika (švedų) - Vilniaus Universitetas,2,corpus,1,,Scandinavian Studies (Swedish) - Vilnius University
+29d81dc5a01fb50f,https://vu.lt/stojantiesiems/bakalauro/slauga,Slauga - Vilniaus Universitetas,2,corpus,1,,Nursing - Vilnius University
+fcbf912c6a7ca273,https://vu.lt/stojantiesiems/bakalauro/socialine-pedagogika-ir-ankstyvasis-ugdymas-sesijine,Socialinė pedagogika ir ankstyvasis ugdymas - Vilniaus Universitetas,2,corpus,1,,Social Pedagogy and Early Childhood Education - Vilnius University
+0d94ba31b5e6207e,https://vu.lt/stojantiesiems/bakalauro/socialine-politika,Socialinė politika - Vilniaus Universitetas,2,corpus,1,,Social Policy - Vilnius University
+f98c3bdb16c7a5b0,https://vu.lt/stojantiesiems/bakalauro/socialinis-darbas,Socialinis darbas - Vilniaus Universitetas,2,corpus,1,,Social Work - Vilnius University
+2b9e1e248f90bb44,https://vu.lt/stojantiesiems/bakalauro/sociologija,Sociologija - Vilniaus Universitetas,2,corpus,1,,Sociology - Vilnius University
+2e6c1303dfda17b5,https://vu.lt/stojantiesiems/bakalauro/specialioji-pedagogika-ir-logopedija-dienine,Specialioji pedagogika ir logopedija (sesijinė / dieninė) - Vilniaus Universitetas,2,corpus,1,,Special Education and Speech Therapy (sessional/full-time) - Vilnius University
+a2edac259b29684a,https://vu.lt/stojantiesiems/bakalauro/specialioji-pedagogika-ir-logopedija-sesijine,"Specialioji pedagogika ir logopedija, (turintiems aukštąjį universitetinį arba aukštąjį koleginį išsilavinimą) - Vilniaus Universitetas",2,corpus,1,,Special pedagogy and speech therapy (for those with higher university or higher college education) - Vilnius University
+84b3c67759ceb9d4,https://vu.lt/stojantiesiems/bakalauro/sviesos-technologijos,Šviesos technologijos - Vilniaus Universitetas,2,corpus,1,,Light Technologies - Vilnius University
+16b1cc0737a26e70,https://vu.lt/stojantiesiems/bakalauro/tarptautinis-verslas,Tarptautinis verslas - Vilniaus Universitetas,2,corpus,1,,International Business - Vilnius University
+fa1153229363156c,https://vu.lt/stojantiesiems/bakalauro/tarptautinis-verslas-anglu-kalba,Tarptautinis verslas - Vilniaus Universitetas,2,corpus,1,,International Business - Vilnius University
+c9c90029ecc9bb90,https://vu.lt/stojantiesiems/bakalauro/teise,Teisė  - Vilniaus Universitetas,2,corpus,1,,Law - Vilnius University
+bf5043c53072ef77,https://vu.lt/stojantiesiems/bakalauro/teise-sesijines,Teisė - Vilniaus Universitetas,2,corpus,1,,Law - Vilnius University
+22581809c22b0412,https://vu.lt/stojantiesiems/bakalauro/tvarumas-ir-ateities-visuomenes,Tvarumas ir ateities visuomenės - Vilniaus Universitetas,2,corpus,1,,Sustainability and Future Societies - Vilnius University
+ad0457e82e159187,https://vu.lt/stojantiesiems/bakalauro/vadyba,Vadyba - Vilniaus Universitetas,2,corpus,1,,Management - Vilnius University
+cd1cb82a3ed42989,https://vu.lt/stojantiesiems/bakalauro/vadyba-anglu-kalba,Vadyba - Vilniaus Universitetas,2,corpus,1,,Management - Vilnius University
+63b8106072ba0175,https://vu.lt/stojantiesiems/bakalauro/vaikystes-pedagogika,Vaikystės pedagogika - Vilniaus Universitetas,2,corpus,1,,Childhood Pedagogy - Vilnius University
+d62bd150e3b0273e,https://vu.lt/stojantiesiems/bakalauro/verslas-ir-finansai-anglu-k,Verslas ir finansai - Vilniaus Universitetas,2,corpus,1,,Business and Finance - Vilnius University
+ff0271c475993923,https://vu.lt/stojantiesiems/bakalauro/verslas-ir-teise,Verslas ir teisė - Vilniaus Universitetas,2,corpus,1,,Business and Law - Vilnius University
+d667d4bf306b38b6,https://vu.lt/stojantiesiems/bakalauro/verslo-duomenu-analitika,Verslo duomenų analitika - Vilniaus Universitetas,2,corpus,1,,Business Data Analytics - Vilnius University
+fe995505a80a0d36,https://vu.lt/stojantiesiems/bakalauro/verslo-finansai,Verslas ir finansai - Vilniaus Universitetas,2,corpus,1,,Business and Finance - Vilnius University
+ded59e3c13a7c2e7,https://vu.lt/stojantiesiems/bakalauro/verslo-informacijos-vadyba,Verslo informacijos vadyba - Vilniaus Universitetas,2,corpus,1,,Business Information Management - Vilnius University
+29e6008b780f5bcc,https://vu.lt/stojantiesiems/bakalauro/vertimas-italu-k,Vertimas (anglų–lietuvių–anglų ir italų–lietuvių k.) - Vilniaus Universitetas,2,corpus,1,,Translation (English-Lithuanian-English and Italian-Lithuanian) - Vilnius University
+1fcf5cd9abf06a28,https://vu.lt/stojantiesiems/bakalauro/vertimas-prancuzu-k,Vertimas (anglų-lietuvių-anglų ir prancūzų-lietuvių k.) - Vilniaus Universitetas,2,corpus,1,,Translation (English-Lithuanian-English and French-Lithuanian) - Vilnius University
+31a178b09383eeac,https://vu.lt/stojantiesiems/bakalauro/vidurio-ir-rytu-europos-kalbos-ir-kulturos-polonistika,Vidurio ir Rytų Europos kalbos ir kultūros (polonistika) - Vilniaus Universitetas,2,corpus,1,,Languages ​​and Cultures of Central and Eastern Europe (Polish Studies) - Vilnius University
+f2fd22e8f4a65aee,https://vu.lt/stojantiesiems/bakalauro/vidurio-ir-rytu-europos-kalbos-ir-kulturos-rusistika-anglu-k,Vidurio ir Rytų Europos kalbos ir kultūros (rusistika) - Vilniaus Universitetas,2,corpus,1,,Languages ​​and Cultures of Central and Eastern Europe (Russian Studies) - Vilnius University
+bac583ac4e70341f,https://vu.lt/stojantiesiems/bakalauro/visuomenes-sveikata,Visuomenės sveikata - Vilniaus Universitetas,2,corpus,1,,Public Health - Vilnius University
+2b6575f8e447ef4b,https://vu.lt/stojantiesiems/bakalauro/zurnalistika,Žurnalistika - Vilniaus Universitetas,2,corpus,1,,Journalism - Vilnius University
+ea2d168c1505e302,https://vu.lt/stojantiesiems/bakalauro?fields=Pedagogika,Bakalauro ir vientisosios studijos studijų programos - Vilniaus Universitetas,2,corpus,1,,Bachelor's and integrated study programmes - Vilnius University
+c07c96e519a801ff,https://vu.lt/stojantiesiems/doktorantura,Doktorantūra,1,corpus,0,,Doctoral studies
+2b575ed5c574c0c3,https://vu.lt/stojantiesiems/doktorantura/doktoranto-gidas,Doktoranto gidas,1,corpus,0,,Doctoral student guide
+5bcb4c1d3085b3c0,https://vu.lt/stojantiesiems/doktorantura/prasymo-pateikimas-stojimui-i-doktorantura,Prašymo pateikimas stojimui į doktorantūros studijas,1,corpus,0,,Applying for admission to doctoral studies
+f9fd94a859090c16,https://vu.lt/stojantiesiems/magistranturos,Magistrantūros studijos studijų programos - Vilniaus Universitetas,1,corpus,1,,Master's degree study programs - Vilnius University
+fce93ffb584be406,https://vu.lt/stojantiesiems/magistranturos/analitine-zurnalistika,Analitinė žurnalistika - Vilniaus Universitetas,2,corpus,1,,Analytical Journalism - Vilnius University
+a237b4fec8a8a2e7,https://vu.lt/stojantiesiems/magistranturos/anglistika-kalbotyra,Anglistika (kalbotyra) - Vilniaus Universitetas,2,corpus,1,,English Studies (Linguistics) - Vilnius University
+c06f5c93739b9ffb,https://vu.lt/stojantiesiems/magistranturos/anglistika-kalbotyra-1,Anglistika (kalbotyra) (ištęstinės studijos) - Vilniaus Universitetas,2,corpus,1,,English Studies (Linguistics) (part-time studies) - Vilnius University
+0a4083efb9679090,https://vu.lt/stojantiesiems/magistranturos/anglistika-literatura-lingvistika-kultura,"Anglistika (literatūra, lingvistika, kultūra) (ištęstinės studijos) - Vilniaus Universitetas",2,corpus,1,,"English Studies (Literature, Linguistics, Culture) (part-time studies) - Vilnius University"
+dffc1f62921ea932,https://vu.lt/stojantiesiems/magistranturos/anglistika-literatura-lingvistika-kultura-1,"Anglistika (literatūra, lingvistika, kultūra) - Vilniaus Universitetas",2,corpus,1,,"English Studies (Literature, Linguistics, Culture) - Vilnius University"
+b23fd355d8bee7d4,https://vu.lt/stojantiesiems/magistranturos/anglistika-mediju-diskursas,Anglistika (medijų diskursas) - Vilniaus Universitetas,2,corpus,1,,English Studies (Media Discourse) - Vilnius University
+672c325da7788ad7,https://vu.lt/stojantiesiems/magistranturos/anglistika-mediju-diskursas-1,Anglistika (medijų diskursas) (ištęstinės studijos) - Vilniaus Universitetas,2,corpus,1,,English Studies (Media Discourse) (part-time studies) - Vilnius University
+2b480163eeba36b8,https://vu.lt/stojantiesiems/magistranturos/aplinkotyra-ir-aplinkotvarka,Aplinkotyra ir aplinkotvarka - Vilniaus Universitetas,2,corpus,1,,Environmental Science and Management - Vilnius University
+63513438e26ded35,https://vu.lt/stojantiesiems/magistranturos/apskaita-ir-finansu-valdymas,Apskaita ir finansų valdymas - Vilniaus Universitetas,2,corpus,1,,Accounting and Financial Management - Vilnius University
+10b3a3704f3c32bb,https://vu.lt/stojantiesiems/magistranturos/archeologija,Archeologija - Vilniaus Universitetas,2,corpus,1,,Archaeology - Vilnius University
+7e20e25fcf003471,https://vu.lt/stojantiesiems/magistranturos/audiovizualinis-vertimas-1,Audiovizualinis vertimas - Vilniaus Universitetas,2,corpus,1,,Audiovisual translation - Vilnius University
+bb90d07aea8123dc,https://vu.lt/stojantiesiems/magistranturos/aukstuju-technologiju-verslas,Aukštųjų technologijų verslas - Vilniaus Universitetas,2,corpus,1,,High-tech business - Vilnius University
+812c1a8b307e5161,https://vu.lt/stojantiesiems/magistranturos/baltu-kalbotyra,Kalbotyra: Baltų kalbotyra - Vilniaus Universitetas,2,corpus,1,,Linguistics: Baltic Linguistics - Vilnius University
+8a321c25beaa3ac1,https://vu.lt/stojantiesiems/magistranturos/baudziamoji-justicija,Baudžiamoji justicija - Vilniaus Universitetas,2,corpus,1,,Criminal Justice - Vilnius University
+7a9125014087fef1,https://vu.lt/stojantiesiems/magistranturos/bendroji-kalbotyra,Kalbotyra: Bendroji kalbotyra - Vilniaus Universitetas,2,corpus,1,,Linguistics: General Linguistics - Vilnius University
+9cfc7dfb747dbbef,https://vu.lt/stojantiesiems/magistranturos/biochemija-1,Biochemija - Vilniaus Universitetas,2,corpus,1,,Biochemistry - Vilnius University
+87d7b2217b2af02b,https://vu.lt/stojantiesiems/magistranturos/biofizika,Biofizika - Vilniaus Universitetas,2,corpus,1,,Biophysics - Vilnius University
+6a1e5d5cc7403433,https://vu.lt/stojantiesiems/magistranturos/bioinformatika-biologija,Bioinformatika: biologija - Vilniaus Universitetas,2,corpus,1,,Bioinformatics: Biology - Vilnius University
+c50ee2ed10214fdf,https://vu.lt/stojantiesiems/magistranturos/bioinformatika-kompiuteriu-mokslas,Bioinformatika: kompiuterių mokslas - Vilniaus Universitetas,2,corpus,1,,Bioinformatics: Computer Science - Vilnius University
+4102efd8ab6ed83e,https://vu.lt/stojantiesiems/magistranturos/biologine-ivairove,Biologinė įvairovė - Vilniaus Universitetas,2,corpus,1,,Biodiversity - Vilnius University
+c2a7d508e05adf2c,https://vu.lt/stojantiesiems/magistranturos/chemija-1,Chemija - Vilniaus Universitetas,2,corpus,1,,Chemistry - Vilnius University
+afbb81a28474f4fd,https://vu.lt/stojantiesiems/magistranturos/chemine-fizika,Cheminė fizika - Vilniaus Universitetas,2,corpus,1,,Chemical Physics - Vilnius University
+c0292dd021361698,https://vu.lt/stojantiesiems/magistranturos/dalykine-teises-kalba,Dalykinė (teisės) kalba - Vilniaus Universitetas,2,corpus,1,,Business (legal) language - Vilnius University
+297d622c038db43c,https://vu.lt/stojantiesiems/magistranturos/dramos-terapija,Menų terapija: dramos terapija - Vilniaus Universitetas,2,corpus,1,,Arts Therapy: Drama Therapy - Vilnius University
+7d3070447b7b32d7,https://vu.lt/stojantiesiems/magistranturos/duomenu-mokslas-1,Duomenų mokslas - Vilniaus Universitetas,2,corpus,1,,Data Science - Vilnius University
+d7b8b7fb2abb4775,https://vu.lt/stojantiesiems/magistranturos/duomenu-mokslas-1-variantas,Duomenų mokslas (ištęstinės) - Vilniaus Universitetas,2,corpus,1,,Data Science (part-time) - Vilnius University
+de11122e4eec901f,https://vu.lt/stojantiesiems/magistranturos/edukacine-ir-vaiko-psichologija,Edukacinė ir vaiko psichologija - Vilniaus Universitetas,2,corpus,1,,Educational and Child Psychology - Vilnius University
+18548e57dbfba2a7,https://vu.lt/stojantiesiems/magistranturos/edukologija-2,Edukologija - Vilniaus Universitetas,2,corpus,1,,Education - Vilnius University
+936cbd9ff576aa12,https://vu.lt/stojantiesiems/magistranturos/edukologija-svietimo-politika-ir-lyderyste-1,Edukologija: Švietimo politika ir lyderystė - Vilniaus Universitetas,2,corpus,1,,Education: Educational Policy and Leadership - Vilnius University
+e902f137926a2fac,https://vu.lt/stojantiesiems/magistranturos/ekonomika,Ekonomika - Vilniaus Universitetas,2,corpus,1,,Economics - Vilnius University
+4614795307b1d594,https://vu.lt/stojantiesiems/magistranturos/ekonomine-analitika,Ekonominė analitika - Vilniaus Universitetas,2,corpus,1,,Economic Analytics - Vilnius University
+5854af2c9b794c39,https://vu.lt/stojantiesiems/magistranturos/elektronika-ir-telekomunikaciju-technologijos-1,Elektronika ir telekomunikacijų technologijos - Vilniaus Universitetas,2,corpus,1,,Electronics and Telecommunications Technologies - Vilnius University
+03bff98d83081cd5,https://vu.lt/stojantiesiems/magistranturos/europos-studijos,Europos studijos - Vilniaus Universitetas,2,corpus,1,,European Studies - Vilnius University
+e2c7e8ae4ada0700,https://vu.lt/stojantiesiems/magistranturos/farmacine-chemija,Farmacinė chemija - Vilniaus Universitetas,2,corpus,1,,Pharmaceutical Chemistry - Vilnius University
+7c37905a822f26a5,https://vu.lt/stojantiesiems/magistranturos/filosofija-1,Filosofija - Vilniaus Universitetas,2,corpus,1,,Philosophy - Vilnius University
+ee84e50a75773e34,https://vu.lt/stojantiesiems/magistranturos/finansai-ir-bankininkyste,Finansai ir bankininkystė - Vilniaus Universitetas,2,corpus,1,,Finance and Banking - Vilnius University
+60910f85ca1fab89,https://vu.lt/stojantiesiems/magistranturos/finansai-ir-bankininkyste-1,Finansai ir bankininkystė - Vilniaus Universitetas,2,corpus,1,,Finance and Banking - Vilnius University
+772a803cff9ac6dc,https://vu.lt/stojantiesiems/magistranturos/finansu-ir-draudimo-matematika-1,Finansų ir draudimo matematika - Vilniaus Universitetas,2,corpus,1,,Financial and Insurance Mathematics - Vilnius University
+b7947a040a892afa,https://vu.lt/stojantiesiems/magistranturos/finansu-technologijos,Finansų technologijos (FinTech) - Vilniaus Universitetas,2,corpus,1,,Financial Technology (FinTech) - Vilnius University
+e46f34926ea1e7df,https://vu.lt/stojantiesiems/magistranturos/fotonika-ir-nanotechnologijos,Fotonika ir nanotechnologijos - Vilniaus Universitetas,2,corpus,1,,Photonics and Nanotechnology - Vilnius University
+e9ad94d97652d620,https://vu.lt/stojantiesiems/magistranturos/gamtiniu-sistemu-valdymas-anglu-kalba,Gamtinių sistemų valdymas  - Vilniaus Universitetas,2,corpus,1,,Natural Systems Management - Vilnius University
+edc9a7cdb446f9ce,https://vu.lt/stojantiesiems/magistranturos/genetika-1,Genetika - Vilniaus Universitetas,2,corpus,1,,Genetics - Vilnius University
+54d72b6ef9c0ad9d,https://vu.lt/stojantiesiems/magistranturos/geografija-ir-teritoriju-planavimas,Geografija ir teritorijų planavimas - Vilniaus Universitetas,2,corpus,1,,Geography and Territorial Planning - Vilnius University
+6049b28249ec359f,https://vu.lt/stojantiesiems/magistranturos/geologija-1,Geologija - Vilniaus Universitetas,2,corpus,1,,Geology - Vilnius University
+421021476551e731,https://vu.lt/stojantiesiems/magistranturos/globalus-verslas-ir-ekonomika,Globalus verslas ir ekonomika - Vilniaus Universitetas,2,corpus,1,,Global Business and Economics - Vilnius University
+c07913668e267c16,https://vu.lt/stojantiesiems/magistranturos/gyvensenos-medicina,Gyvensenos medicina - Vilniaus Universitetas,2,corpus,1,,Lifestyle Medicine - Vilnius University
+2d148162f096aa94,https://vu.lt/stojantiesiems/magistranturos/informaciniu-technologiju-valdymas,Informacinių technologijų valdymas - Vilniaus Universitetas,2,corpus,1,,Information Technology Management - Vilnius University
+a618db5e772d650e,https://vu.lt/stojantiesiems/magistranturos/informatika-1,Informatika - Vilniaus Universitetas,2,corpus,1,,Informatics - Vilnius University
+8603b2e06e801188,https://vu.lt/stojantiesiems/magistranturos/islpestines-praktikos-slauga-anestezija-ir-intensyvioji-terapija,Išplėstinės praktikos slauga: Anestezija ir intensyvioji terapija - Vilniaus Universitetas,2,corpus,1,,Advanced Practice Nursing: Anesthesia and Intensive Care - Vilnius University
+1cfea99c697cee9b,https://vu.lt/stojantiesiems/magistranturos/isplestines-praktikos-slauga-pirmine-sveikatos-prieziura,Išplėstinės praktikos slauga: Pirminė sveikatos priežiūra - Vilniaus Universitetas,2,corpus,1,,Advanced Practice Nursing: Primary Health Care - Vilnius University
+c3bbf5999898766b,https://vu.lt/stojantiesiems/magistranturos/isplestines-praktikos-slauga-skubioji-medicinos-pagalba,Išplėstinės praktikos slauga: Skubioji medicinos pagalba - Vilniaus Universitetas,2,corpus,1,,Advanced Practice Nursing: Emergency Medicine - Vilnius University
+3f3193b3e04eb149,https://vu.lt/stojantiesiems/magistranturos/istorija,Istorija - Vilniaus Universitetas,2,corpus,1,,History - Vilnius University
+dc9f4db8181273ba,https://vu.lt/stojantiesiems/magistranturos/istorija-istestines-studijos,Istorija (ištęstinės studijos) - Vilniaus Universitetas,2,corpus,1,,History (part-time studies) - Vilnius University
+92ce032602c34182,https://vu.lt/stojantiesiems/magistranturos/karjeros-edukologija,Karjeros edukologija - Vilniaus Universitetas,2,corpus,1,,Career Education - Vilnius University
+682bb320873a8459,https://vu.lt/stojantiesiems/magistranturos/kartografija,Kartografija - Vilniaus Universitetas,2,corpus,1,,Cartography - Vilnius University
+342a0b8133d78dd7,https://vu.lt/stojantiesiems/magistranturos/klasikines-studijos,Klasikinės studijos - Vilniaus Universitetas,2,corpus,1,,Classical Studies - Vilnius University
+62197deed1b0aa0a,https://vu.lt/stojantiesiems/magistranturos/klimato-sistemos-studijos,Klimato sistemos studijos - Vilniaus Universitetas,2,corpus,1,,Climate System Studies - Vilnius University
+c62f8e0130bd564a,https://vu.lt/stojantiesiems/magistranturos/klinikine-psichologija,Klinikinė psichologija - Vilniaus Universitetas,2,corpus,1,,Clinical Psychology - Vilnius University
+4c342adef2f2086e,https://vu.lt/stojantiesiems/magistranturos/kompiuterinis-modeliavimas,Kompiuterinis modeliavimas - Vilniaus Universitetas,2,corpus,1,,Computer modeling - Vilnius University
+0618c1575a339c0e,https://vu.lt/stojantiesiems/magistranturos/komunikacijos-mokslai,Komunikacijos mokslai - Vilniaus Universitetas,2,corpus,1,,Communication Sciences - Vilnius University
+9b8119f39ed2eab5,https://vu.lt/stojantiesiems/magistranturos/kulturos-paveldo-studijos,Kultūros paveldo studijos - Vilniaus Universitetas,2,corpus,1,,Cultural Heritage Studies - Vilnius University
+f6aa72f625e5ca7e,https://vu.lt/stojantiesiems/magistranturos/kulturos-paveldo-studijos-istestines-studijos,Kultūros paveldo studijos (ištęstinės studijos) - Vilniaus Universitetas,2,corpus,1,,Cultural Heritage Studies (part-time studies) - Vilnius University
+342cae9401b4136b,https://vu.lt/stojantiesiems/magistranturos/kuno-kulturos-ir-sporto-edukologija,Kūno kultūros ir sporto edukologija - Vilniaus Universitetas,2,corpus,1,,Physical Education and Sports Educology - Vilnius University
+2a0b434e5fde79c8,https://vu.lt/stojantiesiems/magistranturos/lazerine-fizika-ir-optines-technologijos,Lazerinė fizika ir optinės technologijos - Vilniaus Universitetas,2,corpus,1,,Laser Physics and Optical Technologies - Vilnius University
+5df8c61901e3c2a7,https://vu.lt/stojantiesiems/magistranturos/lazerine-technologija,Lazerinė technologija - Vilniaus Universitetas,2,corpus,1,,Laser technology - Vilnius University
+5042cc4b9db9ac17,https://vu.lt/stojantiesiems/magistranturos/lietuviu-literatura-ir-kurybinis-rasymas,Lietuvių literatūra ir kūrybinis rašymas - Vilniaus Universitetas,2,corpus,1,,Lithuanian Literature and Creative Writing - Vilnius University
+9af52d148ec1b448,https://vu.lt/stojantiesiems/magistranturos/literaturos-antropologija,Literatūros antropologija - Vilniaus Universitetas,2,corpus,1,,Literary Anthropology - Vilnius University
+49cc565f496ed0be,https://vu.lt/stojantiesiems/magistranturos/marketingas-ir-pardavimu-vadyba,Marketingas ir pardavimų vadyba - Vilniaus Universitetas,2,corpus,1,,Marketing and Sales Management - Vilnius University
+4a2997c8a2cb19a9,https://vu.lt/stojantiesiems/magistranturos/matematika,Matematika - Vilniaus Universitetas,2,corpus,1,,Mathematics - Vilnius University
+af0dd35709604884,https://vu.lt/stojantiesiems/magistranturos/matematika-1,Matematika - Vilniaus Universitetas,2,corpus,1,,Mathematics - Vilnius University
+51cc080494e3111b,https://vu.lt/stojantiesiems/magistranturos/mazuju-valstybiu-saugumas,Mažųjų valstybių saugumas - Vilniaus Universitetas,2,corpus,1,,Security of Small States - Vilnius University
+5858030483881332,https://vu.lt/stojantiesiems/magistranturos/mba-verslo-vystymas,MBA Verslo vystymas - Vilniaus Universitetas,2,corpus,1,,MBA Business Development - Vilnius University
+a0508f124d587bab,https://vu.lt/stojantiesiems/magistranturos/medicinos-biologija,Medicinos biologija - Vilniaus Universitetas,2,corpus,1,,Medical Biology - Vilnius University
+514d9da5662ee956,https://vu.lt/stojantiesiems/magistranturos/medicinos-genetika,Medicinos genetika - Vilniaus Universitetas,2,corpus,1,,Medical Genetics - Vilnius University
+dd12d28775aa908c,https://vu.lt/stojantiesiems/magistranturos/medijos-ir-skaitmenine-leidyba,Medijos ir skaitmeninė leidyba - Vilniaus Universitetas,2,corpus,1,,Media and Digital Publishing - Vilnius University
+752967510c370ad9,https://vu.lt/stojantiesiems/magistranturos/meninis-vertimas,Meninis vertimas (anglų k. / prancūzų k. / vokiečių k.) - Vilniaus Universitetas,2,corpus,1,,Artistic translation (English / French / German) - Vilnius University
+1ca119424a4e7a1c,https://vu.lt/stojantiesiems/magistranturos/meno-vadyba,Meno vadyba - Vilniaus Universitetas,2,corpus,1,,Arts Management - Vilnius University
+a76e6170f4e2f3d4,https://vu.lt/stojantiesiems/magistranturos/meno-vadyba-anglu-k,Meno vadyba - Vilniaus Universitetas,2,corpus,1,,Arts Management - Vilnius University
+5a16ac3528ac6c3a,https://vu.lt/stojantiesiems/magistranturos/menu-terapija-dailes-terapija,Menų terapija: dailės terapija - Vilniaus Universitetas,2,corpus,1,,Art Therapy: Art Therapy - Vilnius University
+229d3d5efab77d6a,https://vu.lt/stojantiesiems/magistranturos/mikrobiologija-1,Mikrobiologija - Vilniaus Universitetas,2,corpus,1,,Microbiology - Vilnius University
+3780be7a762642ee,https://vu.lt/stojantiesiems/magistranturos/molekuline-biologija-1,Molekulinė biologija - Vilniaus Universitetas,2,corpus,1,,Molecular Biology - Vilnius University
+333cba3ee6491da9,https://vu.lt/stojantiesiems/magistranturos/molekuline-biotechnologija-1,Molekulinė biotechnologija - Vilniaus Universitetas,2,corpus,1,,Molecular Biotechnology - Vilnius University
+a8c3cc96deeba8f8,https://vu.lt/stojantiesiems/magistranturos/muzikos-pedagogika-1,Muzikos pedagogika - Vilniaus Universitetas,2,corpus,1,,Music Pedagogy - Vilnius University
+94b21acc1d1fb96c,https://vu.lt/stojantiesiems/magistranturos/muzikos-terapija,Menų terapija: muzikos terapija - Vilniaus Universitetas,2,corpus,1,,Arts Therapy: Music Therapy - Vilnius University
+bd6d6dcc426d5800,https://vu.lt/stojantiesiems/magistranturos/nanomedziagu-chemija-ir-antrepreneryste,Nanomedžiagų chemija ir antreprenerystė - Vilniaus Universitetas,2,corpus,1,,Nanomaterials Chemistry and Entrepreneurship - Vilnius University
+a95d52bb1b1b34aa,https://vu.lt/stojantiesiems/magistranturos/neurobiologija,Neurobiologija - Vilniaus Universitetas,2,corpus,1,,Neurobiology - Vilnius University
+41590a3ca395ce4c,https://vu.lt/stojantiesiems/magistranturos/organizacine-psichologija,Organizacinė psichologija - Vilniaus Universitetas,2,corpus,1,,Organizational Psychology - Vilnius University
+f5c552e67266b4cf,https://vu.lt/stojantiesiems/magistranturos/politika-ir-medijos,Politika ir medijos - Vilniaus Universitetas,2,corpus,1,,Politics and Media - Vilnius University
+e6d0f3a182fd7ec7,https://vu.lt/stojantiesiems/magistranturos/programu-sistemos-2,Programų sistemos - Vilniaus Universitetas,2,corpus,1,,Program systems - Vilnius University
+fecdbad4c5f8a24e,https://vu.lt/stojantiesiems/magistranturos/programu-sistemos-istestines,Programų sistemos (ištęstinės studijos) - Vilniaus Universitetas,2,corpus,1,,Program Systems (part-time studies) - Vilnius University
+3e915198fb162396,https://vu.lt/stojantiesiems/magistranturos/reabilitacija,Reabilitacija - Vilniaus Universitetas,2,corpus,1,,Rehabilitation - Vilnius University
+f4abfb8cdf3a8379,https://vu.lt/stojantiesiems/magistranturos/rinkodara-ir-integruota-komunikacija,Rinkodara ir integruota komunikacija - Vilniaus Universitetas,2,corpus,1,,Marketing and Integrated Communication - Vilnius University
+3f1d31bc4b91a145,https://vu.lt/stojantiesiems/magistranturos/rinkodara-ir-integruota-komunikacija-anglu-kalba,Rinkodara ir integruota komunikacija - Vilniaus Universitetas,2,corpus,1,,Marketing and Integrated Communication - Vilnius University
+b6726336bc427570,https://vu.lt/stojantiesiems/magistranturos/rusistika-literatura-lingvistika-kultura,"Rusistika (literatūra, lingvistika, kultūra) - Vilniaus Universitetas",2,corpus,1,,"Russian Studies (Literature, Linguistics, Culture) - Vilnius University"
+de339e429cefb248,https://vu.lt/stojantiesiems/magistranturos/rusistika-mediju-lingvistika,Rusistika (medijų lingvistika) - Vilniaus Universitetas,2,corpus,1,,Russian Studies (Media Linguistics) - Vilnius University
+b953abb4f1190af1,https://vu.lt/stojantiesiems/magistranturos/rysiai-su-visuomene,Ryšiai su visuomene - Vilniaus Universitetas,2,corpus,1,,Public Relations - Vilnius University
+d6f66d915fcd11b2,https://vu.lt/stojantiesiems/magistranturos/rytu-europos-ir-rusijos-studijos,Rytų Europos ir Rusijos studijos - Vilniaus Universitetas,2,corpus,1,,Eastern European and Russian Studies - Vilnius University
+1e1cd6fe2515fb5d,https://vu.lt/stojantiesiems/magistranturos/semiotika,Semiotika - Vilniaus Universitetas,2,corpus,1,,Semiotics - Vilnius University
+8c194fd1ef4b9aa6,https://vu.lt/stojantiesiems/magistranturos/semiotika-istestines-studijos-1,Semiotika (ištęstinės studijos) - Vilniaus Universitetas,2,corpus,1,,Semiotics (part-time studies) - Vilnius University
+bd3f4b8e3016888b,https://vu.lt/stojantiesiems/magistranturos/siaures-ir-baltijos-juros-regiono-kalbos-ir-kulturos,Šiaurės ir Baltijos jūros regiono kalbos ir kultūros - Vilniaus Universitetas,2,corpus,1,,Languages ​​and Cultures of the Nordic and Baltic Sea Region - Vilnius University
+f433f0ecc7a8ecfc,https://vu.lt/stojantiesiems/magistranturos/sistemu-biologija,Sistemų biologija - Vilniaus Universitetas,2,corpus,1,,Systems Biology - Vilnius University
+71b7d34902a3ca21,https://vu.lt/stojantiesiems/magistranturos/siuolaikines-azijos-studijos,Šiuolaikinės Azijos studijos - Vilniaus Universitetas,2,corpus,1,,Contemporary Asian Studies - Vilnius University
+02580639c484528b,https://vu.lt/stojantiesiems/magistranturos/siuolaikines-politikos-studijos,Šiuolaikinės politikos studijos - Vilniaus Universitetas,2,corpus,1,,Contemporary Political Studies - Vilnius University
+94a09ada77c662cb,https://vu.lt/stojantiesiems/magistranturos/skaitmenine-rinkodara-anglu-kalba,Skaitmeninė rinkodara  - Vilniaus Universitetas,2,corpus,1,,Digital Marketing - Vilnius University
+0f6f36c59e9f3b7d,https://vu.lt/stojantiesiems/magistranturos/socialine-politika-1,Socialinė politika - Vilniaus Universitetas,2,corpus,1,,Social Policy - Vilnius University
+e8947318632cc872,https://vu.lt/stojantiesiems/magistranturos/socialinis-darbas-1,Socialinis darbas - Vilniaus Universitetas,2,corpus,1,,Social Work - Vilnius University
+757354efd146e20c,https://vu.lt/stojantiesiems/magistranturos/socialinis-darbas-2,Socialinis darbas - Vilniaus Universitetas,2,corpus,1,,Social Work - Vilnius University
+fc2e832932f73d09,https://vu.lt/stojantiesiems/magistranturos/sociologija-1,Sociologija - Vilniaus Universitetas,2,corpus,1,,Sociology - Vilnius University
+38c39021445e6bd6,https://vu.lt/stojantiesiems/magistranturos/sokio-judesio-terapija,Menų terapija: šokio-judesio terapija - Vilniaus Universitetas,2,corpus,1,,Arts therapy: dance-movement therapy - Vilnius University
+64757d84fd332aeb,https://vu.lt/stojantiesiems/magistranturos/specialioji-pedagogika-logopedija,Specialioji pedagogika: Logopedija - Vilniaus Universitetas,2,corpus,1,,Special Education: Speech Therapy - Vilnius University
+35241db22047c84e,https://vu.lt/stojantiesiems/magistranturos/strategijos-ekonomika,Strategijos ekonomika - Vilniaus Universitetas,2,corpus,1,,Strategic Economics - Vilnius University
+11499fe4f1e02bf2,https://vu.lt/stojantiesiems/magistranturos/strateginis-informaciniu-sistemu-valdymas-anglu-kalba,Strateginis informacinių sistemų valdymas  - Vilniaus Universitetas,2,corpus,1,,Strategic Information Systems Management - Vilnius University
+058819d2d650f576,https://vu.lt/stojantiesiems/magistranturos/sveikatos-psichologija,Sveikatos psichologija - Vilniaus Universitetas,2,corpus,1,,Health Psychology - Vilnius University
+1f7aafb0c1fa1829,https://vu.lt/stojantiesiems/magistranturos/svietimo-kultura-darniai-pletrai,Edukologija: Švietimo kultūra darniai plėtrai - Vilniaus Universitetas,2,corpus,1,,Educology: Educational Culture for Sustainable Development - Vilnius University
+9c33580ffd7b238c,https://vu.lt/stojantiesiems/magistranturos/taikomoji-ir-teorine-kriminologija,Taikomoji ir teorinė kriminologija - Vilniaus Universitetas,2,corpus,1,,Applied and Theoretical Criminology - Vilnius University
+720d8809d76fb4a3,https://vu.lt/stojantiesiems/magistranturos/taikomoji-kalbotyra,Kalbotyra: Taikomoji kalbotyra - Vilniaus Universitetas,2,corpus,1,,Linguistics: Applied Linguistics - Vilnius University
+1483a646ce26c605,https://vu.lt/stojantiesiems/magistranturos/tarptautine-komunikacija,Tarptautinė komunikacija - Vilniaus Universitetas,2,corpus,1,,International Communication - Vilnius University
+48e0179d13c8a5a8,https://vu.lt/stojantiesiems/magistranturos/tarptautine-projektu-vadyba,Tarptautinė projektų vadyba  - Vilniaus Universitetas,2,corpus,1,,International Project Management - Vilnius University
+ef4f3838c4c5d8d4,https://vu.lt/stojantiesiems/magistranturos/tarptautine-teise-ir-zmogaus-teises,Tarptautinė ir Europos teisė - Vilniaus Universitetas,2,corpus,1,,International and European Law - Vilnius University
+08887035fbbd40df,https://vu.lt/stojantiesiems/magistranturos/tarptautiniai-santykiai-ir-diplomatija,Tarptautiniai santykiai ir diplomatija - Vilniaus Universitetas,2,corpus,1,,International Relations and Diplomacy - Vilnius University
+afe67bea9c208269,https://vu.lt/stojantiesiems/magistranturos/tarptautinio-verslo-vadyba-anglu-kalba,Tarptautinio verslo vadyba - Vilniaus Universitetas,2,corpus,1,,International Business Management - Vilnius University
+21ebc81d442c8d82,https://vu.lt/stojantiesiems/magistranturos/tarptautinis-kibernetinis-saugumas-ir-kibernetine-zvalgyba,Tarptautinis kibernetinis saugumas ir kibernetinė žvalgyba - Vilniaus Universitetas,2,corpus,1,,International Cybersecurity and Cyber ​​Intelligence - Vilnius University
+d566b666af61ac4e,https://vu.lt/stojantiesiems/magistranturos/teises-psichologija,Teisės psichologija - Vilniaus Universitetas,2,corpus,1,,Legal Psychology - Vilnius University
+919572963c9b0fa2,https://vu.lt/stojantiesiems/magistranturos/teorine-fizika-ir-astrofizika,Teorinė fizika ir astrofizika - Vilniaus Universitetas,2,corpus,1,,Theoretical Physics and Astrophysics - Vilnius University
+224719604309af62,https://vu.lt/stojantiesiems/magistranturos/tvariuju-finansu-ekonomika,Tvariųjų finansų ekonomika - Vilniaus Universitetas,2,corpus,1,,Economics of Sustainable Finance - Vilnius University
+da6ecef3329b1509,https://vu.lt/stojantiesiems/magistranturos/tvariuju-finansu-ekonomika-anglu-kalba,Tvariųjų finansų ekonomika - Vilniaus Universitetas,2,corpus,1,,Economics of Sustainable Finance - Vilnius University
+8f1b3c2e7621c49f,https://vu.lt/stojantiesiems/magistranturos/tvarus-finansai-ir-investicijos,Tvarūs finansai ir investicijos - Vilniaus Universitetas,2,corpus,1,,Sustainable Finance and Investment - Vilnius University
+b7b78be6e40937db,https://vu.lt/stojantiesiems/magistranturos/vadyba-1,Vadyba - Vilniaus Universitetas,2,corpus,1,,Management - Vilnius University
+70539724244ac56f,https://vu.lt/stojantiesiems/magistranturos/verslo-procesu-valdymas,Verslo procesų valdymas - Vilniaus Universitetas,2,corpus,1,,Business Process Management - Vilnius University
+f8c1b51b5b90f317,https://vu.lt/stojantiesiems/magistranturos/verslo-procesu-valdymas-anglu-kalba,Verslo procesų valdymas - Vilniaus Universitetas,2,corpus,1,,Business Process Management - Vilnius University
+6cc3e8582033e754,https://vu.lt/stojantiesiems/magistranturos/vertimas-rastu,Vertimas raštu (anglų k. / prancūzų k. / vokiečių k.) - Vilniaus Universitetas,2,corpus,1,,Translation (English / French / German) - Vilnius University
+31c04d5c62c4b7a8,https://vu.lt/stojantiesiems/magistranturos/vertimas-zodziu,Vertimas žodžiu (anglų k. / prancūzų k. / vokiečių k.) - Vilniaus Universitetas,2,corpus,1,,Interpreting (English / French / German) - Vilnius University
+5ddd4c6bb82911ef,https://vu.lt/stojantiesiems/magistranturos/viesasis-valdymas,Viešasis valdymas - Vilniaus Universitetas,2,corpus,1,,Public Management - Vilnius University
+377d926f963a71dd,https://vu.lt/stojantiesiems/magistranturos/viesojo-diskurso-lingvistika-mediju-retorika-ir-komunikacija,Viešojo diskurso lingvistika: medijų retorika ir komunikacija - Vilniaus Universitetas,2,corpus,1,,Linguistics of Public Discourse: Media Rhetoric and Communication - Vilnius University
+7fd997e5fef458d3,https://vu.lt/stojantiesiems/magistranturos/viesosios-politikos-analize,Viešosios politikos analizė - Vilniaus Universitetas,2,corpus,1,,Public Policy Analysis - Vilnius University
+fe218219b4c7c305,https://vu.lt/stojantiesiems/magistranturos/visuomenes-sveikata-1,Visuomenės sveikata - Vilniaus Universitetas,2,corpus,1,,Public Health - Vilnius University
+5b9ad3ab28293045,https://vu.lt/stojantiesiems/magistranturos/ziniu-vadyba-ir-lyderyste,Žinių vadyba ir lyderystė - Vilniaus Universitetas,2,corpus,1,,Knowledge Management and Leadership - Vilnius University
+760568a7817b8dc8,https://vu.lt/stojantiesiems/magistranturos/zmogiskuju-istekliu-valdymas,Žmogiškųjų išteklių valdymas - Vilniaus Universitetas,2,corpus,1,,Human Resource Management - Vilnius University
+29a0438bd2842c4f,https://vu.lt/stojantiesiems/magistranturos/zmogiskuju-istekliu-valdymas-anglu-kalba,Žmogiškųjų išteklių valdymas - Vilniaus Universitetas,2,corpus,1,,Human Resource Management - Vilnius University
+70d86f86817a7988,https://vu.lt/stojantiesiems/pedagogines-studijos,Pedagoginės studijos,1,corpus,1,,Pedagogical studies
+7664c9fe419665bf,https://vu.lt/stojantiesiems/priemimas-i-magistranturos-studijas,Priėmimas į magistrantūros studijas,2,corpus,0,,Admission to Master's Studies
+678afeb72e115a0d,https://vu.lt/stojantiesiems/priemimo-informacija,Priėmimo informacija,1,corpus,0,,Admission information
+10087c86bb0f16b6,https://vu.lt/stojantiesiems/priemimo-informacija/registracijos-mokescio-mokejimas,Registracijos mokesčio mokėjimas,3,corpus,0,,Payment of registration fee
+2e5038ee0903475f,https://vu.lt/stojantiesiems/site_files/2025_pri%C4%97mimas/2025_II_P_ir_PPS_priemimo_statistika-viesinimui_-_2025_09_23.pdf,,2,corpus,0,,#VALUE!
+7c45f609192d1255,https://vu.lt/stojantiesiems/studijos/studentams/finansai/stipendijos,,2,corpus,0,,#VALUE!
+945ca5876ae42b5c,https://vu.lt/studentams/baigiu-studijas,Baigiu studijas,1,corpus,0,,I am graduating.
+42baf5ee22ce1d41,https://vu.lt/studentams/paslaugos-studentams,Paslaugos studentams,1,corpus,0,,Student services
+62fa910debe1c1d3,https://vu.lt/studentams/paslaugos-studentams/akademinis-konsultavimas,Akademinis konsultavimas,1,corpus,0,,Academic advising
+d5e3e7e9efc82f9e,https://vu.lt/studentams/paslaugos-studentams/bendrabuciai,Apgyvendinimas,1,corpus,0,,Accommodation
+ec9d20068f3a48c6,https://vu.lt/studentams/paslaugos-studentams/finansai,Finansai,1,corpus,0,,Finance
+d36b8035610c15de,https://vu.lt/studentams/paslaugos-studentams/finansai/studiju-kainos-kompensavimas,Studijų kainos kompensavimas,3,corpus,0,,Tuition reimbursement
+432c463203c575cf,https://vu.lt/studentams/paslaugos-studentams/individualieji-poreikiai,Studijos ir individualieji poreikiai,1,corpus,0,,Studies and individual needs
+d106edbf972503c1,https://vu.lt/studentams/paslaugos-studentams/karjeros-paslaugos,Karjeros paslaugos VU studentams,1,corpus,0,,Career services for VU students
+7d171265c105a123,https://vu.lt/studentams/paslaugos-studentams/mainu-galimybes,Mainų galimybės,1,corpus,0,,Exchange opportunities
+0f7f77d6f91f5ddd,https://vu.lt/studentams/paslaugos-studentams/mentoryste,Mentorystė,1,corpus,0,,Mentoring
+2af0e973dc5b4467,https://vu.lt/studentams/paslaugos-studentams/studentu-emocine-gerove,Emocinė gerovė ir sveikata,1,corpus,0,,Emotional well-being and health
+9dd82df745a3639f,https://vu.lt/studentams/pradedu-studijas,Pradedu studijas,1,corpus,0,,I am starting my studies.
+e78b49cb471e5965,https://vu.lt/studentams/studijuoju,Studijuoju,1,corpus,0,,I am studying.
+e1151e8147d41799,https://vu.lt/studijos/mokymai,Renginiai,1,corpus,0,,Events
+0442fb865ee9a4d4,https://vu.lt/studijos/studentams/studiju-eiga/vertinimas-skolos-apeliacijos,,1,corpus,0,,#VALUE!
+dc39fc3adbd272c2,https://vu.lt/universitetas,Vilniaus universitetas – lyderis Lietuvoje ir pasaulyje,1,corpus,0,,Vilnius University – a leader in Lithuania and the world
+024c71b4033efdd2,https://vu.lt/universitetas/apie-mus,Istorija,1,corpus,0,,History
+68badac363aabe86,https://vu.lt/universitetas/apie-mus/faktai-ir-skaiciai,Faktai ir skaičiai,1,corpus,0,,Facts and figures
+2a9488b41767c4c0,https://vu.lt/universitetas/apie-mus/istorija,Istorija,1,corpus,0,,History
+cfa9c1afb07fda83,https://vu.lt/universitetas/bendruomenes-veiklos-ir-laisvalaikis,"Draugijos, klubai, asociacijos",1,corpus,0,,"Societies, clubs, associations"
+0d1fa496a8f62cc0,https://vu.lt/universitetas/dokumentai,Dokumentai,1,corpus,0,,Documents
+dbdda87919d1eda3,https://vu.lt/universitetas/karjera-vu,Karjera VU | Darbo pasiūlymai Vilniaus universitete,1,corpus,0,,Career at VU | Job offers at Vilnius University
+b4d3f9a02f9e94bb,https://vu.lt/universitetas/struktura,Struktūra,1,corpus,0,,Structure
+4182195d19805444,https://vu.lt/universitetas/struktura/padaliniai,Padaliniai,1,corpus,0,,Departments
+631dbe6fe69889d7,https://vu.lt/universitetas/struktura/vu-senatas,Senatas,1,corpus,0,,Senate
+6f4d368d07accef3,https://vu.lt/universitetas/struktura/vu-taryba,Taryba,1,corpus,0,,Council
+49032ab4c6d92878,https://vu.lt/universitetas/veiklos-dokumentai,Veiklos dokumentai,1,corpus,0,,Operational documents
+01cb368d6b031aee,https://vu.lt/uploads/Prasymo_del_grizimo_doktoranturos_studijoms_po_akademiniu_atostogu_pavyzdys_1_cd6f354a4c.docx,,2,corpus,0,,#VALUE!
+34e54a727cf16ff1,https://zurnalai.vu.lt/index/lt,Vilniaus universiteto leidyklos mokslo periodika,1,corpus,0,,Vilnius University Press scientific periodicals
