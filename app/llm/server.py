@@ -3,74 +3,108 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-import httpx  
+import httpx
+import app.config as config
 
 logger = logging.getLogger(__name__)
 
 
 class LlmServer:
-    """
-    Starts the llama.cpp server as a subprocess and waits for it to be ready.
-    """
 
-    def __init__(self, model_path, alias="qwen2.5-3b-instruct", port=8000, n_ctx=4096, n_gpu_layers=-1, startup_timeout=180, log_file="logs/llama_server.log"):
-        self.model_path = str(model_path)
-        self.alias = alias
-        self.port = port
-        self.n_ctx = n_ctx
-        self.n_gpu_layers = n_gpu_layers
+    def __init__(self, port = 8080, models_max = 1, startup_timeout = 180, log_file = "logs/llama_server.log"):
         self.startup_timeout = startup_timeout
         self.log_file = Path(log_file)
-        self.base_url = f"http://127.0.0.1:{port}/v1"
-        self._proc = None
-        self._log = None
+        self.port = port
+        self.models_max = models_max
+        self.base_url = f"http://127.0.0.1:{port}"
+        self.proc = None
+        self.log = None
 
     def is_ready(self):
         try:
-            return httpx.get(f"{self.base_url}/models", timeout=2).status_code == 200
+            return httpx.get(f"{self.base_url}/health", timeout = 2).status_code == 200
         except httpx.HTTPError:
             return False
 
     def start(self):
         if self.is_ready():
-            logger.info("Serwer LLM już działa na %s, używam istniejącego", self.base_url)
+            logger.info("LLM server is used on %s", self.base_url)
             return self
-        self.log_file.parent.mkdir(parents=True, exist_ok=True)
-        self._log = open(self.log_file, "ab")  # plik, nie PIPE: PIPE bez czytania zablokuje proces
-        cmd = [
-            sys.executable, "-m", "llama_cpp.server",
-            "--model", self.model_path,
-            "--model_alias", self.alias,       # musi zgadzać się z LLM_MODEL_NAME
-            "--host", "127.0.0.1",
-            "--port", str(self.port),
-            "--n_ctx", str(self.n_ctx),
-            "--n_gpu_layers", str(self.n_gpu_layers),
-        ]
-        logger.info("Start serwera LLM: %s", " ".join(cmd))
-        self._proc = subprocess.Popen(cmd, stdout=self._log, stderr=subprocess.STDOUT)
+        if not config.LLAMA_SERVER_BIN:
+            raise RuntimeError("Set LLAMA_SERVER_BIN in .env (path to llama-server.exe)")
+
+        cmd = [config.LLAMA_SERVER_BIN,
+               "--models-preset", str(config.LLM_PRESETS),
+               "--models-max", str(self.models_max),
+               "--host", "127.0.0.1", "--port", str(self.port),
+               "--no-webui"]
+        logger.info("Start LLM server: %s", " ".join(cmd))
+        try:
+            self.log_file.parent.mkdir(parents = True, exist_ok = True)
+            self.log = open(self.log_file, "ab")
+            self.proc = subprocess.Popen(cmd, stdout = self.log, stderr = subprocess.STDOUT, cwd = config.ROOT)
+        except OSError as e:
+            self.stop()
+            raise RuntimeError(f"Cannot start llama-server ({config.LLAMA_SERVER_BIN})") from e
 
         deadline = time.monotonic() + self.startup_timeout
         while time.monotonic() < deadline:
-            if self._proc.poll() is not None:
-                raise RuntimeError(f"Serwer LLM zakończył się kodem {self._proc.returncode}, zob. {self.log_file}")
+            if self.proc.poll() is not None:
+                returncode = self.proc.returncode
+                self.stop()
+                raise RuntimeError(f"LLM server stopped at {returncode}, see {self.log_file}")
             if self.is_ready():
-                logger.info("Serwer LLM gotowy")
+                logger.info("LLM server ready")
                 return self
             time.sleep(1)
         self.stop()
-        raise TimeoutError(f"Serwer LLM nie wystartował w {self.startup_timeout} s")
+        raise TimeoutError(f"LLM server didn't start in {self.startup_timeout} s")
 
     def stop(self):
-        if self._proc and self._proc.poll() is None:
-            self._proc.terminate()
+        if self.proc and self.proc.poll() is None:
+            self.proc.terminate()
             try:
-                self._proc.wait(timeout=15)
+                self.proc.wait(timeout = 15)
             except subprocess.TimeoutExpired:
-                self._proc.kill()
-        self._proc = None
-        if self._log:
-            self._log.close()
-            self._log = None
+                self.proc.kill()
+                self.proc.wait()
+        self.proc = None
+        if self.log:
+            self.log.close()
+            self.log = None
+
+    def status(self, alias):
+        try:
+            models = httpx.get(f"{self.base_url}/models", timeout = 5).json()["data"]
+            for model in models:
+                if model["id"] == alias:
+                    return model["status"]["value"]
+        except (KeyError, TypeError, ValueError, httpx.HTTPError) as e:
+            raise RuntimeError(f"Unexpected error from {self.base_url}") from e
+        raise RuntimeError(f"No model '{alias}' in {config.LLM_PRESETS}")
+
+    def load(self, alias, timeout = 120):
+        try:
+            httpx.post(f"{self.base_url}/models/load", json = {"model": alias}, timeout = 30).raise_for_status()
+        except httpx.HTTPError as e:
+            raise RuntimeError(f"Can't load model {alias}, see {self.log_file}") from e
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            state = self.status(alias)
+            if state == "loaded":
+                logger.info("Model %s loaded", alias)
+                return
+            if state == "unloaded":
+                raise RuntimeError(f"Model {alias} failed to load, see {self.log_file}")
+            time.sleep(1)
+        raise TimeoutError(f"Model {alias} didn't load in {timeout} s")
+
+    def unload(self, alias):
+        try:
+            httpx.post(f"{self.base_url}/models/unload", json = {"model": alias}, timeout = 30).raise_for_status()
+            logger.info("Model %s unloaded", alias)
+        except httpx.HTTPError as e:
+            logger.warning("Can't unload model %s, see %s: %s", alias, self.log_file, e)
 
     def __enter__(self):
         return self.start()
