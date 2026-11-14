@@ -80,7 +80,36 @@ class dom_templates:
         return False
 
     def is_parent(self, child_links, min_links=3):
-        return [self.match_goal_url(child["href"]) for child in child_links or []].count(True) >= min_links
+        count = 0
+        for child in child_links:
+            if self.match_goal_url(child["href"]):
+                count+=1
+            else:
+                for path in child.get("dom_paths") or []:
+                    cluster = self.match_vector(path)
+                    if cluster is not None and (cluster.goal_links and cluster.goal_evidence(self.margin)) or (cluster.ancestor_links and cluster.ancestor_evidence(self.margin)):
+                        count+=1
+            return count >= min_links
+
+    def allow_link(self, link):
+        dom_paths = (link.get("dom_paths") if isinstance(link, dict) else link.dom_paths) or []
+        child_links = (link.get("child_links") if isinstance(link, dict)
+                       else getattr(link, "child_links", None)) or []
+        clusters = [cluster for cluster in (self.match_vector(path or []) for path in dom_paths)
+                    if cluster is not None]
+        if not clusters:
+            return True
+        if any(cluster.keep_cluster(self.margin) for cluster in clusters):
+            return True
+        return self.is_parent(child_links)
+
+    def update_clusters(self, candidate):
+        url = candidate.url
+        goal = {url} if candidate.score == 2 else set()
+        child_links = getattr(candidate, "child_links", None)
+        expanded = {url} if child_links is not None else set()
+        parent = {url} if self.is_parent(child_links) else set()
+        create_clusters([candidate], goal, parent, expanded, clusters=self.clusters)
 
 
 
@@ -115,7 +144,7 @@ def create_templates(goal_sites, pages_by_url, heuristic = "dom_route", goal_onl
     elif heuristic == "dom_route":
         goal_links = set()
         ancestors = set()
-        expanded = {candidate.parent for candidate in candidates}
+        expanded = {candidate.url for candidate in candidates if getattr(candidate, "child_links", None) is not None}
         for goal_site in goal_sites:
             if goal_site.url in seen:
                 continue
@@ -129,7 +158,12 @@ def create_templates(goal_sites, pages_by_url, heuristic = "dom_route", goal_onl
                 seen.add(page.url)
                 ancestors.add(page.url)
         clusters = create_clusters(candidates, goal_links, ancestors, expanded)
-        return dom_templates(clusters)
+        templates = dom_templates(clusters)
+        parents = {candidate.url for candidate in candidates
+                   if templates.is_parent(getattr(candidate, "child_links", None))}
+        for cluster in templates.clusters:
+            cluster.ancestor_links |= cluster.all_links & parents
+        return templates
 
 
 def create_refrence_vector(members, depth=None):
@@ -188,8 +222,8 @@ def wilson_upper_bound(goals, n, z = 1.645):
     return upper_bound
 
 
-def create_clusters(candidates, goal_links, ancestor_links, expanded):
-    clusters = []
+def create_clusters(candidates, goal_links, ancestor_links, expanded, clusters=None):
+    clusters = [] if clusters is None else clusters
     for candidate in sorted(candidates, key=lambda candidate: candidate.url):
         for path in candidate.dom_paths or []:
             vector = path_vector(path)

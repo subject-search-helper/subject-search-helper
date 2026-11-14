@@ -176,14 +176,19 @@ class Pdf_download:
         self.directory = os.path.join(directory, host_of(university_url))
         os.makedirs(self.directory, exist_ok=True)
 
-    async def run(self, links, grade_pdf): 
+    async def run(self, links, grade_pdf, templates=None):
         pdfs = []
         async with httpx.AsyncClient(follow_redirects=True, timeout=30, verify=False) as client:
             for link in links:
+                if templates and not templates.allow_link(link):
+                    continue
                 pdf = await self.download(client, link)
                 if pdf:
                     pdfs.append(pdf)
-                    if grade_pdf(pdf):
+                    goals_done = grade_pdf(pdf)
+                    if templates:
+                        templates.update_clusters(pdf)
+                    if goals_done:
                         break
         return pdfs
 
@@ -280,18 +285,20 @@ class Page_analysis:
 
 #TODO - zmiana filtra bo zmiana algorytmu
 
-    def analyse(self, link_list, grade_site, raw_filename=None):
-        raw_candidates = asyncio.run(self.run(link_list, grade_site))
+    def analyse(self, link_list, grade_site, raw_filename=None, templates=None):
+        raw_candidates = asyncio.run(self.run(link_list, grade_site, templates))
         if raw_filename:
             self.save(raw_candidates, raw_filename)
         candidates = self.filter(raw_candidates)
         self.grade(candidates)
         return candidates
 
-    async def run(self, link_list, grade_site):
+    async def run(self, link_list, grade_site, templates=None):
         async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
             candidates = []
             for link in link_list:
+                if templates and not templates.allow_link(link):
+                    continue
                 link_str = link['href']
                 result = await crawler.arun(link_str, config = self.config)
                 if result.success:
@@ -306,7 +313,10 @@ class Page_analysis:
                     candidates.append(candidate)
                     if self.corpus:
                         self.corpus.save_page(result, link)
-                    if grade_site(candidate):
+                    goals_done = grade_site(candidate)
+                    if templates:
+                        templates.update_clusters(candidate)
+                    if goals_done:
                         break
             return candidates
 
@@ -423,11 +433,12 @@ class Crawl:
                 return "frontier empty"
             pdf_links = [link for link in links if is_pdf(link['href']) and self.is_relevant(link)]
             page_links = [link for link in links if not is_pdf(link['href']) and self.is_relevant(link)]
-            if isinstance(templates, dom_templates):
-                page_links = self.match_dom_template(page_links, templates)
-                pdf_links = self.match_dom_template(pdf_links, templates)
+            dom = templates if isinstance(templates, dom_templates) else None
+            if dom:
+                page_links = self.match_dom_template(page_links, dom)
+                pdf_links = self.match_dom_template(pdf_links, dom)
             page_links = page_links[:self.max_pages - self.pages_scraped]
-            pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links, self.grade_pdf))
+            pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links, self.grade_pdf, dom))
             # self.grade_pdfs(pdfs)
             self.all_pdfs.extend(pdfs)
             self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
@@ -437,7 +448,8 @@ class Crawl:
             cached_links = [self.page_cache[url_key(link['href'])] for link in page_links if url_key(link['href']) in self.page_cache]
             new_links = [link for link in page_links if url_key(link['href']) not in self.page_cache]
             if new_links:
-                candidates = self.analysis.analyse(new_links, self.grade_site, raw_filename=f"links_L{self.depth + 1}_raw.jsonl")
+                candidates = self.analysis.analyse(new_links, self.grade_site,
+                                                   raw_filename=f"links_L{self.depth + 1}_raw.jsonl", templates=dom)
             else:
                 candidates = []
             # self.grade_sites(candidates)
@@ -566,22 +578,8 @@ class Crawl:
                 valid.append(candidate)
         return valid
 
-    def match_dom_template(self, candidates, templates, margin = 0.05):
-        valid = []
-        for candidate in candidates:
-            dom_paths = (candidate.get("dom_paths") if isinstance(candidate, dict)
-                         else candidate.dom_paths) or []
-            child_links = (candidate.get("child_links") if isinstance(candidate, dict)
-                           else candidate.child_links) or []
-            clusters = [cluster for cluster in (templates.match_vector(dom_path or []) for dom_path in dom_paths)
-                        if cluster is not None]
-            if not clusters:
-                valid.append(candidate)
-            elif any(cluster.keep_cluster(margin) for cluster in clusters):
-                valid.append(candidate)
-            elif templates.is_parent(child_links):
-                valid.append(candidate)
-        return valid
+    def match_dom_template(self, candidates, templates):
+        return [candidate for candidate in candidates if templates.allow_link(candidate)]
 
     def expand(self, roots):
         per_root, seen = [], set()
