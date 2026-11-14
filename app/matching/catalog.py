@@ -10,7 +10,6 @@ class Course:
     key: str
     host: str
     url: str
-    code: str
     title: str
     description: str
     ects: float | None
@@ -19,7 +18,8 @@ class Course:
 
 def norm_title(title):
     """Normalise title for comparing."""
-    return re.sub(r"\s+", " ", (title or "").lower()).strip()
+    title = re.sub(r"\s*\(\d+\s*(?:studiepoeng|ECTS|credits|stp)\)\s*$", "", title or "", flags = re.I)
+    return re.sub(r"\s+", " ", title).lower().strip()
 
 def parse_term(semester):
     """Return which semester is in text."""
@@ -48,13 +48,13 @@ def load(path):
 
 def from_results(folder):
     """Build courses from the extraction results of one host."""
-    courses = []
+    courses = {}
     for path in Path(folder).glob("*.json"):
         data = json.loads(path.read_text(encoding = "utf-8"))
         if "error" in data:
             continue
-        courses.append(Course(key = path.stem, host = path.parent.name, url = data.get("url", ""),
-                              title = data.get("course_title", ""),
-                              description = data.get("course_description", ""),
-                              ects = data.get("ECTS"), term = parse_term(data.get("semester", ""))))
-    return courses
+        course = Course(key = path.stem, host = path.parent.name, url = data.get("url", ""), title = data.get("course_title", ""), description = data.get("course_description", ""), ects = data.get("ECTS"), term = parse_term(data.get("semester", "")))
+        key = norm_title(course.title)
+        if key not in courses or len(course.description) > len(courses[key].description):
+            courses[key] = course
+    return list(courses.values())
