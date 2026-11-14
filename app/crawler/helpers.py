@@ -1,6 +1,7 @@
 "Helper functions used across scraping logic"
 import hashlib
 import tldextract
+import httpx
 from urllib.parse import urlparse, parse_qsl, urlencode, unquote_plus
 from datetime import datetime, timezone
 import json
@@ -65,11 +66,24 @@ def url_key(url):
     return hashlib.sha1(normalize(url).encode("utf-8")).hexdigest()[:16]
 
 def is_pdf(url):
-    return urlparse(url).path.lower().endswith(".pdf")
+    if urlparse(url).path.lower().endswith(".pdf"):
+        return True
+    else:
+        return pdf_response(url)
+
+async def pdf_response(url):
+    try:
+        async with httpx.AsyncClient(follow_redirects=True, timeout=30, verify=False) as client:
+            client.stream("GET", url) as response:
+                if 'pdf' in response.headers.get('Content-Type', '').lower():
+                    return True
+    except:
+        return False
+    return False
 
 def pdf_filename(url, max_len=120):
     name = urlparse(url).path.strip("/").replace("/", "_")
-    if len(name) <= max_len:
+    if len(name) <= max_len and not urlparse(url).query and name.lower().endswith(".pdf"):
         return name
     compact = hashlib.sha1(url.encode("utf-8")).hexdigest()[:10]
     return f"{name[:max_len - len(compact) - 5]}_{compact}.pdf"
