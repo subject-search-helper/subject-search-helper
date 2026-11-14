@@ -14,8 +14,8 @@ from app.crawler.helpers import host_of, normalize, url_key, now
 SCRAPER_DIR = os.path.dirname(__file__)
 CORPUS_DIR = os.path.join(SCRAPER_DIR, "corpus")
 
-FORM_NAMES = ("html", "cleaned_html", "filtered_html", "raw_md", "fit_md", "schema_html")
-
+# FORM_NAMES = ("html", "cleaned_html", "filtered_html", "raw_md", "fit_md", "schema_html")
+FORM_NAMES = ("html", "raw_md")
 
 
 def extract_forms(result):

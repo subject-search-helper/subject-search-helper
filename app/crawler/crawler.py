@@ -209,8 +209,8 @@ class Pdf_download:
         try:
             response = await client.get(url)
             response.raise_for_status()
-        except httpx.HTTPError as e:
-            print(f"pdf failed: {url} ({e})")
+        except:
+            print(f"pdf download failed")
             return None
         if not response.content.startswith(b"%PDF"):
             return None
