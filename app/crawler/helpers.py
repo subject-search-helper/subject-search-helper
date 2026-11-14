@@ -65,21 +65,17 @@ def normalize(url):
 def url_key(url):
     return hashlib.sha1(normalize(url).encode("utf-8")).hexdigest()[:16]
 
-def is_pdf(url):
+def is_pdf(url, client=None):
     if urlparse(url).path.lower().endswith(".pdf"):
         return True
-    else:
-        return pdf_response(url)
-
-async def pdf_response(url):
+    if client is None:
+        return False
     try:
-        async with httpx.AsyncClient(follow_redirects=True, timeout=30, verify=False) as client:
-            client.stream("GET", url) as response:
-                if 'pdf' in response.headers.get('Content-Type', '').lower():
-                    return True
+        with client.stream("GET", url) as response:
+            return 'pdf' in response.headers.get('content-type', '').lower()
     except:
         return False
-    return False
+
 
 def pdf_filename(url, max_len=120):
     name = urlparse(url).path.strip("/").replace("/", "_")

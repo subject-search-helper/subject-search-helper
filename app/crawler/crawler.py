@@ -437,8 +437,12 @@ class Crawl:
             links = self.expand(self.roots[-1])
             if not links:
                 return "frontier empty"
-            pdf_links = [link for link in links if is_pdf(link['href']) and self.is_relevant(link)]
-            page_links = [link for link in links if not is_pdf(link['href']) and self.is_relevant(link)]
+            pdf_links = []
+            page_links = []
+            with httpx.Client(follow_redirects=True, timeout=30, verify=False) as client:
+                for link in links:
+                    if self.is_relevant(link):
+                        (pdf_links if is_pdf(link['href'], client) else page_links).append(link)
             possible = len(page_links) + len(pdf_links)
             dom = templates if isinstance(templates, dom_templates) else None
             if dom:
