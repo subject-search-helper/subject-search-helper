@@ -2,82 +2,66 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-PROMPTS = {
-    "recommend_university": {
-        "system_prompt": """
-            You are a recommendation system, 
-            which chooses the best subject 
-            to take as a Erasmus course.
-            Don't add any additional steps to take. Answer the question and explain shortly why the choice.
-            Return an answer in English!
-            """,
-        "user_prompt": """Choose the best subject from given universities for Erasmus exchange according to the data below!
-            Return an answer in English!
-            Home University: {university}
-            Subject: {subject}
-            Universities: {universities}
-            Semester: {semester}
-            Number of ECTS: {num_ects}
-            Languages: {languages}
-            Other: {other}
-            """,
-    },
-    "scraping_judge": {
-        "system_prompt": """You are a system evaluating web scraping results.
-            You receive the content of a webpage (or a fragment of it) obtained automatically
-            during the scraping of a university website.
+CARD = """You classify pages scraped from university websites. Read the page and choose exactly one label:
 
-            Your task is to evaluate whether the provided content is actually a course syllabus
-            (course card), and not, for example, a 404 error page, a login page, a privacy policy, 
-            a navigation menu, or other unrelated content.
+"card"      - a description of ONE single course/subject (course syllabus, module description, Modulbeschreibung,
+              karta przedmiotu). Typical content: course title, ECTS, learning outcomes, course contents,
+              assessment/examination, prerequisites, lecturer, hours.
+"programme" - a page about one bachelor or master degree programme, a curriculum / study plan, or a list or
+              catalogue of courses that links to course descriptions (also an Erasmus/exchange course catalogue).
+              A table or list of MANY course titles is "programme", even when every row has ECTS, semester,
+              language or teacher: a card describes one course in detail (contents, outcomes, assessment).
+"other"     - anything else: home pages, news, contacts, staff, login, admission in general, fees, housing,
+              library, regulations, PhD/doctoral or postgraduate studies, summer schools, language courses,
+              executive courses, error pages, cookie or privacy pages.
 
-            Respond EXCLUSIVELY in JSON format, without any additional text, using exactly
-            this structure:
-            {"is_course_card": true/false, "reason": "short justification"}
-            """,
-        "user_prompt": """Content to evaluate:
-            ---
-            {text}
-            ---
-            Is the above content a course syllabus? Respond in JSON format.""",
-    },
-    "course_matching": {
-        "system_prompt": "You are a course matching assistant.",
-        "user_prompt": "Match the following courses: {text}",
-    },
+Answer only with JSON: {{"label": "card" | "programme" | "other"}}
+
+URL: {url}
+Title: {title}
+Page content:
+---
+{text}
+---"""
+
+CARD_SCHEMA = {
+    "type": "object",
+    "properties": {"label": {"type": "string", "enum": ["card", "programme", "other"]}},
+    "required": ["label"],
 }
+
+PROMPTS = {
+    "card_judge" : CARD,
+    "embedding" : ("Given the description of a university course, retrieve courses of another university "
+                   "that cover the same content"),
+    "rerank" : "Given a web search query, retrieve relevant passages that answer the query",
+}
+
+PREFIX = ("<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the "
+            "Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n")
+SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+
+
+def embedding_prompt(q, task = PROMPTS["embedding"]):
+    """Return the query prompt for the embedding model (documents go without it)."""
+    return f"Instruct: {task}\nQuery: {q}"
+
+
+def reranker_prompt(query, doc, task = PROMPTS["rerank"]):
+    """Return the full reranker prompt, the model answers "yes" or "no"."""
+    return f"{PREFIX}<Instruct>: {task}\n<Query>: {query}\n<Document>: {doc}{SUFFIX}"
 
 
 def get_prompt(task, **kwargs):
-    """Returns the user prompt for a given task, formatted with provided data.
-
-    For recommend_university: get_prompt("recommend_university", **student_info)
-    For scraping_judge:       get_prompt("scraping_judge", text="...")
-    """
+    """Return the prompt for a task filled with the given data."""
     if task not in PROMPTS:
         logger.error(f"Task '{task}' not found in PROMPTS. Available tasks: {list(PROMPTS.keys())}")
         raise KeyError(f"Unknown task: {task}")
 
-    prompt_template = PROMPTS[task]["user_prompt"]
+    prompt = PROMPTS[task]
     try:
-        return prompt_template.format(**kwargs)
+        return prompt.format(**kwargs)
     except KeyError as e:
         logger.error(f"Missing required parameter {e} for task prompt '{task}'")
         raise
 
-
-def get_system_prompt(task):
-    """
-    Returns the system prompt for a given task.
-
-    Args:
-        task: name of the task (recommend_university, scraping_judge, course_matching)
-
-    Returns:
-        str: System prompt for the given task.
-    """
-    if task not in PROMPTS:
-        logger.error(f"Task '{task}' not found in PROMPTS. Available tasks: {list(PROMPTS.keys())}")
-        raise KeyError(f"Unknown task: {task}")
-
-    return PROMPTS[task]["system_prompt"]
