@@ -97,7 +97,7 @@ class Link_extract:
             exclude_all_images=True,
             verbose=True,
             max_retries=1,
-            check_robots_txt=True,
+            check_robots_txt=False,
             wait_for=QUIET_WAIT,
             wait_for_timeout=QUIET_TIMEOUT,
         )

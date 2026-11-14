@@ -1,45 +1,369 @@
 ﻿key;url;title;depth;source;label;note
-71a05a22014f40cf;https://ects.pg.edu.pl/;Katalog ECTS;1;corpus;1;
-03e13a269598ac70;https://ects.pg.edu.pl/en;ECTS Catalog;2;corpus;1;
-13b13fc6c4886405;https://ects.pg.edu.pl/en/subjects;Subjects - ECTS Catalog;1;corpus;1;
-399daf2ffd8efde8;https://ects.pg.edu.pl/pl;Katalog ECTS;2;corpus;1;
-c32e5fe535a2be2a;https://ects.pg.edu.pl/pl/courses;Kierunki - Katalog ECTS;2;corpus;1;
-2870d7c2b33855aa;https://ects.pg.edu.pl/pl/faculties;Wydziały - Katalog ECTS;2;corpus;1;
-c10f23c39ff7b6f0;https://ects.pg.edu.pl/pl/subjects/362169/card.pdf;;1;pdf;2;
-c2ae3d39191a32e7;https://ects.pg.edu.pl/pl/subjects/362172/card.pdf;;1;pdf;2;
-ea2b72d6a7a5510a;https://ects.pg.edu.pl/pl/subjects/362377/card.pdf;;1;pdf;2;
-aacaf28ee5a76010;https://ects.pg.edu.pl/pl/subjects/363001/card.pdf;;2;pdf;2;
-a398f443ef6c6716;https://ects.pg.edu.pl/pl/subjects/363087/card.pdf;;2;pdf;2;
-f562dd802d9f386b;https://ects.pg.edu.pl/pl/subjects/372909/card.pdf;;1;pdf;2;
-c06179835faa0d88;https://ects.pg.edu.pl/pl/subjects/373003/card.pdf;;2;pdf;2;
-a69309ea80d7f1ae;https://ects.pg.edu.pl/pl/subjects/374830/card.pdf;;1;pdf;2;
-e0dafbc9529c9891;https://ects.pg.edu.pl/pl/subjects/383623/card.pdf;;2;pdf;2;
-85a675edfa8e6d22;https://ects.pg.edu.pl/pl/subjects/383732/card.pdf;;1;pdf;2;
-879be57a2c9361c0;https://ects.pg.edu.pl/pl/subjects/386827/card.pdf;;1;pdf;2;
-a6af9c870d59c899;https://ects.pg.edu.pl/pl/subjects/387979/card.pdf;;1;pdf;2;
-5712620191916cb0;https://ects.pg.edu.pl/pl/subjects/388093/card.pdf;;2;pdf;2;
-7069a281d957f50e;https://ects.pg.edu.pl/pl/subjects/388165/card.pdf;;2;pdf;2;
-47bd83ca807dbf98;https://ects.pg.edu.pl/pl/subjects/389308/card.pdf;;1;pdf;2;
-39df4a08020fc150;https://ects.pg.edu.pl/pl/subjects/389310/card.pdf;;2;pdf;2;
-4a37bcfc63d5282e;https://ects.pg.edu.pl/pl/subjects/391093/card.pdf;;1;pdf;2;
-d5f0ae43fe614ae9;https://ects.pg.edu.pl/pl/subjects/391097/card.pdf;;2;pdf;2;
-a0963738d34bc721;https://ects.pg.edu.pl/pl/subjects/393223/card.pdf;;1;pdf;2;
-4007240041468f54;https://ects.pg.edu.pl/pl/subjects/393939/card.pdf;;1;pdf;2;
-cbd2cc8f01976e16;https://ects.pg.edu.pl/pl/subjects/393941/card.pdf;;1;pdf;2;
-77f9fbd99c592235;https://ects.pg.edu.pl/pl/subjects/393942/card.pdf;;2;pdf;2;
-068eac21c1d3650e;https://ects.pg.edu.pl/pl/subjects/395693/card.pdf;;1;pdf;2;
-fb91d393a454f5f5;https://ects.pg.edu.pl/pl/subjects/397789/card.pdf;;2;pdf;2;
-c7e80202681a5daf;https://ects.pg.edu.pl/pl/subjects/397940/card.pdf;;2;pdf;2;
-3be120a0b4865d0c;https://ects.pg.edu.pl/pl/subjects/397982/card.pdf;;2;pdf;2;
-90acf5398da7660c;https://ects.pg.edu.pl/pl/subjects/399078/card.pdf;;1;pdf;2;
-ede7607e842b3f44;https://ects.pg.edu.pl/pl/subjects/401115/card.pdf;;2;pdf;2;
-047931164339cb1a;https://ects.pg.edu.pl/pl/subjects/401180/card.pdf;;2;pdf;2;
-bbb93c45ebd29f73;https://ects.pg.edu.pl/pl/subjects/401360/card.pdf;;2;pdf;2;
-a7a4a4988dd89a5f;https://ects.pg.edu.pl/pl/subjects/401435/card.pdf;;2;pdf;2;
-b25df33c667d6227;https://ects.pg.edu.pl/pl/subjects/402210/card.pdf;;1;pdf;2;
-1715b98c997d8336;https://ects.pg.edu.pl/pl/subjects/402310/card.pdf;;2;pdf;2;
-c33a707a730fcf97;https://ects.pg.edu.pl/pl/subjects/402400/card.pdf;;1;pdf;2;
-27cf91bc5a22c7fb;https://ects.pg.edu.pl/pl/subjects/403669/card.pdf;;2;pdf;2;
-75a6da5dae9e045b;https://ects.pg.edu.pl/pl/subjects?p=1;Przedmioty - Katalog ECTS;2;corpus;1;
-060be9248de1073c;https://ects.pg.edu.pl/pl/subjects?p=2;Przedmioty - Katalog ECTS;1;corpus;1;
-6677781d0b8ff1fe;https://ects.pg.edu.pl/pl/subjects?p=3;Przedmioty - Katalog ECTS;2;corpus;1;
+c4bfbdeb414c987e;https://campus.pg.edu.pl/;Kampus - Politechnika Gdańska;2;corpus;0;
+f961262e0eecc427;https://cdn.files.pg.edu.pl/main/Biuro_Rektora/Statut%20PG/STATUT%20PG-tj.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+4b2c103c981309b6;https://cdn.files.pg.edu.pl/main/Biuro_Rektora/Strategia_PG_2020-2030.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+34e72ae9c0afd995;https://cdn.files.pg.edu.pl/main/DZJ/Jako%C5%9B%C4%87%20kszta%C5%82cenia/Katalog%20ECTS/PO%2028-2026.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+5ad9659e8bfaf8ec;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/Instrukcja%20-%20import%20do%20kalendarza%20Google.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+186900c0f30e4867;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/Kalendarz%20roku%20akademickiego%202021_2022.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+c89a2fa9cbf134de;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/PO%2019-2020.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+2217f1a6a4d4fac9;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/PO%2021-2023.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+890878615fb3f224;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/PO%2029-2025.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+ae7928b7bfb61c65;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/PO%2036-2026.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+ca79467cc4a3d5c1;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/PO%20w%20spr.%20organizacji%20roku%20akademickiego%2019_20_19-2019.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+859bd906cab9370b;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/Pismo%20ok%C3%B3lne%20Rektora%20PG%20w%20spr.%20organizacji%20roku%20akad.%202020_2021.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+f7b5271b0595f949;https://cdn.files.pg.edu.pl/main/Dzia%C5%82%20Kszta%C5%82cenia/Dla%20student%C3%B3w/Kalendarz%20roku%20akademickiego/Pismo%20ok%C3%B3lne%20w%20sprawie%20organizacji%20roku%20akademickiego%2024_25.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+6319a36b16bf2326;https://chat.pg.edu.pl/;Microsoft Teams;2;corpus;0;
+f39e3155a463abd8;https://chr.pg.edu.pl/rozwoj-zawodowy/strategia-hr4r;Strategia HR4R | Politechnika Gdańska;2;corpus;0;
+f8b6aa13e34d4e7b;https://csa.pg.edu.pl/;Strona główna | Centrum Sportu Akademickiego Politechniki Gdańskiej;2;corpus;0;
+3b2f1249747a859b;https://cui.pg.edu.pl/;Centrum Usług Informatycznych (CUI) – usługi IT PG;1;corpus;0;
+b6904584ecc3bfd9;https://cui.pg.edu.pl/absolwenci/losy-zawodowe-absolwentow;Login;2;corpus;0;
+74dcd7083bf46fa1;https://cui.pg.edu.pl/dyrekcja;Dyrekcja | Politechnika Gdańska;2;corpus;0;
+4997d529c31fca97;https://cui.pg.edu.pl/en;IT Services Center | Gdańsk University of Technology;2;corpus;0;
+35923e08f173657d;https://cui.pg.edu.pl/katalog-uslug;Login;2;corpus;0;
+ab76d84d6e358cbe;https://cui.pg.edu.pl/komunikaty;Komunikaty | Politechnika Gdańska;2;corpus;0;
+b02e0b73258d9104;https://cui.pg.edu.pl/wsparcie-techniczne;Wsparcie informatyczne (Helpdesk) | Politechnika Gdańska;2;corpus;0;
+663e1af88306227d;https://cui.pg.edu.pl/wsparcie/helpdesk;Wsparcie informatyczne (Helpdesk) | Politechnika Gdańska;2;corpus;0;
+0962d010e96304d3;https://dzp.pg.edu.pl/;Dział Zamówień Publicznych - Przetargi;2;corpus;0;
+71a05a22014f40cf;https://ects.pg.edu.pl/;Katalog ECTS;1;corpus;1;strona główna katalogu ECTS
+03e13a269598ac70;https://ects.pg.edu.pl/en;ECTS Catalog;1;corpus;1;strona główna katalogu ECTS
+44064f034a864ee3;https://ects.pg.edu.pl/en/courses;Courses - ECTS Catalog;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+26b95ad8e6ab8d26;https://ects.pg.edu.pl/en/faculties;Faculties - ECTS Catalog;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+13b13fc6c4886405;https://ects.pg.edu.pl/en/subjects;Subjects - ECTS Catalog;2;corpus;1;lista przedmiotów – linki do kart (card.pdf)
+c32e5fe535a2be2a;https://ects.pg.edu.pl/pl/courses;Kierunki - Katalog ECTS;1;corpus;1;lista kierunków / wydział w katalogu ECTS
+50fc23bd394e80f0;https://ects.pg.edu.pl/pl/courses/15198;Budowa maszyn i okrętów - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+9fb8923e8f139205;https://ects.pg.edu.pl/pl/courses/16170;Architektura - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+22c8813e466ecbcc;https://ects.pg.edu.pl/pl/courses/16288;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+5627f55358c87505;https://ects.pg.edu.pl/pl/courses/16293;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+6dbfdae2c309664b;https://ects.pg.edu.pl/pl/courses/16298;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+fdb5e11d315ae24e;https://ects.pg.edu.pl/pl/courses/16314;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+9381b311dab809e5;https://ects.pg.edu.pl/pl/courses/16319;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+cf5c4decc1a79507;https://ects.pg.edu.pl/pl/courses/16379;Automatyka, robotyka i systemy sterowania - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+6556791b9207755b;https://ects.pg.edu.pl/pl/courses/16382;Elektrotechnika - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+1ffe4a5cb1cbcf46;https://ects.pg.edu.pl/pl/courses/16392;Automatyka, cybernetyka i robotyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+367e04103d91db88;https://ects.pg.edu.pl/pl/courses/16406;Elektronika i telekomunikacja - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+8e34c34ec49e0aee;https://ects.pg.edu.pl/pl/courses/16520;Biotechnologia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+133793979465be31;https://ects.pg.edu.pl/pl/courses/16524;Chemia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+7eb5a8090fd29087;https://ects.pg.edu.pl/pl/courses/16558;Architektura (studia w j. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+4d1410409fd439de;https://ects.pg.edu.pl/pl/courses/16589;Chemia budowlana - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+a4286e169e9dac79;https://ects.pg.edu.pl/pl/courses/17085;Chemia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+fca79e313fbd6d4e;https://ects.pg.edu.pl/pl/courses/17367;Automatyka, robotyka i systemy sterowania - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+85b27ba91f68e0b8;https://ects.pg.edu.pl/pl/courses/17370;Elektrotechnika - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+f9f2735390df1233;https://ects.pg.edu.pl/pl/courses/17384;Architektura (studia w j. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+ea7d065da0c9232e;https://ects.pg.edu.pl/pl/courses/17385;Architektura - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+ccb2fa0c247e59a4;https://ects.pg.edu.pl/pl/courses/17390;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+983af6065eb4f35e;https://ects.pg.edu.pl/pl/courses/17402;Budowa maszyn i okrętów - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+346581a4ea856900;https://ects.pg.edu.pl/pl/courses/17404;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+c169b897ea58ac48;https://ects.pg.edu.pl/pl/courses/17430;Automatyka, cybernetyka i robotyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+76c581b5bb63b2fd;https://ects.pg.edu.pl/pl/courses/17436;Elektronika i telekomunikacja - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+150d6a52eeba3e65;https://ects.pg.edu.pl/pl/courses/17469;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+6c0074ac82a316df;https://ects.pg.edu.pl/pl/courses/17472;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+00f5ae090ec5a123;https://ects.pg.edu.pl/pl/courses/17475;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+0078eaf23c42b617;https://ects.pg.edu.pl/pl/courses/17478;Ekonomia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+3159873fdb44f351;https://ects.pg.edu.pl/pl/courses/17487;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+83058747c196ab35;https://ects.pg.edu.pl/pl/courses/17492;Biotechnologia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+d500e278932f2768;https://ects.pg.edu.pl/pl/courses/17798;Elektronika i telekomunikacja - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+be95fba32193a170;https://ects.pg.edu.pl/pl/courses/17809;Automatyka, cybernetyka i robotyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+9391acd7f29e9ea5;https://ects.pg.edu.pl/pl/courses/17839;Automatyka, cybernetyka i robotyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+bc8c2cef7456e4ed;https://ects.pg.edu.pl/pl/courses/17844;Automatyka, cybernetyka i robotyka (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+70d4815d82ec246f;https://ects.pg.edu.pl/pl/courses/17848;Automatyka, cybernetyka i robotyka (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+efefe8c6caf5842a;https://ects.pg.edu.pl/pl/courses/17858;Architektura (studia w j. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+ea5f290d129fd986;https://ects.pg.edu.pl/pl/courses/17859;Architektura - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+95fd439c1e08e6bf;https://ects.pg.edu.pl/pl/courses/17895;Architektura - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+bc88dffffc471faa;https://ects.pg.edu.pl/pl/courses/17896;Architektura (studia w j. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+3f6880dd8580b9db;https://ects.pg.edu.pl/pl/courses/17899;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+bd85ef3d85059aeb;https://ects.pg.edu.pl/pl/courses/17902;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+b03b5a5097c5ad9a;https://ects.pg.edu.pl/pl/courses/17905;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+843e5ccc4c2b91fe;https://ects.pg.edu.pl/pl/courses/17908;Analityka gospodarcza (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+950b2ccbe33df359;https://ects.pg.edu.pl/pl/courses/17942;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+2ca6ba6c2900003c;https://ects.pg.edu.pl/pl/courses/17945;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+d41b714aaa985fae;https://ects.pg.edu.pl/pl/courses/17948;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+5ba43c8ea04a51d1;https://ects.pg.edu.pl/pl/courses/17951;Elektronika i telekomunikacja - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+ee8d79bc0e7ec895;https://ects.pg.edu.pl/pl/courses/17981;Ekonomia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+22404643f6cfc31c;https://ects.pg.edu.pl/pl/courses/17999;Budowa maszyn i okrętów - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+05b64125631c75a9;https://ects.pg.edu.pl/pl/courses/18000;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+44991a9075d31b9a;https://ects.pg.edu.pl/pl/courses/18028;Automatyka, robotyka i systemy sterowania - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+42b021178bad19cb;https://ects.pg.edu.pl/pl/courses/18031;Elektrotechnika - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+3865caffc3b249a7;https://ects.pg.edu.pl/pl/courses/18032;Elektrotechnika - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+c353cde61e167749;https://ects.pg.edu.pl/pl/courses/18035;Automatyka, robotyka i systemy sterowania - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+8301817f5287cc63;https://ects.pg.edu.pl/pl/courses/18075;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+d717ff5ba0ce67e8;https://ects.pg.edu.pl/pl/courses/18080;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+a1292dc45746e5c1;https://ects.pg.edu.pl/pl/courses/18095;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+e01f595bf4cff59e;https://ects.pg.edu.pl/pl/courses/18112;Elektronika i telekomunikacja (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+cb0674d948ba9c7f;https://ects.pg.edu.pl/pl/courses/18117;Elektronika i telekomunikacja (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+be69b3b85443e808;https://ects.pg.edu.pl/pl/courses/18122;Biotechnologia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+80ed1ccaa16cd416;https://ects.pg.edu.pl/pl/courses/18126;Chemia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+6bc7ce77daf3f77a;https://ects.pg.edu.pl/pl/courses/18134;Biotechnologia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+0c10867c98016133;https://ects.pg.edu.pl/pl/courses/18194;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+b50f3a219875774f;https://ects.pg.edu.pl/pl/courses/18198;Energetyka jądrowa - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+7e385a7d43370a90;https://ects.pg.edu.pl/pl/courses/18276;Automatyka, robotyka i systemy sterowania - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+8201fab50ea8a7c1;https://ects.pg.edu.pl/pl/courses/18282;Elektrotechnika - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+a126ae6a2052c293;https://ects.pg.edu.pl/pl/courses/18298;Chemia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+582d651f490984d5;https://ects.pg.edu.pl/pl/courses/18302;Biotechnologia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+f5427461edf6f588;https://ects.pg.edu.pl/pl/courses/18335;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+7414e2a30fc408d5;https://ects.pg.edu.pl/pl/courses/18338;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+862dc20f4a798455;https://ects.pg.edu.pl/pl/courses/18341;Architektura (studia w j. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+6ac9cf3c3165b3b4;https://ects.pg.edu.pl/pl/courses/18342;Architektura - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+30fb3b36416b38dc;https://ects.pg.edu.pl/pl/courses/18343;Architektura - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+e8877fc073f82698;https://ects.pg.edu.pl/pl/courses/18348;Analityka gospodarcza (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+6271c5a5b43e85b2;https://ects.pg.edu.pl/pl/courses/18351;Ekonomia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+6c651f9fb932b759;https://ects.pg.edu.pl/pl/courses/18403;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+8e063626dc5a39ab;https://ects.pg.edu.pl/pl/courses/18407;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+24bb114f7a1d1eaa;https://ects.pg.edu.pl/pl/courses/18411;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+1013e43e14e8d108;https://ects.pg.edu.pl/pl/courses/18414;Analityka gospodarcza - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+7c5e6c4927fb8445;https://ects.pg.edu.pl/pl/courses/18524;Architektura (studia w j. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+99742ef1f847edc8;https://ects.pg.edu.pl/pl/courses/18555;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+4354294406974cd6;https://ects.pg.edu.pl/pl/courses/18565;Automatyka, robotyka i systemy sterowania - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+fe11e8373051041c;https://ects.pg.edu.pl/pl/courses/18568;Elektrotechnika - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+f06888394e2d429f;https://ects.pg.edu.pl/pl/courses/18588;Budowa maszyn i okrętów - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+792a4e7e5eecce41;https://ects.pg.edu.pl/pl/courses/18592;Elektrotechnika - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+c2f61df886d46fee;https://ects.pg.edu.pl/pl/courses/18595;Automatyka, robotyka i systemy sterowania - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+fa9f5bd1bf6a5337;https://ects.pg.edu.pl/pl/courses/18611;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+8ff79d48e8db7680;https://ects.pg.edu.pl/pl/courses/18612;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+985923a8314b8a88;https://ects.pg.edu.pl/pl/courses/18613;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+e8b5705cbbac9408;https://ects.pg.edu.pl/pl/courses/18642;Biotechnologia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+eed076e5bce7314c;https://ects.pg.edu.pl/pl/courses/18646;Chemia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+c5fe25ac06ae63f3;https://ects.pg.edu.pl/pl/courses/18652;Biotechnologia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+1fd6505018d1f217;https://ects.pg.edu.pl/pl/courses/18676;Automatyka, cybernetyka i robotyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+d376332f8b3cadca;https://ects.pg.edu.pl/pl/courses/18699;Elektronika i telekomunikacja - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+e68067f930a49a6d;https://ects.pg.edu.pl/pl/courses/18750;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+e08b19c66a7f7e4f;https://ects.pg.edu.pl/pl/courses/18755;Budownictwo - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+ea221d7880ec848f;https://ects.pg.edu.pl/pl/courses/18781;Automatyka, cybernetyka i robotyka (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+033448cbc48280c1;https://ects.pg.edu.pl/pl/courses/18791;Automatyka, cybernetyka i robotyka (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+f28ce83bb21a15e9;https://ects.pg.edu.pl/pl/courses/18795;Automatyka, cybernetyka i robotyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+0e536bc6069fd225;https://ects.pg.edu.pl/pl/courses/18800;Elektronika i telekomunikacja - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+bd73bc77a106b13b;https://ects.pg.edu.pl/pl/courses/18900;Elektronika i telekomunikacja (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+013651aaa0d48931;https://ects.pg.edu.pl/pl/courses/18905;Elektronika i telekomunikacja (studia w jęz. angielskim) - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+542ccc8eec3c868f;https://ects.pg.edu.pl/pl/courses/18915;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+160116201d431589;https://ects.pg.edu.pl/pl/courses/18921;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+ea78034ee66ed009;https://ects.pg.edu.pl/pl/courses/18963;Automatyka, robotyka i systemy sterowania - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+6e09d400d21879e6;https://ects.pg.edu.pl/pl/courses/18969;Elektrotechnika - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+c3b0176f8654af00;https://ects.pg.edu.pl/pl/courses/18996;Biotechnologia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+0d07378812242dc2;https://ects.pg.edu.pl/pl/courses/19001;Chemia - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+36096893dddca2c9;https://ects.pg.edu.pl/pl/courses/19058;Energetyka - Katalog ECTS;2;corpus;1;strona kierunku – link do listy przedmiotów kierunku
+aa679396a6f75dde;https://ects.pg.edu.pl/pl/courses?p=2;Kierunki - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+2870d7c2b33855aa;https://ects.pg.edu.pl/pl/faculties;Wydziały - Katalog ECTS;1;corpus;1;lista kierunków / wydział w katalogu ECTS
+9e5decf3f4eb59c7;https://ects.pg.edu.pl/pl/faculties/WA;Wydział Architektury - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+68ad36951be32908;https://ects.pg.edu.pl/pl/faculties/WCh;Wydział Chemiczny - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+78a3eacea148012c;https://ects.pg.edu.pl/pl/faculties/WETI;Wydział Elektroniki, Telekomunikacji i Informatyki - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+d7eae566f2517ad0;https://ects.pg.edu.pl/pl/faculties/WEiA;Wydział Elektrotechniki i Automatyki - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+23fc73c66f482f2c;https://ects.pg.edu.pl/pl/faculties/WFTiMS;Wydział Fizyki Technicznej i Matematyki Stosowanej - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+37a18f6f58dbb7b7;https://ects.pg.edu.pl/pl/faculties/WILi%C5%9A;Wydział Inżynierii Lądowej i Środowiska - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+4bff86721e27916e;https://ects.pg.edu.pl/pl/faculties/WIMiO;Wydział Inżynierii Mechanicznej i Okrętownictwa - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+fbbfcfaa94b6fffc;https://ects.pg.edu.pl/pl/faculties/WZiE;Wydział Zarządzania i Ekonomii - Katalog ECTS;2;corpus;1;lista kierunków / wydział w katalogu ECTS
+cc9386389892b251;https://ects.pg.edu.pl/pl/subjects;Przedmioty - Katalog ECTS;1;corpus;1;lista przedmiotów – linki do kart (card.pdf)
+c10f23c39ff7b6f0;https://ects.pg.edu.pl/pl/subjects/362169/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+c2ae3d39191a32e7;https://ects.pg.edu.pl/pl/subjects/362172/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+ea2b72d6a7a5510a;https://ects.pg.edu.pl/pl/subjects/362377/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+f562dd802d9f386b;https://ects.pg.edu.pl/pl/subjects/372909/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+a69309ea80d7f1ae;https://ects.pg.edu.pl/pl/subjects/374830/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+85a675edfa8e6d22;https://ects.pg.edu.pl/pl/subjects/383732/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+879be57a2c9361c0;https://ects.pg.edu.pl/pl/subjects/386827/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+a6af9c870d59c899;https://ects.pg.edu.pl/pl/subjects/387979/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+47bd83ca807dbf98;https://ects.pg.edu.pl/pl/subjects/389308/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+4a37bcfc63d5282e;https://ects.pg.edu.pl/pl/subjects/391093/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+a0963738d34bc721;https://ects.pg.edu.pl/pl/subjects/393223/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+4007240041468f54;https://ects.pg.edu.pl/pl/subjects/393939/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+cbd2cc8f01976e16;https://ects.pg.edu.pl/pl/subjects/393941/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+068eac21c1d3650e;https://ects.pg.edu.pl/pl/subjects/395693/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+90acf5398da7660c;https://ects.pg.edu.pl/pl/subjects/399078/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+b25df33c667d6227;https://ects.pg.edu.pl/pl/subjects/402210/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+c33a707a730fcf97;https://ects.pg.edu.pl/pl/subjects/402400/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+8e4eed17f9ae2a4b;https://ects.pg.edu.pl/pl/subjects/405222/card.pdf;;2;pdf;2;karta jednego przedmiotu (PDF)
+060be9248de1073c;https://ects.pg.edu.pl/pl/subjects?p=2;Przedmioty - Katalog ECTS;2;corpus;1;lista przedmiotów – linki do kart (card.pdf)
+15c20461103ffbc6;https://enauczanie.pg.edu.pl/;eNauczanie PG;2;corpus;0;
+7a4be4d26284fd8f;https://festiwal.pg.edu.pl/;Bałtycki Festiwal Nauki na Politechnice Gdańskiej;2;corpus;0;
+4af15c825fd7ccb9;https://glosowania.pg.edu.pl/;Login;2;corpus;0;
+71dad5d88c42c1c4;https://kampus.pg.edu.pl/?lang=pl;Kampus - Politechnika Gdańska;2;corpus;0;
+f3de8ba525cc67a0;https://link.pg.edu.pl/academic-calendar;Academic calendar | Gdańsk University of Technology;2;corpus;0;
+9f7079f37ac62448;https://link.pg.edu.pl/admission;Admission | Gdańsk University of Technology;2;corpus;0;
+60b31fb151bdbfb6;https://link.pg.edu.pl/committee-ects;Team for Syllabus and ECTS Catalog | Gdańsk University of Technology;2;corpus;0;
+800e4dd2a0f2cdd8;https://link.pg.edu.pl/kalendarz-roku-akademickiego;Kalendarz roku akademickiego - dla studentów | Politechnika Gdańska;1;corpus;0;
+27f160a79f106e10;https://link.pg.edu.pl/koordynatorzy-erasmus;Strona nie znaleziona | Politechnika Gdańska;1;corpus;0;
+d8cbf0603d68437d;https://link.pg.edu.pl/przyznawanie-punktow-ects;Przyznawanie punktów ECTS | Politechnika Gdańska;1;corpus;0;
+5eef29b8e33991ec;https://link.pg.edu.pl/rekrutacja;Rekrutacja na studia - stacjonarne, niestacjonarne, I stopnia, II stopnia | Politechnika Gdańska;1;corpus;0;
+9997b155a8ec71cc;https://link.pg.edu.pl/uczelnia;Misja i strategia | Politechnika Gdańska;1;corpus;0;
+cf3667b6a7bfa543;https://link.pg.edu.pl/university;University | Gdańsk University of Technology;2;corpus;0;
+78d9e19fadba367d;https://link.pg.edu.pl/zespol-ds-katalogu-ects;Zespół ds. programów studiów i katalogu ECTS | Politechnika Gdańska;1;corpus;0;
+1099a1823c6aa5dc;https://mba.pg.edu.pl/;MBA - Master of Business Administration, Politechnika Gdańska;2;corpus;0;
+9ba66e46f4adcb5b;https://mba.pg.edu.pl/admission;MBA Admission - Master of Business Administration, Politechnika Gdańska;2;corpus;0;
+886f2cdff7cbefd8;https://media.pg.edu.pl/;Newsroom Politechniki Gdańskiej;2;corpus;0;
+9da6fb8df4b7f946;https://moja.pg.edu.pl/;Moja PG - Politechnika Gdańska;1;corpus;0;
+0c3751029272b2b7;https://moja.pg.edu.pl/activator;Moja PG - Gdańsk University of Technology;2;corpus;0;
+7e88a33d197eae76;https://moja.pg.edu.pl/app/addressBook;Moja PG - Politechnika Gdańska;2;corpus;0;
+7ce3ec20b0ab3bc5;https://moja.pg.edu.pl/app/erasmus;Moja PG - Gdańsk University of Technology;2;corpus;0;
+13015b01fdc4c1f1;https://moja.pg.edu.pl/auth;Login;2;corpus;0;
+2598b428fcf27bae;https://moja.pg.edu.pl/faces/pages/as/pl.xhtml;Moja PG - Politechnika Gdańska;2;corpus;0;
+8e0ef8385d838c2c;https://moja.pg.edu.pl/locale?country=en&from=%2F&language=en;Moja PG - Gdańsk University of Technology;2;corpus;0;
+0df227ba8c70fee3;https://moja.pg.edu.pl/locale?country=pl&from=%2F&language=pl;Moja PG - Politechnika Gdańska;2;corpus;0;
+635d21c666981e92;https://moja.pg.edu.pl/reset;Moja PG - Gdańsk University of Technology;2;corpus;0;
+5e51e3c1e8b21f0d;https://otwarta.pg.edu.pl/;Dzień Otwarty | Politechnika Gdańska;2;corpus;0;
+3158f75391f29559;https://pg.edu.pl/;Politechnika Gdańska - uczelnia badawcza w Trójmieście;1;corpus;0;
+fbcc9b06233590ae;https://pg.edu.pl/absolwenci;Absolwenci | Politechnika Gdańska;2;corpus;0;
+4d2c1a042960a8a9;https://pg.edu.pl/absolwenci/elektroniczna-ksiega-absolwentow;Elektroniczna Księga Absolwentów | Politechnika Gdańska;2;corpus;0;
+d08cbedfc4699780;https://pg.edu.pl/absolwenci/join-network;Join the network | Politechnika Gdańska;2;corpus;0;
+9d2c4a3cfad52507;https://pg.edu.pl/absolwenci/losy-zawodowe-absolwentow;Losy zawodowe absolwentów | Politechnika Gdańska;2;corpus;0;
+a767df29da6bdd18;https://pg.edu.pl/absolwenci/sukcesy-osiagniecia-nagrody;Sukcesy, osiągnięcia, nagrody | Politechnika Gdańska;2;corpus;0;
+70e57cd3cca7abef;https://pg.edu.pl/absolwenci/weryfikacja-wyksztalcenia;Weryfikacja wykształcenia | Politechnika Gdańska;2;corpus;0;
+fe55c2b97c6186f6;https://pg.edu.pl/absolwenci/zjazdy-absolwentow;Zjazdy absolwentów | Politechnika Gdańska;2;corpus;0;
+04f35214f3fcde85;https://pg.edu.pl/badawcza;Uczelnia Badawcza | Politechnika Gdańska;2;corpus;0;
+28c81dfb6d656f69;https://pg.edu.pl/badawcza/centra-badawczo-wdrozeniowe;Politechnika Gdańska - uczelnia badawcza w Trójmieście;2;corpus;0;
+77b55ff66d82ffb6;https://pg.edu.pl/badawcza/centra-naukowe;Centra naukowe | Politechnika Gdańska;2;corpus;0;
+ee1aee8ae2fb4bd3;https://pg.edu.pl/bip;Biuletyn Informacji Publicznej | Politechnika Gdańska;2;corpus;0;
+3c84039334a48132;https://pg.edu.pl/bip/oferty-pracy;Oferty pracy – BIP Politechniki Gdańskiej;2;corpus;0;
+fb7404a4c05b2741;https://pg.edu.pl/bip/oferty-pracy/nauczyciele-akademiccy;Nauczyciele akademiccy | Politechnika Gdańska;2;corpus;0;
+17dcab4017b78d88;https://pg.edu.pl/biuro-kanclerza/uczelnia-przyjazna-rodzicom;Uczelnia przyjazna rodzicom | Politechnika Gdańska;2;corpus;0;
+3cd91dca2de111f9;https://pg.edu.pl/biznes;Biznes i innowacje | Politechnika Gdańska;2;corpus;0;
+12612bd5892e1722;https://pg.edu.pl/biznes/dla-naukowcow;Dla naukowców | Politechnika Gdańska;2;corpus;0;
+09b7105f491e3d1d;https://pg.edu.pl/biznes/dla-przedsiebiorcow;Dla przedsiębiorców | Politechnika Gdańska;2;corpus;0;
+4cf0fae8be1ce2c2;https://pg.edu.pl/biznes/eksperci;Baza ekspertów | Politechnika Gdańska;2;corpus;0;
+907080f640bdf0d6;https://pg.edu.pl/biznes/inkubator-rozwoju;Inkubator Rozwoju | Politechnika Gdańska;2;corpus;0;
+d48daee1a0345db3;https://pg.edu.pl/bps/realizowane-projekty/akademicki-kompas/harmonogram;Login;2;corpus;0;
+ca1715b487c4e6a6;https://pg.edu.pl/cb/bezpieczenstwo;Bezpieczeństwo na PG | Politechnika Gdańska;2;corpus;0;
+dfce8e5dde93af24;https://pg.edu.pl/centrum-kompetencji-otwartej-nauki;Centrum Kompetencji Otwartej Nauki | Politechnika Gdańska;2;corpus;0;
+296d9753118ba187;https://pg.edu.pl/centrum-wolontariatu;Centrum Wolontariatu | Politechnika Gdańska;2;corpus;0;
+5ae455b9722ca001;https://pg.edu.pl/czp/projekty;Projekty - Centrum Zarządzania Projektami | Politechnika Gdańska;2;corpus;0;
+1ea1762cfb3b05a7;https://pg.edu.pl/deklaracja-dostepnosci;Deklaracja dostępności | Politechnika Gdańska;2;corpus;0;
+7f2fcc48f216132f;https://pg.edu.pl/dlaczego-pg;Dlaczego PG | Politechnika Gdańska;2;corpus;0;
+5e1d545e616698da;https://pg.edu.pl/dzial-ksztalcenia;Dział Kształcenia | Politechnika Gdańska;2;corpus;0;
+db2be3d91ddc2ce1;https://pg.edu.pl/dzial-ksztalcenia/dla-studentow;Dla studentów - Dział Kształcenia | Politechnika Gdańska;2;corpus;0;
+d9b94dbc818b4932;https://pg.edu.pl/dzial-ksztalcenia/dla-studentow/dlugoterminowe-staze-badawczo-przemyslowe;Długoterminowe staże badawczo - przemysłowe | Politechnika Gdańska;2;corpus;0;
+dbe9330f7d11c5cf;https://pg.edu.pl/dzial-ksztalcenia/dla-studentow/kalendarz-roku-akademickiego;Kalendarz roku akademickiego - dla studentów | Politechnika Gdańska;2;corpus;0;
+5509650adc13863e;https://pg.edu.pl/dzial-ksztalcenia/dla-studentow/kredyty-i-pozyczki-studenckie;Kredyty i pożyczki studenckie - Dział Kształcenia | Politechnika Gdańska;2;corpus;0;
+f79d8dc42a1472c7;https://pg.edu.pl/dzial-ksztalcenia/dla-studentow/rankingi-najlepszych-absolwentow;Rankingi najlepszych absolwentów | Politechnika Gdańska;2;corpus;0;
+c6bb482c5483a72d;https://pg.edu.pl/dzial-ksztalcenia/dla-studentow/uczelniane-fakultatywne-przedmioty-humanistyczne-i-spoleczne-0;Uczelniane fakultatywne przedmioty humanistyczne i społeczne | Politechnika Gdańska;2;corpus;0;
+82f18293f224f6b5;https://pg.edu.pl/dzial-ksztalcenia/pensum;Pensum | Politechnika Gdańska;2;corpus;0;
+a651983818dee0a4;https://pg.edu.pl/dzial-ksztalcenia/potwierdzanie-efektow-uczenia-sie;Potwierdzanie efektów uczenia się - wnioski | Politechnika Gdańska;2;corpus;0;
+35b2b9913f3429a7;https://pg.edu.pl/dzial-ksztalcenia/programy-studiow;Programy studiów - Dział Kształcenia | Politechnika Gdańska;2;corpus;0;
+82dab557fa86808a;https://pg.edu.pl/dzial-ksztalcenia/statystyki;Statystyki | Politechnika Gdańska;2;corpus;0;
+0420fcd725606553;https://pg.edu.pl/dzial-ksztalcenia/studia;Studia - Dział Kształcenia | Politechnika Gdańska;2;corpus;0;
+5f47e896ae058e2a;https://pg.edu.pl/en;Main Page | Gdańsk University of Technology;2;corpus;0;
+a674f6f78c2b45aa;https://pg.edu.pl/en/admission;Admission | Gdańsk University of Technology;2;corpus;0;
+e3341d5b8a820174;https://pg.edu.pl/en/education-office;Education Office | Gdańsk University of Technology;2;corpus;0;
+80c2e24aa8f9a3f3;https://pg.edu.pl/en/education-quality;Education Quality | Gdańsk University of Technology;2;corpus;0;
+46443e6d167a57b7;https://pg.edu.pl/enhance/sojusz-enhance;Sojusz ENHANCE | Politechnika Gdańska;2;corpus;0;
+5269095d11e0c903;https://pg.edu.pl/files/2022-05/PO_18-2022.pdf.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+91d6f31f6c00cda5;https://pg.edu.pl/files/2022-06/PO%2033-2022_dot._zmiany%20organizacji%20roku%20akademickiego%202022_2023.pdf;;2;pdf;0;PDF – nie jest opisem przedmiotów
+1dd955371e0a227a;https://pg.edu.pl/fundacja;Fundacja Politechniki Gdańskiej | Politechnika Gdańska;2;corpus;0;
+59166e0fba052721;https://pg.edu.pl/home;Politechnika Gdańska - uczelnia badawcza w Trójmieście;2;corpus;0;
+353f6d01a17aab58;https://pg.edu.pl/jakosc-ksztalcenia;Jakość kształcenia | Politechnika Gdańska;2;corpus;0;
+5d7d80e4c08a69e3;https://pg.edu.pl/jakosc-ksztalcenia/akredytacje;Akredytacje | Politechnika Gdańska;2;corpus;0;
+45cd42e39d207220;https://pg.edu.pl/jakosc-ksztalcenia/katalog-ects;Katalog ECTS | Politechnika Gdańska;2;corpus;0;
+74a08e3dfb85a475;https://pg.edu.pl/jakosc-ksztalcenia/katalog-ects/przyznawanie-punktow-ects;Przyznawanie punktów ECTS | Politechnika Gdańska;2;corpus;0;
+ad8e6960913b2e33;https://pg.edu.pl/jakosc-ksztalcenia/katalog-ects/zespol-ds-katalogu-ects;Zespół ds. programów studiów i katalogu ECTS | Politechnika Gdańska;2;corpus;0;
+46603a24b90e2dfb;https://pg.edu.pl/morskapg;#MorskaPG | Politechnika Gdańska;2;corpus;0;
+e6b3889bee9beeae;https://pg.edu.pl/nauka;Nauka | Politechnika Gdańska;2;corpus;0;
+3e88f9f8244a77b8;https://pg.edu.pl/nauka/konferencje;Konferencje | Politechnika Gdańska;2;corpus;0;
+8dd6f5fe4c1ec0aa;https://pg.edu.pl/nauka/projekty-badawcze;Projekty badawcze | Politechnika Gdańska;2;corpus;0;
+d2b89e6163a64237;https://pg.edu.pl/nauka/projekty-badawcze/fundusze-str;Fundusze strukturalne | Politechnika Gdańska;2;corpus;0;
+43881f38e56d8c20;https://pg.edu.pl/nauka/publikacje-naukowe;Publikacje naukowe | Politechnika Gdańska;2;corpus;0;
+4bbb3866b59bab1a;https://pg.edu.pl/nauka/rady-dyscyplin-i-dziedzin;Rady dyscyplin/dziedzin naukowych | Politechnika Gdańska;2;corpus;0;
+37243945f5f6a472;https://pg.edu.pl/nauka/rady-dyscyplindziedzin-naukowych;Rady dyscyplin/dziedzin naukowych | Politechnika Gdańska;2;corpus;0;
+1cdb15a24dbd191a;https://pg.edu.pl/nauka/wspolpraca;Współpraca | Politechnika Gdańska;2;corpus;0;
+1fe7c7e02af4185d;https://pg.edu.pl/node/15675;Centra Naukowe | Politechnika Gdańska;2;corpus;0;
+628ba53a970156e2;https://pg.edu.pl/node/15679;Centra Badawczo-Wdrożeniowe | Politechnika Gdańska;2;corpus;0;
+ec33c14a8450188e;https://pg.edu.pl/node/16530;Wybory na kadencję 2024-2028 | Politechnika Gdańska;2;corpus;0;
+97e8c510a93649fa;https://pg.edu.pl/node/19582;Zespołowe Projekty Badawcze | Politechnika Gdańska;2;corpus;0;
+fbce047fd265568d;https://pg.edu.pl/node/2806;Stowarzyszenie Absolwentów Politechniki Gdańskiej | Politechnika Gdańska;2;corpus;0;
+03eb1e6b826f15fe;https://pg.edu.pl/node/2845;PGSport | Politechnika Gdańska;2;corpus;0;
+8dab66cb3cdab856;https://pg.edu.pl/node/29398;Login;2;corpus;0;
+64a6606b6be683a4;https://pg.edu.pl/node/3384/oferty-pracy;Oferty pracy – BIP Politechniki Gdańskiej;2;corpus;0;
+656721f0a2a4704e;https://pg.edu.pl/node/4001;Deklaracja dostępności | Politechnika Gdańska;2;corpus;0;
+3f8f7c075232ba67;https://pg.edu.pl/node/4897;Samodzielnik Pierwszaka | Politechnika Gdańska;2;corpus;0;
+dea99541c047d338;https://pg.edu.pl/node/7652;Polityka prywatności serwisów Politechniki Gdańskiej | Politechnika Gdańska;2;corpus;0;
+57e723046c9ac9ee;https://pg.edu.pl/node/9449;Uczelnia Badawcza | Politechnika Gdańska;2;corpus;0;
+96fe3054dbe631af;https://pg.edu.pl/politechnika-wielu-pokolen;Politechnika Wielu Pokoleń | Politechnika Gdańska;2;corpus;0;
+9d4f4bcba1a4463c;https://pg.edu.pl/pwp;Politechnika Wielu Pokoleń | Politechnika Gdańska;2;corpus;0;
+8e565612cfff085a;https://pg.edu.pl/rekrutacja;Rekrutacja na studia - stacjonarne, niestacjonarne, I stopnia, II stopnia | Politechnika Gdańska;2;corpus;0;
+83f5919bb1950d72;https://pg.edu.pl/rekrutacja/2025-05/kurs-przygotowawczy-przed-studiami-z-matematyki-i-fizyki-wftims;Kursy przygotowawcze przed rozpoczęciem studiów na PG | Politechnika Gdańska;2;corpus;0;
+e7e45c8878da3fc0;https://pg.edu.pl/rekrutacja/akty-prawne;Akty prawne - Rekrutacja | Politechnika Gdańska;2;corpus;0;
+ba10670c45ef7f11;https://pg.edu.pl/rekrutacja/kompetencje-cyfrowe;Kompetencje cyfrowe - rekrutacja | Politechnika Gdańska;2;corpus;0;
+58cd98f32d74e732;https://pg.edu.pl/rekrutacja/oferta-edukacyjna;Oferta edukacyjna - rekrutacja | Politechnika Gdańska;2;corpus;0;
+8f3b0f576a51bf79;https://pg.edu.pl/rekrutacja/rekrutacja-cudzoziemcy;Rekrutacja - cudzoziemcy | Politechnika Gdańska;2;corpus;0;
+b0d9efd6c9056033;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy;Rekrutacja - obywatele polscy | Politechnika Gdańska;2;corpus;0;
+45c606aa30807c99;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-i-stopnia;Studia I stopnia | Politechnika Gdańska;2;corpus;0;
+70cf9f61ff2b59bd;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-i-stopnia/oplata-rekrutacyjna;Opłata rekrutacyjna - Studia I stopnia | Politechnika Gdańska;2;corpus;0;
+1c091ae8fbcd39c9;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-i-stopnia/rekrutacja-krok-po-kroku;Rekrutacja krok po kroku - studia I stopnia | Politechnika Gdańska;2;corpus;0;
+fc0b5cc9d0251296;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-i-stopnia/wykaz-kierunkow;Wykaz kierunków (studia I stopnia: stacjonarne i niestacjonarne);2;corpus;0;
+561e38e4672505d2;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-ii-stopnia;Zapraszamy na studia II stopnia na Politechnikę Gdańską | Politechnika Gdańska;2;corpus;0;
+2b69e8f44c737ba6;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-ii-stopnia/limity;Limity - Studia II stopnia | Politechnika Gdańska;2;corpus;0;
+b73f8c309aa58f98;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-ii-stopnia/wykaz-kierunkow;Wykaz kierunków (studia II stopnia: stacjonarne i niestacjonarne);2;corpus;0;
+5d1fb72685f72105;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-podyplomowe;Studia podyplomowe - rekrutacja | Politechnika Gdańska;2;corpus;0;
+5e26987ebb363b0c;https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-podyplomowe/rekrutacja;Rekrutacja - studia podyplomowe | Politechnika Gdańska;2;corpus;0;
+2fcf7de134eaf15d;https://pg.edu.pl/rekrutacja/studia-i-stopnia;Studia I stopnia - informacje o rekrutacji | Politechnika Gdańska;2;corpus;0;
+a6d151624d2211c1;https://pg.edu.pl/rekrutacja/studia-i-stopnia/jak-liczyc-punkty-rekrutacyjne;Jak liczyć punkty rekrutacyjne - informacje | Politechnika Gdańska;2;corpus;0;
+c71ded66542636ee;https://pg.edu.pl/rekrutacja/studia-i-stopnia/limity-i-progi;Limity i progi rekrutacji 2026/2027 – studia I stopnia | Politechnika Gdańska;2;corpus;0;
+8550af9f20357bd2;https://pg.edu.pl/rekrutacja/studia-i-stopnia/olimpiady-i-konkursy;Olimpiady i konkursy - Studia I stopnia | Politechnika Gdańska;2;corpus;0;
+96c60f308e280983;https://pg.edu.pl/rekrutacja/studia-i-stopnia/rekrutacja-krok-po-kroku;Rekrutacja krok po kroku - studia I stopnia (informacje) | Politechnika Gdańska;2;corpus;0;
+55799b55a66df605;https://pg.edu.pl/rekrutacja/studia-i-stopnia/terminarz;Terminarz - studia I stopnia (informacje) | Politechnika Gdańska;2;corpus;0;
+6e15a9b2b1a94542;https://pg.edu.pl/rekrutacja/studia-i-stopnia/wymagane-dokumenty;Wymagane dokumenty - Studia I stopnia | Politechnika Gdańska;2;corpus;0;
+bc73bd81ffb0742a;https://pg.edu.pl/rekrutacja/studia-ii-stopnia;Studia II stopnia - informacje o rekrutacji | Politechnika Gdańska;2;corpus;0;
+5d3111a8ed879a74;https://pg.edu.pl/rekrutacja/studia-ii-stopnia/oplata-rekrutacyjna;Opłata rekrutacyjna - Studia II stopnia | Politechnika Gdańska;2;corpus;0;
+3b76fba555929052;https://pg.edu.pl/rekrutacja/studia-ii-stopnia/rekrutacja-krok-po-kroku;Rekrutacja krok po kroku (studia II stopnia) | Politechnika Gdańska;2;corpus;0;
+f080d94e71084df0;https://pg.edu.pl/rekrutacja/studia-ii-stopnia/terminarz;Terminarz - Studia II stopnia | Politechnika Gdańska;2;corpus;0;
+a11b5b8b0ed90b68;https://pg.edu.pl/rekrutacja/studia-ii-stopnia/wymagane-dokumenty;Wymagane dokumenty - Studia II stopnia | Politechnika Gdańska;2;corpus;0;
+09fbb62ccea31c37;https://pg.edu.pl/samodzielnik;Samodzielnik Pierwszaka | Politechnika Gdańska;2;corpus;0;
+6ac92841f170b52e;https://pg.edu.pl/sapg;Stowarzyszenie Absolwentów Politechniki Gdańskiej | Politechnika Gdańska;2;corpus;0;
+0183053641fcec2d;https://pg.edu.pl/sd;Samorząd Doktorantów Politechniki Gdańskiej | Politechnika Gdańska;2;corpus;0;
+4d2756d41cad44ff;https://pg.edu.pl/spolecznosc-lokalna;Społeczność lokalna | Politechnika Gdańska;2;corpus;0;
+cd7ea351db7a8839;https://pg.edu.pl/spolecznosc-lokalna/centrum-wolontariatu;Centrum Wolontariatu | Politechnika Gdańska;2;corpus;0;
+975fa45641ad24e6;https://pg.edu.pl/spolecznosc-lokalna/pgpomaga;PGPomaga | Politechnika Gdańska;2;corpus;0;
+dbf413d29b02186e;https://pg.edu.pl/startup;Przedsiębiorczość akademicka | Politechnika Gdańska;2;corpus;0;
+77fd99b5ec251995;https://pg.edu.pl/studenci;Studenci | Politechnika Gdańska;2;corpus;0;
+06e143401f35ed93;https://pg.edu.pl/studenci/dzialalnosc-studencka;Działalność studencka | Politechnika Gdańska;2;corpus;0;
+d536e68a836973f6;https://pg.edu.pl/studenci/mobilnosc-miedzynarodowa;Mobilność międzynarodowa | Politechnika Gdańska;2;corpus;0;
+900416d64cde02b0;https://pg.edu.pl/studenci/niepelnosprawnosc;Osoby ze szczególnymi potrzebami | Politechnika Gdańska;2;corpus;0;
+90e23d496eb90f93;https://pg.edu.pl/studenci/osoby-z-niepelnosprawnosciami;Osoby ze szczególnymi potrzebami | Politechnika Gdańska;2;corpus;0;
+1ebd8289cfb4d614;https://pg.edu.pl/studenci/osoby-ze-szczegolnymi-potrzebami;Osoby ze szczególnymi potrzebami | Politechnika Gdańska;2;corpus;0;
+8a22566bcbb752b9;https://pg.edu.pl/studenci/sprawy-studenckie;Sprawy studenckie | Politechnika Gdańska;2;corpus;0;
+9f39bff576a02485;https://pg.edu.pl/studenci/studia/kalendarz-roku-akademickiego;Kalendarz roku akademickiego | Politechnika Gdańska;2;corpus;0;
+c5e927cdd19c6568;https://pg.edu.pl/studenci/studia/zpb;Zespołowe Projekty Badawcze | Politechnika Gdańska;2;corpus;0;
+4379d5e352946c40;https://pg.edu.pl/studia-podyplomowe;Studia podyplomowe | Politechnika Gdańska;2;corpus;0;
+7486d2d527786e5d;https://pg.edu.pl/studia/organizacja-studiow/dzialalnosc-studencka;Działalność studencka | Politechnika Gdańska;2;corpus;0;
+f8f9fb21dd165eb4;https://pg.edu.pl/studia/organizacja-studiow/dzialalnosc-studencka/samorzad-studentow;Samorząd Studentów | Politechnika Gdańska;2;corpus;0;
+ab105b59be0e0758;https://pg.edu.pl/studia/organizacja-studiow/jakosc-ksztalcenia;Jakość kształcenia | Politechnika Gdańska;2;corpus;0;
+12071f450d649494;https://pg.edu.pl/studia/organizacja-studiow/kalendarz-roku-akademickiego;Kalendarz roku akademickiego | Politechnika Gdańska;2;corpus;0;
+6b9d235e42e665bb;https://pg.edu.pl/studia/organizacja-studiow/kola-naukowe;Koła naukowe | Politechnika Gdańska;2;corpus;0;
+cc83271763a681c4;https://pg.edu.pl/studia/organizacja-studiow/samodzielnik-pierwszaka;Samodzielnik Pierwszaka | Politechnika Gdańska;2;corpus;0;
+7f1fff0de6f4b56c;https://pg.edu.pl/studia/organizacja-studiow/wsparcie-dla-studenta;Wsparcie dla studenta | Politechnika Gdańska;2;corpus;0;
+ce0387b905a03ccf;https://pg.edu.pl/studia/organizacja-studiow/wsparcie-dla-studenta/szczegolne-potrzeby;Szczególne potrzeby | Politechnika Gdańska;2;corpus;0;
+32a115adb38e5bb2;https://pg.edu.pl/system/404;Strona nie znaleziona | Politechnika Gdańska;2;corpus;0;
+cc1e8e28afb859a6;https://pg.edu.pl/uczelnia;Misja i strategia | Politechnika Gdańska;2;corpus;0;
+325016de3dd792a4;https://pg.edu.pl/uczelnia-;Uczelnia | Politechnika Gdańska;2;corpus;0;
+1d6fea96d20885f2;https://pg.edu.pl/uczelnia/biuro-karier-i-absolwentow;Biuro Karier i Absolwentów | Politechnika Gdańska;2;corpus;0;
+7410ff0aac6154c4;https://pg.edu.pl/uczelnia/fakty-i-liczby;Fakty i liczby | Politechnika Gdańska;2;corpus;0;
+62c2bf34f7a4e32c;https://pg.edu.pl/uczelnia/informacja-o-politechnice-gdanskiej-w-tekscie-etr;Tekst łatwy do czytania i rozumienia (ETR) | Politechnika Gdańska;2;corpus;0;
+d8c8569b88234218;https://pg.edu.pl/uczelnia/ludzie-pg;Ludzie uczelni | Politechnika Gdańska;2;corpus;0;
+6e010fe6fdedec23;https://pg.edu.pl/uczelnia/o-uczelni;Misja i strategia | Politechnika Gdańska;2;corpus;0;
+c3aeaf80bc824c04;https://pg.edu.pl/uczelnia/o-uczelni/fakty-i-liczby;Fakty i liczby | Politechnika Gdańska;2;corpus;0;
+789c0c71c0536bc7;https://pg.edu.pl/uczelnia/o-uczelni/kierownictwo;Kierownictwo | Politechnika Gdańska;2;corpus;0;
+6c8f0df59b7893cd;https://pg.edu.pl/uczelnia/o-uczelni/logotyp-i-materialy-promocyjne;Logotyp i materiały promocyjne | Politechnika Gdańska;2;corpus;0;
+37611b7611051299;https://pg.edu.pl/uczelnia/o-uczelni/misja-i-strategia;Misja i strategia | Politechnika Gdańska;2;corpus;0;
+ba289532ec11c784;https://pg.edu.pl/uczelnia/o-uczelni/struktura-uczelni;Struktura uczelni | Politechnika Gdańska;2;corpus;0;
+f1302016880667f4;https://pg.edu.pl/uczelnia/o-uczelni/struktura-uczelni/inter-hub;Inter Hub | Politechnika Gdańska;2;corpus;0;
+d406dcdc1b405a34;https://pg.edu.pl/uczelnia/o-uczelni/struktura-uczelni/inter-hub/erasmus;Erasmus+ | Politechnika Gdańska;2;corpus;0;
+af194f32ea779af0;https://pg.edu.pl/uczelnia/o-uczelni/wybory;Wybory | Politechnika Gdańska;2;corpus;0;
+33bffaf578929f17;https://pg.edu.pl/uczelnia/o-uczelni/wydzialy;Wydziały | Politechnika Gdańska;2;corpus;0;
+737881fd40554b9d;https://pg.edu.pl/uczelnia/organizacja;Struktura uczelni | Politechnika Gdańska;2;corpus;0;
+c0922b517f78b745;https://pg.edu.pl/uczelnia/organizacja/jednostki-i-organizacje;Struktura uczelni | Politechnika Gdańska;2;corpus;0;
+489b20bfe0b0a3e9;https://pg.edu.pl/uczelnia/pg-sport;Strona główna | Centrum Sportu Akademickiego Politechniki Gdańskiej;2;corpus;0;
+ab3178a0e9196422;https://pg.edu.pl/uczelnia/spolecznosc/absolwenci;Absolwenci | Politechnika Gdańska;2;corpus;0;
+0a37b896c08e781f;https://pg.edu.pl/uczelnia/spolecznosc/ludzie-uczelni;Ludzie uczelni | Politechnika Gdańska;2;corpus;0;
+2634297005ff118f;https://pg.edu.pl/uczelnia/wladze-uczelni;Kierownictwo | Politechnika Gdańska;2;corpus;0;
+06d1ad08bc0a0bab;https://pg.edu.pl/uczelnia/wybory;Wybory | Politechnika Gdańska;2;corpus;0;
+b2dadf5d36ccd4ee;https://pg.edu.pl/uczelnia/wydzialy;Wydziały | Politechnika Gdańska;2;corpus;0;
+0a2c2e96270cc75b;https://pg.edu.pl/uczelnia/zycie-uczelni/bezpieczenstwo-na-pg;Bezpieczeństwo na PG | Politechnika Gdańska;2;corpus;0;
+1a446a077a69fc4b;https://pg.edu.pl/uczelnia/zycie-uczelni/historia-uczelni;Historia uczelni | Politechnika Gdańska;2;corpus;0;
+5c52277cf5556e65;https://pg.edu.pl/uczelnia/zycie-uczelni/osrodek-wypoczynkowy-pg;Ośrodek wypoczynkowy PG | Politechnika Gdańska;2;corpus;0;
+0d0456e2fe0882e9;https://pg.edu.pl/uczelnia/zycie-uczelni/patronat-rektora-pg;Patronat Rektora PG | Politechnika Gdańska;2;corpus;0;
+994677837ab6aaa9;https://pg.edu.pl/uczelnia/zycie-uczelni/uczelnia-przyjazna-rodzinie;Uczelnia przyjazna rodzinie | Politechnika Gdańska;2;corpus;0;
+6765356d3acf94df;https://pg.edu.pl/uczelnia/zycie-uczelni/zrownowazony-rozwoj;Zrównoważony rozwój | Politechnika Gdańska;2;corpus;0;
+a931394684f7dbcf;https://pg.edu.pl/wyszukiwarka;Strona nie znaleziona | Politechnika Gdańska;2;corpus;0;
+3703d23ce465eadd;https://pg.edu.pl/zdolnizpomorza;Zdolni z Pomorza - wspieranie uczniów | Politechnika Gdańska;2;corpus;0;
+1ea6bb5b1593b45c;https://pg.edu.pl/zrownowazony-rozwoj;Zrównoważony Rozwój | Politechnika Gdańska;2;corpus;0;
+956248e6a26637c9;https://plus.pg.edu.pl/;Szkolenia stacjonarne, hybrydowe, online i kursy - PGEdu+;2;corpus;0;
+0fba3cb41dda6f02;https://pomoc.pg.edu.pl/;Helpdesk PG - Helpdesk PG - Centrum pomocy PG;2;corpus;0;
+b2747674afd26e84;https://rekrutacja.pg.edu.pl/;eRekrutacja - Politechnika Gdańska;2;corpus;0;
+12ce0e113f25c041;https://samorzad.pg.edu.pl/;Samorząd Studentów PG | Politechnika Gdańska;2;corpus;0;
+30bb9d55d1c21008;https://szkoly.pg.edu.pl/;Oferta dla szkół | Politechnika Gdańska;2;corpus;0;
+3f92042332814653;https://zapisy.pg.edu.pl/;Login;2;corpus;0;
+5e359a743f965eb6;https://zgloszenia.pg.edu.pl/;Logowanie klienta — centrum pomocy - Jira Service Management;2;corpus;0;

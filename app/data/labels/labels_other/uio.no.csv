@@ -1,0 +1,1107 @@
+﻿key;url;title;depth;source;label;note
+3f313635f6518fe9;http://hf.uio.no/om/samarbeid;Samarbeid med HF - Det humanistiske fakultet;4;corpus;0;
+8e5d5b3dea38b517;http://med.uio.no/om/samarbeid;Samarbeid med fakultetet - Det medisinske fakultet;4;corpus;0;
+a9a0cd6bf60f3e18;http://mn.uio.no/om/samarbeid;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+b0d47d06cf01b154;http://sv.uio.no/om/samarbeid;Samarbeid med SV-fakultetet - Det samfunnsvitenskapelige fakultet;4;corpus;0;
+474a5062c4d37e2a;http://ub.uio.no/;Velkommen til Universitetsbiblioteket - Universitetsbiblioteket;4;corpus;0;
+ecc06756aa858243;http://uio.no/;Forsiden - Universitetet i Oslo;2;corpus;0;
+56c1b14c42c205c0;http://uio.no/english/studies/about/academic-system/courses;"Courses and course groups
+       - University of Oslo";1;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+605c74b3f0de9af2;http://uio.no/english/studies/admission;Admission to the University of Oslo - University of Oslo;3;corpus;0;
+2f1c8b64d6a0a74b;http://uio.no/english/studies/courses/all?filter.level=bachelor;List of all courses – University of Oslo;1;corpus;1;
+d17bde8ff67d7392;http://uio.no/english/studies/courses/all?filter.level=master;List of all courses – University of Oslo;1;corpus;1;
+ee3214be91502aa5;http://uio.no/english/studies/registrations/course-registration;"Course registration deadlines
+       - University of Oslo";3;corpus;0;
+1291b705193a063d;http://uio.no/om/finn-fram/omrader/blindern/bl13;"Vilhelm Bjerknes' hus
+       - Universitetet i Oslo";3;corpus;0;
+88222a7c5933f341;http://uio.no/om/finn-fram/parkering/index.html;Parkering ved UiO - Universitetet i Oslo;4;corpus;0;
+3111a767f93d1cfe;http://uio.no/om/finn-fram/veibeskrivelse;"Hvordan komme seg til UiO?
+       - Universitetet i Oslo";4;corpus;0;
+5e06f9bcfd606726;http://uio.no/om/klima-miljo/klimaregnskap/klimagassregnskap-uio-2021.pdf;;5;pdf;0;PDF
+9d1f90efc62997a8;http://uv.uio.no/om/samarbeid/index.html;Samarbeid med UV - Det utdanningsvitenskapelige fakultet;4;corpus;0;
+3a855e9aa0cc817a;https://apollon.uio.no/;Apollon - Forskningsnytt;4;corpus;0;
+6b87827c907005f6;https://canvas.uio.no/;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+7c5d2776b62d1cb9;https://cresco.uio.no/;Senter for embryologi - CRESCO;4;corpus;0;
+be1accc596c58c11;https://foreninger.uio.no/rf;Welcome to the RF-basement! - Realistforeningen;4;corpus;0;
+21c53d6c5cd47226;https://frisch.uio.no/;Frischsenteret;4;corpus;0;
+69532551a7dc1150;https://globe.uio.no/;Forside - Senter for global bærekraft;4;corpus;0;
+f6247a3167ef3dce;https://globe.uio.no/english;Frontpage - Centre for Global Sustainability;5;corpus;0;
+28f59b9120eaec31;https://hf.uio.no/;Forside - Det humanistiske fakultet;4;corpus;1;link w treści do listy kursów: studier/emner/hf
+299e585fb6a9de11;https://hf.uio.no/dnir;Det norske institutt i Roma - Det norske institutt i Roma;4;corpus;0;
+239a2349772a5bac;https://hf.uio.no/dnir/english/index.html;The Norwegian Institute in Rome - The Norwegian Institute in Rome;5;corpus;0;
+d80442696412939c;https://hf.uio.no/english;Home - Faculty of Humanities;5;corpus;1;link w treści do listy kursów: english/studies/courses/humanities
+062e34a2111f4a3c;https://hf.uio.no/english/about/find-us/index.html;Find us - Faculty of Humanities;5;corpus;0;
+29d0476008092065;https://hf.uio.no/english/about/work-with-us/index.html;"International co-operation at the Faculty of Humanities
+       - Faculty of Humanities";5;corpus;0;
+66c1d3d93335c2d3;https://hf.uio.no/iakh;Forside - Institutt for arkeologi, konservering og historie;4;corpus;1;link w treści do listy kursów: studier/emner/hf/iakh
+a643e25aeb8584b5;https://hf.uio.no/iakh/english;Home - Department of Archaeology, Conservation and History;5;corpus;1;link w treści do listy kursów: english/studies/courses/humanities/iakh
+61286d6b78cfdd84;https://hf.uio.no/ifikk;Forside - Institutt for filosofi, ide- og kunsthistorie og klassiske språk;4;corpus;1;bezpośrednie linki do 1 stron kursów w treści
+63d658940f686ac6;https://hf.uio.no/ifikk/english;Home - Department of Philosophy, Classics, History of Art and Ideas;5;corpus;1;bezpośrednie linki do 1 stron kursów w treści
+f9b77a393387e21d;https://hf.uio.no/ikos;Forside - Institutt for kultur, religion, Asia- og Midtøstenstudier;4;corpus;1;link w treści do listy kursów: studier/emner/hf/ikos
+8a91cb33482cfdd2;https://hf.uio.no/ikos/english;Home - Department of Culture, Religion, Asian and Middle Eastern Studies;5;corpus;1;link w treści do listy kursów: english/studies/courses/humanities/ikos
+c5d19713b246797f;https://hf.uio.no/iln;Forside - Institutt for lingvistiske og nordiske studier;4;corpus;1;link w treści do listy kursów: studier/emner/hf/iln
+09c13c570c453d1d;https://hf.uio.no/iln/english;Home - Department of Linguistics and Scandinavian Studies;5;corpus;1;link w treści do listy kursów: english/studies/courses/humanities/iln
+fdc49581465ac467;https://hf.uio.no/ilos;Forside - Institutt for litteratur, områdestudier og europeiske språk;4;corpus;1;link w treści do listy kursów: studier/emner/hf/ilos
+31326a84869d8910;https://hf.uio.no/ilos/english;Home - Department of Literature, Area Studies and European Languages;5;corpus;1;link w treści do listy kursów: english/studies/courses/humanities/ilos
+4903cd79c23c8bfb;https://hf.uio.no/imk;Forside - Institutt for medier og kommunikasjon;4;corpus;1;link w treści do listy kursów: studier/emner/hf/imk
+a7d5d2ce28a83fb2;https://hf.uio.no/imk/english;Home - Department of Media and Communication;5;corpus;1;link w treści do listy kursów: english/studies/courses/humanities/imk
+fdd839735e61d4c2;https://hf.uio.no/imv;Forside - Institutt for musikkvitenskap;4;corpus;1;link w treści do listy kursów: studier/emner/hf/imv
+3732b1f7b9e1e629;https://hf.uio.no/imv/english;Home - Department of Musicology;5;corpus;1;link w treści do listy kursów: english/studies/courses/humanities/imv
+9841d5238747470b;https://hf.uio.no/is;Forside - Senter for Ibsen-studier;4;corpus;1;link w treści do listy kursów: studier/emner/hf/ibsensenteret?filter.level=bachelor&filter.
+514d0ec6e612a304;https://hf.uio.no/is/english;Home - Centre for Ibsen Studies;5;corpus;1;link w treści do listy kursów: english/studies/courses/humanities/ibsensenteret
+28fca308ba9faf44;https://hf.uio.no/om/finn-fram;Finn fram på HF - Det humanistiske fakultet;4;corpus;0;
+ded3dadf41cfb983;https://hf.uio.no/om/klima-miljo/index.html;Klima, miljø og bærekraft ved HF - Det humanistiske fakultet;4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+82ea2aaf648ba565;https://hf.uio.no/paris;Forside - Det norske universitetssenter i Paris;4;corpus;0;
+69beac142fd36cec;https://jus.uio.no/;Forside - Det juridiske fakultet;4;corpus;0;
+bb22fff2a446c691;https://jus.uio.no/english;Home - The Faculty of Law;5;corpus;0;
+c1583e5bfa7585e9;https://jus.uio.no/ifp;Forside - Institutt for privatrett;4;corpus;0;
+9820f79913c86cbb;https://jus.uio.no/ifp/english;Home - Department of Private Law;5;corpus;1;link w treści do listy kursów: english/studies/courses/law
+46c3c3ec529dfcb3;https://jus.uio.no/ikrs;Forside - Institutt for kriminologi og rettssosiologi (IKRS);4;corpus;0;
+58512dadb7ebd24c;https://jus.uio.no/ikrs/english/index.html;Home - Department of Criminology and Sociology of Law (IKRS);5;corpus;1;link w treści do listy kursów: english/studies/courses/law/ikrs
+f69b5d6c8745d72a;https://jus.uio.no/ior;Forside - Institutt for offentlig rett;4;corpus;1;link w treści do listy kursów: studier/emner/jus/jus
+57514fb2e2373f1f;https://jus.uio.no/ior/english/index.html;Home - Department of Public and International Law;5;corpus;1;link w treści do listy kursów: english/studies/courses/law/jus
+8b2fab42f9f2da84;https://jus.uio.no/nifs;Forside - Nordisk institutt for sjørett;4;corpus;0;
+a0537f05229b9eb9;https://jus.uio.no/nifs/english;Home - Scandinavian Institute of Maritime Law;5;corpus;1;link w treści do listy kursów: english/studies/courses/law
+c51243c55fbd50e8;https://jus.uio.no/om/aktuelt;Aktuelt - Det juridiske fakultet;5;corpus;0;
+2db9b090aabbbba3;https://jus.uio.no/om/finn-fram;Finn fram på JUS - Det juridiske fakultet;4;corpus;0;
+85ab3c993c8bb682;https://jus.uio.no/om/klima-miljo;"Klima, miljø og bærekraft ved JUS
+       - Det juridiske fakultet";5;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+42ac7fd3d3735594;https://jus.uio.no/om/klima-miljo/index.html;"Klima, miljø og bærekraft ved JUS
+       - Det juridiske fakultet";4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+cd40d29ea1bbd830;https://jus.uio.no/smr;Forside - Norsk senter for menneskerettigheter;4;corpus;0;
+71c6e91c651ed886;https://jus.uio.no/smr/english/index.html;Home - Norwegian Centre for Human Rights;5;corpus;0;
+e7b7c2bb49b7e46e;https://khm.uio.no/;Kulturhistorisk museum - Kulturhistorisk museum;4;corpus;0;
+a0295eb422ef4720;https://khm.uio.no/english/about/organisation/archaeology-department/index.html;"Department of Archaeology
+        
+          (KHM-AS)
+        
+       - Museum of Cultural History";5;corpus;0;
+131d40955c5a8784;https://khm.uio.no/forvaltning-av-kulturminner/dokumenter/iversen-2012-rescue-archaeology-pca.pdf;;5;pdf;0;PDF
+4bf91ae670099e1e;https://khm.uio.no/forvaltning-av-kulturminner/index.html;Forvaltning av kulturminner - Kulturhistorisk museum;5;corpus;0;
+74ea27c961696942;https://khm.uio.no/om/forvaltning-av-kulturminner/index.html;Forvaltning av kulturminner - Kulturhistorisk museum;4;corpus;0;
+2f6998278edae1f8;https://khm.uio.no/om/organisasjon/arkeologisk-seksjon;"Arkeologisk seksjon
+        
+       - Kulturhistorisk museum";4;corpus;0;
+a0e024e6d983b0e0;https://khm.uio.no/om/organisasjon/seksjon-for-samlingsforvaltning;"Seksjon for samlingsforvaltning
+        
+          (KHM-SF)
+        
+       - Kulturhistorisk museum";4;corpus;0;
+7eca5363fce9bc13;https://khm.uio.no/om/organisasjon/senku/index.html;"Seksjon for etnografi, numismatikk, klassisk arkeologi og universitetshistorie
+        
+          (KHM-SENKU)
+        
+       - Kulturhistorisk museum";4;corpus;0;
+80b029f542ab4652;https://khm.uio.no/om/organisasjon/utstillings-publikumsseksjonen/index.html;"Utstillings- og publikumsseksjonen
+        
+       - Kulturhistorisk museum";4;corpus;0;
+3dc4cb266ed93388;https://med.uio.no/;Forside - Det medisinske fakultet;4;corpus;0;
+3ce7b738e8cf1bdc;https://med.uio.no/cancell;Forsiden - CanCell - Senter for kreftcelle-reprogrammering;4;corpus;0;
+ed2b34a40aa1d265;https://med.uio.no/cancell/english;Home - CanCell - Centre for Cancer Cell Reprogramming;5;corpus;0;
+400a37f0db965463;https://med.uio.no/english;Home - Faculty of Medicine;5;corpus;1;link w treści do listy kursów: english/studies/courses/medicine
+0a93385dd64beb49;https://med.uio.no/english/about/climate-environment/index.html;Climate, environment and sustainability - Faculty of Medicine;5;corpus;0;
+89a7a73cbab77808;https://med.uio.no/english/about/maps;Getting around at the Faculty - Faculty of Medicine;5;corpus;0;
+849d333911fec9e7;https://med.uio.no/helsam;Forside - Institutt for helse og samfunn;4;corpus;0;
+7d5db59bb8e4408b;https://med.uio.no/helsam/english;Home - Institute of Health and Society;5;corpus;1;link w treści do listy kursów: english/studies/courses/medicine
+282f209153d630f3;https://med.uio.no/hth;Senter for hybridteknologi - SFF - Senter for biohybridteknologi;4;corpus;0;
+85f9d86c5c4b1000;https://med.uio.no/hth/english;Centre for Organ on a Chip-Technology - Hybrid Technology Hub;5;corpus;0;
+8992f19f10490adc;https://med.uio.no/imb;Forside - Institutt for medisinske basalfag;4;corpus;0;
+f53b83a51cafe9cd;https://med.uio.no/imb/english;Home - Institute of Basic Medical Sciences;5;corpus;1;link w treści do listy kursów: english/studies/courses/medicine
+d88ea09cf64e5d2f;https://med.uio.no/klinmed;Forside - Institutt for klinisk medisin;4;corpus;0;
+cc934abff5ffa960;https://med.uio.no/klinmed/english;Home - Institute of Clinical Medicine;5;corpus;1;link w treści do listy kursów: english/studies/courses/medicine
+89d036fe33d3e936;https://med.uio.no/ncmbm;Forside - NCMBM - Norsk senter for molekylær biovitenskap og medisin;4;corpus;0;
+01ef63a952ad4776;https://med.uio.no/ncmm/english;Home - NCMBM -  Norwegian Centre for Molecular Biosciences and Medicine;5;corpus;0;
+10ce81e52c565342;https://med.uio.no/om/finn-fram;Finn fram på fakultetet - Det medisinske fakultet;4;corpus;0;
+8ab19e692d31cb3d;https://med.uio.no/om/klima-miljo/index.html;Klima, miljø og bærekraft - Det medisinske fakultet;4;corpus;0;
+87e85173fc18db0a;https://med.uio.no/she;Forsiden - Senter for bærekraft i helseutdanningene;4;corpus;0;
+42a193f0c6ed7550;https://med.uio.no/she/english;Home - Centre for Sustainable Healthcare Education;5;corpus;0;
+ee891a1dd8d64a6b;https://med.uio.no/sustainit/english;Home - SUSTAINIT – Sustainable Health Unit;5;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+a11b54515f7267ae;https://med.uio.no/sustainit/index.html;Forside - SUSTAINIT – Enhet for bærekraftig helse;4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+b115e1b152ff9bfe;https://med.uio.no/sustainit/sentre/p1h/index.html;Forside - Senter for pandemi- og én-helseforskning;4;corpus;0;
+6c5d8fc2e36a35d9;https://minestudier.uio.no/nb;Mine studier;4;corpus;0;
+c896338221d39a68;https://mn.uio.no/;Forside - Det matematisk-naturvitenskapelige fakultet;4;corpus;1;link w treści do listy kursów: studier/emner/matnat
+0a6a20d94a29a42a;https://mn.uio.no/?sorting=publish-date%3Adesc&sorting=title%3Aasc&tag=teknologisystemer&view=feed&vrtx=tags;Nettsider med emneord «teknologisystemer»;5;corpus;0;
+cfd6b3ac16b0df10;https://mn.uio.no/?tag=Energiomstilling&vrtx=tags;"Nettsider med emneord «Energiomstilling»
+      
+   - Det matematisk-naturvitenskapelige fakultet";4;corpus;0;
+431b12cb013db259;https://mn.uio.no/?tag=romsystemer&vrtx=tags;"Nettsider med emneord «romsystemer»
+      
+   - Det matematisk-naturvitenskapelige fakultet";4;corpus;0;
+c9d7ad341bf6313b;https://mn.uio.no/?tag=samfunnssikkerhet&vrtx=tags;"Nettsider med emneord «samfunnssikkerhet»
+      
+   - Det matematisk-naturvitenskapelige fakultet";4;corpus;0;
+107afdde58842fad;https://mn.uio.no/?tag=teknologi&vrtx=tags;"Nettsider med emneord «teknologi»
+      
+   - Det matematisk-naturvitenskapelige fakultet";4;corpus;0;
+90820056c9470bd7;https://mn.uio.no/?tag=teknologisystemer&vrtx=tags;"Nettsider med emneord «teknologisystemer»
+      
+   - Det matematisk-naturvitenskapelige fakultet";4;corpus;0;
+a55196e9d81877a5;https://mn.uio.no/astro;Forside - Institutt for teoretisk astrofysikk;4;corpus;1;link w treści do listy kursów: studier/emner/matnat/astro
+eb30e3799c28f1af;https://mn.uio.no/astro/english/index.html;Home - Institute of Theoretical Astrophysics;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/astro
+513f1a8a7578380e;https://mn.uio.no/bils;Bioinformatikk i Livsvitenskap (BiLS) - Bioinformatikk i Livsvitenskap (BiLS);5;corpus;0;
+752d357399d946ba;https://mn.uio.no/cba;CBA - Senter for biogeokjemi i antropocen;4;corpus;0;
+f30a4c6e5c5c6c1d;https://mn.uio.no/cba/english/index.html;CBA - Centre for Biogeochemistry in the Anthropocene;5;corpus;0;
+7f4f2f6e3b56fb96;https://mn.uio.no/ccse/index.html;index.html - CCSE - Senter for beregningsorientert realfagsutdanning;4;corpus;0;
+41545244a3bec668;https://mn.uio.no/censss;Centre for Space Sensors and Systems - Senter for romsensorer og -systemer – CENSSS;4;corpus;0;
+3d5a92ce628ce010;https://mn.uio.no/english;Home - The Faculty of Mathematics and Natural Sciences;5;corpus;0;
+b98f8a2a58bad864;https://mn.uio.no/farmasi;Forside - Farmasøytisk institutt;4;corpus;1;link w treści do listy kursów: studier/emner/matnat/farmasi
+c6f0b40e2881744c;https://mn.uio.no/farmasi/english;Home - Department of Pharmacy;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/farmasi
+a1d6ba1695248a0a;https://mn.uio.no/fysikk;Forside - Fysisk institutt;4;corpus;0;
+410bffee938406df;https://mn.uio.no/fysikk/english/index.html;Home - Department of Physics;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/fys
+752de41ed665867f;https://mn.uio.no/geo;Forsiden - Institutt for geofag;4;corpus;1;link w treści do listy kursów: studier/emner/matnat/geofag
+45723b7272772521;https://mn.uio.no/geo/english/index.html;Home - Department of Geosciences;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/geofag
+e7ce201fa993b4f7;https://mn.uio.no/hisp/index.html;Forside - HISP-senteret;4;corpus;0;
+918b53a7535ece94;https://mn.uio.no/hylleraas;Forsiden -  Hylleraas-senteret;4;corpus;0;
+5f9a970d6a298795;https://mn.uio.no/hylleraas/english;Home - Hylleraas Centre for Quantum Molecular Sciences;5;corpus;0;
+4f1f1795fcbabcb0;https://mn.uio.no/ibv;Forside - Institutt for biovitenskap;4;corpus;1;link w treści do listy kursów: studier/emner/matnat/ibv
+8a8fff44d7683c64;https://mn.uio.no/ibv/english;Home - Department of Biosciences;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/ibv
+b1d502eb10019db3;https://mn.uio.no/ifi;Forsiden IFI - Institutt for informatikk;4;corpus;1;link w treści do listy kursów: studier/emner/matnat/ifi
+e9821462c5765456;https://mn.uio.no/ifi/english/index.html;Home - Department of Informatics;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/ifi
+58ea918399f1bf9e;https://mn.uio.no/its;Institutt for teknologisystemer, UiO - Institutt for teknologisystemer;4;corpus;1;link w treści do listy kursów: studier/emner/matnat/its
+4380760adef0265e;https://mn.uio.no/its/english;Department of Technology Systems, UiO - Department of Technology Systems;5;corpus;0;
+f2833f27263be253;https://mn.uio.no/its/english/about/index.html;About the department - Department of Technology Systems;5;corpus;0;
+766abb6818aa5fb6;https://mn.uio.no/its/english/people;"People
+        
+     - Department of Technology Systems";5;corpus;0;
+4386244ec849b736;https://mn.uio.no/its/english/student-life/index.html;Student life - Department of Technology Systems;5;corpus;0;
+81ba591b4b3c9a3d;https://mn.uio.no/its/english/studies/index.html;Studies - Department of Technology Systems;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/its
+b709aa1974fc6af9;https://mn.uio.no/its/livet-rundt-studiene;Livet rundt studiene - Institutt for teknologisystemer;4;corpus;0;
+49caae8c4315d587;https://mn.uio.no/its/om;Om instituttet - Institutt for teknologisystemer;4;corpus;0;
+33eb3299f057c688;https://mn.uio.no/its/om/aktuelt;Aktuelt - Institutt for teknologisystemer;4;corpus;0;
+fa9f28acb6302ace;https://mn.uio.no/its/om/aktuelt/aktuelle-saker;"Aktuelle saker
+        
+     - Institutt for teknologisystemer";4;corpus;0;
+2a0b03a273bd14b4;https://mn.uio.no/its/om/aktuelt/aktuelle-saker/aktuelle-saker;"Aktuelle forskningssaker
+        
+     - Institutt for teknologisystemer";4;corpus;0;
+4347ea2529b50482;https://mn.uio.no/its/om/aktuelt/aktuelle-saker/jan.html;"Hva skjer med vindmøller og solceller når været forandrer seg?
+       - Institutt for teknologisystemer";5;corpus;0;
+40a0033dfb3b8a07;https://mn.uio.no/its/om/aktuelt/aktuelle-saker/ny-studieprogram.html;"Ny bachelor skal styrke tilgangen på kritisk teknologikompetanse
+       - Institutt for teknologisystemer";3;corpus;0;
+94fa717ca4c1a716;https://mn.uio.no/its/om/aktuelt/aktuelle-saker/ny-studieprogram.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+545c722d69c1cda3;https://mn.uio.no/its/om/finn-fram;"Hvordan komme til instituttet
+       - Institutt for teknologisystemer";4;corpus;0;
+4581a1aa5c8deba7;https://mn.uio.no/its/personer;"Personer
+        
+     - Institutt for teknologisystemer";4;corpus;0;
+906ddfd6f9e922d4;https://mn.uio.no/its/studier;Studier - Institutt for teknologisystemer;4;corpus;1;link w treści do listy kursów: studier/emner/matnat/its
+bebc191bfbb80eef;https://mn.uio.no/its/tjenester;Tjenester og verktøy - Institutt for teknologisystemer;4;corpus;0;
+32a29b528cdff0d1;https://mn.uio.no/kjemi;Forside - Kjemisk institutt;4;corpus;0;
+9ad85646763868dc;https://mn.uio.no/kjemi/english;Forside - Department of Chemistry;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/kjemi
+e231ca90627be3af;https://mn.uio.no/kurt/english/index.html;KURT – Centre for Teaching and Learning in Science and Technology - KURT – Centre for Teaching and Learning in Science;5;corpus;0;
+5376c2adcf0b13b6;https://mn.uio.no/math;Forside - Matematisk institutt;4;corpus;1;link w treści do listy kursów: studier/emner/matnat/math
+8c2aeda3995c22d3;https://mn.uio.no/math/english/index.html;Home - Department of Mathematics;5;corpus;1;link w treści do listy kursów: english/studies/courses/matnat/math
+0126c2efd9d59ef1;https://mn.uio.no/njord;Njord - Njord;4;corpus;0;
+ff631e553666254b;https://mn.uio.no/om/finn-fram;Finn fram på MN - Det matematisk-naturvitenskapelige fakultet;4;corpus;0;
+14a6f4063b84725d;https://mn.uio.no/om/klima-miljo;Bærekraft ved MN - Det matematisk-naturvitenskapelige fakultet;4;corpus;0;
+d0d18b5e5a79ca04;https://mn.uio.no/om/samarbeid/tilbud-skoler/kurt;KURT – Kompetansesenter for undervisning i realfag og teknologi - KURT – Kompetansesenter for undervisning i realfag og teknologi;4;corpus;0;
+d686bc56cd17c925;https://mn.uio.no/phab;Senter for planetær beboelighet - Senter for Planetær Beboelighet;4;corpus;0;
+92526d73c882d30c;https://mn.uio.no/rocs;Forside - RoCS – Rosseland senter for solfysikk;4;corpus;0;
+46e73dab982150d1;https://mn.uio.no/sbi;Bioinformatikk i Livsvitenskap (BiLS) - Bioinformatikk i Livsvitenskap (BiLS);4;corpus;0;
+8afb315d2620a1eb;https://mn.uio.no/sirius;SIRIUS - SIRIUS - Centre for Scalable Data Access;4;corpus;0;
+bf3c24f28a49da7e;https://mn.uio.no/sirius/english/sirius-final-report.pdf;;5;pdf;0;PDF
+815da5fb8799c456;https://mn.uio.no/smn;Forside - Senter for materialvitenskap og nanoteknologi;4;corpus;0;
+0d5e2992713db76a;https://mn.uio.no/smn/english;Home - Centre for Materials Science and Nanotechnology (SMN);5;corpus;0;
+dc40b1b57434a258;https://muv.uio.no/;Forside - Museum for universitets- og vitenskapshistorie;4;corpus;0;
+d5ff82dd5dd0c88b;https://muv.uio.no/uios-historie/bygninger/blindern-gaustad/georgsverdrupshus-itjonneland-260508.html;"Georg Sverdrups hus - universitetets hjerte
+       - Museum for universitets- og vitenskapshistorie";4;corpus;0;
+9a3d664faa665d05;https://muv.uio.no/uios-historie/bygninger/blindern-gaustad/georgsverdrupshusi-tjoenneland-fullvers-260508.pdf;;5;pdf;0;PDF
+0f7a4ace0d51afd1;https://nhm.uio.no/;Forside - Naturhistorisk museum;4;corpus;0;
+0da1069fd797a781;https://nhm.uio.no/klimahuset;Klimahuset - Naturhistorisk museum;4;corpus;0;
+688f81c3207c670a;https://nhm.uio.no/klimahuset/arsrapport-klimahuset-2019.pdf;;5;pdf;0;PDF
+299f8b9053bef2c6;https://nhm.uio.no/klimahuset/arsrapport_klimahuset_2022_org_web_siste.pdf;;5;pdf;0;PDF
+804a328c034144be;https://nhm.uio.no/klimahuset/klimahuset-arsrapport-2020.pdf;;5;pdf;0;PDF
+19bab6a053b6d4c2;https://nhm.uio.no/klimahuset/klimahuset-rapport-2023-digital.pdf;;5;pdf;0;PDF
+8aa5b7ed4d3230aa;https://nhm.uio.no/klimahuset/klimahuset-rapport-2024-digital.pdf;;5;pdf;0;PDF
+e0b2fd4a43189822;https://nhm.uio.no/klimahuset/klimahuset-rapport-2025-digital.pdf;;5;pdf;0;PDF
+c9130f5af449fd00;https://nhm.uio.no/klimahuset/ressurser/klimahuset-arsrapport2021.pdf;;5;pdf;0;PDF
+ee15c496eac7e5d5;https://nhm.uio.no/klimahuset/strategi-klimahuset-2023-2026.pdf;;5;pdf;0;PDF
+bc0ac197e0fc6b8d;https://nhm.uio.no/om/klima-miljo/handlingsplan-for-klima-miljo-og-berekraft-2024%E2%80%932026.pdf;;5;pdf;0;PDF
+20c462213b7fc444;https://nhm.uio.no/om/klima-miljo/index.html;Klima, miljø og bærekraft på Naturhistorisk museum - Naturhistorisk museum;4;corpus;0;
+690a6f69bd63dbf5;https://nhm.uio.no/om/organisasjon/administrasjon;"Administrasjonen, NHM
+        
+       - Naturhistorisk museum";4;corpus;0;
+86cd0241c607520b;https://nhm.uio.no/om/organisasjon/botanisk-hage;"Seksjon for Botanisk Hage
+        
+          (NHM-SBH)
+        
+       - Naturhistorisk museum";4;corpus;0;
+36f7995cf50f05aa;https://nhm.uio.no/om/organisasjon/utad;"Seksjon for utadrettet virksomhet
+        
+          (NHM-UTAD)
+        
+       - Naturhistorisk museum";4;corpus;0;
+4ea8edc7f33f7f7b;https://nhm.uio.no/samlinger;Våre samlinger - Naturhistorisk museum;4;corpus;0;
+3eed4de9e21615d9;https://nhm.uio.no/utstillinger;Utstillinger - Naturhistorisk museum;4;corpus;0;
+de8ff94959211d31;https://nnrc.uio.no/;Norsk Nukleært Forskningssenter - NNRC;4;corpus;0;
+90e38ae0c524c071;https://nnrc.uio.no/english/index.html;Norwegian Nuclear Research Centre - NNRC;5;corpus;0;
+5cff4974dc458e6c;https://norcc.uio.no/;Norsk Senter for CERN-relatert forskning - NorCC;4;corpus;0;
+2caa18f710d0796f;https://odont.uio.no/;Forside - Det odontologiske fakultet;4;corpus;0;
+481ab66fd5e7f895;https://odont.uio.no/english;Home - Faculty of Dentistry;5;corpus;0;
+40915460b2cf3d33;https://odont.uio.no/english/index.html;Home - Faculty of Dentistry;5;corpus;0;
+f6663c605dc4d326;https://odont.uio.no/iko;Institutt for klinisk odontologi, UiO - Institutt for klinisk odontologi;4;corpus;0;
+90abde13345abd04;https://odont.uio.no/iko/english/index.html;Home - Institute of Clinical Dentistry;5;corpus;0;
+41732042366372f6;https://odont.uio.no/iob;Forside - Institutt for oral biologi;4;corpus;0;
+13066333f3a7d433;https://odont.uio.no/iob/english/index.html;Home - Institute of Oral Biology;5;corpus;0;
+740a1ec5e842575b;https://odont.uio.no/om/finn-fram;Finn fram på fakultetet - Det odontologiske fakultet;4;corpus;0;
+bd327ea8d7aac284;https://prima.uio.no/;Forsiden - PRIMA;4;corpus;0;
+b91f6ed260d53cec;https://stk.uio.no/;Forside - Senter for tverrfaglig kjønnsforskning;4;corpus;1;link w treści do listy kursów: studier/emner/annet/skk
+ccb267b66761497d;https://stk.uio.no/english;Home - Centre for Gender Research;5;corpus;1;link w treści do listy kursów: studier/emner/annet/skk?filter.teaching-language=english
+9744716556183897;https://stk.uio.no/english/about/climate-environment/index.html;"Climate, environment, and sustainability at the Centre for Gender Research
+       - Centre for Gender Research";5;corpus;1;link w treści do listy kursów: studier/emner/annet/skk
+3e78b704a63bb9ef;https://stk.uio.no/om/klima-miljo/index.html;"Klima, miljø og bærekraft ved STK
+       - Senter for tverrfaglig kjønnsforskning";4;corpus;1;link w treści do listy kursów: studier/emner/annet/skk
+3ebbe518732a1202;https://studentweb.uio.no/;Login -  Studentweb;4;corpus;0;
+86b3ebbe11e3355f;https://sv.uio.no/;Forsiden - Det samfunnsvitenskapelige fakultet;4;corpus;1;link w treści do listy kursów: studier/emner/sv
+83d9cc881e4a0637;https://sv.uio.no/arena;Forside - ARENA Senter for europaforskning;4;corpus;0;
+52cd52bd9ca6607f;https://sv.uio.no/econ;Forside - Økonomisk institutt (ØI);4;corpus;1;link w treści do listy kursów: studier/emner/sv/oekonomi
+d8b7c95b75e45c07;https://sv.uio.no/econ/english/index.html;Home - Department of Economics;5;corpus;1;link w treści do listy kursów: english/studies/courses/social-sciences/oekonomi
+22dec7f21bd3c3d6;https://sv.uio.no/english;Home - Faculty of Social Sciences;5;corpus;1;link w treści do listy kursów: studier/emner/sv
+c24093da88742dac;https://sv.uio.no/english/about/climate-environment;Climate, environment, and sustainability at the Faculty of Social Sciences - Faculty of Social Sciences;5;corpus;0;
+ab3447c8776c8cea;https://sv.uio.no/english/about/find-us/index.html;Find your way around the faculty - Faculty of Social Sciences;5;corpus;0;
+451a75b98484bc33;https://sv.uio.no/english/index.html;Home - Faculty of Social Sciences;5;corpus;1;link w treści do listy kursów: studier/emner/sv
+734a0b058b348081;https://sv.uio.no/esop;Forside - ESOP - Senter for studier av likhet, sosial organisering og økonomisk utvikling;4;corpus;0;
+f1af217f00f00c91;https://sv.uio.no/esop/english/index.html;Home - ESOP - Centre for the Study of Equality, Social Organization and Performance;5;corpus;0;
+d169bdc586f8c225;https://sv.uio.no/esop/english/plans-reports/annual-report-esop-2012.pdf;;5;pdf;0;PDF
+af3d4671f718ec7b;https://sv.uio.no/esop/english/plans-reports/esop-annual-report-2015.pdf;;5;pdf;0;PDF
+e555100d4c57f197;https://sv.uio.no/esop/english/plans-reports/esop_annual-report_2013.pdf;;5;pdf;0;PDF
+4d824db4950088ac;https://sv.uio.no/esop/english/plans-reports/esop_annual_report_2014.pdf;;5;pdf;0;PDF
+8a12fa039e13549e;https://sv.uio.no/iss;Forsiden - Institutt for sosiologi og samfunnsgeografi (ISS);4;corpus;1;link w treści do listy kursów: studier/emner/sv/iss
+5125d871e663f1f5;https://sv.uio.no/iss/english/index.html;Home - Department of Sociology and Human Geography;5;corpus;1;link w treści do listy kursów: studier/emner/sv/iss
+5826fe130b1832e1;https://sv.uio.no/isv;Forside - Institutt for statsvitenskap (ISV);4;corpus;1;bezpośrednie linki do 1 stron kursów w treści
+96061f9c44c757c1;https://sv.uio.no/isv/english;Home - Department of Political Science;5;corpus;1;link w treści do listy kursów: english/studies/courses/social-sciences/statsvitenskap
+f2b0f2d749507b57;https://sv.uio.no/om/finn-fram;Finn fram på SV-fakultetet - Det samfunnsvitenskapelige fakultet;4;corpus;0;
+3747bd5c20e7fbd3;https://sv.uio.no/om/klima-miljo-baerekraft/index.html;Klima, miljø og bærekraft ved SV-fakultetet - Det samfunnsvitenskapelige fakultet;4;corpus;0;
+a86339c74b271dff;https://sv.uio.no/psi;Forsiden - Psykologisk institutt (PSI);4;corpus;1;link w treści do listy kursów: studier/emner/sv/psykologi
+8dd82e4b41ac9697;https://sv.uio.no/psi/english/index.html;Home - Department of Psychology;5;corpus;1;link w treści do listy kursów: studier/emner/sv/psykologi
+0dc3383fb6a2427c;https://sv.uio.no/sai;Forside - Sosialantropologisk  institutt (SAI);4;corpus;1;link w treści do listy kursów: studier/emner/sv/sai
+9f7be3ce12b03673;https://sv.uio.no/sai/english/index.html;Home - Department of Social Anthropology;5;corpus;1;link w treści do listy kursów: english/studies/courses/social-sciences/sai
+b74dc209260cbd77;https://sv.uio.no/tik;Forsiden - TIK Senter for teknologi, innovasjon og kultur;4;corpus;1;link w treści do listy kursów: studier/emner/sv/tik
+2cdb34a411b3bd56;https://sv.uio.no/tik/english/index.html;Home - TIK Centre for Technology, Innovation and Culture;5;corpus;1;link w treści do listy kursów: studier/emner/sv/tik
+55f55f2dc0c51f7d;https://tf.uio.no/;Forside - Det teologiske fakultet;4;corpus;0;
+30097d59f7b38d19;https://tf.uio.no/english/index.html;Home - The Faculty of Theology;5;corpus;0;
+081d14f8426f6970;https://titan.uio.no/;Forsiden - Titan.uio.no;4;corpus;0;
+1d3b325526fd627a;https://titan.uio.no/?tag=NHM&vrtx=tags;"Nettsider med emneord «NHM»
+      
+   - Titan.uio.no";4;corpus;0;
+5e352a02ee28ca0d;https://titan.uio.no/andre-temaer;"Andre temaer
+        
+     - Titan.uio.no";4;corpus;0;
+03754a86f50ed297;https://titan.uio.no/andre-temaer/2022/miljotiltak-truer-sjeldne-lav-arter-som-bare-finnes-ved-gamle-gruver.html;"Miljøtiltak truer supersjeldne lav-arter som bare finnes ved gamle gruver
+       - Titan.uio.no";4;corpus;0;
+e7a9b39511e5e5ad;https://titan.uio.no/andre-temaer/2026/da-lavsamlingen-skulle-digitaliseres-fant-forskern.html;"Da lavsamlingen skulle digitaliseres, fant forskerne en lapp fra motstandsbevegelsen
+       - Titan.uio.no";4;corpus;0;
+aa5e3c4f7bf85412;https://titan.uio.no/andre-temaer/2026/han-forsker-pa-geometri-over-rom-som-ikke-eksister.html;"Matematikkens Galtvort
+       - Titan.uio.no";4;corpus;0;
+195e1e468312143d;https://titan.uio.no/energi-og-miljo;"Energi og miljø
+        
+     - Titan.uio.no";4;corpus;0;
+b6a1b10d5051e2d1;https://titan.uio.no/english;"English articles
+        
+     - English articles";4;corpus;0;
+6ba3f45bda1b9ca5;https://titan.uio.no/english/2026/seamounts-a-key-for-understanding-the-earths-interior.html;"Seamounts - A key to understanding the Earth’s interior?
+       - English articles";4;corpus;0;
+de6cb5e4691127e8;https://titan.uio.no/innovasjon;"Innovasjon
+        
+     - Titan.uio.no";4;corpus;0;
+8a39d0698843bbbf;https://titan.uio.no/livsvitenskap;"Livsvitenskap
+        
+     - Titan.uio.no";4;corpus;0;
+acee5d3cd68ff8f8;https://titan.uio.no/livsvitenskap/2015;"2015
+        
+     - Titan.uio.no";5;corpus;0;
+53ad0119c6ad2a0e;https://titan.uio.no/naturvitenskap;"Naturvitenskap
+        
+     - Titan.uio.no";4;corpus;0;
+28923cac1c8a8880;https://titan.uio.no/naturvitenskap/2015;"2015
+        
+     - Titan.uio.no";5;corpus;0;
+3498d4b2e656d862;https://titan.uio.no/naturvitenskap/2023/masterstudenten-er-snart-en-av-de-fremste-eksperte.html;"Masterstudenten er snart en av de fremste ekspertene på komplisert og lite studert lavslekt
+       - Titan.uio.no";4;corpus;0;
+09730095d488681e;https://titan.uio.no/naturvitenskap/2023/pa-nedlagte-gruver-finner-forskerne-arter-som-nest.html;"På nedlagte gruver finner forskerne arter som nesten aldri er observert før
+       - Titan.uio.no";4;corpus;0;
+18adbf85bbfa0523;https://titan.uio.no/naturvitenskap/2024/kassevis-med-lav-skal-tilbake-dit-den-kom-fra.html;"Kassevis med lav skal tilbake dit den kom fra
+       - Titan.uio.no";4;corpus;0;
+eeb57a964ba8ce6a;https://titan.uio.no/naturvitenskap/2026;"2026
+        
+     - Titan.uio.no";4;corpus;0;
+6a2f218885c90360;https://titan.uio.no/naturvitenskap/2026/2400-flaggermus-lagret-i-botter-med-sprit-skal-end.html;"2400 flaggermus lagret i bøtter med sprit, skal endelig ryddes
+       - Titan.uio.no";4;corpus;0;
+a91cfe847dabe803;https://titan.uio.no/naturvitenskap/2026/bilder;"Bilder
+        
+     - Titan.uio.no";4;corpus;0;
+376cf482fba94590;https://titan.uio.no/naturvitenskap/2026/kan-fjellskred-i-ustabile-fjellsider-varsles.html;"Flere norske fjellpartier er ustabile, men hva utløser fjellskred?
+       - Titan.uio.no";4;corpus;0;
+c25d545f5e183074;https://titan.uio.no/naturvitenskap/2026/sjeldne-skorpelaver-far-navn-som-fortjent.html;"Sjeldne skorpelaver får navn som fortjent
+       - Titan.uio.no";3;corpus;0;
+ddfd56064f28a4d8;https://titan.uio.no/naturvitenskap/2026/sjeldne-skorpelaver-far-navn-som-fortjent.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+f7301fde49efe6f5;https://titan.uio.no/om-oss;"Om oss
+       - Titan.uio.no";4;corpus;0;
+fb3c6f707a3fa42c;https://titan.uio.no/teknologi;"Teknologi
+        
+     - Titan.uio.no";4;corpus;0;
+f8cd6f9618857d08;https://titan.uio.no/universet;"Universet
+        
+     - Titan.uio.no";4;corpus;0;
+54228d8a3f0a4d26;https://titan.uio.no/utdanning;"Utdanning
+        
+     - Titan.uio.no";4;corpus;0;
+d16a2d3a81ced149;https://titan.uio.no/utdanning/2015;"2015
+        
+     - Titan.uio.no";5;corpus;0;
+ca2bdfa71b33f14f;https://titan.uio.no/utdanning/2026/anders-malthe-sorenssen-nou-ki-utdanning.html;"– Det er grunnleggende deler av utdanning kunstig intelligens aldri vil erstatte
+       - Titan.uio.no";4;corpus;0;
+9750e7b7a30fc4e7;https://tp.uio.no/rombestilling;TP: Velg institusjon;4;corpus;0;
+1425939b5ea22b95;https://tp.uio.no/timeplan?area%5B%5D=BL&building%5B%5D=BL13&id%5B%5D=&type=room;TP: Velg institusjon;4;corpus;0;
+1053b4b36d6b3eab;https://tp.uio.no/timeplan?area%5B%5D=BL&building%5B%5D=BL27&id%5B%5D=&type=room;TP: Velg institusjon;4;corpus;0;
+be8ef598b94142c8;https://ub.uio.no/;Velkommen til Universitetsbiblioteket - Universitetsbiblioteket;3;corpus;0;
+10281a8c0198ac13;https://ub.uio.no/bruk;Bruk av biblioteket - Universitetsbiblioteket;4;corpus;0;
+9b7e365099149180;https://ub.uio.no/bruk/alt-om-lan/index.html;"Alt om lån
+       - Universitetsbiblioteket";4;corpus;0;
+70fc6b94e95aec75;https://ub.uio.no/bruk/digitalisering;Digitalisering og spesialsamlinger - Universitetsbiblioteket;4;corpus;0;
+e0f87e6789dc9ed2;https://ub.uio.no/bruk/forbudte-boker/index.html;Forbudte bøker-uka Norge - Universitetsbiblioteket;4;corpus;0;
+a543179d5b72f362;https://ub.uio.no/bruk/rom/index.html;"Leseplasser og kollokvierom i biblioteket
+       - Universitetsbiblioteket";4;corpus;0;
+9a958fa80bff62c2;https://ub.uio.no/bruk/ub-tilgang-hjemmefra.html;"Tilgang utenfor UiO
+       - Universitetsbiblioteket";4;corpus;0;
+41bb63dd3f2fb40c;https://ub.uio.no/bruk/utskrift-kopiering/index.html;"Skrive ut, kopiere og skanne
+       - Universitetsbiblioteket";4;corpus;0;
+44af375919ef7ef7;https://ub.uio.no/bruk/veiledning;Få hjelp, kurs og veiledning fra biblioteket - Universitetsbiblioteket;4;corpus;0;
+ce2ad9c6600c07c3;https://ub.uio.no/bruk/veiledning/bestill-veiledning.html;Bestill veiledning fra biblioteket - Universitetsbiblioteket;4;corpus;0;
+93cabf17b7917bf5;https://ub.uio.no/bruk/veiledning/drop-in/kildebruk-referering-drop-in/2026/11-11.html;"Få hjelp med kilder og referanser (drop-in)
+       - Universitetsbiblioteket";4;corpus;0;
+d5dbd2ed931ec401;https://ub.uio.no/english;Welcome to the University Library - University of Oslo Library;4;corpus;0;
+bbbb694d5262f943;https://ub.uio.no/english/about/climate-environment;Climate, environment, and sustainability at the University Library - University of Oslo Library;5;corpus;0;
+5c0bb8b1e9561a63;https://ub.uio.no/english/subjects/index.html;Subject pages for your subject - University of Oslo Library;5;corpus;0;
+62a2bf393a0f03e2;https://ub.uio.no/english/using/guidance;Get help, courses, and guidance from the library - University of Oslo Library;5;corpus;0;
+97031d3139b99b0c;https://ub.uio.no/english/using/guidance/book-guidance.html;Book guidance from the library - University of Oslo Library;5;corpus;0;
+a01564ee844cd7ff;https://ub.uio.no/english/using/remote-access.html;"Access outside UiO
+       - University of Oslo Library";5;corpus;0;
+547caa794378dfba;https://ub.uio.no/english/writing-publishing/index.html;Writing and publishing - University of Oslo Library;5;corpus;0;
+8aca2bb977f9c168;https://ub.uio.no/fag;Fagsider for ditt fag - Universitetsbiblioteket;4;corpus;0;
+d34d1864a2fec9a3;https://ub.uio.no/fag/index.html;Fagsider for ditt fag - Universitetsbiblioteket;4;corpus;0;
+ac205cfcd64e539c;https://ub.uio.no/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+cdc38aa831a0e71b;https://ub.uio.no/kurs-arrangement;Hva skjer på UB? - Universitetsbiblioteket;4;corpus;0;
+df3f8c1e2d931736;https://ub.uio.no/kurs-arrangement/kurs;Kurs og workshops for studenter, ansatte og ph.d.-stipendiater - Universitetsbiblioteket;4;corpus;0;
+ade507120a243a07;https://ub.uio.no/kurs-arrangement/kurs/ki-studenter;"Kunstig intelligens for studenter
+        
+     - Universitetsbiblioteket";5;corpus;0;
+c50d63f608215011;https://ub.uio.no/kurs-arrangement/kurs/ki-studenter/2026/2026-11-12.html;"Lær å lære med kunstig intelligens på Domus Medica
+       - Universitetsbiblioteket";4;corpus;0;
+9086d30ffdcd5869;https://ub.uio.no/kurs-arrangement/kurs/shut-up-write/2026/shut-up-and-write-261113.html;"Shut Up & Write! Åpent for alle!
+       - Universitetsbiblioteket";4;corpus;0;
+616363bfd34972c7;https://ub.uio.no/kurs-arrangement/utstillinger/humsam/2026/utstilling-bokhistorie.html;"Utstilling: Er det den samme boken?
+       - Universitetsbiblioteket";4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+e760ec2f39eb97cc;https://ub.uio.no/om;Om Universitetsbiblioteket - Universitetsbiblioteket;4;corpus;0;
+bc515a8369e5ddd3;https://ub.uio.no/om/aktuelle-saker;"Aktuelle saker
+        
+     - Universitetsbiblioteket";4;corpus;0;
+5a96d346b167646f;https://ub.uio.no/om/aktuelle-saker/2026/hentested-innlaan.html;"Endringer i hentesteder for innlån fra andre bibliotek
+       - Universitetsbiblioteket";4;corpus;0;
+c1207cc62ee78778;https://ub.uio.no/om/aktuelle-saker/2026/hjernekraftprisen.html;"Hjernekraftprisen til UB-ansatte
+       - Universitetsbiblioteket";4;corpus;0;
+8ed7c912b55e4a5a;https://ub.uio.no/om/aktuelle-saker/2026/openaccessweek.html;"Open Access Week 2026: Prisen for kunnskap
+       - Universitetsbiblioteket";4;corpus;0;
+be246f6fd3802212;https://ub.uio.no/om/finn-fram;Finn frem på UB - Universitetsbiblioteket;4;corpus;0;
+986875e7129df4eb;https://ub.uio.no/om/klima-miljo;Klima, miljø og bærekraft ved UB - Universitetsbiblioteket;4;corpus;0;
+f5d4e28679bdd363;https://ub.uio.no/om/sosiale-medier;"Følg oss på sosiale medier
+       - Universitetsbiblioteket";4;corpus;0;
+9a26746f616c5e19;https://ub.uio.no/skrive-publisere;Skrive og publisere - Universitetsbiblioteket;4;corpus;0;
+bce3ead62e423dbf;https://ub.uio.no/skrive-publisere/referere;Alt om referering - Universitetsbiblioteket;4;corpus;0;
+45c3fdf634782085;https://uio.no/;Forsiden - Universitetet i Oslo;1;corpus;0;
+e9ce9f4be7ee0d3b;https://uio.no/dscience;Forside - dScience – Senter for data- og beregningsvitenskap;4;corpus;0;
+12851142ac38dd41;https://uio.no/dscience/english;Front page - dScience – Centre for Computational and Data Science;5;corpus;0;
+8b40dc7081b53553;https://uio.no/english;Home - University of Oslo;1;corpus;0;
+75ac5704efd70c1e;https://uio.no/english/about;About UiO - University of Oslo;1;corpus;0;
+6682f841878bb492;https://uio.no/english/about/climate-environment;Climate, environment and sustainability at UiO - University of Oslo;4;corpus;0;
+0e9a59c733e588d4;https://uio.no/english/about/climate-environment/education/index.html;Education - University of Oslo;5;corpus;0;
+b0931a1ca899061e;https://uio.no/english/about/climate-environment/green-campus/index.html;Green campus - University of Oslo;5;corpus;0;
+25ffa9424222bc3f;https://uio.no/english/about/climate-environment/green-office/index.html;Green Office - University of Oslo;5;corpus;0;
+684cece029778dc1;https://uio.no/english/about/climate-environment/index.html;Climate, environment and sustainability at UiO - University of Oslo;4;corpus;0;
+5baa4974811a0f44;https://uio.no/english/about/collaboration;Collaboration and partnerships - University of Oslo;4;corpus;0;
+1c90baa70e9fc80c;https://uio.no/english/about/designmanual/index.html;Design manual for the University of Oslo - University of Oslo;5;corpus;0;
+b2a9d5f9a5581897;https://uio.no/english/about/facts;UiO in numbers and facts - University of Oslo;4;corpus;0;
+de580524e526b5cd;https://uio.no/english/about/getting-around;Getting around - University of Oslo;1;corpus;0;
+7cbb8d1e205de703;https://uio.no/english/about/getting-around/areas/blindern/bl13;"Vilhelm Bjerknes' hus
+       - University of Oslo";4;corpus;0;
+d227dccf269fcb2c;https://uio.no/english/about/getting-around/areas/blindern/bl27/index.html;"Georg Sverdrups hus – University Library
+       - University of Oslo";4;corpus;0;
+27888dfad0b39330;https://uio.no/english/about/getting-around/areas/city-centre/se02;"Domus Academica with Gamle festsal
+       - University of Oslo";4;corpus;0;
+6c687779acf345cf;https://uio.no/english/about/getting-around/areas/city-centre/se03;"Domus Bibliotheca and Scene Domus Bibliotheca
+       - University of Oslo";4;corpus;0;
+16f08342997b66ec;https://uio.no/english/about/global;Global UiO - International collaboration - University of Oslo;4;corpus;0;
+a31918f54f1a4a24;https://uio.no/english/about/global/collaborate-with-us;How to collaborate with us - University of Oslo;4;corpus;0;
+317726e3c9170e43;https://uio.no/english/about/global/strategic-collaboration;Strategic collaboration - University of Oslo;4;corpus;0;
+c003f8c37c50a530;https://uio.no/english/about/innovation;Innovation – Knowledge in use - University of Oslo;4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+09d52527492ff22a;https://uio.no/english/about/innovation/index.html;Innovation – Knowledge in use - University of Oslo;5;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+0ca1b4ba6f78f9a5;https://uio.no/english/about/organisation;Units at the University of Oslo - University of Oslo;4;corpus;0;
+e5b01677c6d35a73;https://uio.no/english/about/organisation/los/fadm/index.html;"Department of Research and Innovation Administration
+        
+       - University of Oslo";5;corpus;0;
+025bb902167837b0;https://uio.no/english/about/organisation/los/sadm/index.html;"Department of Education Services
+        
+       - University of Oslo";5;corpus;0;
+644f4a7189decb3e;https://uio.no/english/about/strategy;Strategies and plans - University of Oslo;4;corpus;0;
+c359e5293349f8fe;https://uio.no/english/about/strategy/climate-and-environment/index.html;"Comprehensive Climate and Environmental Strategy
+       - University of Oslo";5;corpus;0;
+5839f2f7e6791fab;https://uio.no/english/about/strategy/humanities-strategy/index.html;"A strategy for the Humanities at the University of Oslo
+       - University of Oslo";5;corpus;0;
+dfd42b9b2a94d244;https://uio.no/english/about/strategy/internationalisation-education/index.html;"Action plan for internationalisation of education 2024–2026 
+       - University of Oslo";5;corpus;0;
+4f1bb6bda89bce9e;https://uio.no/english/for-employees;Home page - For employees - University of Oslo;1;corpus;0;
+85d61e607aab59c0;https://uio.no/english/index.html;Home - University of Oslo;3;corpus;0;
+a7ed2cb7016e3222;https://uio.no/english/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+f684e31d53183ffe;https://uio.no/english/people;People - University of Oslo;1;corpus;0;
+d223f5fed0c5c88a;https://uio.no/english/services;Services and tools - University of Oslo;1;corpus;0;
+c003c2bfbf9e4538;https://uio.no/english/services/index.html;Services and tools - University of Oslo;4;corpus;0;
+dba6fc095af112e6;https://uio.no/english/student-life;Student life - University of Oslo;1;corpus;0;
+7a78ff4fd3928044;https://uio.no/english/studies;Studies - University of Oslo;1;corpus;1;link w treści do listy kursów: english/studies/courses
+c5938524e29d20a4;https://uio.no/english/studies/about;About studies - University of Oslo;5;corpus;0;
+a00c561e45dcb7b8;https://uio.no/english/studies/admission;Admission to the University of Oslo - University of Oslo;5;corpus;0;
+fae3f751b441929d;https://uio.no/english/studies/courses/all;List of all courses – University of Oslo;1;corpus;1;
+0c003f9e5954ced8;https://uio.no/english/studies/courses/dentistry;Courses in Dentistry – University of Oslo;1;corpus;1;
+09b5e2163ca0f629;https://uio.no/english/studies/courses/education;Courses in Education – University of Oslo;1;corpus;1;
+2d5c5e8864e8605c;https://uio.no/english/studies/courses/education/cemo;Courses in Educational measurement – University of Oslo;1;corpus;1;
+227257fe47b4b137;https://uio.no/english/studies/courses/education/iped;Courses in Educational research – University of Oslo;1;corpus;1;
+16f04c9b924be9ad;https://uio.no/english/studies/courses/education/isp;Courses in Special Needs Education – University of Oslo;1;corpus;1;
+7a3a99e06f95f8bc;https://uio.no/english/studies/courses/humanities;Courses in Humanities – University of Oslo;1;corpus;1;
+2e65d853a96ebf37;https://uio.no/english/studies/courses/humanities/iakh;Courses in History, Archaeology and Conservation Studies – University of Oslo;1;corpus;1;
+5b23b5c6ef18a1a9;https://uio.no/english/studies/courses/humanities/ibsensenteret;Courses in Ibsen Studies – University of Oslo;1;corpus;1;
+9c1d2bf279e917c6;https://uio.no/english/studies/courses/humanities/ifikk;Courses in Philosophy, History of Art and Ideas, Greek and Latin – University of Oslo;1;corpus;1;
+4f64344b90a50b8d;https://uio.no/english/studies/courses/humanities/ikos;Courses in Culture, Religion, Asian Languages, Asian and African Studies – University of Oslo;1;corpus;1;
+bf01dd61e598c0dd;https://uio.no/english/studies/courses/humanities/iln;Courses in Scandinavian Studies, Celtic Studies, Linguistics and Textual Sciences – University of Oslo;1;corpus;1;
+733ec5d62d16d703;https://uio.no/english/studies/courses/humanities/ilos;Courses in European Languages, Literature, European and American Studies – University of Oslo;1;corpus;1;
+9efd5da4a0724548;https://uio.no/english/studies/courses/humanities/imk;Courses in Media and Communication – University of Oslo;1;corpus;1;
+0bd44e69e974b910;https://uio.no/english/studies/courses/humanities/imv;Courses in Musicology – University of Oslo;1;corpus;1;
+438329eb048b20cd;https://uio.no/english/studies/courses/humanities/imv?authTarget=;Logg inn på Weblogin;2;corpus;0;przekierowanie do logowania (Weblogin)
+34ead964e0c9c9d6;https://uio.no/english/studies/courses/humanities/imv?filter.level=bachelor;Courses in Musicology – University of Oslo;2;corpus;1;
+b21efd76b03cc5e0;https://uio.no/english/studies/courses/humanities/imv?filter.level=master;Courses in Musicology – University of Oslo;2;corpus;1;
+d0985b2ca7da9011;https://uio.no/english/studies/courses/humanities/imv?filter.semester=h26;Courses in Musicology – University of Oslo;2;corpus;1;
+d99e24b897c9108b;https://uio.no/english/studies/courses/humanities/imv?filter.semester=h27;Courses in Musicology – University of Oslo;2;corpus;1;
+691b1d7d45f8ac44;https://uio.no/english/studies/courses/humanities/imv?filter.semester=v27;Courses in Musicology – University of Oslo;2;corpus;1;
+cb63185bbac26f9f;https://uio.no/english/studies/courses/humanities/imv?filter.status=discontinued;Courses in Musicology – University of Oslo;2;corpus;1;
+5c5145dc474d658d;https://uio.no/english/studies/courses/index.html?authTarget=;Logg inn på Weblogin;1;corpus;0;przekierowanie do logowania (Weblogin)
+b008766ff199ba76;https://uio.no/english/studies/courses/iss;The International Summer School – University of Oslo;1;corpus;1;
+37d4bb93b3b64863;https://uio.no/english/studies/courses/law;Courses in Law – University of Oslo;1;corpus;1;
+51eb591575ee9bf8;https://uio.no/english/studies/courses/law/humanrights;Courses in Human Rights – University of Oslo;1;corpus;1;
+b064c9f9f0d1a4cc;https://uio.no/english/studies/courses/law/ikrs;Courses in Criminology and the Sociology of Law – University of Oslo;1;corpus;1;
+43217e3f8adc6075;https://uio.no/english/studies/courses/law/jus;Courses in Law – University of Oslo;1;corpus;1;
+15e825e0beef4777;https://uio.no/english/studies/courses/matnat;Courses in Mathematics and Natural Sciences – University of Oslo;1;corpus;1;
+04170af3b920b6f4;https://uio.no/english/studies/courses/matnat/astro;Courses in Theoretical Astrophysics – University of Oslo;1;corpus;1;
+6756e4fdbe30275a;https://uio.no/english/studies/courses/matnat/farmasi;Courses in Pharmacy – University of Oslo;1;corpus;1;
+9385da3d9415a849;https://uio.no/english/studies/courses/matnat/fys;Courses in Physics – University of Oslo;1;corpus;1;
+93dc44ab53e0c94e;https://uio.no/english/studies/courses/matnat/geofag;Courses in Geosciences – University of Oslo;1;corpus;1;
+541e39bfd73057a6;https://uio.no/english/studies/courses/matnat/ibv;Courses in Biosciences – University of Oslo;1;corpus;1;
+f3a60cdaa9f84fa7;https://uio.no/english/studies/courses/matnat/ifi;Courses in Informatics – University of Oslo;1;corpus;1;
+10c6e6d55da00e2f;https://uio.no/english/studies/courses/matnat/ifi?authTarget=;Logg inn på Weblogin;2;corpus;0;przekierowanie do logowania (Weblogin)
+d307bda4fca63771;https://uio.no/english/studies/courses/matnat/ifi?filter.level=bachelor;Courses in Informatics – University of Oslo;2;corpus;1;
+56c52892be60c225;https://uio.no/english/studies/courses/matnat/ifi?filter.level=master;Courses in Informatics – University of Oslo;2;corpus;1;
+7ff0a6c846f7af16;https://uio.no/english/studies/courses/matnat/ifi?filter.semester=h26;Courses in Informatics – University of Oslo;2;corpus;1;
+7b29f3ba28d3c82c;https://uio.no/english/studies/courses/matnat/ifi?filter.semester=h27;Courses in Informatics – University of Oslo;2;corpus;1;
+4233391548d62ab5;https://uio.no/english/studies/courses/matnat/ifi?filter.semester=v27;Courses in Informatics – University of Oslo;2;corpus;1;
+fc61f1eddc91f040;https://uio.no/english/studies/courses/matnat/ifi?filter.status=discontinued;Courses in Informatics – University of Oslo;2;corpus;1;
+7e8f978ca6acc36b;https://uio.no/english/studies/courses/matnat/its;Technology Systems – University of Oslo;1;corpus;1;
+4da4166784065d04;https://uio.no/english/studies/courses/matnat/kjemi;Courses in Chemistry – University of Oslo;1;corpus;1;
+bcd3876d5235d0df;https://uio.no/english/studies/courses/matnat/math;Courses in Mathematics, Mechanics, Statistics – University of Oslo;1;corpus;1;
+9302499c7a914262;https://uio.no/english/studies/courses/matnat/mn;Interdisciplinary courses at MN – University of Oslo;2;corpus;1;
+cd3464b9f0b3f086;https://uio.no/english/studies/courses/matnat/sfe;Courses in Entrepreneurship – University of Oslo;1;corpus;1;
+e34fb7195e2c47b1;https://uio.no/english/studies/courses/medicine;Courses in Medicine – University of Oslo;1;corpus;1;
+37b30418f4baea40;https://uio.no/english/studies/courses/medicine/helseadm;Courses in Health Management and Health Economics – University of Oslo;1;corpus;1;
+0fccbe5973069b0d;https://uio.no/english/studies/courses/medicine/inthealth;Courses in International Health  – University of Oslo;1;corpus;1;
+38a20d20a47ca96f;https://uio.no/english/studies/courses/medicine/med;Courses in Medicine – University of Oslo;1;corpus;1;
+3bb080a7782329f4;https://uio.no/english/studies/courses/medicine/nutri;Courses in Nutrition  – University of Oslo;1;corpus;0;lista kursów bez linków do kursów (treść 126 znaków)
+529d0bc7d882f84c;https://uio.no/english/studies/courses/norwegian-language;Norwegian language courses – University of Oslo;1;corpus;1;linkuje do podstrony (nora) z linkami do kursów – sprawdzone na żywo
+f4cb0e0080ec6fbe;https://uio.no/english/studies/courses/other;Courses in other areas – University of Oslo;1;corpus;1;
+18fe630b7687860b;https://uio.no/english/studies/courses/other/skk;Courses in Interdisciplinary Gender Studies – University of Oslo;1;corpus;1;
+d3aefc33b02deae9;https://uio.no/english/studies/courses/other/sum;Courses in Development and the Environment – University of Oslo;1;corpus;1;
+e2f13e4a57156148;https://uio.no/english/studies/courses/social-sciences;Courses in Social Sciences – University of Oslo;1;corpus;1;
+8b3b9651f97933af;https://uio.no/english/studies/courses/social-sciences/iss;Courses in Sociology and Human Geography – University of Oslo;1;corpus;1;
+2be70d139efaf22c;https://uio.no/english/studies/courses/social-sciences/oekonomi;Courses in Economics – University of Oslo;1;corpus;1;
+89c74875b460aaee;https://uio.no/english/studies/courses/social-sciences/psykologi;Courses in Psychology – University of Oslo;1;corpus;1;
+b885d48258035601;https://uio.no/english/studies/courses/social-sciences/sai;Courses in Social Anthropology – University of Oslo;1;corpus;1;
+9f5d78eb5b5ff9fa;https://uio.no/english/studies/courses/social-sciences/statsvitenskap;Courses in Political Science – University of Oslo;1;corpus;1;
+7df2fc8b0c2d6a25;https://uio.no/english/studies/courses/social-sciences/sv;Interdisciplinary courses within Social Sciences – University of Oslo;1;corpus;1;
+0c4499252d9ee312;https://uio.no/english/studies/courses/social-sciences/tik;Courses in Technology, Innovation and Culture – University of Oslo;1;corpus;1;
+e107119b8da0d4f1;https://uio.no/english/studies/courses/theology;Courses in Theology and Religion – University of Oslo;1;corpus;1;
+1057f7fa2d10ca32;https://uio.no/english/studies/examinations;Examinations - University of Oslo;3;corpus;0;
+dec0f080f0a1c6cf;https://uio.no/english/studies/examinations/cheating;"Cheating
+       - University of Oslo";3;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+55059e7c8656806e;https://uio.no/english/studies/examinations/compulsory-activities/hf-oblig.html;"Compulsory activities at HF
+       - University of Oslo";3;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+cad0271ac3a92220;https://uio.no/english/studies/examinations/compulsory-activities/index.html;"Compulsory activities
+       - University of Oslo";3;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+3a2c7dc91e46d3c5;https://uio.no/english/studies/examinations/explanation-appeal;"Explanation of grades and appeals
+       - University of Oslo";3;corpus;0;
+eca4036e220cfbdc;https://uio.no/english/studies/examinations/illness-postponed/index.html;"Illness at exams / postponed exams
+       - University of Oslo";3;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+a8b0f99ceb8cebf2;https://uio.no/english/studies/examinations/new-exam;"Resitting an examination
+       - University of Oslo";3;corpus;0;
+398f72a9e3b1ab46;https://uio.no/english/studies/examinations/sources-citations;"Use of sources and citations
+       - University of Oslo";3;corpus;0;
+6c857e301c13fa9c;https://uio.no/english/studies/examinations/special-arrangements;Apply for special examination arrangements - University of Oslo;3;corpus;0;
+163a00f8e28ac3b9;https://uio.no/english/studies/examinations/withdrawal;"Withdrawal from an examination
+       - University of Oslo";3;corpus;0;
+ea8f0f1a862e1976;https://uio.no/english/studies/programmes/mct-master/index.html;Music, Communication and Technology (master) – University of Oslo;3;corpus;1;strona programu: link do /structure z listą kursów (sprawdzone na żywo)
+c16aa75654346ae5;https://uio.no/english/studies/programmes/technology-systems;Technology Systems: Science and Engineering (bachelor) – University of Oslo;4;corpus;1;strona programu: link do /structure z listą kursów (sprawdzone na żywo)
+d08a54ba825eeaae;https://uio.no/english/studies/programmes/technology-systems/admission;Admission – Technology Systems: Science and Engineering (bachelor) – University of Oslo;4;corpus;0;
+38283db9b3d147f2;https://uio.no/english/studies/resources;Learning resources - University of Oslo;5;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+3d0472b12c8655a6;https://uio.no/english/studies/resources/ai_student.html;How to use AI as a student - University of Oslo;3;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+70bd2fc76ec09c8c;https://uio.no/english/studies/special-needs-leave-part-time/special-needs/quiet-resting-rooms.html;"Quiet rooms for resting
+       - University of Oslo";5;corpus;0;
+bcb5f46294e64a9c;https://uio.no/english/studies/study-at-uio/index.html;Study at UiO - University of Oslo;5;corpus;0;
+0ab20e7ae0223d79;https://uio.no/english/studies/summerschool;Home - International Summer School (ISS);4;corpus;1;link w treści do listy kursów: english/studies/courses/norwegian-language/nora
+d4e5ac1733edb29c;https://uio.no/english/studies/summerschool/courses;Summer Courses 2027 - International Summer School (ISS);5;corpus;1;bezpośrednie linki do 14 stron kursów w treści
+1cb4f07c64c4fc5a;https://uio.no/index.html?authTarget=;Logg inn på Weblogin;3;corpus;0;przekierowanie do logowania (Weblogin)
+1a0c23fa0c8ace95;https://uio.no/inted;INTED - Senter for tverrfaglig utdanning - INTED - Senter for tverrfaglig utdanning;4;corpus;0;
+52253587fe425952;https://uio.no/link;LINK - Senter for læring og utdanning - LINK – Senter for læring og utdanning;4;corpus;0;
+932d34478ac777ea;https://uio.no/link/english/index.html;LINK - Centre for Learning, Innovation & Academic Development - LINK – Centre for Learning, Innovation & Academic Development;5;corpus;0;
+137f7cc8dd7c750e;https://uio.no/livet-rundt-studiene;Livet rundt studiene - Universitetet i Oslo;3;corpus;0;
+7bfb1cf7e8dd435f;https://uio.no/livet-rundt-studiene/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+b0b18918ef2606cb;https://uio.no/livet-rundt-studiene/tjenester/index.html;Velferdstilbud - Universitetet i Oslo;4;corpus;0;
+1a7396cb82e04bb3;https://uio.no/livet-rundt-studiene/tjenester/mat-drikke/index.html;"Mat og drikke
+       - Universitetet i Oslo";4;corpus;0;
+41476ee6481942f2;https://uio.no/livet-rundt-studiene/tjenester/trening;"Trening
+       - Universitetet i Oslo";4;corpus;0;
+027885b805c60f37;https://uio.no/om;Om UiO - Universitetet i Oslo;3;corpus;0;
+9e3db83fcd9c49d2;https://uio.no/om/aktuelt/aktuelle-saker;"Aktuelle saker
+        
+     - Universitetet i Oslo";3;corpus;0;
+701f54c59d2fa2c6;https://uio.no/om/aktuelt/aktuelle-saker/2023/nye-prestisjefylte-utmerkelser-til-uio-forskere.html;"Nye prestisjefylte utmerkelser til UiO-forskere
+       - Universitetet i Oslo";5;corpus;0;
+8edcd347e41cd66e;https://uio.no/om/aktuelt/aktuelle-saker/2026/16-av-36-sff-finalister-fra-uio.html;"Nesten halvparten av SFF-finalister er fra UiO
+       - Universitetet i Oslo";4;corpus;0;
+52f26dcbadc9f3e4;https://uio.no/om/aktuelt/aktuelle-saker/2026/anbefalinger-om-sannhet-og-forsoning-levert-til-re.html;"Anbefalinger om sannhet og forsoning levert til rektor
+       - Universitetet i Oslo";4;corpus;0;
+d054bac4e33ad558;https://uio.no/om/aktuelt/aktuelle-saker/2026/dette-er-arets-mest-attraktive-studier-ved-uio.html;"Dette er årets mest attraktive studier ved UiO
+       - Universitetet i Oslo";4;corpus;0;
+f378ca6d01b242c5;https://uio.no/om/aktuelt/aktuelle-saker/2026/et-budsjett-pa-det-jevne.html;"Et budsjett på det jevne
+       - Universitetet i Oslo";4;corpus;0;
+2639df52fcdc52e8;https://uio.no/om/aktuelt/aktuelle-saker/2026/fire-yngre-forskere-hedres-med-gullmedalje.html;"Fire yngre forskere hedres med gullmedalje fra kongen 
+       - Universitetet i Oslo";4;corpus;0;
+eb4271086b8ba4ed;https://uio.no/om/aktuelt/aktuelle-saker/2026/h.k.h.-prinsesse-ingrid-alexandra-blir-student-ved.html;"H.K.H. Prinsesse Ingrid Alexandra blir student ved Universitetet i Oslo 
+       - Universitetet i Oslo";4;corpus;0;
+53fe64ea999b890d;https://uio.no/om/aktuelt/aktuelle-saker/2026/hele-12-uio-forskere-far-fripro-tildelinger.html;"Hele 12 UiO-forskere får FRIPRO-tildelinger
+       - Universitetet i Oslo";4;corpus;0;
+9e329e31b5a0a3ea;https://uio.no/om/aktuelt/aktuelle-saker/2026/hylles-med-berekraftpris.html;"Tre studenter hylles med bærekraftpris for beste masteroppgave 
+       - Universitetet i Oslo";4;corpus;0;
+f924e3371b3d35fd;https://uio.no/om/aktuelt/aktuelle-saker/2026/innovasjonsmidler-til-uio-studenter.html;"Innovasjonsmidler til UiO-studenter
+       - Universitetet i Oslo";4;corpus;0;
+1358cb9b33966674;https://uio.no/om/aktuelt/aktuelle-saker/2026/jahre-prisen-for-2026-til-hjerneforsker.html;"Jahre-prisen for 2026 til hjerneforsker
+       - Universitetet i Oslo";4;corpus;0;
+73446823cfde684e;https://uio.no/om/aktuelt/aktuelle-saker/2026/klimagassregnskap.html;"UiOs utslipp går ned, men fortsatt et stykke til mål 
+       - Universitetet i Oslo";4;corpus;0;
+c78b09f378e4037c;https://uio.no/om/aktuelt/aktuelle-saker/2026/kompetanse.html;"Dialogmøter skal styrke overgang fra studier til arbeidsliv 
+       - Universitetet i Oslo";4;corpus;0;
+4e517be6724da4ba;https://uio.no/om/aktuelt/aktuelle-saker/2026/merittert-utdanner.html;"Søk om å bli merittert utdanner ved UiO
+       - Universitetet i Oslo";4;corpus;0;
+9de01bb04b9f8894;https://uio.no/om/aktuelt/aktuelle-saker/2026/ny-fakultetsdirektor-sv.html;"Kristel Skorge ny fakultetsdirektør på SV
+       - Universitetet i Oslo";4;corpus;0;
+4b7adb495bc8e1d4;https://uio.no/om/aktuelt/aktuelle-saker/2026/ny-kommunikasjonsdirektor-ved-uio.html;"Guro Aardal Hagen ny kommunikasjonsdirektør ved UiO
+       - Universitetet i Oslo";4;corpus;0;
+9b7563509b47c3b8;https://uio.no/om/aktuelt/aktuelle-saker/2026/prestisjetildelinger-til-tre-uio-forskere.html;"Prestisjetildelinger til UiO-forskere
+       - Universitetet i Oslo";4;corpus;0;
+3fa9aa8eef736529;https://uio.no/om/aktuelt/aktuelle-saker/2026/rapport-arbeidsgruppe-uio-sannhet-og-forsoning-.pdf;;5;pdf;0;PDF
+7ce2491a68dc9f39;https://uio.no/om/aktuelt/aktuelle-saker/2026/sokertallene-2026.html;"Søkertallene 2026: Rekordmange søkere har UiO som førstevalg
+       - Universitetet i Oslo";4;corpus;0;
+87a593bbdcdcdb28;https://uio.no/om/aktuelt/aktuelle-saker/2026/uio-lanserer-norges-nye-satsing-pa-fremvoksende-te.html;"UiO lanserer Norges nye satsing på fremvoksende teknologier 
+       - Universitetet i Oslo";4;corpus;0;
+8d46eddb88662407;https://uio.no/om/aktuelt/aktuelle-saker/2026/uios-innovasjonsmidler-2026.html;"Kunnskap i bruk: 4,9 millionar i støtte til innovative UiO-forskarar
+       - Universitetet i Oslo";4;corpus;0;
+3df7fab07ec555a8;https://uio.no/om/aktuelt/aktuelle-saker/2026/uios-menneskerettighetspris.html;"UiOs menneskerettighetspris til pakistansk rettighetsaktivist
+       - Universitetet i Oslo";4;corpus;0;
+16bf33a76e6d5b2e;https://uio.no/om/aktuelt/aktuelle-saker/2026/yngre-uio--forskere-gjor-storeslem-i-fripro-tildel.html;"Suksess for yngre forskere i FRIPRO-tildeling
+       - Universitetet i Oslo";4;corpus;0;
+cfd4e077bdbfd4ad;https://uio.no/om/aktuelt/aktuelle-saker/livsvitenskapskonferansen-2027-hvordan-realisere-p.html;"Livsvitenskapskonferansen 2027: Hvordan realisere potensialet i norsk livsvitenskap 
+       - Universitetet i Oslo";3;corpus;0;
+37d393ff5cfaee27;https://uio.no/om/aktuelt/aktuelle-saker/livsvitenskapskonferansen-2027-hvordan-realisere-p.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+1cea0dd8f1d4512b;https://uio.no/om/aktuelt/aktuelle-saker?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+d9c66d9bd71bd706;https://uio.no/om/aktuelt/aktuelle-saker?p-page=2&u-page=2;"Aktuelle saker
+         - Side 2
+     - Universitetet i Oslo";4;corpus;0;
+9965a58712bde3ae;https://uio.no/om/aktuelt/aktuelle-saker?p-page=3&u-page=3;"Aktuelle saker
+         - Side 3
+     - Universitetet i Oslo";4;corpus;0;
+7611a98d88547636;https://uio.no/om/aktuelt/aktuelle-saker?p-page=4&u-page=4;"Aktuelle saker
+         - Side 4
+     - Universitetet i Oslo";4;corpus;0;
+ff38e6801337b5c3;https://uio.no/om/aktuelt/aktuelle-saker?p-page=5&u-page=5;"Aktuelle saker
+         - Side 5
+     - Universitetet i Oslo";4;corpus;0;
+3660b2b8376b6f97;https://uio.no/om/aktuelt/aktuelle-saker?p-page=6&u-page=6;"Aktuelle saker
+         - Side 6
+     - Universitetet i Oslo";4;corpus;0;
+a486d12b1730e747;https://uio.no/om/aktuelt/aktuelle-saker?p-page=7&u-page=7;"Aktuelle saker
+         - Side 7
+     - Universitetet i Oslo";4;corpus;0;
+c64bbbf8053aad64;https://uio.no/om/aktuelt/aktuelle-saker?p-page=8&u-page=8;"Aktuelle saker
+         - Side 8
+     - Universitetet i Oslo";4;corpus;0;
+c1e8e6a7d341b792;https://uio.no/om/aktuelt/aktuelle-saker?p-page=9&u-page=9;"Aktuelle saker
+         - Side 9
+     - Universitetet i Oslo";4;corpus;0;
+652b1eb4d62b3248;https://uio.no/om/aktuelt/aktuelle-saker?vrtx=feed;Aktuelle saker – Universitetet i Oslo;4;corpus;0;
+f0973d6de9bc8bd4;https://uio.no/om/aktuelt/ekspertlister;Finn eksperter ved Universitetet i Oslo - Universitetet i Oslo;4;corpus;0;
+13d94baa1035f70b;https://uio.no/om/aktuelt/podkast;Podkaster fra Universitetet i Oslo - Universitetet i Oslo;4;corpus;0;
+788fc4b015dffe25;https://uio.no/om/aktuelt/podkast/sofies-gronne-skifte;Sofies grønne skifte - Universitetet i Oslo;4;corpus;0;
+47a85536314c11dd;https://uio.no/om/designmanual;Designmanual for Universitetet i Oslo - Universitetet i Oslo;4;corpus;0;
+c07dfc7822eb7f21;https://uio.no/om/finn-fram/omrader;Områdekart - Universitetet i Oslo;4;corpus;0;
+08502e3670f424b4;https://uio.no/om/finn-fram/omrader/andre/sandakerveien-130;"Sandakerveien 130
+       - Universitetet i Oslo";4;corpus;0;
+6c17684957ec4b65;https://uio.no/om/finn-fram/omrader/blindern;"Campus Blindern
+       - Universitetet i Oslo";4;corpus;0;
+9e77a66e9b9426ec;https://uio.no/om/finn-fram/omrader/blindern/bl01;"Lucy Smiths hus
+       - Universitetet i Oslo";4;corpus;0;
+8c91fcc94954bf01;https://uio.no/om/finn-fram/omrader/blindern/bl01/bl01-energiattest.pdf;;5;pdf;0;PDF
+22303e459f4ce213;https://uio.no/om/finn-fram/omrader/blindern/bl02;"Kristian Ottosens hus
+       - Universitetet i Oslo";4;corpus;0;
+ab073772180118ca;https://uio.no/om/finn-fram/omrader/blindern/bl02/bl02-energiattest.pdf;;5;pdf;0;PDF
+1ad5eaf9ca120750;https://uio.no/om/finn-fram/omrader/blindern/bl03;"Frederikke
+       - Universitetet i Oslo";4;corpus;0;
+520a2323fee967ae;https://uio.no/om/finn-fram/omrader/blindern/bl03/bl03-energiattest.pdf;;5;pdf;0;PDF
+b552ec63e90683ef;https://uio.no/om/finn-fram/omrader/blindern/bl04;"Idrettsbygningen
+       - Universitetet i Oslo";4;corpus;0;
+acf32cbe280cf4e4;https://uio.no/om/finn-fram/omrader/blindern/bl04/bl04-energiattest.pdf;;5;pdf;0;PDF
+a5040bc731b7529c;https://uio.no/om/finn-fram/omrader/blindern/bl05;"Sophus Bugges hus
+       - Universitetet i Oslo";4;corpus;0;
+1650de20203ece9a;https://uio.no/om/finn-fram/omrader/blindern/bl05/bl05-energiattest.pdf;;5;pdf;0;PDF
+2dc300077b542596;https://uio.no/om/finn-fram/omrader/blindern/bl06;"Henrik Wergelands hus
+       - Universitetet i Oslo";4;corpus;0;
+9983aef1e0092937;https://uio.no/om/finn-fram/omrader/blindern/bl06/bl06-energiattest.pdf;;5;pdf;0;PDF
+c40ba3c95d949cd0;https://uio.no/om/finn-fram/omrader/blindern/bl07;"P. A. Munchs hus
+       - Universitetet i Oslo";4;corpus;0;
+f25d547c735f14cc;https://uio.no/om/finn-fram/omrader/blindern/bl07/bl07-energiattest.pdf;;5;pdf;0;PDF
+c8f23bc44dfb71ba;https://uio.no/om/finn-fram/omrader/blindern/bl08;"Niels Treschows hus
+       - Universitetet i Oslo";4;corpus;0;
+dc79bcb5d1209c0a;https://uio.no/om/finn-fram/omrader/blindern/bl08/bl08-energiattest.pdf;;5;pdf;0;PDF
+f3e0d547465a3ab6;https://uio.no/om/finn-fram/omrader/blindern/bl09;"Eilert Sundts hus, blokk A
+       - Universitetet i Oslo";4;corpus;0;
+6402d5aab1144216;https://uio.no/om/finn-fram/omrader/blindern/bl09/bl09_energiattest.pdf;;5;pdf;0;PDF
+8146bee3d412a9c4;https://uio.no/om/finn-fram/omrader/blindern/bl10;"Eilert Sundts hus, blokk B
+       - Universitetet i Oslo";4;corpus;0;
+cef8f45f225a7d88;https://uio.no/om/finn-fram/omrader/blindern/bl10/bl10_energiattest.pdf;;5;pdf;0;PDF
+6a3b6918741787a7;https://uio.no/om/finn-fram/omrader/blindern/bl11;"Harriet Holters hus
+       - Universitetet i Oslo";4;corpus;0;
+c858a543cbcbfd12;https://uio.no/om/finn-fram/omrader/blindern/bl11/bl11_energiattest.pdf;;5;pdf;0;PDF
+1dde97692e9c4b0f;https://uio.no/om/finn-fram/omrader/blindern/bl12;"Eilert Sundts barnehage
+       - Universitetet i Oslo";4;corpus;0;
+c2e1193001fa88bf;https://uio.no/om/finn-fram/omrader/blindern/bl12/bl12_energiattest.pdf;;5;pdf;0;PDF
+b432d048f5282a10;https://uio.no/om/finn-fram/omrader/blindern/bl13;"Vilhelm Bjerknes' hus
+       - Universitetet i Oslo";4;corpus;0;
+ed3f7731cbfa1aae;https://uio.no/om/finn-fram/omrader/blindern/bl13/bl13_energiattest.pdf;;4;pdf;0;PDF
+5b3f199060c4a281;https://uio.no/om/finn-fram/omrader/blindern/bl13/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+94fbed4944db97c4;https://uio.no/om/finn-fram/omrader/blindern/bl14;"Niels Henrik Abels hus
+       - Universitetet i Oslo";4;corpus;0;
+186a3a5f2c338162;https://uio.no/om/finn-fram/omrader/blindern/bl14/bl14_energiattest.pdf;;5;pdf;0;PDF
+bf100fa1a544a407;https://uio.no/om/finn-fram/omrader/blindern/bl15;"Sophus Lies auditorium
+       - Universitetet i Oslo";4;corpus;0;
+b356ec9252da65d8;https://uio.no/om/finn-fram/omrader/blindern/bl15/bl15_energiattest.pdf;;5;pdf;0;PDF
+0bb66fedfa3e5959;https://uio.no/om/finn-fram/omrader/blindern/bl16;"Georg Morgenstiernes hus
+       - Universitetet i Oslo";4;corpus;0;
+d567060c906bc8ee;https://uio.no/om/finn-fram/omrader/blindern/bl16/bl16_energiattest.pdf;;5;pdf;0;PDF
+2c1d191def66d57b;https://uio.no/om/finn-fram/omrader/blindern/bl18;"Kristine Bonnevies hus
+       - Universitetet i Oslo";4;corpus;0;
+c24e96d24c090f6a;https://uio.no/om/finn-fram/omrader/blindern/bl18/bl18_energiattest.pdf;;5;pdf;0;PDF
+c50ba36b6c576242;https://uio.no/om/finn-fram/omrader/blindern/bl19;"Geologibygningen
+       - Universitetet i Oslo";4;corpus;0;
+d8bdb05e650e4bb5;https://uio.no/om/finn-fram/omrader/blindern/bl19/bl19-energiattest.pdf;;5;pdf;0;PDF
+ba4de96e45c41cd7;https://uio.no/om/finn-fram/omrader/blindern/bl20;"Helga Engs hus
+       - Universitetet i Oslo";4;corpus;0;
+e8cac3b5b0d65c36;https://uio.no/om/finn-fram/omrader/blindern/bl20/bl20-energiattest.pdf;;5;pdf;0;PDF
+74354b566090f5e1;https://uio.no/om/finn-fram/omrader/blindern/bl21;"ZEB-bygningen
+       - Universitetet i Oslo";4;corpus;0;
+d4658d5c257239ac;https://uio.no/om/finn-fram/omrader/blindern/bl21/bl21-energiattest.pdf;;5;pdf;0;PDF
+a7565dbd5a4bca8c;https://uio.no/om/finn-fram/omrader/blindern/bl23;"Kjemibygningen
+       - Universitetet i Oslo";4;corpus;0;
+a2311128361b0dce;https://uio.no/om/finn-fram/omrader/blindern/bl23/bl23-energiattest.pdf;;5;pdf;0;PDF
+f2ff65cfc92749f5;https://uio.no/om/finn-fram/omrader/blindern/bl24;"Fysikkbygningen
+       - Universitetet i Oslo";4;corpus;0;
+1970b9b7a4765719;https://uio.no/om/finn-fram/omrader/blindern/bl24/bl24-energiattest.pdf;;5;pdf;0;PDF
+6bd756d7b7878d73;https://uio.no/om/finn-fram/omrader/blindern/bl25;"Farmasibygningen
+       - Universitetet i Oslo";4;corpus;0;
+db21d564e077dfae;https://uio.no/om/finn-fram/omrader/blindern/bl25/bl25-energiattest.pdf;;5;pdf;0;PDF
+1f6b289aa640aead;https://uio.no/om/finn-fram/omrader/blindern/bl26;"Svein Rosselands hus
+       - Universitetet i Oslo";4;corpus;0;
+1f8878a9c03a295a;https://uio.no/om/finn-fram/omrader/blindern/bl26/bl26-energiattest.pdf;;5;pdf;0;PDF
+45e456ad0822102c;https://uio.no/om/finn-fram/omrader/blindern/bl27;"Georg Sverdrups hus, Universitetsbiblioteket
+       - Universitetet i Oslo";3;corpus;0;
+19d3fc6d870e2ad6;https://uio.no/om/finn-fram/omrader/blindern/bl27/bl27_energiattest.pdf;;4;pdf;0;PDF
+7846d53073adde7b;https://uio.no/om/finn-fram/omrader/blindern/bl27/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+a732a752a9aa0c02;https://uio.no/om/finn-fram/omrader/blindern/bl28;"Villa Eika
+       - Universitetet i Oslo";4;corpus;0;
+920f6c4b5cb8d0ef;https://uio.no/om/finn-fram/omrader/blindern/bl28/bl28-energiattest.pdf;;5;pdf;0;PDF
+ffd2d9f1368ddd14;https://uio.no/om/finn-fram/omrader/blindern/bl29;"Domus Theologica
+       - Universitetet i Oslo";4;corpus;0;
+0bb04c0fbbb269af;https://uio.no/om/finn-fram/omrader/blindern/bl29/bl29_energiattest.pdf;;5;pdf;0;PDF
+0420085fe734ab9c;https://uio.no/om/finn-fram/omrader/blindern/bl30;"Blindernveien 11
+       - Universitetet i Oslo";4;corpus;0;
+f3ac65fcd59af3aa;https://uio.no/om/finn-fram/omrader/blindern/bl38;"Chateau Neuf
+       - Universitetet i Oslo";4;corpus;0;
+50588a14c5974f78;https://uio.no/om/finn-fram/omrader/blindern/bl38/bl38-energiattest.pdf;;5;pdf;0;PDF
+2c176c82a6ac1850;https://uio.no/om/finn-fram/omrader/blindern/bl40;"Gydas vei 8
+       - Universitetet i Oslo";4;corpus;0;
+667dced238e47ce5;https://uio.no/om/finn-fram/omrader/blindern/bl43;"Moltke Moes vei 18 – Blindern Barnestuer
+       - Universitetet i Oslo";4;corpus;0;
+8103de0ba3658af5;https://uio.no/om/finn-fram/omrader/blindern/bl43/bl43_energiattest.pdf;;5;pdf;0;PDF
+d5d1ebd7b54b7f6d;https://uio.no/om/finn-fram/omrader/blindern/bl44;"Moltke Moes vei 20 – Blindern Barnestuer
+       - Universitetet i Oslo";4;corpus;0;
+8d0ba2d1dac91b4c;https://uio.no/om/finn-fram/omrader/blindern/bl45;"Moltke Moes vei 22 – Blindern Barnestuer
+       - Universitetet i Oslo";4;corpus;0;
+ff14c7f309254ce5;https://uio.no/om/finn-fram/omrader/blindern/bl46;"Moltke Moes vei 24 – Blindern Barnestuer
+       - Universitetet i Oslo";4;corpus;0;
+3ee58548d8c4bb08;https://uio.no/om/finn-fram/omrader/blindern/bl51;"Parkanlegget
+       - Universitetet i Oslo";4;corpus;0;
+bb030b0b2e5c509a;https://uio.no/om/finn-fram/omrader/blindern/frederikkeplassen;"Frederikkeplassen
+       - Universitetet i Oslo";4;corpus;0;
+9ea998f18efda945;https://uio.no/om/finn-fram/parkering/hc-parkering/index.html;"HC-parkering
+       - Universitetet i Oslo";4;corpus;0;
+cc3ca22a910876ac;https://uio.no/om/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+3e1e0c0f692506c5;https://uio.no/om/innovasjon;Innovasjon ved UiO – kunnskap i bruk - Universitetet i Oslo;4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+91084ca53cc5fa71;https://uio.no/om/innovasjon/uio-handlingsplan-for-innovasjon-2024-2030.pdf;;4;pdf;0;PDF
+0da8c5d779cf2bfe;https://uio.no/om/internasjonalt;Internasjonalt utdannings- og forskningssamarbeid - Universitetet i Oslo;3;corpus;0;
+3afb7c1f5e7ce332;https://uio.no/om/internasjonalt/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+1991efb3fdee12a8;https://uio.no/om/klima-miljo;Klima, miljø og bærekraft ved UiO - Universitetet i Oslo;3;corpus;0;
+65361ba91014480e;https://uio.no/om/klima-miljo/fns-klimatoppmoter.html;"FNs klimatoppmøter
+       - Universitetet i Oslo";4;corpus;0;
+fffddd5177408696;https://uio.no/om/klima-miljo/gronn-campus/index.html;Grønn campus - Universitetet i Oslo;4;corpus;0;
+243ac1d9712c5dc4;https://uio.no/om/klima-miljo/gront-kontor/index.html;Grønt kontor - Universitetet i Oslo;4;corpus;0;
+74f2dbb0d79aee52;https://uio.no/om/klima-miljo/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+2323349e3d94677a;https://uio.no/om/klima-miljo/klimaregnskap/index.html;UiOs klimagassregnskap - Universitetet i Oslo;4;corpus;0;
+05815488078488cc;https://uio.no/om/klima-miljo/klimaregnskap/klimagassregnskap-uio-2022.pdf;;5;pdf;0;PDF
+d17246cec9b3ec73;https://uio.no/om/klima-miljo/klimaregnskap/klimagassregnskap-uio-2023.pdf;;5;pdf;0;PDF
+38ade4f764eafb1b;https://uio.no/om/klima-miljo/klimaregnskap/klimagassregnskap-uio-2024.pdf;;5;pdf;0;PDF
+3a214dc00a8acc73;https://uio.no/om/klima-miljo/klimaregnskap/klimagassregnskap-uio-2025.pdf;;5;pdf;0;PDF
+a4ecac9cadb0918c;https://uio.no/om/klima-miljo/klimaregnskap/uio-klimaregnskap-2020.pdf;;5;pdf;0;PDF
+c8da283a17dcb33a;https://uio.no/om/klima-miljo/klimaregnskap/uio-klimaregnskap-202018.pdf;;5;pdf;0;PDF
+bb76d6d31c309058;https://uio.no/om/klima-miljo/tiltaksplan/index.html;"Tiltaksplan for klima, miljø og bærekraft 
+       - Universitetet i Oslo";4;corpus;0;
+9500e9fabeec6b74;https://uio.no/om/klima-miljo/tiltaksplan/uios-tiltaksplan-for-berekraft-klima-og-miljo-2024-2025.pdf;;5;pdf;0;PDF
+9189b54f800b182b;https://uio.no/om/klima-miljo/utdanning/index.html;Utdanning - Universitetet i Oslo;4;corpus;0;
+51fe5a8ab25cf433;https://uio.no/om/kultur/kunstsamlingen;Kunstsamlingen ved UiO - Universitetet i Oslo;4;corpus;0;
+08c09107b0fba3f4;https://uio.no/om/kultur/museer;"Museene ved Universitetet i Oslo
+       - Universitetet i Oslo";4;corpus;0;
+438362d19040e701;https://uio.no/om/ledige-stillinger;Ledige stillinger - Universitetet i Oslo;3;corpus;0;
+2fd65b8aa8921926;https://uio.no/om/ledige-stillinger/index.html;Ledige stillinger - Universitetet i Oslo;4;corpus;0;
+ef844e15ebcd9849;https://uio.no/om/ledige-stillinger/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+1522602a410a4e2e;https://uio.no/om/ledige-stillinger/sist-utlyste.html;Sist utlyste stillinger - Universitetet i Oslo;4;corpus;0;
+f23af8d69d54dd01;https://uio.no/om/organisasjon;Enheter ved Universitetet i Oslo - Universitetet i Oslo;3;corpus;0;
+a1bb1a8aa6027778;https://uio.no/om/organisasjon/fellesadm/aks;"Avdeling for kommunikasjon og samfunnskontakt
+        
+       - Universitetet i Oslo";4;corpus;0;
+5b90a2dfb4c0416a;https://uio.no/om/organisasjon/fellesadm/ea;"Eiendomsavdelingen
+        
+       - Universitetet i Oslo";4;corpus;0;
+097aede7ba5775b8;https://uio.no/om/organisasjon/fellesadm/ebht;"Enhet for bedriftshelsetjeneste
+        
+       - Universitetet i Oslo";4;corpus;0;
+ed41fbe1837f7570;https://uio.no/om/organisasjon/fellesadm/ehms;"Seksjon for HMS og beredskap
+        
+       - Universitetet i Oslo";4;corpus;0;
+f148d3f1effbc760;https://uio.no/om/organisasjon/fellesadm/eir;"Enhet for intern revisjon
+        
+       - Universitetet i Oslo";4;corpus;0;
+5424d4f70a936ca4;https://uio.no/om/organisasjon/fellesadm/eir/arsrapport-2024.pdf;;5;pdf;0;PDF
+3530fa81041f779e;https://uio.no/om/organisasjon/fellesadm/eir/eir-arsplan-2026.pdf;;5;pdf;0;PDF
+392ddf5955712212;https://uio.no/om/organisasjon/fellesadm/eir/universitetet-i-oslo-endelig.pdf;;5;pdf;0;PDF
+0540a8c098c5a0f6;https://uio.no/om/organisasjon/fellesadm/fadm;"Avdeling for forsknings- og innovasjonsadministrasjon
+        
+       - Universitetet i Oslo";4;corpus;0;
+c7229655784583a3;https://uio.no/om/organisasjon/fellesadm/ledelsen;"Universitetsledelsen
+        
+       - Universitetet i Oslo";4;corpus;0;
+f364473694cf3394;https://uio.no/om/organisasjon/fellesadm/opa;"Avdeling for organisasjon og personal
+        
+          (ADM-OPA)
+        
+       - Universitetet i Oslo";4;corpus;0;
+0dfc7c20e187a85f;https://uio.no/om/organisasjon/fellesadm/ova;"Avdeling for økonomi- og virksomhetsstyring
+        
+       - Universitetet i Oslo";4;corpus;0;
+1c6dd2d24a0aee85;https://uio.no/om/organisasjon/fellesadm/sadm;"Avdeling for studieadministrasjon
+        
+       - Universitetet i Oslo";4;corpus;0;
+be472dd6b91c6b74;https://uio.no/om/organisasjon/fellesadm/udirstab;"Universitetsdirektørens stab
+        
+       - Universitetet i Oslo";4;corpus;0;
+7e253013f27369d7;https://uio.no/om/organisasjon/index.html;Enheter ved Universitetet i Oslo - Universitetet i Oslo;4;corpus;0;
+347ad90d0d88b377;https://uio.no/om/organisasjon/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+35d5e91fb9998f2a;https://uio.no/om/organisasjon/styret/index.html;"Universitetsstyret
+        
+       - Universitetet i Oslo";4;corpus;0;
+c104c64ace07a50f;https://uio.no/om/organisasjon/styret/moter/2020/12-08/i-sak-3-uios-klimaregnskap.pdf;;5;pdf;0;PDF
+520d3c41994d61b6;https://uio.no/om/organisasjon/utvalg/barekraftkomiteen/index.html;Bærekraftkomiteen for høyere utdanning - Universitetet i Oslo;4;corpus;0;
+e4be6606d9882332;https://uio.no/om/samarbeid;Samarbeid med UiO - Universitetet i Oslo;3;corpus;0;
+1366c45aefb3cf50;https://uio.no/om/samarbeid/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+a4f0740c2ba82bfe;https://uio.no/om/samarbeid/jobbe-for-uio/index.html;"Jobbe for Universitetet i Oslo
+       - Universitetet i Oslo";4;corpus;0;
+62906e4656ee6df8;https://uio.no/om/samarbeid/samfunn-og-naringsliv/gaver;"Gaver til UiO
+       - Universitetet i Oslo";4;corpus;0;
+b1e001058611b76d;https://uio.no/om/samarbeid/samfunn-og-naringsliv/partnerforum;Partnerforum - Universitetet i Oslo;4;corpus;0;
+94be3a4f24112178;https://uio.no/om/samarbeid/samfunn-og-naringsliv/studentsamarbeid;"Studentsamarbeid
+       - Universitetet i Oslo";4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+013c9f9a26917188;https://uio.no/om/samarbeid/samfunn-og-naringsliv/studentsamarbeid/index.html;"Studentsamarbeid
+       - Universitetet i Oslo";4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+72b4cd0e79d11538;https://uio.no/om/samarbeid/sende-faktura-til-uio/index.html;"Sende faktura til UiO
+       - Universitetet i Oslo";4;corpus;0;
+2594b955a2456572;https://uio.no/om/samarbeid/skole/index.html;For skolesektoren - Universitetet i Oslo;4;corpus;0;
+3345f81f71732d77;https://uio.no/om/strategi;Strategier og planer - Universitetet i Oslo;3;corpus;0;
+a4b0fb412d035d70;https://uio.no/om/strategi/anskaffelser/etisk-etisk-handel-rapportering-offentlige-anskaffelser-2025.pdf;;5;pdf;0;PDF
+17c5caf79f3d0a88;https://uio.no/om/strategi/anskaffelser/index.html;"UiO anskaffelsesstrategi 2024–2028
+       - Universitetet i Oslo";4;corpus;0;
+acb150f8a696ada3;https://uio.no/om/strategi/anskaffelser/uio-anskaffelsesstrategi-2024-2028.pdf;;5;pdf;0;PDF
+0ead78116e5f4524;https://uio.no/om/strategi/eiendommer/masterplan-uio-eiendom-2026-.pdf;;4;pdf;0;PDF
+fbac8cf7432639d6;https://uio.no/om/strategi/humaniorastrategi/index.html;"Humaniorastrategi for Universitetet i Oslo
+       - Universitetet i Oslo";4;corpus;0;
+b8e82456f3189a4c;https://uio.no/om/strategi/humaniorastrategi/uio-humaniorastrategi_no.pdf;;5;pdf;0;PDF
+ab5d74a36a90530b;https://uio.no/om/strategi/immaterielle-rettigheter/index.html;"IPR-politikk ved Universitetet i Oslo
+       - Universitetet i Oslo";4;corpus;0;
+5e9f9ec5a6bd2af7;https://uio.no/om/strategi/immaterielle-rettigheter/ipr-politikk-ved-universitetet-i-oslo.pdf;;5;pdf;0;PDF
+e2fc49a352af66a7;https://uio.no/om/strategi/index.html;Strategier og planer - Universitetet i Oslo;4;corpus;0;
+78d1fb564582152e;https://uio.no/om/strategi/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+02d1399251ee65db;https://uio.no/om/strategi/internasjonalisering-utdanning/index.html;"UiOs handlingsplan for internasjonalisering av utdanning 2024–2026
+       - Universitetet i Oslo";4;corpus;0;
+cfd41c592fc97077;https://uio.no/om/strategi/internasjonalisering-utdanning/uios-handlingsplan-for-internasjonalisering-av-utdanning.pdf;;5;pdf;0;PDF
+88903e89dffa743c;https://uio.no/om/strategi/miljo-og-klimastrategi/helhetlig-klima-og-miljo-strategi.pdf;;5;pdf;0;PDF
+dc2fe85a0a20cbdd;https://uio.no/om/strategi/miljo-og-klimastrategi/index.html;"Helhetlig klima- og miljøstrategi
+       - Universitetet i Oslo";4;corpus;0;
+4bd7afafa5d6bb05;https://uio.no/om/strategi/miljo-og-klimastrategi/tiltaksplan-klima-og-miljo-norsk.pdf;;5;pdf;0;PDF
+52623f005ace76b7;https://uio.no/om/strategi/planer-rapporter/index.html;"UiOs årsplan og årsrapporter
+       - Universitetet i Oslo";4;corpus;0;
+fa5c5f5fd22e2202;https://uio.no/om/strategi/planer-rapporter/uio-arsrapport-2025.pdf;;5;pdf;0;PDF
+c0fb28603e574e73;https://uio.no/om/strategi/planer-rapporter/uios-arsrapport-2024.pdf;;5;pdf;0;PDF
+56499bb533095848;https://uio.no/om/strategi/planer-rapporter/uios-utviklingsvatale-med-kunnskapsdepartementet-2023-2026.pdf;;5;pdf;0;PDF
+bc0be09d2f3759a2;https://uio.no/om/strategi/strategi-2030/index.html;Strategi 2030 - Universitetet i Oslo;4;corpus;0;
+0617273362594afa;https://uio.no/om/tall-og-fakta;UiO: Tall og fakta - Universitetet i Oslo;3;corpus;0;
+c4054a754883410f;https://uio.no/om/tall-og-fakta/index.html;UiO: Tall og fakta - Universitetet i Oslo;4;corpus;0;
+cf6f1f9aa94c1311;https://uio.no/om/tall-og-fakta/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+361f1473e8ebfe69;https://uio.no/om/utmerkelser/aresdoktorer;Æresdoktorgrader ved UiO - Universitetet i Oslo;4;corpus;0;
+5769730e8772f276;https://uio.no/om/utmerkelser/priser;Universitetet i Oslos priser - Universitetet i Oslo;4;corpus;0;
+68155614851201fb;https://uio.no/personer;Personer - Universitetet i Oslo;3;corpus;0;
+ea766f9709222eb6;https://uio.no/personer/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+4cd6f93a41c71900;https://uio.no/ritmo;Forsiden - RITMO Senter for tverrfaglig forskning på rytme, tid og bevegelse;4;corpus;0;
+4bcd1b68a619d5e1;https://uio.no/studier;Studier - Universitetet i Oslo;3;corpus;1;link w treści do listy kursów: studier/emner
+a9b9bd1241d42247;https://uio.no/studier/bli-student;Bli student - Universitetet i Oslo;4;corpus;0;incydentalny link do kursów/programów – nie jest regularnym przodkiem
+2e07b9a9c500d970;https://uio.no/studier/bli-student/studieliv/index.html;Livet som student - Universitetet i Oslo;4;corpus;0;
+00e3c5ffe4565568;https://uio.no/studier/emner;Emner – Universitetet i Oslo;1;corpus;1;główna lista kursów (linki do list wydziałowych)
+f99f07e68d4e1d9e;https://uio.no/studier/emner/hf;Emner innen humanistiske fag – Universitetet i Oslo;3;corpus;1;
+f6adc4259a1eb943;https://uio.no/studier/emner/hf/imv;Emner innen musikkvitenskap – Universitetet i Oslo;2;corpus;1;
+f6091a2be140e5ce;https://uio.no/studier/emner/hf/imv/HFIMV9052/index.html;HFIMV9052 – Music and Machine Learning – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+81fda794806e2b64;https://uio.no/studier/emner/hf/imv/HFIMV9053/index.html;HFIMV9053 – Motion Capture – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+1ecf7cc7ef63ded7;https://uio.no/studier/emner/hf/imv/MCT4001;MCT4001 – Sound and Music Programming – Universitetet i Oslo;3;corpus;2;
+d1f0afaffafe8f47;https://uio.no/studier/emner/hf/imv/MCT4001/h21/index.html;Semester page for MCT4001 – Autumn 2021 – University of Oslo;3;corpus;0;strona semestru kursu – pusta treść
+702cc3524eacad6d;https://uio.no/studier/emner/hf/imv/MCT4001/h22/index.html;Semester page for MCT4001 – Autumn 2022 – University of Oslo;3;corpus;0;strona semestru kursu – pusta treść
+31d3e6073cd0a17f;https://uio.no/studier/emner/hf/imv/MCT4001/h23/index.html;Semester page for MCT4001 –  – University of Oslo;3;corpus;0;strona semestru kursu – pusta treść
+e4abe714e518feb3;https://uio.no/studier/emner/hf/imv/MCT4001/index.html;MCT4001 – Sound and Music Programming – Universitetet i Oslo;2;corpus;2;
+b06f210f7b81464e;https://uio.no/studier/emner/hf/imv/MCT4001/index.html?authTarget=;Logg inn på Weblogin;3;corpus;0;przekierowanie do logowania (Weblogin)
+448712f5e35be887;https://uio.no/studier/emner/hf/imv/MCT4012/index.html;MCT4012 – Research Methods, Tools and Issues in MCT – Universitetet i Oslo;2;corpus;2;
+3a4bbac72b6ffd16;https://uio.no/studier/emner/hf/imv/MCT4024/index.html;MCT4024 – Networked Music Performance Technologies 1 – Universitetet i Oslo;2;corpus;2;
+21b810e4f03a7a80;https://uio.no/studier/emner/hf/imv/MCT4025/index.html;MCT4025 – Networked Music Performance Technologies 2 – Universitetet i Oslo;2;corpus;2;
+b15dc36998bba206;https://uio.no/studier/emner/hf/imv/MCT4033/index.html;MCT4033 – Applied MCT Project – Universitetet i Oslo;2;corpus;2;
+a729047bf6556560;https://uio.no/studier/emner/hf/imv/MCT4052/index.html;MCT4052 – Music and Machine Learning – Universitetet i Oslo;2;corpus;2;
+b37cdebad8128b2d;https://uio.no/studier/emner/hf/imv/MCT4053/index.html;MCT4053 – Motion Capture – Universitetet i Oslo;2;corpus;2;
+80107acdf2c0de5d;https://uio.no/studier/emner/hf/imv/MCT4054/index.html;MCT4054 – Interactive Music Systems – Universitetet i Oslo;2;corpus;2;
+b262469ccb5896df;https://uio.no/studier/emner/hf/imv/MCT4091/index.html;MCT4091 – Master's Thesis in Music, Communication and Technology – Universitetet i Oslo;2;corpus;2;
+3829e834e5e3d334;https://uio.no/studier/emner/hf/imv/MCT4313/index.html;MCT4313 – Music Cognition – Universitetet i Oslo;2;corpus;2;
+d617f4f921e58c03;https://uio.no/studier/emner/hf/imv/MUS1053V/index-v26.html;MUS1053V – Motion Capture – Universitetet i Oslo;2;corpus;1;
+8f4f4fd98e7b2b20;https://uio.no/studier/emner/hf/imv/MUS1053V/index.html;MUS1053V – Motion Capture – Universitetet i Oslo;2;corpus;2;
+264f3bd0ad143344;https://uio.no/studier/emner/hf/imv/MUS1054V/index.html;MUS1054V – Pupillometry: The Eye as a Window Into the Mind – Universitetet i Oslo;2;corpus;2;
+536ab272ed2879bc;https://uio.no/studier/emner/hf/imv/MUS2001/index.html;MUS2001 – Sound on Screen – Universitetet i Oslo;2;corpus;2;
+4c4e2393401ac53f;https://uio.no/studier/emner/hf/imv/MUS2131/index.html;MUS2131 – Funky Rhythms & Broken Beats: Analysing Groove and Sound – Universitetet i Oslo;2;corpus;2;
+bd6c4acb3c1868ca;https://uio.no/studier/emner/hf/imv/MUS2133;MUS2133 – Music Psychology – Universitetet i Oslo;3;corpus;2;
+f81b35117a20f491;https://uio.no/studier/emner/hf/imv/MUS2133/index.html;MUS2133 – Music Psychology – Universitetet i Oslo;2;corpus;2;
+dabd7a905d4ce39b;https://uio.no/studier/emner/hf/imv/MUS2133/index.html?authTarget=;Logg inn på Weblogin;3;corpus;0;przekierowanie do logowania (Weblogin)
+e027f9cd772df4aa;https://uio.no/studier/emner/hf/imv/MUS2133/v25/index.html;Semesterside for MUS2133 -  – Universitetet i Oslo;3;corpus;0;strona semestru kursu – pusta treść
+939cb0705926a15b;https://uio.no/studier/emner/hf/imv/MUS2133/v26/index.html;Semester page for MUS2133 –  – University of Oslo;3;corpus;0;strona semestru kursu – pusta treść
+2ad5d54711def822;https://uio.no/studier/emner/hf/imv/MUS2605/index.html;MUS2605 – Popular Music Studies – Universitetet i Oslo;2;corpus;2;
+edd60be9d0a2a145;https://uio.no/studier/emner/hf/imv/MUS2630/index.html;MUS2630 – Thinking Through Music: History, Aesthetics, and Philosophy – Universitetet i Oslo;2;corpus;2;
+b6ae0164e44f9cc1;https://uio.no/studier/emner/hf/imv/MUS2640/index.html;MUS2640 – Sensing Sound and Music – Universitetet i Oslo;2;corpus;2;
+801b216305f71fab;https://uio.no/studier/emner/hf/imv/MUS2651/index.html;MUS2651 – Music and the environment – Universitetet i Oslo;2;corpus;2;
+d761ff5e022d51c7;https://uio.no/studier/emner/hf/imv/MUS2850/index.html;MUS2850 – Computer Music – Universitetet i Oslo;2;corpus;2;
+dbc5bef7017960d8;https://uio.no/studier/emner/hf/imv/MUS4007/index.html;MUS4007 – Gender and Music – Universitetet i Oslo;2;corpus;2;
+fc84bfec07d01f17;https://uio.no/studier/emner/hf/imv/MUS4089/index.html;MUS4089 – Research Internship at the Department of Musicology – Universitetet i Oslo;2;corpus;2;
+e60a0ddeb81db4d7;https://uio.no/studier/emner/hf/imv/MUS4311/index.html;MUS4311 – Music and Cultural Studies – Universitetet i Oslo;2;corpus;2;
+1a41c0a8a998b028;https://uio.no/studier/emner/hf/imv/MUS4320/index.html;MUS4320 – Music Psychology – Universitetet i Oslo;3;corpus;2;
+cef0ad6efcb8fae1;https://uio.no/studier/emner/hf/imv/MUS4500/index.html;MUS4500 – Current musicological research – Universitetet i Oslo;2;corpus;2;
+b25c8d2eef48ce04;https://uio.no/studier/emner/hf/imv/MUS4501/index-eng.html;MUS4501 – Current musicological research (presentation-based variant) – Universitetet i Oslo;2;corpus;2;
+1225ff30a1089d56;https://uio.no/studier/emner/hf/imv/MUS4605/index.html;MUS4605 – Research Seminar in Popular Music – Universitetet i Oslo;2;corpus;2;
+41689d8a1fa7ceda;https://uio.no/studier/emner/hf/imv/MUS4687/index-eng.html;MUS4687 – Special Readings in Musicology – Universitetet i Oslo;2;corpus;2;
+248d9201015fb7a5;https://uio.no/studier/emner/matnat/ifi;Emner innen informatikk – Universitetet i Oslo;2;corpus;1;
+62bdd2d0303c086d;https://uio.no/studier/emner/matnat/ifi/DIGHEL4355/index-eng.html;DIGHEL4355 – Health Services and Information needs – Universitetet i Oslo;2;corpus;2;
+6c63f7ee62f2c5fc;https://uio.no/studier/emner/matnat/ifi/DIGHEL4370/index.html;DIGHEL4370 – Project in Digital Health – Universitetet i Oslo;2;corpus;2;
+0d4605f09a5c5824;https://uio.no/studier/emner/matnat/ifi/IN-STK5000/index-eng.html;IN-STK5000 – Responsible Data Science – Universitetet i Oslo;2;corpus;2;
+b6182b3348c83e6d;https://uio.no/studier/emner/matnat/ifi/IN-STK9000/index-eng.html;IN-STK9000 – Responsible Data Science – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+e17a7f07a4640513;https://uio.no/studier/emner/matnat/ifi/IN2160/index-eng.html;IN2160 – Probabilistic Machine Learning – Universitetet i Oslo;2;corpus;2;
+9bd299bf8aed58e9;https://uio.no/studier/emner/matnat/ifi/IN3000/index-eng.html;IN3000 – Operating Systems – Universitetet i Oslo;2;corpus;2;
+3681ab1ce04bd602;https://uio.no/studier/emner/matnat/ifi/IN3015/index-eng.html;IN3015 – Ultrasound Imaging – Universitetet i Oslo;2;corpus;2;
+4a63d6987927382e;https://uio.no/studier/emner/matnat/ifi/IN3020/index-eng.html;IN3020 – Database Systems – Universitetet i Oslo;2;corpus;2;
+77eeec27110c9d75;https://uio.no/studier/emner/matnat/ifi/IN3030/index-eng.html;IN3030 – Efficient Parallel Programming – Universitetet i Oslo;2;corpus;2;
+b78f954d692ea9a0;https://uio.no/studier/emner/matnat/ifi/IN3050/index-eng.html;IN3050 – Introduction to Artificial Intelligence and Machine Learning – Universitetet i Oslo;2;corpus;2;
+47856454906a95e9;https://uio.no/studier/emner/matnat/ifi/IN3060/index-eng.html;IN3060 – Semantic Technologies – Universitetet i Oslo;2;corpus;2;
+7ca6b27516a7711f;https://uio.no/studier/emner/matnat/ifi/IN3070/index-eng.html;IN3070 – Logic – Universitetet i Oslo;2;corpus;2;
+eaf04b1a519ff3f3;https://uio.no/studier/emner/matnat/ifi/IN3120/index-eng.html;IN3120 – Search Technology – Universitetet i Oslo;2;corpus;2;
+4279f1be0872637a;https://uio.no/studier/emner/matnat/ifi/IN3130/index-eng.html;IN3130 – Algorithms: Design and Efficiency – Universitetet i Oslo;2;corpus;2;
+5389f5af94850a37;https://uio.no/studier/emner/matnat/ifi/IN3140/index-eng.html;IN3140 – Introduction to Robotics  – Universitetet i Oslo;2;corpus;2;
+fcdc2787d69ed8d1;https://uio.no/studier/emner/matnat/ifi/IN3170/index-eng.html;IN3170 – Microelectronics – Universitetet i Oslo;2;corpus;2;
+d403b8aa42552698;https://uio.no/studier/emner/matnat/ifi/IN3190/index-eng.html;IN3190 – Digital Signal Processing – Universitetet i Oslo;2;corpus;2;
+2097a6d5b6c738bc;https://uio.no/studier/emner/matnat/ifi/IN3200/index-eng.html;IN3200 – High-Performance Computing and Numerical Projects – Universitetet i Oslo;2;corpus;2;
+1f752ae195dfded3;https://uio.no/studier/emner/matnat/ifi/IN3210/index.html;IN3210 – Network and Communications Security – Universitetet i Oslo;2;corpus;2;
+f3a605506d2e2065;https://uio.no/studier/emner/matnat/ifi/IN3230/index-eng.html;IN3230 – Computer Networks – Universitetet i Oslo;2;corpus;2;
+b89ebe18452da591;https://uio.no/studier/emner/matnat/ifi/IN3240/index-eng.html;IN3240 – Software Testing – Universitetet i Oslo;2;corpus;2;
+b4fa5742af8134a6;https://uio.no/studier/emner/matnat/ifi/IN3250/index-eng.html;IN3250 – Project Assignment in Informatics: Interaction Design – Universitetet i Oslo;2;corpus;2;
+af215a29ec91a6da;https://uio.no/studier/emner/matnat/ifi/IN3260/index-eng.html;IN3260 – Project Assignment in Informatics: Computer Networking – Universitetet i Oslo;2;corpus;2;
+7b8b01dccd72e567;https://uio.no/studier/emner/matnat/ifi/IN3310/index-eng.html;IN3310 – Deep Learning for Image Analysis – Universitetet i Oslo;2;corpus;2;
+1b27673580bdbb37;https://uio.no/studier/emner/matnat/ifi/IN4000/index-eng.html;IN4000 – Operating Systems – Universitetet i Oslo;2;corpus;2;
+691964020c7ff18b;https://uio.no/studier/emner/matnat/ifi/IN4015/index-eng.html;IN4015 – Ultrasound Imaging – Universitetet i Oslo;2;corpus;2;
+30df808a2407838b;https://uio.no/studier/emner/matnat/ifi/IN4020/index-eng.html;IN4020 – Database Systems – Universitetet i Oslo;2;corpus;2;
+d1bd051f0420662c;https://uio.no/studier/emner/matnat/ifi/IN4030/index-eng.html;IN4030 – Introduction to Bioinformatics – Universitetet i Oslo;2;corpus;2;
+08df75d419432075;https://uio.no/studier/emner/matnat/ifi/IN4050/index-eng.html;IN4050 – Introduction to Artificial Intelligence and Machine Learning – Universitetet i Oslo;2;corpus;2;
+9d64ce1f1c0c48fa;https://uio.no/studier/emner/matnat/ifi/IN4060/index-eng.html;IN4060 – Semantic Technologies – Universitetet i Oslo;2;corpus;2;
+0063ce00cb43a649;https://uio.no/studier/emner/matnat/ifi/IN4070/index-eng.html;IN4070 – Logic – Universitetet i Oslo;2;corpus;2;
+60ad53adbb5beeb5;https://uio.no/studier/emner/matnat/ifi/IN4080/index.html;IN4080 – Natural Language Processing – Universitetet i Oslo;2;corpus;2;
+299474a6d8c5dbfa;https://uio.no/studier/emner/matnat/ifi/IN4120/index-eng.html;IN4120 – Search Technology – Universitetet i Oslo;2;corpus;2;
+97645e69b7320e31;https://uio.no/studier/emner/matnat/ifi/IN4140/index-eng.html;IN4140 – Introduction to Robotics  – Universitetet i Oslo;2;corpus;2;
+be80563ae83a75d0;https://uio.no/studier/emner/matnat/ifi/IN4150/index-eng.html;IN4150 – Digital Ecosystems – Universitetet i Oslo;2;corpus;2;
+8d3c7a88aaefb11b;https://uio.no/studier/emner/matnat/ifi/IN4170/index-eng.html;IN4170 – Microelectronics – Universitetet i Oslo;2;corpus;2;
+cc7980070f2594ed;https://uio.no/studier/emner/matnat/ifi/IN4180/index.html;IN4180 – Cyber Operations – Universitetet i Oslo;2;corpus;2;
+0d7a97a4b13bb01e;https://uio.no/studier/emner/matnat/ifi/IN4190/index-eng.html;IN4190 – Digital Signal Processing – Universitetet i Oslo;2;corpus;2;
+f7cbc01f72af691e;https://uio.no/studier/emner/matnat/ifi/IN4200/index-eng.html;IN4200 – High-Performance Computing and Numerical Projects – Universitetet i Oslo;2;corpus;2;
+e8103939a59d6c90;https://uio.no/studier/emner/matnat/ifi/IN4210/index.html;IN4210 – Network and Communications Security – Universitetet i Oslo;2;corpus;2;
+003ac0410df556bc;https://uio.no/studier/emner/matnat/ifi/IN4230/index-eng.html;IN4230 – Computer Networks – Universitetet i Oslo;2;corpus;2;
+c0e1a0f3ff7f8b14;https://uio.no/studier/emner/matnat/ifi/IN4240/index-eng.html;IN4240 – Software Testing – Universitetet i Oslo;2;corpus;2;
+aa3efee7f6b0bd8f;https://uio.no/studier/emner/matnat/ifi/IN4260MCT/index.html;IN4260MCT – Networked Systems and Creative Computing – Universitetet i Oslo;2;corpus;2;
+97b15a40c7c13939;https://uio.no/studier/emner/matnat/ifi/IN4270/index.html;IN4270 – Digital Business Development – Universitetet i Oslo;2;corpus;2;
+a75ddd05ff52ea7c;https://uio.no/studier/emner/matnat/ifi/IN4310/index.html;IN4310 – Deep Learning for Image Analysis – Universitetet i Oslo;2;corpus;2;
+ea871912f8405fa5;https://uio.no/studier/emner/matnat/ifi/IN4330/index-eng.html;IN4330 – Efficient Parallel Programming – Universitetet i Oslo;2;corpus;2;
+de1a26bea135291f;https://uio.no/studier/emner/matnat/ifi/IN4340/index-eng.html;IN4340 – Engaged qualitative research methods  – Universitetet i Oslo;2;corpus;2;
+6d18b24ea0574153;https://uio.no/studier/emner/matnat/ifi/IN4380/index.html;IN4380 – Digital Transformation of Healthcare – Universitetet i Oslo;2;corpus;2;
+e9306fd5d05a61b9;https://uio.no/studier/emner/matnat/ifi/IN5000/index.html;IN5000 – Qualitative Research Methods – Universitetet i Oslo;2;corpus;2;
+bdfbfa1b7df8111a;https://uio.no/studier/emner/matnat/ifi/IN5010/index.html;IN5010 – Design, Technology and Society – Universitetet i Oslo;2;corpus;2;
+4390dfb0b589209f;https://uio.no/studier/emner/matnat/ifi/IN5020/index-eng.html;IN5020 – Distributed Systems – Universitetet i Oslo;2;corpus;2;
+2f40a530c646eeb2;https://uio.no/studier/emner/matnat/ifi/IN5031/index-eng.html;IN5031 – Protocols and AI for Future Internet – Universitetet i Oslo;2;corpus;2;
+a4817ef119f92d12;https://uio.no/studier/emner/matnat/ifi/IN5040/index.html;IN5040 – Advanced Database Systems for Big Data – Universitetet i Oslo;2;corpus;2;
+5c0e06d90b3c19e9;https://uio.no/studier/emner/matnat/ifi/IN5050/index-eng.html;IN5050 – Programming heterogeneous multi-core architectures – Universitetet i Oslo;2;corpus;2;
+f904a6d80f099fa6;https://uio.no/studier/emner/matnat/ifi/IN5060/index-eng.html;IN5060 – Quantitative Performance Analysis – Universitetet i Oslo;2;corpus;2;
+0cb85053986751c3;https://uio.no/studier/emner/matnat/ifi/IN5110/index.html;IN5110 – Specification and Verification of Parallel Systems – Universitetet i Oslo;2;corpus;2;
+d9ee01c21d3740ec;https://uio.no/studier/emner/matnat/ifi/IN5120/index-eng.html;IN5120 – Tangible interaction – Universitetet i Oslo;2;corpus;2;
+cd8a564a86ae9796;https://uio.no/studier/emner/matnat/ifi/IN5140/index-eng.html;IN5140 – Smart processes and agile methods in software engineering – Universitetet i Oslo;2;corpus;2;
+ee865337a9e0c1fc;https://uio.no/studier/emner/matnat/ifi/IN5160/index.html;IN5160 – Digital Leadership – Universitetet i Oslo;2;corpus;2;
+6db04ce613c5aead;https://uio.no/studier/emner/matnat/ifi/IN5170/index-eng.html;IN5170 – Models of Concurrency – Universitetet i Oslo;2;corpus;2;
+6b74dfd9c968e881;https://uio.no/studier/emner/matnat/ifi/IN5180/index.html;IN5180 – Analog Microelectronics Design – Universitetet i Oslo;2;corpus;2;
+aec7ec0a3a577c7f;https://uio.no/studier/emner/matnat/ifi/IN5190/index.html;IN5190 – Design for Sustainability – Universitetet i Oslo;2;corpus;2;
+2439db8a8718bfed;https://uio.no/studier/emner/matnat/ifi/IN5200/index-eng.html;IN5200 – Advanced Digital System Design – Universitetet i Oslo;2;corpus;2;
+9c425e4e164e0037;https://uio.no/studier/emner/matnat/ifi/IN5210/index.html;IN5210 – Information Systems – Universitetet i Oslo;2;corpus;2;
+4d65298dd3b83dd5;https://uio.no/studier/emner/matnat/ifi/IN5220/index.html;IN5220 – Advanced mixed-signal CMOS integrated circuit design – Universitetet i Oslo;2;corpus;2;
+af0452a40bcbe902;https://uio.no/studier/emner/matnat/ifi/IN5230/index-eng.html;IN5230 – Electronic Noise - Estimates and Countermeasures – Universitetet i Oslo;2;corpus;2;
+3b748b238f144b55;https://uio.no/studier/emner/matnat/ifi/IN5240/index-eng.html;IN5240 – Design of CMOS RF-Integrated Circuits – Universitetet i Oslo;2;corpus;2;
+7012c92cc2eeb490;https://uio.no/studier/emner/matnat/ifi/IN5260/index.html;IN5260 – Low Power IoT nodes – Universitetet i Oslo;2;corpus;2;
+9e4226adcc104d61;https://uio.no/studier/emner/matnat/ifi/IN5290/index.html;IN5290 – Ethical Hacking – Universitetet i Oslo;2;corpus;2;
+b6f5bfa9a25da114;https://uio.no/studier/emner/matnat/ifi/IN5310/index.html;IN5310 – Advanced Deep Learning for Image Analysis – Universitetet i Oslo;2;corpus;2;
+094bb8566ee3026c;https://uio.no/studier/emner/matnat/ifi/IN5320/index.html;IN5320 – Development in platform ecosystems – Universitetet i Oslo;2;corpus;2;
+356c109a24cb82b6;https://uio.no/studier/emner/matnat/ifi/IN5340/index-eng.html;IN5340 – Statistical Signal Processing – Universitetet i Oslo;2;corpus;2;
+cffab3fe2dd1c565;https://uio.no/studier/emner/matnat/ifi/IN5350/index-eng.html;IN5350 – CMOS Image Sensor Design – Universitetet i Oslo;2;corpus;2;
+9095711ceee7ec38;https://uio.no/studier/emner/matnat/ifi/IN5370/index-eng.html;IN5370 – ICT and Global Inequalities – Universitetet i Oslo;2;corpus;2;
+e78fb70d6267ebb7;https://uio.no/studier/emner/matnat/ifi/IN5380/index-eng.html;IN5380 – Compiler Construction – Universitetet i Oslo;2;corpus;2;
+e3833da5f43e07cb;https://uio.no/studier/emner/matnat/ifi/IN5410/index-eng.html;IN5410 – Energy Informatics – Universitetet i Oslo;2;corpus;2;
+ffc019e313cb0a63;https://uio.no/studier/emner/matnat/ifi/IN5420/index.html;IN5420 – Distributed Blockchain Technologies – Universitetet i Oslo;2;corpus;2;
+236698f3980b1d91;https://uio.no/studier/emner/matnat/ifi/IN5431/index.html;IN5431 – IT and Management  – Universitetet i Oslo;2;corpus;2;
+66ef1a31b2537173;https://uio.no/studier/emner/matnat/ifi/IN5440/index.html;IN5440 – Selected topics in static analysis – Universitetet i Oslo;2;corpus;2;
+3eaaeadfc63c806c;https://uio.no/studier/emner/matnat/ifi/IN5450/index.html;IN5450 – Array Signal Processing – Universitetet i Oslo;2;corpus;2;
+6a0e5475275def1a;https://uio.no/studier/emner/matnat/ifi/IN5460/index-eng.html;IN5460 – Artificial Intelligence for Energy Informatics – Universitetet i Oslo;2;corpus;2;
+40e3c64af31902bf;https://uio.no/studier/emner/matnat/ifi/IN5470/index-eng.html;IN5470 – Advanced Research Topics in Design of IT – Universitetet i Oslo;2;corpus;2;
+3c1d92d058b597fb;https://uio.no/studier/emner/matnat/ifi/IN5480/index-eng.html;IN5480 – Specialization in Research in Design of IT – Universitetet i Oslo;2;corpus;2;
+53768966917b0238;https://uio.no/studier/emner/matnat/ifi/IN5490/index.html;IN5490 – Advanced Topics in Artificial Intelligence for Intelligent Systems – Universitetet i Oslo;2;corpus;2;
+f7c3f8c5761cd415;https://uio.no/studier/emner/matnat/ifi/IN5500/index-eng.html;IN5500 – Computer Supported Co-operative Work – Universitetet i Oslo;2;corpus;2;
+82435d46cff3509d;https://uio.no/studier/emner/matnat/ifi/IN5510/index-eng.html;IN5510 – Participatory experimental design – Universitetet i Oslo;2;corpus;2;
+dd021ded0b8d518e;https://uio.no/studier/emner/matnat/ifi/IN5530/index.html;IN5530 – Research Through Design – Universitetet i Oslo;2;corpus;2;
+4acbe1db72a32bb6;https://uio.no/studier/emner/matnat/ifi/IN5540/index.html;IN5540 – Privacy by Design – Universitetet i Oslo;2;corpus;2;
+aae85dd2b5e29ade;https://uio.no/studier/emner/matnat/ifi/IN5550/index.html;IN5550 – Neural Methods in Natural Language Processing – Universitetet i Oslo;2;corpus;2;
+6d08ec6f12415ec0;https://uio.no/studier/emner/matnat/ifi/IN5560/index-eng.html;IN5560 – Data governance – Universitetet i Oslo;2;corpus;2;
+281116ca308a02f2;https://uio.no/studier/emner/matnat/ifi/IN5580/index.html;IN5580 – Computability theory – Universitetet i Oslo;2;corpus;2;
+87cd286068ead8d7;https://uio.no/studier/emner/matnat/ifi/IN5590/index-eng.html;IN5590 – Rapid Prototyping of Robotic Systems – Universitetet i Oslo;2;corpus;2;
+5a5235bade2913dd;https://uio.no/studier/emner/matnat/ifi/IN5610/index.html;IN5610 – Advanced Topic in Digital Innovation – Universitetet i Oslo;2;corpus;2;
+83808cf1a040d234;https://uio.no/studier/emner/matnat/ifi/IN5630/index.html;IN5630 – Programming Language Implementation and Formalisation – Universitetet i Oslo;2;corpus;2;
+a874508412c66ee2;https://uio.no/studier/emner/matnat/ifi/IN5640/index.html;IN5640 – Developing Large Language Models – Universitetet i Oslo;2;corpus;2;
+00bf52ae831ba8d5;https://uio.no/studier/emner/matnat/ifi/IN5650/index.html;IN5650 – AI Software Engineering – Universitetet i Oslo;2;corpus;2;
+156b2235b821956d;https://uio.no/studier/emner/matnat/ifi/IN5700/index-eng.html;IN5700 – Fog and Cloud Computing – Universitetet i Oslo;2;corpus;2;
+097f28cae5aded80;https://uio.no/studier/emner/matnat/ifi/IN5800/index.html;IN5800 – Declarative Data Engineering – Universitetet i Oslo;2;corpus;2;
+d24c8c0e226a5278;https://uio.no/studier/emner/matnat/ifi/IN9000/index.html;IN9000 – Qualitative Research Methods – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+61549194cde79149;https://uio.no/studier/emner/matnat/ifi/IN9010/index.html;IN9010 – Design, Technology and Society – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+0bec3ba5968f2922;https://uio.no/studier/emner/matnat/ifi/IN9020/index.html;IN9020 – Distributed Systems – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+9e8a00d98c8bf41b;https://uio.no/studier/emner/matnat/ifi/IN9031/index-eng.html;IN9031 – Protocols and AI for Future Internet – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+88670b4baf69d911;https://uio.no/studier/emner/matnat/ifi/IN9040/index.html;IN9040 – Advanced Database Systems for Big Data – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+7aef7cad065c3f46;https://uio.no/studier/emner/matnat/ifi/IN9050/index-eng.html;IN9050 – Programming Heterogeneous Multi-Core Architectures – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+075d56760b8923a4;https://uio.no/studier/emner/matnat/ifi/IN9060/index-eng.html;IN9060 – Quantitative Performance Analysis – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+0fd59c95bfe60c06;https://uio.no/studier/emner/matnat/ifi/IN9110/index.html;IN9110 – Specification and Verification of Parallel Systems – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+ce862ee72819b647;https://uio.no/studier/emner/matnat/ifi/IN9120/index-eng.html;IN9120 – Tangible interaction – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+5db905459ddaf0d5;https://uio.no/studier/emner/matnat/ifi/IN9140/index-eng.html;IN9140 – Smart Processes and Agile Methods in Software Engineering – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+7bad45c6d2c5486e;https://uio.no/studier/emner/matnat/ifi/IN9170/index-eng.html;IN9170 – Models of Concurrency – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+10753fcd3252d2f6;https://uio.no/studier/emner/matnat/ifi/IN9200/index-eng.html;IN9200 – Advanced Digital System Design – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+ff1bfd8cd7ca64b1;https://uio.no/studier/emner/matnat/ifi/IN9210/index.html;IN9210 – Information Systems – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+028a9a1d56c265d2;https://uio.no/studier/emner/matnat/ifi/IN9220/index.html;IN9220 – Advanced mixed-signal CMOS integrated circuit design – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+a9ab57d7e09e110d;https://uio.no/studier/emner/matnat/ifi/IN9230/index-eng.html;IN9230 – Electronic Noise - Estimates and Countermeasures – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+6a915151adc39f84;https://uio.no/studier/emner/matnat/ifi/IN9240/index-eng.html;IN9240 – Design of CMOS RF-Integrated Circuits – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+d36c0fe57b4beef9;https://uio.no/studier/emner/matnat/ifi/IN9260/index.html;IN9260 – Low Power IoT nodes – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+1ef8a234255a47e1;https://uio.no/studier/emner/matnat/ifi/IN9290/index.html;IN9290 – Ethical Hacking – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+be066fdeb8f8aa80;https://uio.no/studier/emner/matnat/ifi/IN9310/index.html;IN9310 – Advanced Deep Learning for Image Analysis – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+8b5e76a89af99189;https://uio.no/studier/emner/matnat/ifi/IN9340/index-eng.html;IN9340 – Statistical Signal Processing – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+ba51c56342a26745;https://uio.no/studier/emner/matnat/ifi/IN9350/index-eng.html;IN9350 – CMOS Image Sensor Design – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+23666222bd402950;https://uio.no/studier/emner/matnat/ifi/IN9370/index-eng.html;IN9370 – ICT and Global Inequalities – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+756ef02abf25295a;https://uio.no/studier/emner/matnat/ifi/IN9410/index.html;IN9410 – Energy Informatics – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+0e96037585e40906;https://uio.no/studier/emner/matnat/ifi/IN9420/index.html;IN9420 – Distributed Blockchain Technologies – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+4a0bf3712015ba3d;https://uio.no/studier/emner/matnat/ifi/IN9440/index.html;IN9440 – Selected Topics in Static Analysis – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+17f18d701058a351;https://uio.no/studier/emner/matnat/ifi/IN9450/index.html;IN9450 – Array Signal Processing – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+f097a2e67b04bcdb;https://uio.no/studier/emner/matnat/ifi/IN9460/index-eng.html;IN9460 – Artificial Intelligence for Energy Informatics – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+12c91462c93e811d;https://uio.no/studier/emner/matnat/ifi/IN9490/index.html;IN9490 – Advanced Topics in Artificial Intelligence for Intelligent Systems – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+c415e5fa9b926ff8;https://uio.no/studier/emner/matnat/ifi/IN9500/index-eng.html;IN9500 – Computer Supported Co-operative Work – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+6ddf0f6fb3151789;https://uio.no/studier/emner/matnat/ifi/IN9510/index-eng.html;IN9510 – Participatory experimental design – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+f4e295fe5c32f7b4;https://uio.no/studier/emner/matnat/ifi/IN9530/index.html;IN9530 – Research Through Design – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+4c0a9083f1e061c7;https://uio.no/studier/emner/matnat/ifi/IN9540/index.html;IN9540 – Privacy by Design – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+1723910bcd6edf15;https://uio.no/studier/emner/matnat/ifi/IN9550/index.html;IN9550 – Neural Methods in Natural Language Processing – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+9497907044b96ee6;https://uio.no/studier/emner/matnat/ifi/IN9570/index-eng.html;IN9570 – Distributed Objects – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+e82391ef09f3a297;https://uio.no/studier/emner/matnat/ifi/IN9580/index.html;IN9580 – Computability theory – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+733fa9062918f62a;https://uio.no/studier/emner/matnat/ifi/IN9600/index-eng.html;IN9600 – Programming Ubiquitous Things – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+31ac94598257a064;https://uio.no/studier/emner/matnat/ifi/IN9630/index.html;IN9630 – Programming Language Implementation and Formalisation – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+b659fc4cdb8aae59;https://uio.no/studier/emner/matnat/ifi/IN9700/index-eng.html;IN9700 – Fog and Cloud Computing – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+e987676fb24e8263;https://uio.no/studier/emner/matnat/ifi/IN9900/index.html;IN9900 – Selected Theoretical Topics in Information Systems Development – Universitetet i Oslo;2;corpus;2;kurs doktorancki (poziom PhD)
+185b7fe7772a4bcf;https://uio.no/studier/emner/matnat/ifi/ITEVU4330/index-eng.html;ITEVU4330 – Robust and secure code – Universitetet i Oslo;2;corpus;2;
+f0fbbf0e3f044bbb;https://uio.no/studier/emner/matnat/ifi/SIFI2000/index.html;SIFI2000 – Foundations of Digitalization – Universitetet i Oslo;2;corpus;2;
+1472dd13e8afce3f;https://uio.no/studier/emner/matnat/ifi/SIFI2100/index.html;SIFI2100 – Programming: Principles and Practice – Universitetet i Oslo;2;corpus;2;
+4396d82044ceea18;https://uio.no/studier/emner/matnat/ifi/SIFI2200/index.html;SIFI2200 – Digital Innovation – Universitetet i Oslo;2;corpus;2;
+edceb18251bb2bc6;https://uio.no/studier/emner/matnat/ifi/SIFI2300/index.html;SIFI2300 – Artificial Intelligence and Digitalization – Universitetet i Oslo;2;corpus;2;
+a644be19068093f2;https://uio.no/studier/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+c8efe000d400892f;https://uio.no/studier/om/index.html;Om studier - Universitetet i Oslo;4;corpus;0;
+06ccf45065ba8cdf;https://uio.no/studier/opptak/index.html;Opptak - Universitetet i Oslo;4;corpus;0;
+c88d91ef54675846;https://uio.no/studier/program/eng-program/technology-systems;Technology Systems: Science and Engineering (bachelor) – University of Oslo;5;corpus;1;strona programu: link do /structure z listą kursów (sprawdzone na żywo)
+b9f718900b4dab98;https://uio.no/studier/program/eng-program/technology-systems/index.html;Technology Systems: Science and Engineering (bachelor) – University of Oslo;5;corpus;1;strona programu: link do /structure z listą kursów (sprawdzone na żywo)
+7924bea921d93900;https://uio.no/studier/ressurser/index.html;Læringsressurser - Universitetet i Oslo;4;corpus;0;
+1767c5a29ccb0902;https://uio.no/studier/tilrettelegging-permisjon/tilrettelegging-studiehverdagen/hvilerom.html;"Hvilerom
+       - Universitetet i Oslo";4;corpus;0;
+d2e46f82bf415959;https://uio.no/tjenester;Tjenester og verktøy - Universitetet i Oslo;3;corpus;0;
+f1e1d576c5e181b1;https://uio.no/tjenester/eiendom/byggearbeider;Eiendomsavdelingen informerer - Universitetet i Oslo;4;corpus;0;
+ba8233c9fe8030b2;https://uio.no/tjenester/index.html?authTarget=;Logg inn på Weblogin;4;corpus;0;przekierowanie do logowania (Weblogin)
+723ab34c8f651f24;https://uioenergi.uio.no/;Forsiden - UiO:Energi og miljø;4;corpus;0;
+47d1906bafa0632f;https://uniforum.uio.no/;Uniforum - Uniforum;4;corpus;0;
+ff27d812dce72b2a;https://unirand.uio.no/;Unirand - Forside;4;corpus;0;
+8c4ffc8e435b9670;https://usit.uio.no/;Forsiden - IT-avdelingen;4;corpus;0;
+00c7f64c2f295be2;https://uv.uio.no/;Forside - Det utdanningsvitenskapelige fakultet;4;corpus;0;
+631417423652d74c;https://uv.uio.no/cemo;Forside CEMO - CEMO - Senter for pedagogiske målinger;4;corpus;0;
+5c7914125f035529;https://uv.uio.no/cemo/english/index.html;Centre for Educational Measurement - CEMO - Centre for Educational Measurement;5;corpus;0;
+4ae43a1cdeadbc94;https://uv.uio.no/create;Forsiden - CREATE - Senter for forskning på likhet i utdanning;4;corpus;0;
+09633b66f910e2da;https://uv.uio.no/create/english/index.html;Home - CREATE - Centre for Research on Equality in Education;5;corpus;0;
+bdbb41bda1e508d3;https://uv.uio.no/english/about/getting-around;Getting Around at The Faculty of Educational Sciences - Faculty of Educational Sciences;5;corpus;0;
+545945a93a1c86a8;https://uv.uio.no/english/index.html;Home - Faculty of Educational Sciences;5;corpus;1;link w treści do listy kursów: english/studies/courses/education
+4b71e61af620a715;https://uv.uio.no/ils;Forside - Institutt for lærerutdanning og skoleforskning;4;corpus;0;
+d7fc92c37de83b1b;https://uv.uio.no/ils/english/index.html;Home - Department of Teacher Education and School Research;5;corpus;0;
+e82b3fb0e1394d11;https://uv.uio.no/iped;Forside - Institutt for pedagogikk;4;corpus;0;
+b4af09aba7f9b39e;https://uv.uio.no/iped/english;Home - Department of Education;5;corpus;1;link w treści do listy kursów: english/studies/courses/education
+897de86f5f9da459;https://uv.uio.no/isp;Forside - Institutt for spesialpedagogikk;4;corpus;0;
+6bc66e7c3dd2b387;https://uv.uio.no/isp/english/index.html;Home - Department of Special Needs Education;5;corpus;1;link w treści do listy kursów: english/studies/courses/education/isp
+e5b90d2dcc8d1a16;https://uv.uio.no/om/finn-fram;Finn fram på UV - Det utdanningsvitenskapelige fakultet;4;corpus;0;
+9d12f4efa0f8600c;https://uv.uio.no/om/klima-miljo/index.html;Bærekraft ved UV - Det utdanningsvitenskapelige fakultet;4;corpus;0;
+0844656c542d9c2e;https://uv.uio.no/om/samarbeid/index.html;Samarbeid med UV - Det utdanningsvitenskapelige fakultet;5;corpus;0;
+04c99aebb09dad70;https://uv.uio.no/om/strategi/dokumenter/berekraftstrategi-uv-offentliggjort-v3.pdf;;5;pdf;0;PDF
+1cf39d7f5fe36a5d;https://uv.uio.no/quint;QUINT - QUINT – Kvalitet i Nordisk Undervisning;4;corpus;0;
+c50f6d636a0453d7;https://uv.uio.no/quint/english/index.html;QUINT - QUINT – Quality in Nordic Teaching;5;corpus;0;
+356eca97d75e3667;https://uv.uio.no/spedaims/english/index.html;Centre for Research on Special Needs Education and Inclusive Practice (SpedAims) - Centre for Research on Special Needs Education and Inclusive Practice (SpedAims);5;corpus;0;
+9780c9c1b6826cec;https://uv.uio.no/spedaims/index.html;Senter for spesialpedagogisk forskning og inkludering (SpedAims) - Senter for spesialpedagogisk forskning og inkludering (SpedAims);4;corpus;0;
+ec78c983ba6eef4e;https://www-int.uio.no/inted/english;INTED - Center for Interdisciplinary Education - INTED - Center for Interdisciplinary Education;5;corpus;0;
