@@ -81,15 +81,17 @@ class dom_templates:
 
     def is_parent(self, child_links, min_links=3):
         count = 0
-        for child in child_links:
+        for child in child_links or []:
             if self.match_goal_url(child["href"]):
                 count+=1
             else:
                 for path in child.get("dom_paths") or []:
                     cluster = self.match_vector(path)
-                    if cluster is not None and (cluster.goal_links and cluster.goal_evidence(self.margin)) or (cluster.ancestor_links and cluster.ancestor_evidence(self.margin)):
+                    if cluster is not None and ((cluster.goal_links and cluster.goal_evidence(self.margin)) or
+                            (cluster.ancestor_links and cluster.ancestor_evidence(self.margin))):
                         count+=1
-            return count >= min_links
+                        break
+        return count >= min_links
 
     def allow_link(self, link):
         dom_paths = (link.get("dom_paths") if isinstance(link, dict) else link.dom_paths) or []

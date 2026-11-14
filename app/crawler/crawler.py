@@ -8,6 +8,7 @@ import os
 import asyncio
 import json
 import re
+import logging
 import httpx
 import lxml.html
 import lxml.etree
@@ -23,6 +24,7 @@ from app.pdf_extractor.utils import pdf_to_markdown
 import numpy as np
 from numpy import ndarray
 
+logger = logging.getLogger(__name__)
 
 SCRAPER_DIR = os.path.dirname(__file__)
 LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
@@ -178,9 +180,11 @@ class Pdf_download:
 
     async def run(self, links, grade_pdf, templates=None):
         pdfs = []
+        self.skipped = 0
         async with httpx.AsyncClient(follow_redirects=True, timeout=30, verify=False) as client:
             for link in links:
                 if templates and not templates.allow_link(link):
+                    self.skipped += 1
                     continue
                 pdf = await self.download(client, link)
                 if pdf:
@@ -294,10 +298,12 @@ class Page_analysis:
         return candidates
 
     async def run(self, link_list, grade_site, templates=None):
+        self.skipped = 0
         async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
             candidates = []
             for link in link_list:
                 if templates and not templates.allow_link(link):
+                    self.skipped += 1
                     continue
                 link_str = link['href']
                 result = await crawler.arun(link_str, config = self.config)
@@ -433,12 +439,15 @@ class Crawl:
                 return "frontier empty"
             pdf_links = [link for link in links if is_pdf(link['href']) and self.is_relevant(link)]
             page_links = [link for link in links if not is_pdf(link['href']) and self.is_relevant(link)]
+            possible = len(page_links) + len(pdf_links)
             dom = templates if isinstance(templates, dom_templates) else None
             if dom:
                 page_links = self.match_dom_template(page_links, dom)
                 pdf_links = self.match_dom_template(pdf_links, dom)
+            rejected = possible - len(page_links) - len(pdf_links)
             page_links = page_links[:self.max_pages - self.pages_scraped]
-            pdfs = asyncio.run(Pdf_download(self.og_link).run(pdf_links, self.grade_pdf, dom))
+            downloader = Pdf_download(self.og_link)
+            pdfs = asyncio.run(downloader.run(pdf_links, self.grade_pdf, dom))
             # self.grade_pdfs(pdfs)
             self.all_pdfs.extend(pdfs)
             self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
@@ -456,6 +465,10 @@ class Crawl:
             self.goal_pages.extend(candidate for candidate in candidates if candidate.score == 2)
             self.pages_scraped += len(candidates)
             candidates += self.reuse_cached(cached_links, page_links)
+            if dom:
+                rejected += downloader.skipped + (self.analysis.skipped if new_links else 0)
+                self.rejected, self.possible = self.rejected + rejected, self.possible + possible
+                logger.info(f"rerun level {self.depth + 1}: rejected {rejected}/{possible} links")
             if not candidates:
                 return "no candidates survived filtering"
             candidates.sort(key=Page_analysis.rank_key, reverse=True)
@@ -492,12 +505,14 @@ class Crawl:
         self.roots = [[self.og_link]]
         self.visited = {normalize(self.og_link)}
         self.all_candidates, self.all_pdfs, self.goal_pages = [], [], []
-        self.pages_scraped = self.goals_found = self.depth = 0
+        self.pages_scraped = self.goals_found = self.depth = self.rejected = self.possible = 0
         self.max_pages = max_pages
         self.goals_needed = float("inf")
         self.stop_reason = self.explore(templates)
 
         print(f"rerun stop: {self.stop_reason} (levels: {self.depth}, pages: {self.pages_scraped}, goals: {self.goals_found})")
+        logger.info(f"rerun rejected {self.rejected}/{self.possible} links "
+                    f"({100 * self.rejected / max(1, self.possible):.0f}%)")
         goal_pdfs = [pdf for pdf in self.all_pdfs if pdf.score == 2]
         return self.goal_pages, goal_pdfs
 
