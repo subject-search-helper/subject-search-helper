@@ -34,4 +34,5 @@ ACTIVE_MODELS = {
     "matching": "e5",
 }
 
+RANKING = "e5_ft+bge_ft"
 USE_FINETUNED = True
