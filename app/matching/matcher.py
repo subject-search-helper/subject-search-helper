@@ -1,11 +1,17 @@
 from functools import cache
 import numpy as np
 from app.llm.qwen3 import Qwen3Embedding, Qwen3Reranker, Truncator
+import app.config as config
+from app.llm import client
+from app.llm.prompts import get_prompt, JUDGE_SCHEMA
 import re
+import logging
+
+logger = logging.getLogger(__name__)
 
 POOL = 30
 thesis_course = re.compile(r"\bthesis\b|master'?s?\b|masteroppgave|\bphd\b", re.I)
-thesis_query = re.compile(r"thesis|master|dyplom|magister|doktor|\bphd\b", re.I)
+thesis_query = re.compile(r"\bthesis\b|master|dyplom|magister|doktor|\bphd\b", re.I)
 
 @cache
 def truncator():
@@ -56,6 +62,20 @@ def rank(queries, docs, k, pool = POOL):
         result.append(rr.rerank(query, docs, candidates)[:k])
     return result
 
+def judge(query, candidates, k = 3):
+    """LLM judges if the candidates are similar or not"""
+    accepted = []
+    for c in candidates:
+        prompt = get_prompt("course_judge", student = query[:700], candidate = card_text(c)[:700])   
+        answer = client.chat_json(prompt, config.JUDGE_MODEL, max_tokens = 40, schema = JUDGE_SCHEMA)
+        if answer is None:
+            logger.warning("Model didn't give an answer")
+            continue
+        if answer["kind"] == "course" and answer["rating"] >= 1:
+            accepted.append(c)
+        if len(accepted) == k:
+            break
+    return accepted
 
 def select_by_titles(queries, courses, k = 20):
     """Pick cards to download by comparing the course description with catalogue titles."""
@@ -63,7 +83,7 @@ def select_by_titles(queries, courses, k = 20):
     return [[courses[i] for i in idx] for idx in rank(queries, titles, k)]
 
 
-def match(query, courses, k = 3, term = None):
+def match(query, courses, k = 9, term = None):
     """Return the best matches by comparing with the title and description of each card."""
     courses = check_if_thesis(courses, query, k)
     if term is not None:

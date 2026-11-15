@@ -24,6 +24,37 @@ Page content:
 {text}
 ---"""
 
+COURSE_JUDGE = """You compare university courses from two different universities.
+First decide what the candidate is:
+- course: a description of one course or subject with learning content.
+- thesis: a master or PhD thesis, project work, or internship.
+- exam: exam papers, grading guides, or exam instructions.
+- programme: a description of a whole degree programme, a list of courses, or a general information page.
+- other: anything else.
+
+Then rate how well the candidate covers the same content as the student course.
+Ignore the titles. Compare only the topics listed in the descriptions.
+2 = most of the topics of the student course appear in the candidate.
+1 = some topics appear in the candidate.
+0 = no shared topics.
+Give 0 to everything that is not a course.
+
+Answer only with JSON: {{"kind": "course" | "thesis" | "exam" | "programme" | "other", "rating": 0 | 1 | 2}}
+
+Student course: {student}
+Candidate: {candidate}
+"""
+
+JUDGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "kind": {"type": "string", "enum": ["course", "thesis", "exam", "programme", "other"]},
+        "rating": {"type": "integer", "enum": [0, 1, 2]},
+    },
+    "required": ["kind", "rating"],
+}
+
+
 CARD_SCHEMA = {
     "type": "object",
     "properties": {"label": {"type": "string", "enum": ["card", "programme", "other"]}},
@@ -32,6 +63,7 @@ CARD_SCHEMA = {
 
 PROMPTS = {
     "card_judge" : CARD,
+    "course_judge" : COURSE_JUDGE,
     "embedding" : ("Given the description of a university course, retrieve courses of another university "
                    "that cover the same content"),
     "rerank" : "Given a web search query, retrieve relevant passages that answer the query",

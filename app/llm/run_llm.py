@@ -4,10 +4,15 @@ import logging
 from app import logging_config
 import app.config as config
 from app.llm import client
-from app.llm.prompts import CARD_SCHEMA, get_prompt, reranker_prompt
+from app.llm.prompts import CARD_SCHEMA, get_prompt
 from app.llm.server import LlmServer
+from pathlib import Path
+from app.matching import catalog, matcher
 
 logger = logging.getLogger("app.llm.run_llm")
+
+CATALOG = config.ROOT / "app" / "data" / "catalogs" / "uio.no.jsonl"
+QUERIES = config.ROOT / "tests" / "matching_eval" / "data" / "queries_pg.jsonl"
 
 CARD_EXAMPLES = [
     ("card", "# Machine Learning\n\nCode: ML-101\nECTS: 5\nSemester: winter\n"
@@ -16,11 +21,6 @@ CARD_EXAMPLES = [
              "evaluation metrics, overfitting and regularization."),
     ("other", "404 Not Found. The page you requested could not be found."),
 ]
-
-QUERY = "Fluid mechanics: hydrostatics, Bernoulli equation, laminar and turbulent flow."
-GOOD = "Fluid Mechanics: flow of liquids and gases"
-BAD = "Medieval French literature"
-
 
 def check_card_judge(server):
     """Ask the card judge about example pages and compare with the expected label."""
@@ -34,40 +34,40 @@ def check_card_judge(server):
             logger.info("Answer OK: expected: %s, got: %s", expected, answer)
 
 
-
-def check_embedding(server):
-    """Embed a query and two documents, the relevant one should be closer."""
+def check_match(server, titles = None):
+    """Match the student cards with the catalogue, let the judge check the candidates and log the best courses."""
     server.load(config.EMB_MODEL)
-    vectors = client.embed([QUERY, GOOD, BAD], config.EMB_MODEL)
-    good = vectors[0] @ vectors[1]
-    bad = vectors[0] @ vectors[2]
-    if good <= bad:
-        logger.warning("Embedding wrong answer: size %s, good %.3f, bad %.3f", vectors.shape[1], good, bad)
-    else:
-        logger.info("Embedding good answer: size %s, good %.3f, bad %.3f", vectors.shape[1], good, bad)
-    
-
-
-def check_reranker(server):
-    """Score a relevant and an irrelevant document with the reranker through /completion."""
     server.load(config.RER_MODEL)
-    good = client.yes_no_score(reranker_prompt(QUERY, GOOD), config.RER_MODEL)
-    bad = client.yes_no_score(reranker_prompt(QUERY, BAD), config.RER_MODEL)
-    if bad > good:
-        logger.warning("Reranker wrong answer: good %.3f, bad %.3f", good, bad)
-    else:
-        logger.info("Reranker good answer: good %.3f, bad %.3f", good, bad)
-
+    courses = catalog.load(CATALOG)
+    students = [json.loads(line) for line in QUERIES.open(encoding = "utf-8")]
+    if titles:
+        students = [s for s in students if s["title"] in titles]
+    logger.info("Courses number: %s, student courses: %s", len(courses), len(students))
+    results = []
+    for student in students:
+        query = f"{student['title']}. {student['description']}"
+        results.append((student, query, matcher.match(query, courses, term = student["term"])))
+    server.load(config.JUDGE_MODEL)
+    for student, query, best in results:
+        accepted = matcher.judge(query, best)
+        logger.info("Student card: %s (%s)", student["title"], student["term"])
+        for i, b in enumerate(accepted, 1):
+            logger.info("%d. %s | %s", i, b.title, b.url)
+        if not accepted:
+            logger.info("No match")
+        elif len({c.title for c in accepted}) < len(accepted):
+            logger.warning("Duplicates in top %d", len(accepted))
 
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", choices = ["card", "emb", "rer", "all"], default = "all")
+    parser.add_argument("--check", choices = ["card", "all", "match"], default = "all")
     parser.add_argument("--models-max", type = int, default = 1)
+    parser.add_argument("--titles", nargs = "+", default = None)
     args = parser.parse_args()
 
-    checks = {"card": check_card_judge, "emb": check_embedding, "rer": check_reranker}
+    checks = {"card": check_card_judge, "match": lambda server: check_match(server, args.titles)}
     names = list(checks) if args.check == "all" else [args.check]
 
     with LlmServer(models_max = args.models_max) as server:
