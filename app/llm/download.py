@@ -38,5 +38,20 @@ def check_vram():
     return total, free
 
 
+def wait_for_vram(needed, timeout = 60):
+    """Wait until at least needed MiB of VRAM is free, return False when it is not."""
+    deadline = time.monotonic() + timeout
+    while True:
+        vram = check_vram()
+        if vram is None:
+            return True
+        total, free = vram
+        if free >= min(needed, total - 200):
+            return True
+        if time.monotonic() > deadline:
+            logger.error("Free VRAM %d MiB, needed %d MiB", free, needed)
+            return False
+        time.sleep(2)
+
 
         
