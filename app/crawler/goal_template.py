@@ -48,13 +48,15 @@ class dom_cluster:
         return len(self.ancestor_links) / len(self.expanded) if self.expanded else 0.0
 
     def goal_evidence(self, margin):
+        '''Checks if cluster has wilson possibility of having goals'''
         return wilson_upper_bound(len(self.goal_links), len(self.all_links)) >= margin
 
     def ancestor_evidence(self, margin):
+        '''Checks if cluster has wilson possibility of having ancestors'''
         return bool(self.expanded) and wilson_upper_bound(len(self.ancestor_links), len(self.expanded)) >= margin
 
-    def keep_cluster(self, margin):
-        return self.goal_evidence(margin) or self.ancestor_evidence(margin)
+    # def keep_cluster(self, margin):
+    #     return self.goal_evidence(margin) or self.ancestor_evidence(margin)
 
 
 
@@ -63,8 +65,10 @@ class dom_templates:
     clusters: list
     threshold: float = 0.75
     margin: float = 0.05
+    parent_of: dict= field(default_factory=dict)
 
     def match_vector(self, dom_path):
+        '''Returns vector's cluster or nothing.'''
         vector = path_vector(dom_path)
         closest_cluseter = max(self.clusters, key=lambda cluster: cosine(vector, cluster.centroid), default=None)
         similarity = cosine(vector, closest_cluseter.centroid) if closest_cluseter else 0.0
@@ -73,6 +77,7 @@ class dom_templates:
         return None
 
     def match_goal_url(self, link):
+        '''Returns true if link matches template created from goal url strings.'''
         link_template = get_url_template(link)
         for cluster in self.clusters:
             if link_template in cluster.goal_url_templates:
@@ -80,6 +85,8 @@ class dom_templates:
         return False
 
     def is_parent(self, child_links, min_links=3):
+        '''Checks if at least three of link's children
+        match goals/ancestrs either by dom paths or url template.'''
         count = 0
         for child in child_links or []:
             if self.match_goal_url(child["href"]):
@@ -93,29 +100,60 @@ class dom_templates:
                         break
         return count >= min_links
 
-    def allow_link(self, link):
-        dom_paths = (link.get("dom_paths") if isinstance(link, dict) else link.dom_paths) or []
-        child_links = (link.get("child_links") if isinstance(link, dict)
-                       else getattr(link, "child_links", None)) or []
-        clusters = [cluster for cluster in (self.match_vector(path or []) for path in dom_paths)
+    def allow_candidate_expand(self, candidate_page):
+        '''Checks if candidate is valid for adding to expanding queue, by its dom path's cluster
+        and optionally its children dom/url.'''
+        if self.allow_link_download(candidate_page.dom_paths):
+            return True
+        for cluster in self.clusters:
+            if candidate_page.url in cluster.all_links and not bool(cluster.expanded):
+                return True
+        return self.is_parent(candidate_page.child_links)
+
+    def allow_link_download(self, dom_paths):
+        '''Checks if link does not lie in dead-end cluster before downloading its page contents.'''
+        clusters = [cluster for cluster in (self.match_vector(path or []) for path in dom_paths or [])
                     if cluster is not None]
         if not clusters:
             return True
-        if any(cluster.keep_cluster(self.margin) for cluster in clusters):
+        if any((cluster.goal_evidence(self.margin) or cluster.ancestor_evidence(self.margin)) for cluster in clusters):
             return True
-        return self.is_parent(child_links)
+        return False
+
 
     def update_clusters(self, candidate):
+        '''Updates clusters after each page download, to let cralwer learn also in the rerun.'''
         url = candidate.url
-        goal = {url} if candidate.score == 2 else set()
-        child_links = getattr(candidate, "child_links", None)
-        expanded = {url} if child_links is not None else set()
-        parent = {url} if self.is_parent(child_links) else set()
-        create_clusters([candidate], goal, parent, expanded, clusters=self.clusters)
+        self.parent_of[url] = candidate.parent
+
+        if candidate.score == 2:
+            goal = {url}
+            self.mark_ancestors(url)     
+        else:
+            goal = set()
+
+        # child_links = getattr(candidate, "child_links", None)
+        # expanded = {url} if child_links is not None else set()
+        # parent = {url} if self.is_parent(child_links) else set()
+        create_clusters([candidate], goal, set(), clusters=self.clusters)
+
+
+    def mark_ancestors(self, url):
+        '''Marks every page of the crawl path above the link as an expanded ancestor.'''
+        parent = self.parent_of.get(url)
+        while parent is not None:
+            for cluster in self.clusters:
+                if parent in cluster.all_links:
+                    cluster.ancestor_links.add(parent)
+                    cluster.expanded.add(parent)
+            parent = self.parent_of.get(parent)
 
 
 
-def create_templates(goal_sites, pages_by_url, heuristic = "dom_route", goal_only = False, candidates = None):
+
+def create_templates(goal_sites, heuristic = "dom_route", goal_only = False, candidates = None, pages_by_url = None):
+    '''Before crawler rerun templates are created to lead its way - making vectors using either its embedding (like in first run),
+    or dom routes of links, marking goals and ancestors'''
     templates = defaultdict(level_template)
     seen = set()
     if heuristic == "embedding":
@@ -144,31 +182,29 @@ def create_templates(goal_sites, pages_by_url, heuristic = "dom_route", goal_onl
         return templates
 
     elif heuristic == "dom_route":
-        goal_links = set()
-        ancestors = set()
-        expanded = {candidate.url for candidate in candidates if getattr(candidate, "child_links", None) is not None}
-        for goal_site in goal_sites:
-            if goal_site.url in seen:
-                continue
-            seen.add(goal_site.url)
-            goal_links.add(goal_site.url)
-            page = goal_site
-            for _ in range(goal_site.depth, 1, -1):
-                page = pages_by_url.get(page.parent)
-                if page is None or page.url in seen:
-                    break
-                seen.add(page.url)
-                ancestors.add(page.url)
-        clusters = create_clusters(candidates, goal_links, ancestors, expanded)
-        templates = dom_templates(clusters)
-        parents = {candidate.url for candidate in candidates
-                   if templates.is_parent(getattr(candidate, "child_links", None))}
-        for cluster in templates.clusters:
-            cluster.ancestor_links |= cluster.all_links & parents
+        expanded = {candidate.parent for candidate in candidates}
+        # for goal_site in goal_sites:
+        #     # if goal_site.url in seen:
+        #     #     continue
+        #     # seen.add(goal_site.url)
+        #     goal_links.add(goal_site.url)
+        #     page = goal_site
+        #     for _ in range(goal_site.depth, 1, -1):
+        #         page = pages_by_url.get(page.parent)
+        #         if page is None:
+        #             break
+        #         # seen.add(page.url)
+        #         ancestors.add(page.url)
+        goal_links = {link.url for link in goal_sites}
+        clusters = create_clusters(candidates, goal_links, expanded)
+        templates = dom_templates(clusters, parent_of={candidate.url: candidate.parent for candidate in candidates})
+        for link in goal_links:
+            templates.mark_ancestors(link)
         return templates
 
 
 def create_refrence_vector(members, depth=None):
+    '''Create vector for embedding branch of rerun from each level of the page graph.'''
     vectors = np.stack([m.vector for m in members])
     vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
     mean = vectors.mean(axis=0)
@@ -184,21 +220,25 @@ def create_refrence_vector(members, depth=None):
     return ref_vector, tolerance
 
 def angle_between(v1, v2):
+    '''Returns arccos of two vectors'''
     return np.arccos(np.clip(np.dot(v1, v2), -1.0, 1.0))
 
 
 def create_bigrams(path):
+    '''Creates couples of tokens of links tokens created from Xpath, so that information about order of tokens is contained.'''
     tokens = list(path) + ["[END]"]
     bigrams = [tokens[i] + " / " + tokens[i + 1] for i in range(len(tokens) - 1)]
     return bigrams
 
 
 def cosine(vector_a, vector_b):
+    '''Returns cosine similarity of two vectors'''
     if len(vector_a) > len(vector_b):
         vector_a, vector_b = vector_b, vector_a
     return sum(weight * vector_b.get(bigram, 0.0) for bigram, weight in vector_a.items())
 
 def unit(vector):
+    '''Returns normalized vector'''
     sum_of_squares = 0
     for weight in vector.values():
         sum_of_squares += weight * weight
@@ -210,10 +250,13 @@ def unit(vector):
 
 
 def path_vector(path):
+    '''Creates normalized path vector of {bigram: weight}'''
     return unit(Counter(create_bigrams(path)))
 
 
 def wilson_upper_bound(goals, n, z = 1.645):
+    '''Counts one sided wilson upper bound to be 95% sure next link in dead-end cluster 
+    does not lead to a goal'''
     if n == 0:
         return 1.0
     p = goals/n
@@ -224,7 +267,9 @@ def wilson_upper_bound(goals, n, z = 1.645):
     return upper_bound
 
 
-def create_clusters(candidates, goal_links, ancestor_links, expanded, clusters=None):
+def create_clusters(candidates, goal_links, expanded, clusters=None):
+    '''Creates clusters or adds vector to their cluster based on link's dom paths, keeps
+    links, ancestor links and goal_url templates. '''
     clusters = [] if clusters is None else clusters
     for candidate in sorted(candidates, key=lambda candidate: candidate.url):
         for path in candidate.dom_paths or []:
@@ -241,8 +286,6 @@ def create_clusters(candidates, goal_links, ancestor_links, expanded, clusters=N
             if candidate.url in goal_links:
                 closest_cluseter.goal_links.add(candidate.url)
                 closest_cluseter.goal_url_templates.add(get_url_template(candidate.url))
-            if candidate.url in ancestor_links:
-                closest_cluseter.ancestor_links.add(candidate.url)
             if candidate.url in expanded:
                 closest_cluseter.expanded.add(candidate.url)
     

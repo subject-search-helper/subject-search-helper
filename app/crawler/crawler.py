@@ -183,7 +183,7 @@ class Pdf_download:
         self.skipped = 0
         async with httpx.AsyncClient(follow_redirects=True, timeout=30, verify=False) as client:
             for link in links:
-                if templates and not templates.allow_link(link):
+                if templates and not templates.allow_link_download(link.get("dom_paths")):
                     self.skipped += 1
                     continue
                 pdf = await self.download(client, link)
@@ -302,7 +302,7 @@ class Page_analysis:
         async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
             candidates = []
             for link in link_list:
-                if templates and not templates.allow_link(link):
+                if templates and not templates.allow_link_download(link.get("dom_paths")):
                     self.skipped += 1
                     continue
                 link_str = link['href']
@@ -439,15 +439,17 @@ class Crawl:
                 return "frontier empty"
             pdf_links = []
             page_links = []
+            dom = templates if isinstance(templates, dom_templates) else None
+          
             with httpx.Client(follow_redirects=True, timeout=30, verify=False) as client:
                 for link in links:
                     if self.is_relevant(link):
                         (pdf_links if is_pdf(link['href'], client) else page_links).append(link)
             possible = len(page_links) + len(pdf_links)
-            dom = templates if isinstance(templates, dom_templates) else None
             if dom:
-                page_links = self.match_dom_template(page_links, dom)
-                pdf_links = self.match_dom_template(pdf_links, dom)
+                page_links = [link for link in page_links if dom.allow_link_download(link.get("dom_paths"))]
+                pdf_links = [link for link in pdf_links if dom.allow_link_download(link.get("dom_paths"))]    
+        
             rejected = possible - len(page_links) - len(pdf_links)
             page_links = page_links[:self.max_pages - self.pages_scraped]
             downloader = Pdf_download(self.og_link)
@@ -468,8 +470,14 @@ class Crawl:
             # self.grade_sites(candidates)
             self.goal_pages.extend(candidate for candidate in candidates if candidate.score == 2)
             self.pages_scraped += len(candidates)
-            candidates += self.reuse_cached(cached_links, page_links)
+            cached  = self.reuse_cached(cached_links, page_links)
+            candidates += cached
+            parents = {candidate.parent for candidate in candidates + pdfs}
             if dom:
+                for cache in cached:
+                    templates.update_clusters(cache)
+                for cluster in templates.clusters:
+                    cluster.expanded |= cluster.all_links & parents
                 rejected += downloader.skipped + (self.analysis.skipped if new_links else 0)
                 self.rejected, self.possible = self.rejected + rejected, self.possible + possible
                 logger.info(f"rerun level {self.depth + 1}: rejected {rejected}/{possible} links")
@@ -500,8 +508,8 @@ class Crawl:
         print(f"stop: {reason} (leves: {self.depth}, pages: {self.pages_scraped}, candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)})")
         from app.crawler.goal_template import create_templates
         goal_sites = self.evaluate_links(self.all_candidates, self.all_pdfs)
-        pages_by_url = {page.url: page for page in self.all_candidates}
-        templates = create_templates(goal_sites, pages_by_url, candidates= self.all_candidates + self.all_pdfs)
+        # pages_by_url = {page.url: page for page in self.all_candidates}
+        templates = create_templates(goal_sites, candidates= self.all_candidates + self.all_pdfs)
         return templates
 
     def rerun(self, templates, max_pages=15000):
@@ -584,7 +592,7 @@ class Crawl:
         if templates is None:
             return self.pick_roots(candidates) #beam
         if isinstance(templates, dom_templates):
-            return [candidate.url for candidate in self.match_dom_template(candidates, templates)]
+            return [candidate.url for candidate in candidates if templates.allow_candidate_expand(candidate)]
         return [page.url for page in self.match_template(candidates, templates)] #bfs with cutting out irrelevant
 
     def match_template(self, candidates, templates, margin=0.05):
@@ -597,8 +605,9 @@ class Crawl:
                 valid.append(candidate)
         return valid
 
-    def match_dom_template(self, candidates, templates):
-        return [candidate for candidate in candidates if templates.allow_link(candidate)]
+    # def match_dom_template(self, candidates, templates):
+    #     '''Returns candidates that satisfy criteria for being next roots.'''
+    #     return [candidate for candidate in candidates if templates.allow_download(candidate)]
 
     def expand(self, roots):
         per_root, seen = [], set()
