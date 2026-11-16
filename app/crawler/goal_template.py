@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from typing import Union
 from urllib.parse import urlparse, parse_qsl, urljoin
 import lxml.html
+
 from crawl4ai import (AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode,
                       JsonCssExtractionStrategy, LLMConfig)
 from app.crawler.helpers import *
@@ -64,8 +65,9 @@ class dom_cluster:
 class dom_templates:
     clusters: list
     threshold: float = 0.75
-    margin: float = 0.05
+    margin: float = 0.2
     parent_of: dict= field(default_factory=dict)
+    plot: Optional[object] = None
 
     def match_vector(self, dom_path):
         '''Returns vector's cluster or nothing.'''
@@ -135,7 +137,7 @@ class dom_templates:
         # child_links = getattr(candidate, "child_links", None)
         # expanded = {url} if child_links is not None else set()
         # parent = {url} if self.is_parent(child_links) else set()
-        create_clusters([candidate], goal, set(), clusters=self.clusters)
+        create_clusters([candidate], goal, set(), clusters=self.clusters, plot=self.plot)
 
 
     def mark_ancestors(self, url):
@@ -151,7 +153,8 @@ class dom_templates:
 
 
 
-def create_templates(goal_sites, heuristic = "dom_route", goal_only = False, candidates = None, pages_by_url = None):
+def create_templates(goal_sites, heuristic = "dom_route", goal_only = False, candidates = None, pages_by_url = None,
+                     live_plot = False):
     '''Before crawler rerun templates are created to lead its way - making vectors using either its embedding (like in first run),
     or dom routes of links, marking goals and ancestors'''
     templates = defaultdict(level_template)
@@ -196,10 +199,14 @@ def create_templates(goal_sites, heuristic = "dom_route", goal_only = False, can
         #         # seen.add(page.url)
         #         ancestors.add(page.url)
         goal_links = {link.url for link in goal_sites}
-        clusters = create_clusters(candidates, goal_links, expanded)
-        templates = dom_templates(clusters, parent_of={candidate.url: candidate.parent for candidate in candidates})
+        from app.crawler.cluster_plot import ClusterPlot
+        plot = ClusterPlot(live=live_plot)      # always collects points, so it can be saved even without a window
+        clusters = create_clusters(candidates, goal_links, expanded, plot=plot)
+        templates = dom_templates(clusters, parent_of={candidate.url: candidate.parent for candidate in candidates},
+                                  plot=plot)
         for link in goal_links:
             templates.mark_ancestors(link)
+        plot.refresh(clusters, force=True)      # ancestors were marked after the last draw
         return templates
 
 
@@ -267,9 +274,9 @@ def wilson_upper_bound(goals, n, z = 1.645):
     return upper_bound
 
 
-def create_clusters(candidates, goal_links, expanded, clusters=None):
+def create_clusters(candidates, goal_links, expanded, clusters=None, plot=None):
     '''Creates clusters or adds vector to their cluster based on link's dom paths, keeps
-    links, ancestor links and goal_url templates. '''
+    links, ancestor links and goal_url templates.'''
     clusters = [] if clusters is None else clusters
     for candidate in sorted(candidates, key=lambda candidate: candidate.url):
         for path in candidate.dom_paths or []:
@@ -288,5 +295,6 @@ def create_clusters(candidates, goal_links, expanded, clusters=None):
                 closest_cluseter.goal_url_templates.add(get_url_template(candidate.url))
             if candidate.url in expanded:
                 closest_cluseter.expanded.add(candidate.url)
-    
+            if plot is not None:
+                plot.add(vector, closest_cluseter, clusters, candidate.url)
     return clusters

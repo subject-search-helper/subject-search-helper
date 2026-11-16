@@ -5,6 +5,7 @@ import os
 import gzip
 import json
 from dataclasses import asdict
+from collections import defaultdict
 from datetime import datetime
 from app.embeddings.run_embeddings import get_comparison_text
 from app.crawler.crawler import Crawl
@@ -120,15 +121,20 @@ def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_
                  freeze=True, compress=False):
     host = host_of(og_link)
     started_at = now()
+    clusters = defaultdict(list)
     run_id = datetime.fromisoformat(started_at).strftime("%Y-%m-%d_%H%M%S")
     corpus = Corpus(host, run_id, enabled=freeze, compress=compress)
     crawl = Crawl(og_link, beam=beam, max_depth=max_depth, max_pages=max_pages, corpus=corpus)
     templates = crawl.run()
+    clusters = {"first_run": save_clusters(templates)}
+    templates.plot.save(os.path.join(corpus.root, "clusters_first_run.png"), templates.clusters)
     # rerun resets depth / pages_scraped / stop_reason, so first-run stats are read before it
     stats = {"depth_reached": crawl.depth, "pages_scraped": crawl.pages_scraped, "stop_reason": crawl.stop_reason}
     if rerun:
         # pages reused from the first run are not refetched, so only new pages get frozen here
         goal_pages, goal_pdfs = crawl.rerun(templates, max_pages=rerun_pages)
+        clusters["rerun_done"] = save_clusters(templates)
+        templates.plot.save(os.path.join(corpus.root, "clusters_rerun.png"), templates.clusters)
         stats["rerun"] = {"max_pages": rerun_pages, "depth_reached": crawl.depth,
                           "pages_scraped": crawl.pages_scraped, "stop_reason": crawl.stop_reason,
                           "goal_pages": len(goal_pages), "goal_pdfs": len(goal_pdfs)}
@@ -138,8 +144,22 @@ def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_
         "language": crawl.url_filter.language,
         "run_config": crawl.analysis.config.dump(),
     })
+    with open(os.path.join(corpus.root, "clusters.json"), "w", encoding="utf-8") as f:
+        json.dump(clusters, f, ensure_ascii=False, indent=2, default=str)
+
     print(f"frozen websides: {corpus.saved}")
     return corpus, templates, crawl
+
+def save_clusters(templates):
+    '''Copies cluster state, so the rerun cannot change an earlier state.'''
+    return {"threshold": templates.threshold, "margin": templates.margin,
+            "clusters": [{"id": i,
+                            "num_all_links": len(cluster.all_links), "num_goals": len(cluster.goal_links),
+                            "num_expanded": len(cluster.expanded), "num_ancestors": len(cluster.ancestor_links),
+                            "links": sorted(cluster.all_links), "goals": sorted(cluster.goal_links),
+                            "expanded": sorted(cluster.expanded), "ancestors": sorted(cluster.ancestor_links),
+                            "centroid": dict(cluster.centroid)}
+                            for i, cluster in enumerate(templates.clusters)]}
 
 
 # UNIVERSITIES = [

@@ -1,4 +1,3 @@
-'''First tier of scrapping to safe resources.'''
 from crawl4ai import (AsyncWebCrawler, BrowserConfig,
                       CrawlerRunConfig, CacheMode, DefaultMarkdownGenerator, PruningContentFilterLXML)
 from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
@@ -67,7 +66,7 @@ class Pdf_candidate:
     raw_md: Optional[str] = None
 
 
-def load_candidates(host: str) -> tuple[list[Page_candidate], list[Pdf_candidate]]:
+def load_candidates(host: str):
     host_dir = os.path.join(CORPUS_DIR, host)
     pdf_candidates = [Pdf_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "pdfs.jsonl"))]
     page_candidates = [Page_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "links_clean.jsonl"))]
@@ -426,6 +425,7 @@ class Crawl:
         self.target_templates = []
         self.level_templates = []
         self.page_cache = {}
+        self.live_plot = True
 
     def run(self):
         self.stop_reason = self.explore()
@@ -509,7 +509,7 @@ class Crawl:
         from app.crawler.goal_template import create_templates
         goal_sites = self.evaluate_links(self.all_candidates, self.all_pdfs)
         # pages_by_url = {page.url: page for page in self.all_candidates}
-        templates = create_templates(goal_sites, candidates= self.all_candidates + self.all_pdfs)
+        templates = create_templates(goal_sites, candidates= self.all_candidates + self.all_pdfs, live_plot=self.live_plot)
         return templates
 
     def rerun(self, templates, max_pages=15000):
