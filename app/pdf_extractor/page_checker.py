@@ -33,6 +33,7 @@ class PageChecker(TextClassifier):
         self.tabs = ws.get("tab_name_anchors", {})
         self.labels_cache: dict[tuple[str, str], frozenset[str]] = {}
         self.template_verdicts: dict[str, list[bool]] = {}
+        self.hours = ws.get("workload_hours_anchors", {})
 
     @staticmethod
     def clean_label(s):
@@ -72,6 +73,11 @@ class PageChecker(TextClassifier):
                 out.append(("th", self.clean_label(c)))
             for row in t:    
                 if row and len(row) > 1:
+                    out.append(("kv", self.clean_label(row[0])))
+                    bold = re.match(r'\s*\*\*([^*|]{3,80})\*\*', row[0])
+                    if bold:
+                        out.append(("bold", self.clean_label(bold.group(1))))
+                elif len(row) == 1 and row[0].strip().endswith(":"):
                     out.append(("kv", self.clean_label(row[0])))
         for line in page.text.splitlines():
             m = re.match(r'^\s*(?:[-*•]\s*)?(?:\*\*|__)?([^:|\n]{2,60}?)(?:\*\*|__)?\s*:(?:\*\*|__)?(?:\s|$)', line)
@@ -223,14 +229,18 @@ class PageChecker(TextClassifier):
                     lang, hits = label_lang, alt
         ects_vals = self.ects_values(page)
         ects_min = min(ects_vals) if ects_vals else None
+        hour_labels = frozenset(self.clean_label(a) for a in get_anchors_for_lang(self.hours, lang))
+        hours = any(self.is_label(l, hour_labels) for k, l in cands)
+
         return {
             "lang": lang,
             "sections": sum(hits.get(s, False) for s in SECTIONS),
-            "coverage": sum(hits[f] for f in self.anchors["field_presence_anchors"]),
+            "coverage": sum(hits[f] for f in self.anchors["field_presence_anchors"]) + (hours and not hits.get("ects", False)),
             "url": self.url_signal(page.url),
             "repeated_sections": self.repeated_sections(page, cands, lang),
             "ects": hits.get("ects", False) and (ects_min is None or ects_min <= ECTS_MAX),
             "ects_min": ects_min,
+            "hours": hours
         }
 
     def classify(self, page, lang=None):
@@ -239,7 +249,7 @@ class PageChecker(TextClassifier):
             cat = "IRRELEVANT"         
         elif f["repeated_sections"] >= 2 and f["sections"] >= 2:
             cat = "MULTI_CARD"
-        elif f["sections"] >= 2 and f["coverage"] >= 4 and (f["url"] > 0 or (f["url"] == 0 and f["ects"])):
+        elif f["sections"] >= 2 and f["coverage"] >= 4 and (f["url"] > 0 or (f["url"] == 0 and (f["ects"] or f["hours"]))):
             cat = "SINGLE_CARD"
         elif f["url"] >= 1.5 and f["ects"] and f["sections"] <= 1:
             cat = "STUB_CARD"

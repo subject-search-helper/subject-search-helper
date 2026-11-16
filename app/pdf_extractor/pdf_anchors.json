@@ -80,7 +80,7 @@
       "fr": ["intitule du cours", "nom du cours", "intitule de l'ue"],
       "it": ["titolo del corso", "denominazione insegnamento"],
       "es": ["nombre de la asignatura", "titulo de la asignatura", "programa de"],
-      "pt": ["nome da unidade curricular", "designacao da disciplina"],
+      "pt": ["nome da unidade curricular", "designacao da disciplina", "componente curricular", "nome"],
       "bg": ["наименование на дисциплината", "предмет"],
       "nl": ["cursusnaam", "vaknaam"],
       "cs": ["nazev predmetu", "nazev kurzu", "kod predmetu"],
@@ -264,7 +264,7 @@
       "fr": ["acquis d'apprentissage", "objectifs pedagogiques"],
       "it": ["risultati di apprendimento", "obiettivi formativi"],
       "es": ["resultados de aprendizaje", "competencias", "objetivos"],
-      "pt": ["resultados de aprendizagem", "objetivos de aprendizagem"],
+      "pt": ["resultados de aprendizagem", "objetivos de aprendizagem", "objetivos", "objetivo"],
       "bg": ["резултати от обучението"],
       "nl": ["leerresultaten", "eindtermen", "leeruitkomsten"],
       "cs": ["vystupy z uceni", "vysledky uceni", "cile studia", "cile predmetu", "cil predmetu", "vysledky studia"],
@@ -303,7 +303,7 @@
       "fr": ["contenu du cours", "programme du cours"],
       "it": ["contenuti del corso", "programma"],
       "es": ["contenidos", "temario", "programa analitico", "programa sintetico", "contenidos minimos"],
-      "pt": ["conteudos programaticos", "programa da disciplina"],
+      "pt": ["conteudos programaticos", "programa da disciplina", "ementa", "conteudo", "conteudo programatico"],
       "bg": ["съдържание на курса", "учебно съдържание"],
       "nl": ["cursusinhoud", "inhoud van de cursus"],
       "cs": ["obsah predmetu", "napln predmetu", "anotace", "osnova prednasek", "osnova cviceni", "osnova predmetu", "obsah kurzu"],
@@ -342,7 +342,7 @@
       "fr": ["modalites d'evaluation", "controle des connaissances"],
       "it": ["modalita di verifica", "modalita d'esame"],
       "es": ["sistema de evaluacion", "metodo de evaluacion", "mecanismo de evaluacion", "mecanismos de evaluacion", "condiciones de cursado y aprobacion", "evaluacion"],
-      "pt": ["metodo de avaliacao", "forma de avaliacao"],
+      "pt": ["metodo de avaliacao", "forma de avaliacao", "avaliacao"],
       "bg": ["форма на оценяване", "начин на изпитване"],
       "nl": ["toetsvorm", "beoordelingsvorm"],
       "cs": ["zpusob hodnoceni", "forma zkousky", "zakonceni", "zpusob zakonceni", "hodnoceni"],
@@ -488,6 +488,9 @@
     "url_front_controllers": ["index", "default", "main", "home"],
     "url_route_params": ["r", "route", "action", "view", "task", "do", "controller"],
     "url_id_params": ["id", "c", "code", "cid", "course", "courseid", "kod", "uid"],
+    "workload_hours_anchors": {
+      "pt": ["carga horaria", "total de carga horaria do componente", "carga horaria total"]
+    },
 
     "tab_name_anchors": {
       "learning_outcomes": {
