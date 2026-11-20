@@ -6,40 +6,101 @@ import csv
 import shutil
 import json
 from collections import Counter
-from app.crawler.helpers import canonical, read_jsonl
+from app.crawler.helpers import canonical, read_jsonl, url_key
 
 SCRAPER_DIR = os.path.dirname(__file__)
 CORPUS_DIR = os.path.join(SCRAPER_DIR, "corpus")
 LABELS_DIR = os.path.join(os.path.dirname(SCRAPER_DIR), "data", "labels")
+TESTS_DIR = os.path.join(LABELS_DIR, "labels_tests")   # export_labels writes here, graded labels stay in LABELS_DIR
 
-FIELDS = ("key", "url", "title", "depth", "source", "label", "note")
+FIELDS = ("key", "url", "title", "depth", "source", "label", "note", "score")
 GRADES = {"0": 0, "1": 1, "2": 2}
+PHASES = ("run", "rerun")
 
 EVAL_K = 10
 
 
-def labels_path(host):
-    return os.path.join(LABELS_DIR, f"{host}.csv")
+def labels_path(host, directory=LABELS_DIR):
+    return os.path.join(directory, f"{host}.csv")
+
+def read_phase(root, phase):
+    '''Manifest and pdf entries of one crawl phase; old runs keep one mixed manifest.jsonl / pdfs.jsonl.'''
+    def read(name):
+        path = os.path.join(root, f"{name}_{phase}.jsonl")
+        if not os.path.exists(path) and phase == "run":
+            path = os.path.join(root, f"{name}.jsonl")
+        return read_jsonl(path) if os.path.exists(path) else []
+    return read("manifest"), read("pdfs")
+
+def has_crawl(path):
+    return any(os.path.exists(os.path.join(path, name)) for name in ("manifest_run.jsonl", "manifest.jsonl"))
 
 def run_dir(host, run=None):
     host_dir = os.path.join(CORPUS_DIR, host)
     if run is None:
-        runs = sorted(name for name in os.listdir(host_dir)
-                      if os.path.exists(os.path.join(host_dir, name, "manifest.jsonl")))
+        runs = sorted(name for name in os.listdir(host_dir) if has_crawl(os.path.join(host_dir, name)))
         if not runs:
             raise FileNotFoundError(f"{host}: no crawls saved under directory: {host_dir}")
         run = runs[-1]
     return os.path.join(host_dir, run)
 
 
-def load_manifest(host, run=None):
-    return {entry["key"]: entry for entry in read_jsonl(os.path.join(run_dir(host, run), "manifest.jsonl"))}
+def load_manifest(host, run=None, phase=None):
+    '''Entries by key; without phase both phases merged, first visit wins.'''
+    root = run_dir(host, run)
+    manifest = {}
+    for name in ([phase] if phase else PHASES):
+        for entry in read_phase(root, name)[0]:
+            manifest.setdefault(entry["key"], entry)
+    return manifest
 
-def load_pdfs(host, run=None):
-    path = os.path.join(run_dir(host, run), "pdfs.jsonl")
-    if not os.path.exists(path):
-        return {}
-    return {canonical(entry["url"]): entry for entry in read_jsonl(path)}
+def load_pdfs(host, run=None, phase=None):
+    root = run_dir(host, run)
+    pdfs = {}
+    for name in ([phase] if phase else PHASES):
+        for entry in read_phase(root, name)[1]:
+            pdfs.setdefault(canonical(entry["url"]), entry)
+    return pdfs
+
+
+def final_scores(root, phase):
+    '''Crawler result of one phase: 2 goal, 1 ancestor of a goal (crawl path or direct link), 0 rest.'''
+    pages, pdfs = read_phase(root, phase)
+    scores, parent_of = {}, {}
+    for entry in pages + pdfs:
+        scores[entry["key"]] = 2 if entry.get("score") == 2 else 0
+        if entry.get("parent"):
+            parent_of[entry["key"]] = url_key(entry["parent"])
+    goals = {key for key, score in scores.items() if score == 2}
+
+    def mark_ancestors(key):
+        parent, seen = parent_of.get(key), set()
+        while parent in scores and parent not in seen and scores[parent] == 0:
+            seen.add(parent)
+            scores[parent] = 1
+            parent = parent_of.get(parent)
+
+    for goal in goals:
+        mark_ancestors(goal)
+    # a goal first reached from another page still makes this page its parent
+    for entry in pages:
+        if scores[entry["key"]] == 0 and goals & set(entry.get("children") or []):
+            scores[entry["key"]] = 1
+            mark_ancestors(entry["key"])
+    return scores
+
+def load_scores(host, run=None):
+    '''Run scores overridden by rerun scores; computed on the fly for an interrupted phase.'''
+    root = run_dir(host, run)
+    scores = {}
+    for phase in PHASES:
+        path = os.path.join(root, f"scores_{phase}.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                scores.update(json.load(f))
+        elif phase == "run" or os.path.exists(os.path.join(root, f"manifest_{phase}.jsonl")):
+            scores.update(final_scores(root, phase))
+    return scores
 
 def groups_of(manifest):
     groups = {}
@@ -88,8 +149,8 @@ def load_rankings(host, run=None):
     return rankings
 
 
-def read_labels(host):
-    path = labels_path(host)
+def read_labels(host, directory=LABELS_DIR):
+    path = labels_path(host, directory)
     if not os.path.exists(path):
         return []
     with open(path, "rb") as f:
@@ -103,9 +164,9 @@ def read_labels(host):
     return [{field: (row.get(field) or "").strip() for field in FIELDS}
             for row in csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter)]
 
-def load_labels(host):
+def load_labels(host, directory=LABELS_DIR):
     rows = {}
-    for row in read_labels(host):
+    for row in read_labels(host, directory):
         rows.setdefault(canonical(row["url"]), row)
     return rows
 
@@ -123,9 +184,10 @@ def export_labels(host, run=None):
     crawl_ranking = load_crawl_ranking(host, manifest, run)
     pool = {page: "corpus" for page in groups}
     pdfs = load_pdfs(host, run)
+    scores = load_scores(host, run)
     for page in pdfs:
         pool.setdefault(page, "pdf")
-    existing = load_labels(host)
+    existing = load_labels(host, TESTS_DIR)
     rank = {key: position for position, key in enumerate(crawl_ranking)}
 
     pages = list(existing)
@@ -140,21 +202,24 @@ def export_labels(host, run=None):
             key = min(groups[page], key=lambda k: rank.get(k, len(rank)))
             entry = manifest[key]
             row = {"key": key, "url": page, "title": entry.get("title") or "", "depth": entry["depth"]}
+            row["score"] = max((scores[k] for k in groups[page] if k in scores), default="")
         elif page in pdfs:
             row = {"key": pdfs[page]["key"], "url": page, "title": "", "depth": pdfs[page]["depth"]}
+            row["score"] = scores.get(pdfs[page]["key"], "")
         else:
             row = {field: old[field] for field in ("key", "url", "title", "depth")}
+            row["score"] = ""
         row["source"] = old.get("source") or pool.get(page, "manual")
         row["label"] = old.get("label", "")
         row["note"] = old.get("note", "")
         rows.append(row)
     rows.sort(key=lambda row: (row["label"] != "", row["url"]))
 
-    path = labels_path(host)
-    os.makedirs(LABELS_DIR, exist_ok=True)
+    path = labels_path(host, TESTS_DIR)
+    os.makedirs(TESTS_DIR, exist_ok=True)
     try:
         if os.path.exists(path): 
-            shutil.copyfile(path, os.path.join(CORPUS_DIR, host, "labels.csv.bak"))
+            shutil.copyfile(path, os.path.join(CORPUS_DIR, host, "labels_tests.csv.bak"))
         with open(path, "w", encoding="utf-8-sig", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=FIELDS, delimiter=";")
             writer.writeheader()
@@ -201,7 +266,7 @@ def stats(host, run=None):
 
 if __name__ == "__main__":
     '''Startpoint of the test script. 
-    Export - create csv data from last crawl, 
+    Export - create csv data from last crawl,
     Stats - counts and prins out statistic values from selected webside.'''
     args = sys.argv[1:]
     if not args:

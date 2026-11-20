@@ -1,4 +1,3 @@
-'''Crawl from crawler.py (first run + template rerun) plus freezing every fetched page to corpus/ and exporting labels for manual grading.'''
 #uv run python -m app.crawler.crawler_tests
 from crawl4ai.__version__ import __version__ as CRAWL4AI_VERSION
 import os
@@ -9,7 +8,7 @@ from collections import defaultdict
 from datetime import datetime
 from app.embeddings.run_embeddings import get_comparison_text
 from app.crawler.crawler import Crawl
-from app.crawler.val_data import export_labels, run_dir
+from app.crawler.val_data import export_labels, run_dir, final_scores
 from app.crawler.helpers import host_of, normalize, url_key, now
 
 SCRAPER_DIR = os.path.dirname(__file__)
@@ -41,19 +40,29 @@ class Corpus:
         self.compress = compress
         self.root = os.path.join(CORPUS_DIR, host, run_id)
         self.pages_dir = os.path.join(self.root, "pages")
-        self.manifest_path = os.path.join(self.root, "manifest.jsonl")
-        self.pdfs_path = os.path.join(self.root, "pdfs.jsonl")
         self.saved = 0
-        self.saved_pdfs = set()
+        self.entries = {}          # key -> last manifest entry, reused for cache visits in the rerun
         if self.enabled:
             os.makedirs(self.pages_dir, exist_ok=True)
-            open(self.manifest_path, "w", encoding="utf-8").close() # fresh run
+        self.set_phase("run")
+
+    def set_phase(self, phase):
+        self.phase = phase
+        self.manifest_path = os.path.join(self.root, f"manifest_{phase}.jsonl")
+        self.pdfs_path = os.path.join(self.root, f"pdfs_{phase}.jsonl")
+        self.saved_pdfs = set()
+        if self.enabled:
+            open(self.manifest_path, "w", encoding="utf-8").close()
             open(self.pdfs_path, "w", encoding="utf-8").close()
+
+    def append(self, path, entry):
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
     def page_path(self, key):
         return os.path.join(self.pages_dir, f"{key}.json" + (".gz" if self.compress else ""))
 
-    def save_page(self, result, link):
+    def save_page(self, result, link, score = None, child_links = None):
         if not self.enabled:
             return None
         url = link['href']
@@ -74,6 +83,7 @@ class Corpus:
             "description": metadata.get("description"),
             "tables": result.tables or [],
             "forms": forms,
+            "score": score
         }
         path = self.page_path(key)
         payload = json.dumps(record, ensure_ascii=False, indent=2)
@@ -85,25 +95,40 @@ class Corpus:
                 f.write(payload)
 
         entry = {field: record[field] for field in
-                 ("key", "url", "host", "depth", "parent", "status_code", "title", "fetched_at")}
+                 ("key", "url", "host", "depth", "parent", "status_code", "title", "fetched_at", "score")}
         entry["file"] = os.path.relpath(path, self.root).replace("\\", "/")
         entry["n_tables"] = len(record["tables"])
         entry["chars"] = {name: len(forms[name]) for name in FORM_NAMES}
-        with open(self.manifest_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        entry["children"] = sorted({url_key(child["href"]) for child in child_links or []} - {key})
+        self.append(self.manifest_path, entry)
+        self.entries[key] = entry
         self.saved += 1
         return entry
 
+    def save_visit(self, page):
+        if not self.enabled:
+            return None
+        known = self.entries.get(url_key(page.url))
+        if known is None:
+            return None
+        entry = dict(known, depth=page.depth, parent=page.parent, score=page.score, fetched_at=now())
+        self.append(self.manifest_path, entry)
+        return entry
+
     def save_pdf(self, pdf):
-        # rerun downloads the same pdf links again (Pdf_download returns the file already on disk)
         if not self.enabled or pdf.url in self.saved_pdfs:
             return
         self.saved_pdfs.add(pdf.url)
         entry = asdict(pdf)
         entry["host"] = self.host
         entry["fetched_at"] = now()
-        with open(self.pdfs_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        self.append(self.pdfs_path, entry)
+
+    def write_scores(self):
+        if not self.enabled:
+            return
+        with open(os.path.join(self.root, f"scores_{self.phase}.json"), "w", encoding="utf-8") as f:
+            json.dump(final_scores(self.root, self.phase), f, indent=0)
 
     def write_run_metadata(self, fields):
         if not self.enabled:
@@ -126,18 +151,21 @@ def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_
     corpus = Corpus(host, run_id, enabled=freeze, compress=compress)
     crawl = Crawl(og_link, beam=beam, max_depth=max_depth, max_pages=max_pages, corpus=corpus)
     templates = crawl.run()
+    corpus.write_scores()
     clusters = {"first_run": save_clusters(templates)}
-    templates.plot.save(os.path.join(corpus.root, "clusters_first_run.png"), templates.clusters)
-    # rerun resets depth / pages_scraped / stop_reason, so first-run stats are read before it
-    stats = {"depth_reached": crawl.depth, "pages_scraped": crawl.pages_scraped, "stop_reason": crawl.stop_reason}
+    templates.plot.save(os.path.join(corpus.root, "clusters_first_run.pdf"), templates.clusters)
+    stats = {"depth_reached": crawl.depth, "pages_scraped": crawl.pages_scraped, "stop_reason": crawl.stop_reason,
+             "root_fetches": crawl.root_fetches}
     if rerun:
-        # pages reused from the first run are not refetched, so only new pages get frozen here
+        corpus.set_phase("rerun")
         goal_pages, goal_pdfs = crawl.rerun(templates, max_pages=rerun_pages)
+        corpus.write_scores()
         clusters["rerun_done"] = save_clusters(templates)
-        templates.plot.save(os.path.join(corpus.root, "clusters_rerun.png"), templates.clusters)
+        templates.plot.save(os.path.join(corpus.root, "clusters_rerun.pdf"), templates.clusters)
         stats["rerun"] = {"max_pages": rerun_pages, "depth_reached": crawl.depth,
                           "pages_scraped": crawl.pages_scraped, "stop_reason": crawl.stop_reason,
-                          "goal_pages": len(goal_pages), "goal_pdfs": len(goal_pdfs)}
+                          "goal_pages": len(goal_pages), "goal_pdfs": len(goal_pdfs),
+                          "root_fetches": crawl.root_fetches}
     corpus.write_run_metadata({
         "og_link": og_link, "run_id": run_id, "started_at": started_at, "finished_at": now(),
         "beam": beam, "max_depth": max_depth, "max_pages": max_pages, **stats,

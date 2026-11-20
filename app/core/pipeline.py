@@ -61,9 +61,12 @@ def crawl_all(domains, save_crawl = True):
 def domain_handle(og_link, save_crawl = True):
     """Crawl one domain and return its goal pages and PDFs."""
     if save_crawl:
-        corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 8, max_pages = 300, rerun = True, rerun_pages= 500, compress = False)
+        corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 8, max_pages = 300, rerun = True, rerun_pages= 5500, compress = False)
         if corpus.saved:
-            export_labels(corpus.host, run=corpus.run_id)
+            try:
+                export_labels(corpus.host, run=corpus.run_id)
+            except ValueError as e:     # no crawl ranking (first run without candidates)
+                logger.warning("Labels not exported for %s: %s", corpus.host, e)
         pages = crawl.goal_pages
         pdfs = [pdf for pdf in crawl.all_pdfs if pdf.score == 2]
         goal_pages = pdfs + pages
@@ -167,6 +170,9 @@ def match_all(catalogs, student):
 
 if __name__ == '__main__':
     domains = ["https://www.uio.no/english/studies/courses/"]
+    with open("app/data/university_list_train.json", "r", encoding="utf-8") as file:
+        UNIVERSITIES = [uni["link"] for uni in json.load(file)]
+        domains = UNIVERSITIES
     student = {"title": "Analiza matematyczna I", 
          "term": "winter", 
          "ects": 6.0, 

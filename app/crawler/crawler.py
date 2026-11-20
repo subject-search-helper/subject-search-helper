@@ -48,6 +48,7 @@ class Page_candidate:
     dom_paths: Optional[list] = None
     key: Optional[str] = None
     child_links: Optional[list] = None
+    title: Optional[str] = None
 
     def __post_init__(self):
         if isinstance(self.vector, list):
@@ -64,6 +65,7 @@ class Pdf_candidate:
     key: Optional[str] = None
     dom_paths: Optional[list] = None
     raw_md: Optional[str] = None
+    title: Optional[str] = None
 
 
 def load_candidates(host: str):
@@ -253,9 +255,6 @@ class Url_filter:
 
 
 class Page_analysis:
-    """Scrapes, cleans and grades one batch of links.
-    corpus (for tests) gets every fetched page before any filtering, so the frozen
-    forms stay untouched by the batch-dependent stripping below."""
     def __init__(self, keywords, anty_keywords, corpus=None):
         self.keywords = keywords
         self.anty_keywords = anty_keywords
@@ -311,19 +310,27 @@ class Page_analysis:
                     text = result.markdown.raw_markdown
                     child_links = Link_extract(link_str, depth=link['depth']).links_from_html(
                         result.html, result.redirected_url or link_str)
+                    print(link.get('title'))
                     candidate = Page_candidate(url = link_str, text = text, raw_md=result.markdown.raw_markdown,
                                                      depth = link['depth'], parent = link.get('parent'),
                                                      dom_paths = link.get('dom_paths'),
-                                                     key = url_key(link_str), child_links = child_links)
+                                                     key = url_key(link_str), child_links = child_links, title = (result.metadata or {}).get("title"))
                     candidates.append(candidate)
-                    if self.corpus:
-                        self.corpus.save_page(result, link)
                     goals_done = grade_site(candidate)
+                    if self.corpus:
+                        self.corpus.save_page(result, link, candidate.score, child_links)
                     if templates:
                         templates.update_clusters(candidate)
                     if goals_done:
                         break
             return candidates
+
+    async def fetch_links(self, url, depth):
+        async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
+            result = await crawler.arun(url, config=self.config)
+        if not result.success:
+            return []
+        return Link_extract(url, depth=depth).links_from_html(result.html, result.redirected_url or url)
 
     def filter(self, raw_candidates):
         candidates = self.strip_blocks(raw_candidates)
@@ -425,7 +432,9 @@ class Crawl:
         self.target_templates = []
         self.level_templates = []
         self.page_cache = {}
-        self.live_plot = True
+        self.child_links = {} 
+        self.root_fetches = 0
+        self.live_plot = False
 
     def run(self):
         self.stop_reason = self.explore()
@@ -469,9 +478,14 @@ class Crawl:
                 candidates = []
             # self.grade_sites(candidates)
             self.goal_pages.extend(candidate for candidate in candidates if candidate.score == 2)
-            self.pages_scraped += len(candidates)
+
+            self.pages_scraped += len(candidates) + len(pdfs)
+
             cached  = self.reuse_cached(cached_links, page_links)
             candidates += cached
+            for candidate in candidates:
+                if candidate.child_links is not None:
+                    self.child_links[url_key(candidate.url)] = candidate.child_links
             parents = {candidate.parent for candidate in candidates + pdfs}
             if dom:
                 for cache in cached:
@@ -518,6 +532,7 @@ class Crawl:
         self.visited = {normalize(self.og_link)}
         self.all_candidates, self.all_pdfs, self.goal_pages = [], [], []
         self.pages_scraped = self.goals_found = self.depth = self.rejected = self.possible = 0
+        self.root_fetches = 0
         self.max_pages = max_pages
         self.goals_needed = float("inf")
         self.stop_reason = self.explore(templates)
@@ -569,6 +584,8 @@ class Crawl:
         for page in cached:
             link = links_by_key[url_key(page.url)]
             site = replace(page, depth=link['depth'], parent=link.get('parent'), dom_paths=link.get('dom_paths'))
+            if self.corpus:
+                self.corpus.save_visit(site)
             if site.score == 2:
                 self.goal_pages.append(site)
                 self.goals_found += 1
@@ -609,12 +626,19 @@ class Crawl:
     #     '''Returns candidates that satisfy criteria for being next roots.'''
     #     return [candidate for candidate in candidates if templates.allow_download(candidate)]
 
+    def links_of(self, root):
+        '''Links of a root; only a page never downloaded (og_link) is fetched, once per crawl.'''
+        key = url_key(root)
+        if key not in self.child_links:
+            self.root_fetches += 1
+            self.child_links[key] = asyncio.run(self.analysis.fetch_links(root, self.depth))
+        return [dict(link, depth=self.depth + 1) for link in self.child_links[key]]
+
     def expand(self, roots):
         per_root, seen = [], set()
         for root in roots:
-            seeder = Link_extract(root, depth=self.depth)
-            found_links, found = asyncio.run(seeder.run())
-            if not found:
+            found_links = self.links_of(root)
+            if not found_links:
                 continue
             fresh = []
             for link in found_links:
