@@ -1,0 +1,43 @@
+[ 
+
+    {
+      "name":"TU University",
+      "link": "https://international.tu-dortmund.de/en/incomings/exchange-students/erasmus/courses/course-catalog/"
+    },
+        {
+      "name": "Vilnious University", 
+      "link": "https://is.vu.lt/pls/pub/vustud.public_ni$wwwtprs.dalsar_show"
+    },
+    {
+      "name":"Politechniko de Torino",
+      "link": "https://www.polito.it/en/polito/an-international-university/international-mobility-programmes"
+    },
+    {
+    "name": "Bahía Blanca",
+    "link": "https://www.uns.edu.ar/ingles/studying-at-the-uns/careers/first-degree-courses_first-degree-careers"
+  },
+  {
+    "name": "Technische Universität Wien",
+    "link": "https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml?dswid=8593&dsrid=898"
+  },
+  {
+    "name": " EPOKA University",
+    "link": "https://epoka.edu.al/study-programs"
+  },
+  {
+    "name": " University of Brasília",
+    "link": "https://sigaa.unb.br/sigaa/public/curso/lista.jsf?nivel=G&aba=p-graduacao"
+  },
+  {
+    "name": "Bologna Yildiz",
+    "link": "https://bologna.yildiz.edu.tr/index.php?aid=10&id=134&r=program%2Fview"
+  },
+      {
+    "name": "Universidad de Alcalá",
+    "link": "https://www.uah.es/es/estudios/estudios-oficiales/grados/"
+  },
+  {
+    "name": "Politechnika Gdańska",
+    "link": "https://ects.pg.edu.pl/pl/"
+  }
+]
