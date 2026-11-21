@@ -284,24 +284,29 @@ class PageChecker(TextClassifier):
         res = self.classify(page, lang)
         out = {"category": res["category"], "is_card": res["is_card"], "links": res["links"]}
         if res["category"] != "UNCERTAIN" or not use_llm:
+            logger.debug(f"PAGE {page.url} category={out['category']} is_card={out['is_card']} source=rule features={res['features']}")
             return out
         key = self.url_template(page.url)
         votes = self.template_verdicts.get(key, []) if key else []
         if len(votes) >= TEMPLATE_VOTES and len(set(votes)) == 1:
             out["is_card"] = votes[0]
+            logger.debug(f"PAGE {page.url} category={out['category']} is_card={out['is_card']} source=template features={res['features']}")
             return out
         title = page.headings[0] if page.headings else None
         try:
             from .llm_fallback import llm_is_card
             verdict = llm_is_card(page.text, url=page.url, title=title)
-        except Exception:
+        except Exception as e:
+            logger.warning(f"LLM call failed ({page.url}): {e}")
             verdict = None
         if verdict is None:
             out["is_card"] = False
+            logger.debug(f"PAGE {page.url} category={out['category']} is_card={out['is_card']} source=no_llm features={res['features']}")
             return out
         if key:
             self.template_verdicts.setdefault(key, []).append(verdict)
         out["is_card"] = verdict
+        logger.debug(f"PAGE {page.url} category={out['category']} is_card={out['is_card']} source=llm features={res['features']}")
         return out
 
     def check_page(self, page, lang=None, use_llm=True):

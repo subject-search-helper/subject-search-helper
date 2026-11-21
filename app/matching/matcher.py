@@ -23,12 +23,15 @@ def check_if_thesis(courses, query, k):
     checked = []
 
     if thesis_query.search(query):
+        logger.debug("FILTER thesis: query is a thesis, not applied")
         return courses
     for c in courses:
         if not thesis_course.search(c.title):
             checked.append(c)
     if len(checked) < k:
+        logger.debug("FILTER thesis %d -> %d < k = %d, not applied", len(courses), len(checked), k)
         return courses
+    logger.debug("FILTER thesis %d -> %d", len(courses), len(checked))
     return checked
 
 
@@ -39,7 +42,9 @@ def check_by_term(courses, term, k):
         if c.term == term or c.term == "unknown":
             checked.append(c)
     if len(checked) < k:
+        logger.debug("FILTER term=%s %d -> %d < k = %d, not applied", term, len(courses), len(checked), k)
         return courses
+    logger.debug("FILTER term=%s %d -> %d", term, len(courses), len(checked))
     return checked
 
 def card_text(course):
@@ -83,12 +88,14 @@ def select_by_titles(queries, courses, k = 20):
     return [[courses[i] for i in idx] for idx in rank(queries, titles, k)]
 
 
-def match(query, courses, k = 9, term = None):
+def match(query, courses, k = 5, term = None):
     """Return the best matches by comparing with the title and description of each card."""
+    total = len(courses)
     courses = check_if_thesis(courses, query, k)
     if term is not None:
         checked = check_by_term(courses, term, k)
         courses = checked
+    logger.info("MATCH catalogue %d cards, after filters %d, k = %d", total, len(courses), k)
     docs = [card_text(c) for c in courses]
     idx = rank([query], docs, k)[0]
     return [courses[i] for i in idx]

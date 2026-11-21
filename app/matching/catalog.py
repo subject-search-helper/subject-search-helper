@@ -1,8 +1,11 @@
 '''Course catalogue: one record per course card.'''
 import json
+import logging
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -49,12 +52,20 @@ def load(path):
 def from_results(folder):
     """Build courses from the extraction results of one host."""
     courses = {}
+    files = 0
+    errors = 0
+    duplicates = 0
     for path in Path(folder).glob("*.json"):
+        files += 1
         data = json.loads(path.read_text(encoding = "utf-8"))
         if "error" in data:
+            errors += 1
             continue
         course = Course(key = path.stem, host = path.parent.name, url = data.get("url", ""), title = data.get("course_title", ""), description = data.get("course_description", ""), ects = data.get("ECTS"), term = parse_term(data.get("semester", "")))
         key = norm_title(course.title)
+        if key in courses:
+            duplicates += 1
         if key not in courses or len(course.description) > len(courses[key].description):
             courses[key] = course
+    logger.info("CATALOG %s files=%d errors=%d duplicates=%d courses=%d", Path(folder).name, files, errors, duplicates, len(courses))
     return list(courses.values())

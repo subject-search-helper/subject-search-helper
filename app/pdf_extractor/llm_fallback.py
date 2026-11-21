@@ -60,10 +60,13 @@ def llm_label(text, url = None, title = None):
             logger.warning(f"LLM fallback unavailable ({LLM_URL}): {e}")
         down_since = time.monotonic()
         return None
+    if down_since is not None:
+        logger.info("LLM fallback available again")
     down_since = None
     if not isinstance(answer, dict):
         return None
     label = str(answer.get("label", "")).lower()
+    logger.debug(f"LLM card_judge url={url} label={label}")
     return label if label in ("card", "programme", "other") else None
 
 

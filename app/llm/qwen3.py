@@ -1,8 +1,12 @@
+import logging
+
 import numpy as np
 
 import app.config as config
 from app.llm import client
 from app.llm.prompts import PROMPTS, embedding_prompt, reranker_prompt
+
+logger = logging.getLogger(__name__)
 
 TOKENIZER = "Qwen/Qwen3-Embedding-0.6B"
 MAX_QUERY_TOKENS = 512
@@ -35,6 +39,7 @@ class Qwen3Embedding:
         return client.embed([embedding_prompt(t, task) for t in texts], self.model, url = self.url)
 
     def encode_docs(self, texts):
+        logger.debug("EMB %d docs with %s", len(texts), self.model)
         return client.embed(list(texts), self.model, url = self.url)
 
 
@@ -52,4 +57,7 @@ class Qwen3Reranker:
 
     def rerank(self, query, docs, pool):
         s = self.scores(query, [docs[j] for j in pool])
-        return [pool[j] for j in np.argsort(-s)]
+        order = np.argsort(-s)
+        for r, j in enumerate(order, 1):
+            logger.debug("RERANK rank=%d emb_rank=%d score=%.4f doc=%r", r, j + 1, s[j], docs[pool[j]][:80])
+        return [pool[j] for j in order]

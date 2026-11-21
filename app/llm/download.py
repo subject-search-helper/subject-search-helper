@@ -47,6 +47,7 @@ def wait_for_vram(needed, timeout = 60):
             return True
         total, free = vram
         if free >= min(needed, total - 200):
+            logger.debug("Free VRAM %d MiB, needed %d MiB", free, needed)
             return True
         if time.monotonic() > deadline:
             logger.error("Free VRAM %d MiB, needed %d MiB", free, needed)

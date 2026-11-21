@@ -66,8 +66,10 @@ class LlmServer:
             try:
                 self.proc.wait(timeout = 15)
             except subprocess.TimeoutExpired:
+                logger.warning("LLM server didn't stop in 15 s, killed")
                 self.proc.kill()
                 self.proc.wait()
+            logger.info("LLM server stopped")
         self.proc = None
         if self.log:
             self.log.close()
@@ -88,11 +90,12 @@ class LlmServer:
             httpx.post(f"{self.base_url}/models/load", json = {"model": alias}, timeout = 30).raise_for_status()
         except httpx.HTTPError as e:
             raise RuntimeError(f"Can't load model {alias}, see {self.log_file}") from e
-        deadline = time.monotonic() + timeout
+        start = time.monotonic()
+        deadline = start + timeout
         while time.monotonic() < deadline:
             state = self.status(alias)
             if state == "loaded":
-                logger.info("Model %s loaded", alias)
+                logger.info("Model %s loaded in %.1f s", alias, time.monotonic() - start)
                 return
             if state == "unloaded":
                 raise RuntimeError(f"Model {alias} failed to load, see {self.log_file}")

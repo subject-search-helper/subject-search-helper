@@ -38,7 +38,7 @@ class PDF():
         self.text = "".join(page.extract_text() or "" for page in self.pages)
         self.text_clean = strip_diacritics(self.text.lower())
         self.lang = self.detect_language()
-        logger.info(f"Detected language: {self.lang}")
+        logger.debug(f"Detected language: {self.lang}")
 
     @property
     def tables(self):
@@ -127,12 +127,14 @@ class PDFChecker(TextClassifier):
         text_clean = strip_diacritics(text.lower())
 
         page_check, coverage = self.check_first_page(first_page_text, lang)
-        logger.info(f"Coverage: {coverage}")
+        logger.debug(f"Coverage: {coverage}")
         is_not_card = self.is_repetitive(self.repetition_counts(text_clean, lang, text_raw=text))
         found_sections = self.found_sections(text_clean, lang)
         doc_coverage = len(self.present_fields(text_clean, lang))
         repeated_desc = (self.repeated_label_count(text_clean, lang) >= MULTI_CARD_MIN_DESCRIPTIONS or self.repeated_header_count(text_clean) >= MULTI_CARD_MIN_HEADERS)
         data = {}
+
+        source = "rule"
 
         if repeated_desc:
             category = "MULTI_CARD"
@@ -162,6 +164,7 @@ class PDFChecker(TextClassifier):
                 is_card = False
                 is_program = True
             else:
+                source = "uncertain_fallback"
                 label = self.uncertain_fallback(text, rerank_if_down=True, rerank_threshold=RERANK_FALLBACK_THRESHOLD)
                 if label == "card":
                     category = "SINGLE_CARD"
@@ -186,6 +189,8 @@ class PDFChecker(TextClassifier):
             if len(text_links) >= min_links:
                 category = "LINK_LIST"
                 links = text_links
+
+        logger.debug(f"PDF {doc.name} pages={n} lang={lang} category={category} is_card={is_card} coverage={coverage} doc_coverage={doc_coverage} sections={len(found_sections)} links={len(links)} source={source}")
 
         if category == "SINGLE_CARD" and pdf:
             try:

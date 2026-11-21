@@ -202,7 +202,7 @@ class TextClassifier:
         else:
             codes = Counter(re.findall(rep["course_code_regex"], text_clean, re.IGNORECASE))
         ects = Counter(re.findall(rep["ects_value_regex"], text_clean))
-        logger.info(f"Semester_num: {semesters}, Code_num: {len(codes)}, Ects_num: {len(ects)}")
+        logger.debug(f"Semester_num: {semesters}, Code_num: {len(codes)}, Ects_num: {len(ects)}")
         return {"semesters": semesters, "codes": len(codes), "ects": len(ects)}
 
     @staticmethod
@@ -213,14 +213,19 @@ class TextClassifier:
             try:
                 from .llm_fallback import llm_label
                 label = llm_label(text, url=url, title=title)
-            except Exception:
+            except Exception as e:
+                logger.warning(f"Fallback failed: {e}")
                 label = None
             if label is not None:
+                logger.debug(f"Fallback llm label={label}")
                 return label
             if rerank_if_down:
                 score = self.rerank_fallback(text[:1500])
+                logger.debug(f"Fallback rerank score={score} threshold={rerank_threshold}")
                 if score is not None and score >= rerank_threshold:
+                    logger.debug("Fallback rerank label=card")
                     return "card"
+            logger.debug("Fallback default label=other")
             return "other"
 
     def rerank_fallback(self, text_sample):
