@@ -35,12 +35,12 @@ EXTRACT_MODEL = os.environ.get("EXTRACT_MODEL", str(config.ROOT / "models" / "sg
 #VRAM do zmiany, to jest dla mojego 4 GB VRAM
 MATCH_VRAM_MIB = 3700
 
-def pipeline(domains, student, save_crawl = True, skip_gpu = False):
+def pipeline(domains, student, save_crawl = True, skip_gpu = False, domain_config = "all"):
     """Crawl the domains, extract course data, build catalogues and return the best matches for the student course."""
     gpu = torch.cuda.is_available()
     if not gpu and not skip_gpu:
         raise RuntimeError("No CUDA GPU found, run with --skip-gpu to crawl only")
-    found = crawl_all(domains, save_crawl)
+    found = crawl_all(domains, save_crawl, domain_config)
     if not gpu:
         logger.warning("No CUDA GPU, extraction and matching skipped; crawl saved in %s",
                        os.path.join(SCRAPER_DIR, "corpus"))
@@ -50,8 +50,10 @@ def pipeline(domains, student, save_crawl = True, skip_gpu = False):
     return match_all(catalogs, student)
 
 
-def crawl_all(domains, save_crawl = True):
+def crawl_all(domains, save_crawl = True, domain_config = "all"):
     """Crawl all domains with the card judge on the LLM server, return goal pages per domain."""
+    if not isinstance(domains, dict):
+        domains = {domain: domain_config for domain in domains}
     server = LlmServer()
     if os.environ.get("CARD_LLM", "").lower() != "off":
         try:
@@ -61,15 +63,17 @@ def crawl_all(domains, save_crawl = True):
             logger.warning("LLM not available, heuristics only: %s", e)
             os.environ["CARD_LLM"] = "off"
     try:
-        return {domain: domain_handle(domain, save_crawl) for domain in domains}
+        return {domain: domain_handle(domain, save_crawl, config) for domain, config in domains.items()}
     finally:
         server.stop()
 
 
-def domain_handle(og_link, save_crawl = True):
-    """Crawl one domain and return its goal pages and PDFs."""
+def domain_handle(og_link, save_crawl = True, domain_config = "all"):
+    """Crawl one domain and return its goal pages and PDFs.
+    domain_config: all - all domains and subdomains, same_host - staying on same subdomain or faculty_only - staying on the same path."""
     if save_crawl:
-        corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 5, max_pages = 300, rerun = True, rerun_pages= 500, compress = False)
+        corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 5, max_pages = 300, rerun = True, rerun_pages= 500, compress = False,
+                                                domain_config = domain_config)
         if corpus.saved:
             try:
                 export_labels(corpus.host, run=corpus.run_id)
@@ -79,7 +83,7 @@ def domain_handle(og_link, save_crawl = True):
         pdfs = [pdf for pdf in crawl.all_pdfs if pdf.score == 2]
         goal_pages = pdfs + pages
     else:
-        crawl = Crawl(og_link, beam = 2, max_depth= 5, max_pages= 300)
+        crawl = Crawl(og_link, beam = 2, max_depth= 5, max_pages= 300, domain_config = domain_config)
         templates = crawl.run()
         pages, pdfs = crawl.rerun(templates, max_pages=500)
         goal_pages = pages + pdfs
@@ -194,7 +198,14 @@ if __name__ == '__main__':
             potrójnej. Zastosowania całek potrójnych. Funkcja zespolona zmiennej zespolonej. Różniczkowalność
             funkcji zespolonej. Warunki Cauchy-Riemanna. Całkowanie funkcji zespolonych. Transformata Laplace`a."""
     }
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--skip-gpu", action = "store_true")
-    args = parser.parse_args()
-    results = pipeline(domains, student, save_crawl = True, skip_gpu = args.skip_gpu)
+
+    args = sys.argv[1:] + ["", ""]
+    gpu_config = args[0]
+    skip_gpu = False
+    if gpu_config == "skip":
+        skip_gpu = True
+    domain_config = args[1]
+    if domain_config not in ("same_host", "faculty_only"):
+        domain_config = "all"
+
+    results = pipeline(domains, student, save_crawl = True, skip_gpu = skip_gpu, domain_config = domain_config)

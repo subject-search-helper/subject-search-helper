@@ -3,13 +3,17 @@ from crawl4ai.__version__ import __version__ as CRAWL4AI_VERSION
 import os
 import gzip
 import json
+import logging
 from dataclasses import asdict
 from collections import defaultdict
 from datetime import datetime
 from app.embeddings.run_embeddings import get_comparison_text
 from app.crawler.crawler import Crawl
+from app.crawler.goal_template import log_clusters
 from app.crawler.val_data import export_labels, run_dir, final_scores
 from app.crawler.helpers import host_of, normalize, url_key, now
+
+logger = logging.getLogger(__name__)
 
 SCRAPER_DIR = os.path.dirname(__file__)
 CORPUS_DIR = os.path.join(SCRAPER_DIR, "corpus")
@@ -51,6 +55,7 @@ class Corpus:
         self.manifest_path = os.path.join(self.root, f"manifest_{phase}.jsonl")
         self.pdfs_path = os.path.join(self.root, f"pdfs_{phase}.jsonl")
         self.saved_pdfs = set()
+        logger.info(f"corpus phase '{phase}': {self.root if self.enabled else 'disabled'}")
         if self.enabled:
             open(self.manifest_path, "w", encoding="utf-8").close()
             open(self.pdfs_path, "w", encoding="utf-8").close()
@@ -103,6 +108,7 @@ class Corpus:
         self.append(self.manifest_path, entry)
         self.entries[key] = entry
         self.saved += 1
+        logger.debug(f"corpus page #{self.saved}: {url} -> {entry['file']}")
         return entry
 
     def save_visit(self, page):
@@ -110,6 +116,7 @@ class Corpus:
             return None
         known = self.entries.get(url_key(page.url))
         if known is None:
+            logger.warning(f"cache visit of a page not in the corpus, not logged: {page.url}")
             return None
         entry = dict(known, depth=page.depth, parent=page.parent, score=page.score, fetched_at=now())
         self.append(self.manifest_path, entry)
@@ -127,8 +134,12 @@ class Corpus:
     def write_scores(self):
         if not self.enabled:
             return
+        scores = final_scores(self.root, self.phase)
         with open(os.path.join(self.root, f"scores_{self.phase}.json"), "w", encoding="utf-8") as f:
-            json.dump(final_scores(self.root, self.phase), f, indent=0)
+            json.dump(scores, f, indent=0)
+        values = list(scores.values())
+        logger.info(f"scores_{self.phase}.json written ({len(scores)} entries: {values.count(2)} goals, "
+                    f"{values.count(1)} ancestors, {values.count(0)} other)")
 
     def write_run_metadata(self, fields):
         if not self.enabled:
@@ -143,13 +154,15 @@ class Corpus:
 
 
 def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_pages=15000,
-                 freeze=True, compress=False):
+                 freeze=True, compress=False, domain_config="all"):
     host = host_of(og_link)
     started_at = now()
     clusters = defaultdict(list)
     run_id = datetime.fromisoformat(started_at).strftime("%Y-%m-%d_%H%M%S")
+    logger.info(f"build corpus {host} (run {run_id}, rerun: {rerun}, freeze: {freeze})")
     corpus = Corpus(host, run_id, enabled=freeze, compress=compress)
-    crawl = Crawl(og_link, beam=beam, max_depth=max_depth, max_pages=max_pages, corpus=corpus)
+    crawl = Crawl(og_link, beam=beam, max_depth=max_depth, max_pages=max_pages, corpus=corpus,
+                  domain_config=domain_config)
     templates = crawl.run()
     corpus.write_scores()
     clusters = {"first_run": save_clusters(templates)}
@@ -159,6 +172,7 @@ def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_
     if rerun:
         corpus.set_phase("rerun")
         goal_pages, goal_pdfs = crawl.rerun(templates, max_pages=rerun_pages)
+        log_clusters(templates)
         corpus.write_scores()
         clusters["rerun_done"] = save_clusters(templates)
         templates.plot.save(os.path.join(corpus.root, "clusters_rerun.pdf"), templates.clusters)
@@ -168,14 +182,15 @@ def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_
                           "root_fetches": crawl.root_fetches}
     corpus.write_run_metadata({
         "og_link": og_link, "run_id": run_id, "started_at": started_at, "finished_at": now(),
-        "beam": beam, "max_depth": max_depth, "max_pages": max_pages, **stats,
+        "beam": beam, "max_depth": max_depth, "max_pages": max_pages, "domain_config": domain_config, **stats,
         "language": crawl.url_filter.language,
         "run_config": crawl.analysis.config.dump(),
     })
     with open(os.path.join(corpus.root, "clusters.json"), "w", encoding="utf-8") as f:
         json.dump(clusters, f, ensure_ascii=False, indent=2, default=str)
 
-    print(f"frozen websides: {corpus.saved}")
+    logger.info(f"{host}: frozen websides: {corpus.saved}, finished in "
+                f"{datetime.fromisoformat(now()) - datetime.fromisoformat(started_at)}")
     return corpus, templates, crawl
 
 def save_clusters(templates):
@@ -199,10 +214,12 @@ def save_clusters(templates):
 
 
 if __name__ == '__main__':
+    from app import logging_config
     with open("app/data/university_list.json", "r", encoding="utf-8") as file:
         UNIVERSITIES = [uni["link"] for uni in json.load(file)]
-    for og_link in UNIVERSITIES:
-        print(f"\n=== {og_link} ===")
+    logger.info(f"{len(UNIVERSITIES)} universities to crawl")
+    for i, og_link in enumerate(UNIVERSITIES, 1):
+        logger.info(f"=== [{i}/{len(UNIVERSITIES)}] {og_link} ===")
         corpus, templates, crawl = build_corpus(og_link)
         if corpus.saved:
             export_labels(corpus.host, run=corpus.run_id)

@@ -179,7 +179,7 @@ def graded(host, manifest=None, run=None):
             if row["label"] in GRADES for key in groups.get(page, [])}
 
 
-def export_labels(host, run=None):
+def export_labels(host, run=None, dir = TESTS_DIR):
     manifest = load_manifest(host, run)
     groups = groups_of(manifest)
     try:
@@ -191,7 +191,7 @@ def export_labels(host, run=None):
     scores = load_scores(host, run)
     for page in pdfs:
         pool.setdefault(page, "pdf")
-    existing = load_labels(host, TESTS_DIR)
+    existing = load_labels(host, dir)
     rank = {key: position for position, key in enumerate(crawl_ranking)}
 
     pages = list(existing)
@@ -219,8 +219,8 @@ def export_labels(host, run=None):
         rows.append(row)
     rows.sort(key=lambda row: (row["label"] != "", row["url"]))
 
-    path = labels_path(host, TESTS_DIR)
-    os.makedirs(TESTS_DIR, exist_ok=True)
+    path = labels_path(host, dir)
+    os.makedirs(dir, exist_ok=True)
     try:
         if os.path.exists(path): 
             shutil.copyfile(path, os.path.join(CORPUS_DIR, host, "labels_tests.csv.bak"))

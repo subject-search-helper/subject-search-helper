@@ -1,0 +1,108 @@
+2026-11-20 22:34:19 max_level=2 ref_num=368 test_num=0 ref_goals=18 test_goals=0
+2026-11-21 11:04:00 max_level=3
+ref_num=3206 test_num=1540 procent_less = 51.96506550218341%
+ ref_goals=1014 test_goals=1016  procent_less =-0.19723865877712132%
+ref_useless=1924 test_useless=469  procent_less =75.62370062370063% procent = 69.54545454545455%
+2026-11-21 11:15:21 max_level=3
+ref_num=3206 test_num=1540 procent_less = 51.96506550218341%
+ ref_goals=1014 test_goals=1016  procent_less =-0.19723865877712132%
+ref_useless=1924 test_useless=469  procent_less =75.62370062370063% procent = 69.54545454545455%
+diff links:
+https://ects.pg.edu.pl/pl/courses?p=2 score: 0 depth: 3
+https://enauczanie.pg.edu.pl/en score: 0 depth: 3
+https://pg.edu.pl/en/education-office/academic-calendar score: 0 depth: 3
+https://pg.edu.pl/en/education-office/electronic-student-id-card score: 0 depth: 3
+2026-11-21 11:32:09 max_level=3
+ref_num=3206 test_num=1540 procent_less = 51.96506550218341%
+ ref_goals=1014 test_goals=1016  procent_less =-0.19723865877712132%
+ref_useless=1924 test_useless=469  procent_less =75.62370062370063% procent = 69.54545454545455%
+diff links:
+https://ects.pg.edu.pl/pl/courses?p=2 score: 0 depth: 3
+https://enauczanie.pg.edu.pl/en score: 0 depth: 3
+https://pg.edu.pl/en/education-office/academic-calendar score: 0 depth: 3
+https://pg.edu.pl/en/education-office/electronic-student-id-card score: 0 depth: 3
+diff grade:
+https://arch.pg.edu.pl/ ref: 0 test: 1
+https://arch.pg.edu.pl/studia ref: 1 test: 0
+https://arch.pg.edu.pl/studia/studia-i-stopnia ref: 1 test: 0
+https://arch.pg.edu.pl/studia/studia-ii-stopnia ref: 1 test: 0
+https://cdn.files.pg.edu.pl/main/DZJ/Jako%C5%9B%C4%87%20kszta%C5%82cenia/UKZJK/Procedury/Procedura%2010/Procedura%2010%20-%20Kszta%C5%82cenie%20na%20odleg%C5%82o%C5%9B%C4%87_w10_09%2010%202025.pdf ref: 0 test: 2
+https://ects.pg.edu.pl/en ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/16170 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/16170/subcourses/18911/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/16170/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/16287 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/16287/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/16558 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/16558/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17383 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17383/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17384 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17384/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17385 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17385/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17858 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17858/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17859 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17859/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17883 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17883/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17895 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17895/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17896 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/17896/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18180 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18180/subcourses/18181/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18180/subcourses/18182/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18183 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18183/subcourses/18184/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18183/subcourses/18185/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18341 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18341/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18342 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18342/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18343 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18343/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18490 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18490/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18524 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18524/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18957 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18957/subcourses/18958/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18957/subcourses/18959/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18960 ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18960/subcourses/18961/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/courses/18960/subcourses/18962/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties/WA ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties/WCh ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties/WETI ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties/WEiA ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties/WFTiMS ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties/WILi%C5%9A ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties/WIMiO ref: 1 test: 0
+https://ects.pg.edu.pl/en/faculties/WZiE ref: 1 test: 0
+https://ects.pg.edu.pl/en/subjects ref: 1 test: 0
+https://ects.pg.edu.pl/pl ref: 1 test: 0
+https://ects.pg.edu.pl/pl/courses ref: 1 test: 0
+https://ects.pg.edu.pl/pl/faculties ref: 1 test: 0
+https://ects.pg.edu.pl/pl/faculties/WCh ref: 1 test: 0
+https://ects.pg.edu.pl/pl/faculties/WETI ref: 1 test: 0
+https://ects.pg.edu.pl/pl/faculties/WEiA ref: 1 test: 0
+https://ects.pg.edu.pl/pl/faculties/WFTiMS ref: 1 test: 0
+https://ects.pg.edu.pl/pl/faculties/WILi%C5%9A ref: 1 test: 0
+https://ects.pg.edu.pl/pl/faculties/WIMiO ref: 1 test: 0
+https://ects.pg.edu.pl/pl/faculties/WZiE ref: 1 test: 0
+https://files.pg.edu.pl/api/v1/file/preview?path=main%2F_WitrynaPG%2FBK+Aktualno%C5%9Bci+3%2FRaporty+zr%C3%B3wnowa%C5%BConego+rozwoju+%2FSustainability+report+202526+%281%29.pdf ref: 0 test: 2
+https://link.pg.edu.pl/uczelnia ref: 0 test: 1
+https://pg.edu.pl/dzial-ksztalcenia/dla-studentow/uczelniane-fakultatywne-przedmioty-humanistyczne-i-spoleczne-0 ref: 1 test: 0
+https://pg.edu.pl/en/education-quality ref: 1 test: 0
+https://pg.edu.pl/enauczanie ref: 0 test: 1
+https://pg.edu.pl/jakosc-ksztalcenia ref: 1 test: 0
+https://pg.edu.pl/jakosc-ksztalcenia/katalog-ects ref: 1 test: 0
+https://pg.edu.pl/node/8481 ref: 1 test: 0
+https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-i-stopnia ref: 1 test: 0
+https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-i-stopnia/wykaz-kierunkow ref: 1 test: 0
+https://pg.edu.pl/rekrutacja/rekrutacja-obywatele-polscy/studia-ii-stopnia ref: 1 test: 0
+https://pg.edu.pl/uczelnia/zycie-uczelni/zrownowazony-rozwoj ref: 0 test: 1

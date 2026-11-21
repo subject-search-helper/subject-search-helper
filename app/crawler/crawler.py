@@ -81,14 +81,33 @@ def dom_token(node):
     return node.tag + ("." + " ".join(classes) if classes else "") + ("#" + ident if ident else "")
 
 
+DOMAIN_CONFIGS = ("all", "same_host", "faculty_only")
+
+
+def scope_prefix(url):
+    '''Path of the url up to its last "/", e.g. /en/courses/fei/?x=1 -> /en/courses/fei/'''
+    path = urlparse(url).path or "/"
+    return path[:path.rfind("/") + 1]
+
+
 class Link_extract:
-    def __init__(self, link, depth=0):
+    def __init__(self, link, depth=0, og_link=None, domain_config="all"):
+        if domain_config not in DOMAIN_CONFIGS:
+            raise ValueError(f"unknown domain_config {domain_config!r}, expected one of {DOMAIN_CONFIGS}")
         self.link = link
         self.depth = depth
-        self.host = get_site_domain(link)
+        self.og_link = og_link or link
+        self.domain_config = domain_config
+        self.host = get_site_domain(self.og_link)
+        self.start_host = host_of(self.og_link)
+        self.prefix = scope_prefix(self.og_link)
 
     def same_host(self, href):
         host = host_of(href)
+        if self.domain_config == "same_host":
+            return host == self.start_host
+        if self.domain_config == "faculty_only":
+            return host == self.start_host and (urlparse(href).path or "/").startswith(self.prefix)
         return host == self.host or host.endswith("." + self.host)
 
     async def run(self):
@@ -107,8 +126,11 @@ class Link_extract:
         async with AsyncWebCrawler(config=browser_config) as crawler:
             result = await crawler.arun(self.link, config=config)
         if not result.success:
+            logger.warning(f"link extraction failed for {self.link} "
+                           f"(status: {result.status_code}, error: {result.error_message})")
             return [], False
         links = self.links_from_html(result.html, result.redirected_url or self.link)
+        logger.debug(f"{self.link}: {len(links)} same-host links extracted")
         return links, len(links) > 0
 
     def links_from_html(self, html, base_url):
@@ -128,10 +150,12 @@ class Link_extract:
         titles = defaultdict(list)
         # diff_node_links = {}
         if not html:
+            logger.debug(f"{base_url}: empty html, no links")
             return dom_paths, links, titles
         try:
             tree = lxml.html.fromstring(html)
-        except:
+        except Exception as error:
+            logger.warning(f"{base_url}: html could not be parsed ({error!r}), no links")
             return dom_paths, links, titles
         base_tags = tree.xpath("//head/base[@href]")
         if base_tags:
@@ -163,7 +187,8 @@ class Link_extract:
                 key = url_key(absolute_url)
                 links[key]  = absolute_url
                 titles[key] = link_tag.get("title")
-            except:
+            except Exception as error:
+                logger.debug(f"{base_url}: skipped href {relative_link!r} ({error!r})")
                 continue
             # if link_tag.tag in ("area", "frame", "iframe"):
             #     diff_link_node = True
@@ -186,6 +211,7 @@ class Pdf_download:
             for link in links:
                 if templates and not templates.allow_link_download(link.get("dom_paths")):
                     self.skipped += 1
+                    logger.debug(f"pdf rejected by templates: {link['href']}")
                     continue
                 pdf = await self.download(client, link)
                 if pdf:
@@ -194,7 +220,10 @@ class Pdf_download:
                     if templates:
                         templates.update_clusters(pdf)
                     if goals_done:
+                        logger.info("goals satisfied during pdf download, stopping")
                         break
+        if links:
+            logger.info(f"pdfs: {len(pdfs)}/{len(links)} downloaded, {self.skipped} rejected by templates")
         return pdfs
 
     def candidate(self, link, path):
@@ -206,20 +235,21 @@ class Pdf_download:
         url = link['href']
         path = os.path.join(self.directory, pdf_filename(url))
         if os.path.exists(path):
+            logger.debug(f"pdf already on disk: {url}")
             return self.candidate(link, path)
         try:
             response = await client.get(url)
             response.raise_for_status()
-        except:
-            print(f"pdf download failed")
+        except Exception as error:
+            logger.warning(f"pdf download failed: {url} ({error!r})")
             return None
         if not response.content.startswith(b"%PDF"):
+            logger.debug(f"not a pdf (content-type: {response.headers.get('content-type')}): {url}")
             return None
         with open(path, "wb") as f:
             f.write(response.content)
-        candidate = self.candidate(link, path)
-        print(candidate)
-        return candidate
+        logger.debug(f"pdf saved: {url} -> {path} ({len(response.content) // 1024} KB)")
+        return self.candidate(link, path)
 
 
 class Url_filter:
@@ -231,6 +261,8 @@ class Url_filter:
         self.language = self.extract_language(og_link, list(keywords.keys()))
         self.keywords = self.for_language(keywords)
         self.anty_keywords = self.for_language(anty_keywords)
+        logger.info(f"language: {self.language}, keywords: {len(self.keywords)}, "
+                    f"anty keywords: {len(self.anty_keywords)}")
 
     def extract_language(self, og_link, languages):
         labels = urlparse(og_link).netloc.lower().split(".")
@@ -255,10 +287,12 @@ class Url_filter:
 
 
 class Page_analysis:
-    def __init__(self, keywords, anty_keywords, corpus=None):
+    def __init__(self, keywords, anty_keywords, corpus=None, og_link=None, domain_config="all"):
         self.keywords = keywords
         self.anty_keywords = anty_keywords
         self.corpus = corpus
+        self.og_link = og_link
+        self.domain_config = domain_config
         self.config = CrawlerRunConfig(
             excluded_tags=['footer', 'nav', 'style'],
             excluded_selector= ".cky-modal, .cky-btn-revisit-wrapper",
@@ -299,44 +333,65 @@ class Page_analysis:
         self.skipped = 0
         async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
             candidates = []
+            failed = 0
             for link in link_list:
                 if templates and not templates.allow_link_download(link.get("dom_paths")):
                     self.skipped += 1
+                    logger.debug(f"page rejected by templates: {link['href']}")
                     continue
                 link_str = link['href']
                 result = await crawler.arun(link_str, config = self.config)
+                if not result.success:
+                    failed += 1
+                    logger.warning(f"page fetch failed: {link_str} "
+                                   f"(status: {result.status_code}, error: {result.error_message})")
                 if result.success:
                     # text = result.markdown.fit_markdown or result.markdown.raw_markdown
                     text = result.markdown.raw_markdown
-                    child_links = Link_extract(link_str, depth=link['depth']).links_from_html(
+                    child_links = Link_extract(link_str, depth=link['depth'], og_link=self.og_link,
+                                               domain_config=self.domain_config).links_from_html(
                         result.html, result.redirected_url or link_str)
-                    print(link.get('title'))
                     candidate = Page_candidate(url = link_str, text = text, raw_md=result.markdown.raw_markdown,
                                                      depth = link['depth'], parent = link.get('parent'),
                                                      dom_paths = link.get('dom_paths'),
                                                      key = url_key(link_str), child_links = child_links, title = (result.metadata or {}).get("title"))
                     candidates.append(candidate)
                     goals_done = grade_site(candidate)
+                    logger.debug(f"page fetched: {link_str} (depth {link['depth']}, score {candidate.score}, "
+                                 f"chars {len(text or '')}, child links {len(child_links)}, title {candidate.title!r})")
                     if self.corpus:
                         self.corpus.save_page(result, link, candidate.score, child_links)
                     if templates:
                         templates.update_clusters(candidate)
                     if goals_done:
+                        logger.info("goals satisfied during page download, stopping")
                         break
+            logger.info(f"pages: {len(candidates)} fetched, {failed} failed, "
+                        f"{self.skipped} rejected by templates (of {len(link_list)} links)")
             return candidates
 
     async def fetch_links(self, url, depth):
         async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
             result = await crawler.arun(url, config=self.config)
         if not result.success:
+            logger.warning(f"root fetch failed: {url} (status: {result.status_code}, error: {result.error_message})")
             return []
-        return Link_extract(url, depth=depth).links_from_html(result.html, result.redirected_url or url)
+        links = Link_extract(url, depth=depth, og_link=self.og_link,
+                             domain_config=self.domain_config).links_from_html(result.html, result.redirected_url or url)
+        logger.debug(f"root fetched: {url}, {len(links)} links")
+        return links
 
     def filter(self, raw_candidates):
         candidates = self.strip_blocks(raw_candidates)
         candidates = self.strip_lines(candidates)
         candidates = self.clean(candidates)
-        return [candidate for candidate in candidates if candidate.text]
+        kept = [candidate for candidate in candidates if candidate.text]
+        for candidate in candidates:
+            if not candidate.text:
+                logger.debug(f"no text left after boilerplate removal: {candidate.url}")
+        if len(kept) < len(candidates):
+            logger.info(f"filter: {len(candidates) - len(kept)}/{len(candidates)} pages empty after cleaning")
+        return kept
 
     def grade(self, candidates):
         run_embeddings(candidates)
@@ -345,6 +400,9 @@ class Page_analysis:
         for candidate in candidates:
             candidate.heuristic_score = candidate.cosine_similarity + candidate.keyword_score
         candidates.sort(key=self.rank_key, reverse=True)
+        reranked = sum(candidate.rerank_score is not None for candidate in candidates)
+        logger.debug(f"graded {len(candidates)} pages ({reranked} reranked), top: "
+                     + ", ".join(f"{c.url} ({self.rank_key(c)[1]:.3f})" for c in candidates[:3]))
 
     @staticmethod
     def rank_key(candidate):
@@ -408,16 +466,20 @@ class Page_analysis:
 
    #todo - add antybot handling
 class Crawl:
-    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, goals_needed = 20, corpus=None):
+    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, goals_needed = 20, corpus=None,
+                 domain_config="all"):
+        if domain_config not in DOMAIN_CONFIGS:
+            raise ValueError(f"unknown domain_config {domain_config!r}, expected one of {DOMAIN_CONFIGS}")
         self.og_link = og_link
         self.beam = beam
         self.max_depth = max_depth
         self.max_pages = max_pages
         self.goals_needed = goals_needed
         self.corpus = corpus
+        self.domain_config = domain_config
         self.url_filter = Url_filter(og_link)
         self.analysis = Page_analysis(self.url_filter.keywords, self.url_filter.anty_keywords,
-                                      corpus=corpus)
+                                      corpus=corpus, og_link=og_link, domain_config=domain_config)
         self.roots = [[og_link]]
         self.visited = {normalize(og_link)}
         self.all_candidates = []
@@ -435,31 +497,45 @@ class Crawl:
         self.child_links = {} 
         self.root_fetches = 0
         self.live_plot = False
+        logger.info(f"crawl init: {og_link} (beam {beam}, max depth {max_depth}, max pages {max_pages}, "
+                    f"goals needed {goals_needed}, domain config {domain_config})")
 
     def run(self):
+        logger.info(f"first run start: {self.og_link}")
         self.stop_reason = self.explore()
         return self.finish()
 
     def explore(self, templates=None):
         from app.crawler.goal_template import dom_templates
         while True:
+            logger.info(f"level {self.depth + 1}: expanding {len(self.roots[-1])} roots")
             links = self.expand(self.roots[-1])
             if not links:
+                logger.info(f"level {self.depth + 1}: frontier empty, stopping")
                 return "frontier empty"
             pdf_links = []
             page_links = []
             dom = templates if isinstance(templates, dom_templates) else None
-          
+
             with httpx.Client(follow_redirects=True, timeout=30, verify=False) as client:
                 for link in links:
                     if self.is_relevant(link):
                         (pdf_links if is_pdf(link['href'], client) else page_links).append(link)
+                    else:
+                        logger.debug(f"anty keyword rejected: {link['href']}")
             possible = len(page_links) + len(pdf_links)
+            logger.info(f"level {self.depth + 1}: {len(links)} new links, {len(links) - possible} anty keyword "
+                        f"rejected, {len(page_links)} pages, {len(pdf_links)} pdfs")
             if dom:
                 page_links = [link for link in page_links if dom.allow_link_download(link.get("dom_paths"))]
-                pdf_links = [link for link in pdf_links if dom.allow_link_download(link.get("dom_paths"))]    
-        
+                pdf_links = [link for link in pdf_links if dom.allow_link_download(link.get("dom_paths"))]
+
             rejected = possible - len(page_links) - len(pdf_links)
+            if dom:
+                logger.info(f"level {self.depth + 1}: templates rejected {rejected}/{possible} links before download")
+            budget = max(0, self.max_pages - self.pages_scraped)
+            if len(page_links) > budget:
+                logger.info(f"level {self.depth + 1}: page budget cuts {len(page_links)} pages to {budget}")
             page_links = page_links[:self.max_pages - self.pages_scraped]
             downloader = Pdf_download(self.og_link)
             pdfs = asyncio.run(downloader.run(pdf_links, self.grade_pdf, dom))
@@ -468,9 +544,13 @@ class Crawl:
             self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
             if self.is_goal_satified():
                 self.depth = self.depth +1
+                logger.info(f"level {self.depth}: goals satisfied by pdfs ({self.goals_found})")
                 return "goals_satisfied"
             cached_links = [self.page_cache[url_key(link['href'])] for link in page_links if url_key(link['href']) in self.page_cache]
             new_links = [link for link in page_links if url_key(link['href']) not in self.page_cache]
+            if self.page_cache:
+                logger.info(f"level {self.depth + 1}: {len(cached_links)} pages from first run cache, "
+                            f"{len(new_links)} to fetch")
             if new_links:
                 candidates = self.analysis.analyse(new_links, self.grade_site,
                                                    raw_filename=f"links_L{self.depth + 1}_raw.jsonl", templates=dom)
@@ -496,19 +576,25 @@ class Crawl:
                 self.rejected, self.possible = self.rejected + rejected, self.possible + possible
                 logger.info(f"rerun level {self.depth + 1}: rejected {rejected}/{possible} links")
             if not candidates:
+                logger.info(f"level {self.depth + 1}: no candidates survived filtering, stopping")
                 return "no candidates survived filtering"
             candidates.sort(key=Page_analysis.rank_key, reverse=True)
             self.depth += 1
             self.all_candidates.extend(candidates)
             self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
             self.roots.append(self.next_roots(candidates, templates))
-            print(f"level {self.depth}, number of links: {len(links)}, number of candidates: {len(candidates)}, best: {candidates[0].url}, goals: {self.goals_found}")
+            logger.info(f"level {self.depth} done: {len(links)} links, {len(candidates)} candidates, {len(pdfs)} pdfs, "
+                        f"next roots {len(self.roots[-1])}, best: {candidates[0].url}, goals: {self.goals_found}, "
+                        f"pages scraped: {self.pages_scraped}/{self.max_pages}")
 
             if self.is_goal_satified():
+                logger.info(f"stop: goals satisfied ({self.goals_found}/{self.goals_needed})")
                 return "goals_satisfied"
             if self.depth >= self.max_depth:
+                logger.info(f"stop: max depth {self.max_depth} reached")
                 return "max_depth"
             if self.pages_scraped >= self.max_pages:
+                logger.info(f"stop: max pages {self.max_pages} reached")
                 return "max_pages"
 
     def is_goal_satified(self):
@@ -519,7 +605,9 @@ class Crawl:
         self.all_candidates.sort(key=Page_analysis.rank_key, reverse=True)
         self.analysis.save(self.all_candidates, directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
         self.analysis.save(self.all_pdfs, "pdfs.jsonl", directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
-        print(f"stop: {reason} (leves: {self.depth}, pages: {self.pages_scraped}, candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)})")
+        logger.info(f"first run stop: {reason} (levels: {self.depth}, pages: {self.pages_scraped}, "
+                    f"candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)}, goals: {self.goals_found}, "
+                    f"root fetches: {self.root_fetches})")
         from app.crawler.goal_template import create_templates
         goal_sites = self.evaluate_links(self.all_candidates, self.all_pdfs)
         # pages_by_url = {page.url: page for page in self.all_candidates}
@@ -527,6 +615,8 @@ class Crawl:
         return templates
 
     def rerun(self, templates, max_pages=15000):
+        logger.info(f"rerun start: {self.og_link} (max pages {max_pages}, "
+                    f"{len(self.all_candidates)} first run pages cached)")
         self.page_cache = {url_key(page.url): page for page in self.all_candidates}
         self.roots = [[self.og_link]]
         self.visited = {normalize(self.og_link)}
@@ -537,10 +627,12 @@ class Crawl:
         self.goals_needed = float("inf")
         self.stop_reason = self.explore(templates)
 
-        print(f"rerun stop: {self.stop_reason} (levels: {self.depth}, pages: {self.pages_scraped}, goals: {self.goals_found})")
+        logger.info(f"rerun stop: {self.stop_reason} (levels: {self.depth}, pages: {self.pages_scraped}, "
+                    f"goals: {self.goals_found}, root fetches: {self.root_fetches})")
         logger.info(f"rerun rejected {self.rejected}/{self.possible} links "
                     f"({100 * self.rejected / max(1, self.possible):.0f}%)")
         goal_pdfs = [pdf for pdf in self.all_pdfs if pdf.score == 2]
+        logger.info(f"rerun goals: {len(self.goal_pages)} pages, {len(goal_pdfs)} pdfs")
         return self.goal_pages, goal_pdfs
 
 
@@ -559,7 +651,10 @@ class Crawl:
         pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
         if pdf.score == 2:
             self.goals_found += 1
+            logger.info(f"goal pdf #{self.goals_found} (depth {pdf.depth}): {pdf.url}")
             pdf.raw_md = pdf_to_markdown(pdf.pdf_path)
+        else:
+            logger.debug(f"pdf not a goal: {pdf.url}")
         if self.corpus:
             self.corpus.save_pdf(pdf)
         return self.is_goal_satified()
@@ -576,7 +671,8 @@ class Crawl:
         if site.score == 2:
             # self.goal_pages.append(site)
             self.goals_found += 1
-        return self.is_goal_satified()        
+            logger.info(f"goal page #{self.goals_found} (depth {site.depth}): {site.url}")
+        return self.is_goal_satified()
 
     def reuse_cached(self, cached, page_links):
         links_by_key = {url_key(link['href']): link for link in page_links}
@@ -589,7 +685,11 @@ class Crawl:
             if site.score == 2:
                 self.goal_pages.append(site)
                 self.goals_found += 1
+                logger.debug(f"goal page from cache #{self.goals_found} (depth {site.depth}): {site.url}")
             reused.append(site)
+        if reused:
+            logger.debug(f"reused {len(reused)} cached pages, "
+                         f"{sum(site.score == 2 for site in reused)} of them goals")
         return reused
 
     def pick_roots(self, candidates):
@@ -600,7 +700,7 @@ class Crawl:
                 roots.append(candidate.url)
             if len(roots) == self.beam:
                 break
-        print(fr'chosen roots: {[url for url in roots]}')
+        logger.info(f"chosen roots ({len(roots)}/{self.beam}): {roots}")
                 #TODO: add handling of page=x for second crawler run
         return roots
 
@@ -609,8 +709,12 @@ class Crawl:
         if templates is None:
             return self.pick_roots(candidates) #beam
         if isinstance(templates, dom_templates):
-            return [candidate.url for candidate in candidates if templates.allow_candidate_expand(candidate)]
-        return [page.url for page in self.match_template(candidates, templates)] #bfs with cutting out irrelevant
+            roots = [candidate.url for candidate in candidates if templates.allow_candidate_expand(candidate)]
+            logger.info(f"templates allow expanding {len(roots)}/{len(candidates)} candidates")
+            return roots
+        roots = [page.url for page in self.match_template(candidates, templates)] #bfs with cutting out irrelevant
+        logger.info(f"embedding templates matched {len(roots)}/{len(candidates)} candidates")
+        return roots
 
     def match_template(self, candidates, templates, margin=0.05):
         from app.crawler.goal_template import angle_between
@@ -631,6 +735,7 @@ class Crawl:
         key = url_key(root)
         if key not in self.child_links:
             self.root_fetches += 1
+            logger.debug(f"root not downloaded before, fetching: {root}")
             self.child_links[key] = asyncio.run(self.analysis.fetch_links(root, self.depth))
         return [dict(link, depth=self.depth + 1) for link in self.child_links[key]]
 
@@ -639,6 +744,7 @@ class Crawl:
         for root in roots:
             found_links = self.links_of(root)
             if not found_links:
+                logger.debug(f"root has no links: {root}")
                 continue
             fresh = []
             for link in found_links:
@@ -647,6 +753,7 @@ class Crawl:
                     seen.add(key)
                     link["parent"] = root
                     fresh.append(link)
+            logger.debug(f"root {root}: {len(found_links)} links, {len(fresh)} not visited")
             per_root.append(fresh)
         links = []
         longest_links = max((len(row) for row in per_root), default=0)
@@ -661,12 +768,15 @@ class Crawl:
         '''Collects candidates already graded in grade_sites / grade_pdfs (goals_found is counted there).'''
         goal_sites = ([page for page in page_candidates if page.score == 2] +
                       [pdf for pdf in pdf_candidates if pdf.score == 2])
+        logger.info(f"goal sites: {len(goal_sites)} ({len(goal_sites) - sum(isinstance(g, Pdf_candidate) for g in goal_sites)} "
+                    f"pages, {sum(isinstance(g, Pdf_candidate) for g in goal_sites)} pdfs)")
         for goal_site in goal_sites:
-            print(f'{goal_site.url} {goal_site.score}')
+            logger.debug(f"goal: {goal_site.url} (depth {goal_site.depth})")
         return goal_sites
 
 
 if __name__ == '__main__':
+    from app import logging_config
     crawl = Crawl("https://stojantiesiems.ktu.edu/programmes/b/", beam = 10, max_depth= 6, max_pages= 600)
     crawl.run()
     page_candidates, pdf_candidates = load_candidates("stojantiesiems.ktu.edu")

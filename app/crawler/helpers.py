@@ -6,6 +6,9 @@ from urllib.parse import urlparse, parse_qsl, urlencode, unquote_plus
 from datetime import datetime, timezone
 import json
 import re
+import logging
+
+logger = logging.getLogger(__name__)
 
 NOISE_PARAMS = {"fontsize", "contrast", "returnto", "gclid", "fbclid", "gbraid", "wbraid",
                 "pk_campaign", "pk_kwd"}
@@ -73,7 +76,8 @@ def is_pdf(url, client=None):
     try:
         with client.stream("GET", url) as response:
             return 'pdf' in response.headers.get('content-type', '').lower()
-    except:
+    except Exception as error:
+        logger.debug(f"content-type check failed, treated as page: {url} ({error!r})")
         return False
 
 
