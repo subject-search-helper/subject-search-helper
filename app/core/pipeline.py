@@ -7,6 +7,7 @@ import re
 import json
 import random
 import asyncio
+import argparse
 import logging
 import numpy as np
 from urllib.parse import urlparse, parse_qsl
@@ -34,9 +35,16 @@ EXTRACT_MODEL = os.environ.get("EXTRACT_MODEL", str(config.ROOT / "models" / "sg
 #VRAM do zmiany, to jest dla mojego 4 GB VRAM
 MATCH_VRAM_MIB = 3700
 
-def pipeline(domains, student, save_crawl = True):
+def pipeline(domains, student, save_crawl = True, skip_gpu = False):
     """Crawl the domains, extract course data, build catalogues and return the best matches for the student course."""
+    gpu = torch.cuda.is_available()
+    if not gpu and not skip_gpu:
+        raise RuntimeError("No CUDA GPU found, run with --skip-gpu to crawl only")
     found = crawl_all(domains, save_crawl)
+    if not gpu:
+        logger.warning("No CUDA GPU, extraction and matching skipped; crawl saved in %s",
+                       os.path.join(SCRAPER_DIR, "corpus"))
+        return {}
     extract_all(found)
     catalogs = {domain: build_catalog(domain, pages) for domain, pages in found.items()}
     return match_all(catalogs, student)
@@ -61,7 +69,7 @@ def crawl_all(domains, save_crawl = True):
 def domain_handle(og_link, save_crawl = True):
     """Crawl one domain and return its goal pages and PDFs."""
     if save_crawl:
-        corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 8, max_pages = 300, rerun = True, rerun_pages= 5500, compress = False)
+        corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 5, max_pages = 300, rerun = True, rerun_pages= 500, compress = False)
         if corpus.saved:
             try:
                 export_labels(corpus.host, run=corpus.run_id)
@@ -169,10 +177,10 @@ def match_all(catalogs, student):
 
 
 if __name__ == '__main__':
-    domains = ["https://www.uio.no/english/studies/courses/"]
-    with open("app/data/university_list_train.json", "r", encoding="utf-8") as file:
-        UNIVERSITIES = [uni["link"] for uni in json.load(file)]
-        domains = UNIVERSITIES
+    domains = ["https://ects.pg.edu.pl/pl/faculties/WA"]
+    # with open("app/data/university_list_train.json", "r", encoding="utf-8") as file:
+    #     UNIVERSITIES = [uni["link"] for uni in json.load(file)]
+    #     domains = UNIVERSITIES
     student = {"title": "Analiza matematyczna I", 
          "term": "winter", 
          "ects": 6.0, 
@@ -186,4 +194,7 @@ if __name__ == '__main__':
             potrójnej. Zastosowania całek potrójnych. Funkcja zespolona zmiennej zespolonej. Różniczkowalność
             funkcji zespolonej. Warunki Cauchy-Riemanna. Całkowanie funkcji zespolonych. Transformata Laplace`a."""
     }
-    results = pipeline(domains, student, save_crawl = True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--skip-gpu", action = "store_true")
+    args = parser.parse_args()
+    results = pipeline(domains, student, save_crawl = True, skip_gpu = args.skip_gpu)

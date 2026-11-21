@@ -77,9 +77,13 @@ def clean_pdf_text(text):
 
 
 def pdf_to_markdown(path, markdown=True):
-    with pymupdf.open(path) as pdf:
-        if markdown:
-            text = pymupdf4llm.to_markdown(pdf, show_progress=False)
-        else:
-            text = "\n".join(page.get_text() for page in pdf)
+    try:
+        with pymupdf.open(path) as pdf:
+            if markdown:
+                text = pymupdf4llm.to_markdown(pdf, show_progress=False)
+            else:
+                text = "\n".join(page.get_text() for page in pdf)
+    except Exception:
+        text = "\n".join(page.get_text() for page in pdf)
+        return text
     return clean_pdf_text(text)
