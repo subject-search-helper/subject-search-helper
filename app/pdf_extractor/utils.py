@@ -84,6 +84,7 @@ def pdf_to_markdown(path, markdown=True):
             else:
                 text = "\n".join(page.get_text() for page in pdf)
     except Exception:
-        text = "\n".join(page.get_text() for page in pdf)
-        return text
+        with pymupdf.open(path) as pdf:
+            text = "\n".join(page.get_text() for page in pdf)
     return clean_pdf_text(text)
+

@@ -64,8 +64,8 @@ class dom_cluster:
 @dataclass
 class dom_templates:
     clusters: list
-    threshold: float = 0.75
-    margin: float = 0.2
+    threshold: float = 0.7
+    margin: float = 0.1
     parent_of: dict= field(default_factory=dict)
     plot: Optional[object] = None
 

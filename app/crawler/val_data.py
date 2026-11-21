@@ -11,7 +11,8 @@ from app.crawler.helpers import canonical, read_jsonl, url_key
 SCRAPER_DIR = os.path.dirname(__file__)
 CORPUS_DIR = os.path.join(SCRAPER_DIR, "corpus")
 LABELS_DIR = os.path.join(os.path.dirname(SCRAPER_DIR), "data", "labels")
-TESTS_DIR = os.path.join(LABELS_DIR, "labels_tests")   # export_labels writes here, graded labels stay in LABELS_DIR
+TESTS_DIR = os.path.join(LABELS_DIR, "labels_tests")
+BFS_DIR = os.path.join(LABELS_DIR, "bfs")
 
 FIELDS = ("key", "url", "title", "depth", "source", "label", "note", "score")
 GRADES = {"0": 0, "1": 1, "2": 2}
@@ -181,7 +182,10 @@ def graded(host, manifest=None, run=None):
 def export_labels(host, run=None):
     manifest = load_manifest(host, run)
     groups = groups_of(manifest)
-    crawl_ranking = load_crawl_ranking(host, manifest, run)
+    try:
+        crawl_ranking = load_crawl_ranking(host, manifest, run)
+    except:
+        crawl_ranking = []
     pool = {page: "corpus" for page in groups}
     pdfs = load_pdfs(host, run)
     scores = load_scores(host, run)
