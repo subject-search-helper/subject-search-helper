@@ -77,7 +77,7 @@ def domain_handle(og_link, save_crawl = True, domain_config = "all"):
         if corpus.saved:
             try:
                 export_labels(corpus.host, run=corpus.run_id)
-            except ValueError as e:     # no crawl ranking (first run without candidates)
+            except ValueError as e:     #no crawl ranking (first run without candidates)
                 logger.warning("Labels not exported for %s: %s", corpus.host, e)
         pages = crawl.goal_pages
         pdfs = [pdf for pdf in crawl.all_pdfs if pdf.score == 2]
