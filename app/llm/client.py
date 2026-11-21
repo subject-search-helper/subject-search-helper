@@ -93,7 +93,7 @@ def yes_no_score(prompt, model, url = config.LLM_URL):
             "model": model,
             "prompt": prompt,
             "n_predict": 1,
-            "n_probs": 20,
+            "n_probs": 20000,
             "temperature": 0,
             "cache_prompt": True,
         })
