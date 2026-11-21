@@ -398,6 +398,8 @@ class Page_analysis:
         rerank(candidates)
         self.grade_keywords(candidates)
         for candidate in candidates:
+            if candidate.cosine_similarity is None:
+                candidate.cosine_similarity = 0
             candidate.heuristic_score = candidate.cosine_similarity + candidate.keyword_score
         candidates.sort(key=self.rank_key, reverse=True)
         reranked = sum(candidate.rerank_score is not None for candidate in candidates)

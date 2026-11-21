@@ -181,7 +181,7 @@ def rerank(candidates, query = None, lang = "en", top_k = RERANKER.get("top_k"),
                 cos = [c.cosine_similarity for c in valid_cands]
                 if None in cos:
                     logger.warning("Missing cosine similarity, ranking by BGE FT only")
-                    score_minmax = scores
+                    score_minmax = minmax(scores)
                 else:
                     score_minmax = (minmax(cos) + minmax(scores)) / 2
             else:
