@@ -9,7 +9,6 @@ from collections import defaultdict
 from datetime import datetime
 from app.embeddings.run_embeddings import get_comparison_text
 from app.crawler.crawler import Crawl
-from app.crawler.goal_template import log_clusters
 from app.crawler.val_data import export_labels, run_dir, final_scores
 from app.crawler.helpers import host_of, normalize, url_key, now
 
@@ -154,7 +153,7 @@ class Corpus:
 
 
 def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_pages=15000,
-                 freeze=True, compress=False, domain_config="all"):
+                 freeze=True, compress=False, domain_config="all", switch_language = True):
     host = host_of(og_link)
     started_at = now()
     clusters = defaultdict(list)
@@ -162,7 +161,7 @@ def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_
     logger.info(f"build corpus {host} (run {run_id}, rerun: {rerun}, freeze: {freeze})")
     corpus = Corpus(host, run_id, enabled=freeze, compress=compress)
     crawl = Crawl(og_link, beam=beam, max_depth=max_depth, max_pages=max_pages, corpus=corpus,
-                  domain_config=domain_config)
+                  domain_config=domain_config, switch_language=switch_language)
     templates = crawl.run()
     corpus.write_scores()
     clusters = {"first_run": save_clusters(templates)}
@@ -172,7 +171,6 @@ def build_corpus(og_link, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_
     if rerun:
         corpus.set_phase("rerun")
         goal_pages, goal_pdfs = crawl.rerun(templates, max_pages=rerun_pages)
-        log_clusters(templates)
         corpus.write_scores()
         clusters["rerun_done"] = save_clusters(templates)
         templates.plot.save(os.path.join(corpus.root, "clusters_rerun.pdf"), templates.clusters)

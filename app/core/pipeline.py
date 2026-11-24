@@ -68,12 +68,12 @@ def crawl_all(domains, save_crawl = True, domain_config = "all"):
         server.stop()
 
 
-def domain_handle(og_link, save_crawl = True, domain_config = "all"):
+def domain_handle(og_link, save_crawl = True, domain_config = "all", switch_language = False):
     """Crawl one domain and return its goal pages and PDFs.
     domain_config: all - all domains and subdomains, same_host - staying on same subdomain or faculty_only - staying on the same path."""
     if save_crawl:
         corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 5, max_pages = 300, rerun = True, rerun_pages= 500, compress = False,
-                                                domain_config = domain_config)
+                                                domain_config = domain_config, switch_language = switch_language)
         if corpus.saved:
             try:
                 export_labels(corpus.host, run=corpus.run_id)
@@ -83,7 +83,7 @@ def domain_handle(og_link, save_crawl = True, domain_config = "all"):
         pdfs = [pdf for pdf in crawl.all_pdfs if pdf.score == 2]
         goal_pages = pdfs + pages
     else:
-        crawl = Crawl(og_link, beam = 2, max_depth= 5, max_pages= 300, domain_config = domain_config)
+        crawl = Crawl(og_link, beam = 2, max_depth= 5, max_pages= 300, domain_config = domain_config, switch_language = switch_language)
         templates = crawl.run()
         pages, pdfs = crawl.rerun(templates, max_pages=500)
         goal_pages = pages + pdfs
@@ -181,7 +181,7 @@ def match_all(catalogs, student):
 
 
 if __name__ == '__main__':
-    domains = ["https://ects.pg.edu.pl/pl/faculties/WA"]
+    domains = ["https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml?dswid=8593&dsrid=898" ]
     # with open("app/data/university_list_train.json", "r", encoding="utf-8") as file:
     #     UNIVERSITIES = [uni["link"] for uni in json.load(file)]
     #     domains = UNIVERSITIES
@@ -199,13 +199,18 @@ if __name__ == '__main__':
             funkcji zespolonej. Warunki Cauchy-Riemanna. Całkowanie funkcji zespolonych. Transformata Laplace`a."""
     }
 
-    args = sys.argv[1:] + ["", ""]
+    args = sys.argv[1:] + ["", "", ""]
     gpu_config = args[0]
     skip_gpu = False
+    switch_language = False
     if gpu_config == "skip":
         skip_gpu = True
     domain_config = args[1]
     if domain_config not in ("same_host", "faculty_only"):
         domain_config = "all"
+    switch_language = args[2]
+    if switch_language == "switch":
+        switch_language = True
+    
 
-    results = pipeline(domains, student, save_crawl = True, skip_gpu = skip_gpu, domain_config = domain_config)
+    results = pipeline(domains, student, save_crawl = True, skip_gpu = skip_gpu, domain_config = domain_config, switch_language = switch_language)
