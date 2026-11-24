@@ -62,7 +62,7 @@ def from_results(folder):
             errors += 1
             continue
         course = Course(key = path.stem, host = path.parent.name, url = data.get("url", ""), title = data.get("course_title", ""), description = data.get("course_description", ""), ects = data.get("ECTS"), term = parse_term(data.get("semester", "")))
-        key = norm_title(course.title)
+        key = (norm_title(course.title), course.term)
         if key in courses:
             duplicates += 1
         if key not in courses or len(course.description) > len(courses[key].description):
