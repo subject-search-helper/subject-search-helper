@@ -73,6 +73,9 @@ def is_pdf(url, client=None):
         return True
     if client is None:
         return False
+    non_pdfs = (".html", ".php", ".xslt", ".xml", ".jpeg", ".png", ".xhtml", ".jpg")
+    if urlparse(url).path.lower().endswith(non_pdfs):
+        return False
     try:
         with client.stream("GET", url) as response:
             return 'pdf' in response.headers.get('content-type', '').lower()
