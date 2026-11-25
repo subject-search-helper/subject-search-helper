@@ -577,7 +577,7 @@ class Crawl:
                 budget = max(0, self.max_pages - self.pages_scraped)
                 if len(page_links) > budget:
                     logger.info(f"level {self.depth + 1}: page budget cuts {len(page_links)} pages to {budget}")
-                page_links = page_links[:self.max_pages - self.pages_scraped]
+                page_links = page_links[:budget]
                 pdfs = asyncio.run(downloader.run(pdf_links, self.grade_pdf, dom))
                 # self.grade_pdfs(pdfs)
                 self.all_pdfs.extend(pdfs)
@@ -599,7 +599,7 @@ class Crawl:
                 # self.grade_sites(candidates)
                 self.goal_pages.extend(candidate for candidate in candidates if candidate.score == 2)
 
-                self.pages_scraped += len(candidates) + len(pdfs)
+                self.pages_scraped += len(candidates) + len(pdfs) + len(cached_links)
 
                 cached  = self.reuse_cached(cached_links, page_links)
                 candidates += cached
@@ -697,18 +697,22 @@ class Crawl:
                     #TODO: LISTA, zmienic jak sie pozbede bfs
                     cached = self.reuse_cached([self.page_cache[key]], [link])
                     templates.update_clusters(cached[0])
+                    self.pages_scraped += len(cached)
+                    logger.info(f"cached page, {self.pages_scraped}/{self.max_pages} pages scraped")
                     page = cached[0]
                 elif is_pdf(link["href"], client):
                     #TODO: LISTA, zmienic jak sie pozbede bfs
                     pdfs = asyncio.run(downloader.run([link], self.grade_pdf, templates))
                     self.all_pdfs.extend(pdfs)
                     self.pages_scraped += len(pdfs)
+                    logger.info(f"downloaded pdf, {self.pages_scraped}/{self.max_pages} pages scraped")
                     page = pdfs[0] if pdfs else None
                 else:
                     #TODO: LISTA, zmienic jak sie pozbede bfs
                     pages = self.analysis.analyse([link], self.grade_site, templates=templates, rank=False)
                     self.goal_pages.extend(p for p in pages if p.score == 2)
                     self.pages_scraped += len(pages)
+                    logger.info(f"downloaded html, {self.pages_scraped}/{self.max_pages} pages scraped")
                     page = pages[0] if pages else None
 
                 if page is None:
