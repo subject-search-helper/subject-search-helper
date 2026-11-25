@@ -2,23 +2,38 @@
 
     {
       "name":"TU University",
-      "link": "https://international.tu-dortmund.de/en/incomings/exchange-students/erasmus/courses/course-catalog/"
+      "link": "https://international.tu-dortmund.de/en/incomings/exchange-students/erasmus/courses/course-catalog/",
+      "domain_config":"same_host",
+      "language":"no_switch",
+      "comment": "cala strona"
     },
         {
       "name": "Vilnious University", 
-      "link": "https://is.vu.lt/pls/pub/vustud.public_ni$wwwtprs.dalsar_show"
+      "link": "https://is.vu.lt/pls/pub/vustud.public_ni$wwwtprs.dalsar_show",
+      "domain_config": "faculty_only",
+      "language": "no_switch" ,
+      "comment": "cala strona"
     },
     {
       "name":"Politechniko de Torino",
-      "link": "https://www.polito.it/en/polito/an-international-university/international-mobility-programmes"
+      "link": "https://www.polito.it/en/education/bachelor-s-degree-programmes/electronic-and-communications-engineering",
+      "domain_config": "same_host",
+      "language": "no_switch",
+      "comment": "wydzial"
     },
     {
     "name": "Bahía Blanca",
-    "link": "https://www.uns.edu.ar/ingles/studying-at-the-uns/careers/first-degree-courses_first-degree-careers"
+    "link": "https://www.uns.edu.ar/ingles/studying-at-the-uns/careers/first-degree-courses_first-degree-careers",
+    "domain_config": "all",
+    "language": "no_switch",
+    "comment": "cala strona"
   },
   {
     "name": "Technische Universität Wien",
-    "link": "https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml?dswid=8593&dsrid=898"
+    "link": "https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml?dswid=8593&dsrid=898",
+    "domain_config": "same_host",
+    "language": "no_switch",
+    "comment":"cala strona"
   },
   {
     "name": " EPOKA University",

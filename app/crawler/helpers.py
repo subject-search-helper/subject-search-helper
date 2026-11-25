@@ -73,7 +73,7 @@ def is_pdf(url, client=None):
         return True
     if client is None:
         return False
-    non_pdfs = (".html", ".php", ".xslt", ".xml", ".jpeg", ".png", ".xhtml", ".jpg")
+    non_pdfs = (".html", ".php", ".xslt", ".xml", ".jpeg", ".png", ".xhtml", ".jpg", ".csv", ".doc", ".docs")
     if urlparse(url).path.lower().endswith(non_pdfs):
         return False
     try:
