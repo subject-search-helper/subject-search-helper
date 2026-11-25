@@ -16,7 +16,6 @@ ECTS_MAX = 20
 TEMPLATE_VOTES = 2
 NUM = r'(\d{1,3}(?:[.,]\d{1,2})?)(?![\d.,]*\d)'
 DL_LABEL = re.compile(r'[^\W\d_][^|#*:\n]{0,40}')
-LIST_ITEM = re.compile(r'[*\-•]\s+\S')
 
 class PageChecker(TextClassifier):
     def __init__(self, anchors_path=None):
@@ -93,9 +92,7 @@ class PageChecker(TextClassifier):
             if not (DL_LABEL.fullmatch(cur) and 1 <= len(cur.split()) <= 4
                     and not cur.startswith(('#', '*', '-', '|'))):
                 continue
-            short_value = len(nxt) <= 40 and not nxt.startswith(('#', '*', '-', '|')) and len(nxt.split()) <= 5
-            list_value = LIST_ITEM.match(nxt) is not None
-            if short_value or list_value:
+            if not nxt.startswith('|'):
                 out.append(("dl", self.clean_label(cur)))
         return [(k, l) for k, l in out if l]
 

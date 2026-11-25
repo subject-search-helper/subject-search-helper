@@ -74,7 +74,7 @@
 
   "field_presence_anchors": {
     "course_name": {
-      "en": ["course title", "course name", "subject"],
+      "en": ["course title", "course name", "subject", "course unit title"],
       "pl": ["nazwa przedmiotu", "przedmiot"],
       "de": ["titel der lehrveranstaltung", "modultitel"],
       "fr": ["intitule du cours", "nom du cours", "intitule de l'ue"],
@@ -111,7 +111,7 @@
       "az": ["fənnin adi"]
     },
     "ects": {
-      "en": ["ects", "ects credits", "credits"],
+      "en": ["ects", "ects credits", "credits", "number of ects credits allocated"],
       "pl": ["ects", "punkty ects", "liczba punktow ects"],
       "de": ["ects", "ects-punkte", "leistungspunkte"],
       "fr": ["ects", "credits ects", "credits"],
@@ -185,7 +185,7 @@
       "az": ["tədris dili"]
     },
     "semester": {
-      "en": ["semester", "term"],
+      "en": ["semester", "term", "semester when the course unit is delivered"],
       "pl": ["semestr"],
       "de": ["semester"],
       "fr": ["semestre"],
@@ -221,7 +221,7 @@
       "az": ["semestr"]
     },
     "prerequisites": {
-      "en": ["prerequisites", "prerequisite", "pre-requisites", "pre-requisite", "entry requirements", "required prior knowledge"],
+      "en": ["prerequisites", "prerequisite", "pre-requisites", "pre-requisite", "entry requirements", "required prior knowledge", "prerequisites and co-requisites"],
       "pl": ["wymagania wstepne", "wymagania poczatkowe"],
       "de": ["voraussetzungen", "teilnahmevoraussetzungen"],
       "fr": ["prerequis", "conditions d'acces"],
@@ -258,7 +258,7 @@
       "az": ["prerekvizit"]
     },
     "learning_outcomes": {
-      "en": ["learning outcomes", "learning outcome", "intended learning outcomes", "course objectives", "teaching aims", "educational goals"],
+      "en": ["learning outcomes", "learning outcome", "intended learning outcomes", "course objectives", "teaching aims", "educational goals", "learning outcomes of the course unit"],
       "pl": ["efekty uczenia sie", "efekty ksztalcenia"],
       "de": ["lernergebnisse", "qualifikationsziele", "kompetenzen", "lernziele"],
       "fr": ["acquis d'apprentissage", "objectifs pedagogiques"],
@@ -336,7 +336,7 @@
       "az": ["kursun təsviri", "kecilən movzularin məzmunu"]
     },
     "assessment_method": {
-      "en": ["assessment method", "assesment method", "assessment", "assesment", "examination", "grading", "form of assessment", "knowledge control procedures"],
+      "en": ["assessment method", "assesment method", "assessment", "assesment", "examination", "grading", "form of assessment", "knowledge control procedures", "assessment methods and criteria"],
       "pl": ["forma zaliczenia", "sposob zaliczenia", "egzamin"],
       "de": ["prufungsform", "leistungsnachweis"],
       "fr": ["modalites d'evaluation", "controle des connaissances"],
@@ -484,9 +484,9 @@
       "about", "o-nas", "admission", "rekrutacja", "apply", "login", "faq", "admin"
     ],
     "url_irrelevant_host_labels": ["posgrado", "escuela-doctorado", "doctorado", "doktorat", "phd"],
-    "url_query_listing_regex": "[?&](page|offset|start|sort|filter|q)=",
+    "url_query_listing_regex": "[?&](offset|start|sort|filter|q)=|[?&]page=\\d*(?:&|$)",
     "url_front_controllers": ["index", "default", "main", "home"],
-    "url_route_params": ["r", "route", "action", "view", "task", "do", "controller"],
+    "url_route_params": ["r", "route", "action", "view", "task", "do", "controller", "page"],
     "url_id_params": ["id", "c", "code", "cid", "course", "courseid", "kod", "uid"],
     "workload_hours_anchors": {
       "pt": ["carga horaria", "total de carga horaria do componente", "carga horaria total"]
