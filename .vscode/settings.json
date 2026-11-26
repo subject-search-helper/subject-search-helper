@@ -1,0 +1,11 @@
+{
+    "python.analysis.inlayHints.functionReturnTypes": true,
+    "python.analysis.inlayHints.variableTypes": true,
+
+    "autoDocstring.docstringFormat": "google",
+    "autoDocstring.generateDocstringOnEnter": true,
+    "autoDocstring.startOnNewLine": true,
+    "autoDocstring.includeExtendedSummary": false,
+    // "autoDocstring.guessTypes": true,
+    "autoDocstring.quoteStyle": "'''"
+}
