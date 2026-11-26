@@ -121,6 +121,7 @@ class Link_extract:
             exclude_all_images=True,
             verbose=True,
             max_retries=1,
+            page_timeout = 15000,
             check_robots_txt=False,
             wait_for=QUIET_WAIT,
             wait_for_timeout=QUIET_TIMEOUT,
@@ -211,7 +212,7 @@ class Pdf_download:
     async def run(self, links, grade_pdf, templates=None):
         pdfs = []
         self.skipped = 0
-        async with httpx.AsyncClient(follow_redirects=True, timeout=30, verify=False) as client:
+        async with httpx.AsyncClient(follow_redirects=True, timeout=6, verify=False) as client:
             for link in links:
                 if templates and not templates.allow_link_download(link.get("dom_paths")):
                     self.skipped += 1
@@ -331,6 +332,7 @@ class Page_analysis:
             exclude_social_media_links=True,
             exclude_external_links=True,
             flatten_shadow_dom=True,
+            page_timeout = 15000,
             wait_for=QUIET_WAIT,
             wait_for_timeout=QUIET_TIMEOUT,
             markdown_generator=DefaultMarkdownGenerator(
@@ -546,7 +548,7 @@ class Crawl:
     def explore(self, templates=None):
         from app.crawler.goal_template import dom_templates
         downloader = Pdf_download(self.og_link)
-        with httpx.Client(follow_redirects=True, timeout=30, verify=False) as client:
+        with httpx.Client(follow_redirects=True, timeout=6, verify=False) as client:
             while True:
                 logger.info(f"level {self.depth + 1}: expanding {len(self.roots[-1])} roots")
                 links = self.expand(self.roots[-1])
@@ -681,7 +683,7 @@ class Crawl:
 
         self.queue_children(templates, self.og_link, self.links_of(self.og_link), 1)
 
-        with httpx.Client(follow_redirects=True, timeout=30, verify=False) as client:
+        with httpx.Client(follow_redirects=True, timeout=6, verify=False) as client:
             downloader = Pdf_download(self.og_link)
             while True:
                 link = templates.next_download_path()
