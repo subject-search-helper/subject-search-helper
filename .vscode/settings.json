@@ -4,7 +4,11 @@
 
     "autoDocstring.docstringFormat": "google",
     "autoDocstring.generateDocstringOnEnter": true,
+<<<<<<< HEAD
     "autoDocstring.startOnNewLine": true,
+=======
+    "autoDocstring.startOnNewLine": false,
+>>>>>>> 287d364 (Add dotstring formatting)
     "autoDocstring.includeExtendedSummary": false,
     // "autoDocstring.guessTypes": true,
     "autoDocstring.quoteStyle": "'''"
