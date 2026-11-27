@@ -1,5 +1,12 @@
 '''Startin point of teh web search and grading'''
 #uv run python -m app.core.pipeline
+
+#Z frontendem:
+#uv run uvicorn app.web.server:app --port 8001
+
+#Przy zmianach w kodzie 
+#uv run uvicorn app.web.server:app --reload --port 8001
+
 import gc
 import os
 import sys
@@ -9,6 +16,7 @@ import random
 import asyncio
 import argparse
 import logging
+import time
 import numpy as np
 from urllib.parse import urlparse, parse_qsl
 from dataclasses import dataclass, field, asdict, replace
@@ -35,22 +43,42 @@ EXTRACT_MODEL = os.environ.get("EXTRACT_MODEL", str(config.ROOT / "models" / "sg
 #VRAM do zmiany, to jest dla mojego 4 GB VRAM
 MATCH_VRAM_MIB = 3700
 
-def pipeline(domains, student, save_crawl = True, skip_gpu = False, domain_config = "all"):
+def pipeline(domains, students, save_crawl = True, skip_gpu = False, domain_config = "all", on_stage = None, switch_language = False):
     """Crawl the domains, extract course data, build catalogues and return the best matches for the student course."""
+    logger.info("Pipeline: %d domain(s) %s, %d student course(s)", len(domains), [host_of(d) for d in domains], len(students))
     gpu = torch.cuda.is_available()
     if not gpu and not skip_gpu:
         raise RuntimeError("No CUDA GPU found, run with --skip-gpu to crawl only")
-    found = crawl_all(domains, save_crawl, domain_config)
+    times = {}
+    if on_stage:
+        on_stage("crawl")
+    start = time.monotonic()
+    found = crawl_all(domains, save_crawl, domain_config, switch_language)
     if not gpu:
         logger.warning("No CUDA GPU, extraction and matching skipped; crawl saved in %s",
                        os.path.join(SCRAPER_DIR, "corpus"))
         return {}
+    times["crawl"] = time.monotonic() - start
+    if on_stage:
+        on_stage("extract")
+    start = time.monotonic()
     extract_all(found)
+    times["extract"] = time.monotonic() - start
+    if on_stage:
+        on_stage("catalogue")
+    start = time.monotonic()
     catalogs = {domain: build_catalog(domain, pages) for domain, pages in found.items()}
-    return match_all(catalogs, student)
+    times["catalogue"] = time.monotonic() - start
+    if on_stage:
+        on_stage("match")
+    start = time.monotonic()
+    results = match_all(catalogs, students)
+    times["match"] = time.monotonic() - start
+    logger.info("Pipeline done: %s", ", ".join(f"{k} {v:.0f} s" for k, v in times.items()))
+    return results
 
 
-def crawl_all(domains, save_crawl = True, domain_config = "all"):
+def crawl_all(domains, save_crawl = True, domain_config = "all", switch_language = False):
     """Crawl all domains with the card judge on the LLM server, return goal pages per domain."""
     if not isinstance(domains, dict):
         domains = {domain: domain_config for domain in domains}
@@ -62,8 +90,12 @@ def crawl_all(domains, save_crawl = True, domain_config = "all"):
         except (RuntimeError, TimeoutError) as e:
             logger.warning("LLM not available, heuristics only: %s", e)
             os.environ["CARD_LLM"] = "off"
+    if os.environ.get("CARD_LLM", "").lower() == "off":
+        logger.info("LLM for checking subject cards: off")
+    else:
+        logger.info("LLM for checking subject cards: on (%s)", config.CARD_JUDGE_MODEL)
     try:
-        return {domain: domain_handle(domain, save_crawl, config) for domain, config in domains.items()}
+        return {domain: domain_handle(domain, save_crawl, config, switch_language) for domain, config in domains.items()}
     finally:
         server.stop()
 
@@ -71,6 +103,7 @@ def crawl_all(domains, save_crawl = True, domain_config = "all"):
 def domain_handle(og_link, save_crawl = True, domain_config = "all", switch_language = False):
     """Crawl one domain and return its goal pages and PDFs.
     domain_config: all - all domains and subdomains, same_host - staying on same subdomain or faculty_only - staying on the same path."""
+    start = time.monotonic()
     if save_crawl:
         corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 5, max_pages = 300, rerun = True, rerun_pages= 500, compress = False,
                                                 domain_config = domain_config, switch_language = switch_language)
@@ -87,6 +120,7 @@ def domain_handle(og_link, save_crawl = True, domain_config = "all", switch_lang
         templates = crawl.run()
         pages, pdfs = crawl.rerun(templates, max_pages=500)
         goal_pages = pages + pdfs
+    logger.info("%s: %d goal pages (%d HTML, %d PDF) in %.0f s", host_of(og_link), len(goal_pages), len(pages), len(pdfs), time.monotonic() - start)
 
     def to_json(c):
         d = asdict(c)
@@ -94,15 +128,20 @@ def domain_handle(og_link, save_crawl = True, domain_config = "all", switch_lang
             d["vector"] = c.vector.tolist() if c.vector is not None else None
         return d
 
-    #ogarnac per domena
-    with open(os.path.join(SCRAPER_DIR, "goal_pages.json"), "w", encoding="utf-8") as f:
+    host = host_of(og_link)
+    path = os.path.join(SCRAPER_DIR, "crawls", host)
+    os.makedirs(path, exist_ok = True)
+    goal_path = os.path.join(path, f"goal_pages_{host}.json")
+    with open(goal_path, "w", encoding="utf-8") as f:
         json.dump([to_json(g) for g in goal_pages], f, ensure_ascii=False, indent=2,
                   default=lambda o: o.item() if isinstance(o, np.generic) else str(o))
+    logger.debug("Goal pages saved to %s", goal_path)
     return goal_pages
 
 
 def extract(goal_pages, tokenizer = None, model = None):
-    """Extract course data from each goal page, or save an error when there is no model."""
+    """Extract course data from each goal page, or save an error when there is no model, return the number of failed pages."""
+    failed = 0
     if model is not None and tokenizer is not None:
         for page in goal_pages:
             short = replace(page, raw_md = (page.raw_md or "")[:6000])
@@ -112,9 +151,12 @@ def extract(goal_pages, tokenizer = None, model = None):
                 logger.warning("Out of memory while extracting %s", page.url)
                 torch.cuda.empty_cache()
                 save_result(page, {"url": page.url, "error": "out of memory", "raw_md": page.raw_md})
+                failed += 1
     else:
         for page in goal_pages:
             save_result(page, {"url": page.url, "error": "model not loaded", "raw_md": page.raw_md})
+            failed += 1
+    return failed
 
 
 def extract_all(found):
@@ -123,16 +165,23 @@ def extract_all(found):
     get_finetuned.cache_clear()
     gc.collect()
     torch.cuda.empty_cache()
+    start = time.monotonic()
     try:
         tokenizer = AutoTokenizer.from_pretrained(EXTRACT_MODEL)
         model = AutoModelForCausalLM.from_pretrained(EXTRACT_MODEL, dtype=torch.bfloat16, attn_implementation="sdpa").to("cuda")
+        logger.info("Extraction model loaded in %.1f s", time.monotonic() - start)
     except Exception as e:
         logger.error("Extraction model not loaded (%s), data extraction skipped: %r", EXTRACT_MODEL, e)
         tokenizer = None
         model = None
 
+    start = time.monotonic()
+    total = 0
+    failed = 0
     for goal_pages in found.values():
-        extract(goal_pages, tokenizer, model)
+        total += len(goal_pages)
+        failed += extract(goal_pages, tokenizer, model)
+    logger.info("Extraction: %d pages, %d failed (out of memory or no model) in %.0f s", total, failed, time.monotonic() - start)
 
     if model is not None:
         del model
@@ -154,7 +203,7 @@ def build_catalog(domain, goal_pages):
     return courses
 
 
-def match_all(catalogs, student):
+def match_all(catalogs, students):
     """Match the student course with each catalogue and return the best courses per domain."""
     results = {}
     catalogs = {domain: courses for domain, courses in catalogs.items() if courses}
@@ -166,15 +215,23 @@ def match_all(catalogs, student):
     if not wait_for_vram(MATCH_VRAM_MIB):
         logger.error("Matching skipped, catalogues are saved and can be matched later")
         return results
-    query = f"{student['title']}. {student['description']}"
+
     try:
         with LlmServer(models_max = 2) as server:
             server.load(config.EMB_MODEL)
             server.load(config.RER_MODEL)
             for domain, courses in catalogs.items():
                 logger.info("Matching with %s", domain)
-                results[domain] = matcher.match(query, courses, term = student.get("term"))
-                logger.info("%s -> %s", student["title"], [c.title for c in results[domain]])
+                results[domain] = {}
+                for student in students:
+                    start = time.monotonic()
+                    query = f"{student['title']}. {student['description']}"
+                    best = matcher.match(query, courses, term = student.get("term"))
+                    results[domain][student["title"]] = best
+                    logger.info("%s -> %s", student["title"], [c.title for c in best])
+                    for i, c in enumerate(best, 1):
+                        logger.info("%d. %s | %s", i, c.title, c.url)
+                    logger.info("Matching %s: %.0f s", host_of(domain), time.monotonic() - start)
     except (RuntimeError, TimeoutError) as e:
         logger.error("Matching failed: %s", e)
     return results
@@ -213,4 +270,9 @@ if __name__ == '__main__':
         switch_language = True
     
 
-    results = pipeline(domains, student, save_crawl = True, skip_gpu = skip_gpu, domain_config = domain_config, switch_language = switch_language)
+
+    students = [student]
+    results = pipeline(domains, students, save_crawl = True, skip_gpu = skip_gpu, domain_config = domain_config, switch_language = switch_language)
+    for domain, per_student in results.items():
+        for title, best in per_student.items():
+            print(domain, title, [(c.title, c.ects, c.url) for c in best])
