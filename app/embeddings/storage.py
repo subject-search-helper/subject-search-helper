@@ -1,10 +1,11 @@
 """Saves and loads previously calculated embeddings to avoid recalculation."""
 
 import hashlib
-import numpy as np
 import json
-from pathlib import Path
 import logging
+from pathlib import Path
+
+import numpy as np
 
 logger = logging.getLogger(__name__)
 

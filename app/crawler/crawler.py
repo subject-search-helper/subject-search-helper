@@ -1,27 +1,35 @@
-from crawl4ai import (AsyncWebCrawler, BrowserConfig,
-                      CrawlerRunConfig, CacheMode, DefaultMarkdownGenerator, PruningContentFilterLXML)
-from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
-from crawl4ai.utils import normalize_url
-# from crawl4ai.content_filter_strategy import PruningContentFilterLXML
-import os
 import asyncio
 import json
-import re
 import logging
-import httpx
-import lxml.html
-import lxml.etree
-from urllib.parse import urlparse, urljoin
-from dataclasses import dataclass, asdict, replace
-from typing import Optional
+
+# from crawl4ai.content_filter_strategy import PruningContentFilterLXML
+import os
+import re
 from collections import Counter, defaultdict
-from app.embeddings.run_embeddings import run_embeddings, rerank
-from app.crawler.helpers import *
-from app.pdf_extractor import PDFChecker, PageChecker, PageContent
-from app.crawler.handle_js import *
-from app.pdf_extractor.utils import pdf_to_markdown
+from dataclasses import asdict, dataclass, replace
+from urllib.parse import urljoin, urlparse
+
+import httpx
+import lxml.etree
+import lxml.html
 import numpy as np
+from crawl4ai import (
+    AsyncWebCrawler,
+    BrowserConfig,
+    CacheMode,
+    CrawlerRunConfig,
+    DefaultMarkdownGenerator,
+    PruningContentFilterLXML,
+)
+from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
+from crawl4ai.utils import normalize_url
 from numpy import ndarray
+
+from app.crawler.handle_js import *
+from app.crawler.helpers import *
+from app.embeddings.run_embeddings import rerank, run_embeddings
+from app.pdf_extractor import PageChecker, PageContent, PDFChecker
+from app.pdf_extractor.utils import pdf_to_markdown
 
 logger = logging.getLogger(__name__)
 
@@ -41,18 +49,18 @@ class Page_candidate:
     url: str
     text: str
     depth: int
-    parent: Optional[str] = None
-    keyword_score: Optional[float] = 0.0
-    cosine_similarity: Optional[float] = None
-    vector: Optional[ndarray] = None
-    rerank_score: Optional[float] = None
-    heuristic_score: Optional[float] = None
-    raw_md: Optional[str] = None
-    score: Optional[float] = None
-    dom_paths: Optional[list] = None
-    key: Optional[str] = None
-    child_links: Optional[list] = None
-    title: Optional[str] = None
+    parent: str | None = None
+    keyword_score: float | None = 0.0
+    cosine_similarity: float | None = None
+    vector: ndarray | None = None
+    rerank_score: float | None = None
+    heuristic_score: float | None = None
+    raw_md: str | None = None
+    score: float | None = None
+    dom_paths: list | None = None
+    key: str | None = None
+    child_links: list | None = None
+    title: str | None = None
 
     def __post_init__(self):
         if isinstance(self.vector, list):
@@ -63,13 +71,13 @@ class Pdf_candidate:
     url: str
     pdf_path: str
     depth: int
-    parent: Optional[str] = None
-    university_url: Optional[str] = None
-    score: Optional[float] = None
-    key: Optional[str] = None
-    dom_paths: Optional[list] = None
-    raw_md: Optional[str] = None
-    title: Optional[str] = None
+    parent: str | None = None
+    university_url: str | None = None
+    score: float | None = None
+    key: str | None = None
+    dom_paths: list | None = None
+    raw_md: str | None = None
+    title: str | None = None
 
 
 def load_candidates(host: str):
@@ -688,7 +696,7 @@ class Crawl:
             while True:
                 link = templates.next_download_path()
                 if link is None:
-                    logger.info(f"frontier empty, stopping")
+                    logger.info("frontier empty, stopping")
                     return "frontier empty"
                 if not templates.allow_link_download(link.get("dom_paths")): 
                     self.rejected += 1
@@ -932,7 +940,6 @@ class Crawl:
 
 
 if __name__ == '__main__':
-    from app import logging_config
     crawl = Crawl("https://stojantiesiems.ktu.edu/programmes/b/", beam = 10, max_depth= 6, max_pages= 600)
     crawl.run()
     page_candidates, pdf_candidates = load_candidates("stojantiesiems.ktu.edu")

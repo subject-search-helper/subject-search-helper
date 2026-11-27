@@ -8,8 +8,11 @@
 #uv run uvicorn app.web.server:app --reload --port 8001
 
 import gc
+import json
+import logging
 import os
 import sys
+<<<<<<< HEAD
 import re
 import json
 import random
@@ -17,24 +20,27 @@ import asyncio
 import argparse
 import logging
 import time
+=======
+from dataclasses import asdict, replace
+
+>>>>>>> 3fb2f1d (Clean repo with ruff)
 import numpy as np
-from urllib.parse import urlparse, parse_qsl
-from dataclasses import dataclass, field, asdict, replace
-from typing import Optional
-from collections import Counter, defaultdict
-from app import logging_config
-from app.crawler.crawler import Crawl, SCRAPER_DIR
-from app.crawler.helpers import host_of, normalize, url_key, is_pdf, now
-from app.crawler.crawler_tests import build_corpus, export_labels
-from app.scraper.extract_course_data import link_extract_data, save_result, MODEL_PATH, PAGES_DIR, RESULT_DIR
-from app.embeddings.run_embeddings import run_embeddings, rerank
-from app.embeddings.finetuned import get_finetuned
-from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
-import app.config as config
-from app.llm.server import LlmServer
-from app.llm.download import wait_for_vram
-from app.matching import catalog, matcher
 import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from app import config
+from app.crawler.crawler import SCRAPER_DIR, Crawl
+from app.crawler.crawler_tests import build_corpus, export_labels
+from app.crawler.helpers import host_of
+from app.embeddings.finetuned import get_finetuned
+from app.llm.download import wait_for_vram
+from app.llm.server import LlmServer
+from app.matching import catalog, matcher
+from app.scraper.extract_course_data import (
+    RESULT_DIR,
+    link_extract_data,
+    save_result,
+)
 
 logger = logging.getLogger("app.core.pipeline")
 

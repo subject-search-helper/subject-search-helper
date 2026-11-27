@@ -1,16 +1,16 @@
 import json
 import logging
-from pathlib import Path
 import re
-from dataclasses import dataclass
-from typing import Optional, Any
+from pathlib import Path
+
 import numpy as np
 import torch
-from .config import ACTIVE_RERANKER, RERANKER, USE_FINETUNED, RANKING
+
+from .config import ACTIVE_RERANKER, RANKING, RERANKER, USE_FINETUNED
 from .encoder import get_encoder
+from .finetuned import minmax
 from .reranker import get_reranker
 from .similarity import get_similarity
-from .finetuned import minmax
 
 logger = logging.getLogger(__name__)
 

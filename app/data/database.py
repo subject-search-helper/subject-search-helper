@@ -1,4 +1,6 @@
 import psycopg2
+
+
 def get_connection():
     try:
         return psycopg2.connect(

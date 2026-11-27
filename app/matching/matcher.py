@@ -1,17 +1,19 @@
-from functools import cache
-import numpy as np
-from app.llm.qwen3 import Qwen3Embedding, Qwen3Reranker, Truncator
-import app.config as config
-from app.llm import client
-from app.llm.prompts import get_prompt, JUDGE_SCHEMA
-import re
 import logging
+import re
+from functools import cache
+
+import numpy as np
+
+from app import config
+from app.llm import client
+from app.llm.prompts import JUDGE_SCHEMA, get_prompt
+from app.llm.qwen3 import Qwen3Embedding, Qwen3Reranker, Truncator
 
 logger = logging.getLogger(__name__)
 
 POOL = 30
-thesis_course = re.compile(r"\bthesis\b|master'?s?\b|masteroppgave|\bphd\b", re.I)
-thesis_query = re.compile(r"\bthesis\b|master|dyplom|magister|doktor|\bphd\b", re.I)
+thesis_course = re.compile(r"\bthesis\b|master'?s?\b|masteroppgave|\bphd\b", re.IGNORECASE)
+thesis_query = re.compile(r"\bthesis\b|master|dyplom|magister|doktor|\bphd\b", re.IGNORECASE)
 
 @cache
 def truncator():

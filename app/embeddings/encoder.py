@@ -2,9 +2,10 @@
 
 import logging
 from functools import lru_cache
-from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
+
 import torch
+from sentence_transformers import SentenceTransformer
+
 from .config import ACTIVE_MODELS, MODELS
 
 logger = logging.getLogger(__name__)

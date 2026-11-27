@@ -4,8 +4,10 @@ import logging
 import os
 from functools import lru_cache
 from pathlib import Path
+
 import numpy as np
 import torch
+
 from .encoder import Encoder
 from .reranker import Reranker
 

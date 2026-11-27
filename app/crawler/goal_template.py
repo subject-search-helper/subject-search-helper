@@ -1,35 +1,24 @@
-import re
-import sys
-import json
-import asyncio
-from collections import Counter
-import numpy as np
-from dataclasses import dataclass, field
-from typing import Union
-from urllib.parse import urlparse, parse_qsl, urljoin
-import lxml.html
-
-from crawl4ai import (AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode,
-                      JsonCssExtractionStrategy, LLMConfig)
-from app.crawler.helpers import *
-from transformers import BertTokenizer, BertModel, AutoTokenizer, AutoModel
-from app.crawler.crawler import Page_candidate, Pdf_candidate
-from collections import defaultdict
-from numpy import ndarray
-from typing import Optional
 import logging
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+
+import numpy as np
+from numpy import ndarray
+
+from app.crawler.crawler import Page_candidate, Pdf_candidate
+from app.crawler.helpers import *
 
 logger = logging.getLogger(__name__)
 
 @dataclass
 class level_template:
     members: list = field(default_factory=list)
-    vector: Optional[ndarray] = None
-    tolerance: Optional[float] = None
+    vector: ndarray | None = None
+    tolerance: float | None = None
 
 @dataclass 
 class member:
-    page: Union[Page_candidate, Pdf_candidate]
+    page: Page_candidate | Pdf_candidate
     type: str
     vector: ndarray
 
@@ -79,7 +68,7 @@ class dom_templates:
     parent_of: dict= field(default_factory=dict)
     analysed_paths: set = field(default_factory=set)
     waiting_paths: list = field(default_factory = list)
-    plot: Optional[object] = None
+    plot: object | None = None
 
     def next_download_path(self):
         while True:
@@ -228,7 +217,7 @@ def create_templates(goal_sites, heuristic = "dom_route", goal_only = False, can
 
         for depth, template in sorted(templates.items()):
             template.vector, template.tolerance = create_refrence_vector(template.members, depth=depth)
-        logger.info(f"embedding templates: " + ", ".join(
+        logger.info("embedding templates: " + ", ".join(
             f"height {height}: {len(template.members)} members, tolerance {template.tolerance:.3f}"
             for height, template in sorted(templates.items())))
         return templates
@@ -269,8 +258,7 @@ def create_refrence_vector(members, depth=None):
     for member in members:
         distance = angle_between(member.vector, ref_vector)
         logger.debug(f"level {depth}: distance {distance:.4f} rad ({np.degrees(distance):.2f} deg) {member.url}")
-        if distance > tolerance:
-            tolerance = distance
+        tolerance = max(tolerance, distance)
     logger.debug(f"level {depth}: {len(members)} members, tolerance {tolerance:.4f} rad ({np.degrees(tolerance):.2f} deg)")
     return ref_vector, tolerance
 

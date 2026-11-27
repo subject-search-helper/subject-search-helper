@@ -1,12 +1,12 @@
 "Helper functions used across scraping logic"
 import hashlib
-import tldextract
-import httpx
-from urllib.parse import urlparse, parse_qsl, urlencode, unquote_plus
-from datetime import datetime, timezone
 import json
-import re
 import logging
+import re
+from datetime import UTC, datetime
+from urllib.parse import parse_qsl, unquote_plus, urlencode, urlparse
+
+import tldextract
 
 logger = logging.getLogger(__name__)
 
@@ -96,7 +96,7 @@ def canonical(url):
     return p._replace(query=urlencode(sorted(parse_qsl(p.query, keep_blank_values=True)))).geturl()
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 def read_jsonl(path):
     with open(path, encoding="utf-8") as f:

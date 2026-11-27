@@ -5,7 +5,7 @@ import math
 import httpx
 import numpy as np
 
-import app.config as config
+from app import config
 
 logger = logging.getLogger(__name__)
 

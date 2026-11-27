@@ -2,8 +2,10 @@
 
 import logging
 from functools import lru_cache
-from sentence_transformers import CrossEncoder
+
 import torch
+from sentence_transformers import CrossEncoder
+
 from .config import ACTIVE_RERANKER, RERANKER_MODELS
 
 try:

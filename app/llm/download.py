@@ -1,11 +1,7 @@
 import logging
-import subprocess
-import sys
-import time
 import shutil
-from pathlib import Path
-import httpx  
-import app.config as config
+import subprocess
+import time
 
 logger = logging.getLogger(__name__)
 

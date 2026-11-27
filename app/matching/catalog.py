@@ -21,7 +21,7 @@ class Course:
 
 def norm_title(title):
     """Normalise title for comparing."""
-    title = re.sub(r"\s*\(\d+\s*(?:studiepoeng|ECTS|credits|stp)\)\s*$", "", title or "", flags = re.I)
+    title = re.sub(r"\s*\(\d+\s*(?:studiepoeng|ECTS|credits|stp)\)\s*$", "", title or "", flags = re.IGNORECASE)
     return re.sub(r"\s+", " ", title).lower().strip()
 
 def parse_term(semester):

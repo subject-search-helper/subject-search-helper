@@ -1,16 +1,18 @@
 #uv run python -m app.crawler.crawler_tests
-from crawl4ai.__version__ import __version__ as CRAWL4AI_VERSION
-import os
 import gzip
 import json
 import logging
-from dataclasses import asdict
+import os
 from collections import defaultdict
+from dataclasses import asdict
 from datetime import datetime
-from app.embeddings.run_embeddings import get_comparison_text
+
+from crawl4ai.__version__ import __version__ as CRAWL4AI_VERSION
+
 from app.crawler.crawler import Crawl
-from app.crawler.val_data import export_labels, run_dir, final_scores
-from app.crawler.helpers import host_of, normalize, url_key, now
+from app.crawler.helpers import host_of, normalize, now, url_key
+from app.crawler.val_data import export_labels, final_scores
+from app.embeddings.run_embeddings import get_comparison_text
 
 logger = logging.getLogger(__name__)
 
@@ -212,7 +214,6 @@ def save_clusters(templates):
 
 
 if __name__ == '__main__':
-    from app import logging_config
     with open("app/data/university_list.json", "r", encoding="utf-8") as file:
         UNIVERSITIES = [uni["link"] for uni in json.load(file)]
     logger.info(f"{len(UNIVERSITIES)} universities to crawl")

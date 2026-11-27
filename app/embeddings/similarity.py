@@ -1,8 +1,8 @@
 """Compares embedding vectors and calculates the degree of similarity between subjects."""
 
-from sklearn.metrics.pairwise import cosine_similarity
-import numpy as np
 import logging
+
+from sklearn.metrics.pairwise import cosine_similarity
 
 logger = logging.getLogger(__name__)
 

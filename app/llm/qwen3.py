@@ -2,7 +2,7 @@ import logging
 
 import numpy as np
 
-import app.config as config
+from app import config
 from app.llm import client
 from app.llm.prompts import PROMPTS, embedding_prompt, reranker_prompt
 

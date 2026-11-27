@@ -1,11 +1,12 @@
 '''Handling of data export for manual tests.'''
-import os
-import io
-import sys
 import csv
-import shutil
+import io
 import json
+import os
+import shutil
+import sys
 from collections import Counter
+
 from app.crawler.helpers import canonical, read_jsonl, url_key
 
 SCRAPER_DIR = os.path.dirname(__file__)

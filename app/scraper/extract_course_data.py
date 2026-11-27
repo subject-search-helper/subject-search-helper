@@ -1,8 +1,10 @@
+import json
 import os
 import time
+
 import torch
-import json
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
+
 from app.crawler.helpers import host_of
 
 # TODO - ogarnięcie ścieżki dla modelu

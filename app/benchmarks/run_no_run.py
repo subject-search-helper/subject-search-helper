@@ -1,12 +1,12 @@
-import sys
 import os
+import sys
 from datetime import datetime
-from app.crawler.val_data import load_labels, LABELS_DIR, TESTS_DIR
+
 from app.benchmarks.helpers import RESULTS_DIR, load_comparison
-from app.crawler.val_data import BFS_DIR
+from app.crawler.cluster_plot import ClusterPlot
 from app.crawler.crawler_tests import *
 from app.crawler.goal_template import dom_templates
-from app.crawler.cluster_plot import ClusterPlot
+from app.crawler.val_data import LABELS_DIR, TESTS_DIR
 
 NO_RUN_RUN_DIR = os.path.join(RESULTS_DIR, "no_run_run")
 NO_RUN_RUN_LABELS_DIR = os.path.join(LABELS_DIR, "labels_no_first")

@@ -1,12 +1,11 @@
 import argparse
 import json
 import logging
-from app import logging_config
-import app.config as config
+
+from app import config
 from app.llm import client
 from app.llm.prompts import CARD_SCHEMA, get_prompt
 from app.llm.server import LlmServer
-from pathlib import Path
 from app.matching import catalog, matcher
 
 logger = logging.getLogger("app.llm.run_llm")

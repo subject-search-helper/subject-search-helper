@@ -1,15 +1,8 @@
 import os
-import gzip
-import json
-from dataclasses import asdict
-from collections import defaultdict
 from datetime import datetime
-from app.embeddings.run_embeddings import get_comparison_text
-from app.crawler.crawler import Crawl, Page_candidate, Pdf_candidate
-from app.crawler.val_data import load_labels
-from app.crawler.helpers import host_of, normalize, url_key, now, canonical
-import app.config as config
 
+from app import config
+from app.crawler.val_data import load_labels
 
 RESULTS_DIR = os.path.join(config.ROOT, "app", "benchmarks", "results")
 
@@ -45,8 +38,6 @@ def load_comparison(host, ref_dir, test_dir, save_dir):
                 f"ref_goals={len(ref_goals)} test_goals={len(test_goals)}  procent_done ={(len(test_goals)/len(ref_goals))* 100}%\n"
                 f"ref_useless={len(ref_useless)} test_useless={len(test_useless)}  procent_less ={(1 - len(test_useless)/len(ref_useless))* 100}%\n"
                 f"diff links:\n")
-        for link in diff_links:
-            f.write(f"{link.get("url")} score: {grade_of(link)} depth: {link.get("depth")}\n")
+        f.writelines(f"{link.get("url")} score: {grade_of(link)} depth: {link.get("depth")}\n" for link in diff_links)
         f.write("diff grade:\n")
-        for url, ref, test in diff_grade:
-            f.write(f"{url} ref: {ref} test: {test}\n")
+        f.writelines(f"{url} ref: {ref} test: {test}\n" for url, ref, test in diff_grade)
