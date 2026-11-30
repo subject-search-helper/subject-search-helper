@@ -2,48 +2,23 @@ import unicodedata
 import re
 import pymupdf
 import pymupdf4llm
+from urllib.parse import urlparse
 
-def search_tables_for_field(tables, anchors):
-    """Searches for the first anchor in the table and returns the value."""
-    clean_anchors = [strip_diacritics(a.lower()) for a in anchors]
-    for table in tables:
-        for row in table:
-            for i, cell in enumerate(row):
-                if cell and any(a in strip_diacritics(cell.lower()) for a in clean_anchors):
-                    for candidate in row[i + 1:]:
-                        if candidate:
-                            return candidate
-    compact_anchors = [re.sub(r'\s+', '', a) for a in clean_anchors if len(a) >= 3]
-    for table in tables:
-        for row in table:
-            for anchor in compact_anchors:
-                for start_idx in range(len(row)):
-                    acc = ""
-                    for i in range(start_idx, len(row)):
-                        acc += re.sub(r'\s+', '', strip_diacritics((row[i] or "").lower()))
-                        if anchor in acc:
-                            for candidate in row[i + 1:]:
-                                if candidate and candidate.strip():
-                                    return candidate.strip()
-                            break
-    return None
+LANGUAGE_CODES = "bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|is|it|lt|lv|mt|nb|nl|no|pl|pt|ro|ru|sk|sl|sv|tr|uk|zh"
+PATH_LANG_REGEX = re.compile(rf"^(/[^/]+)?/({LANGUAGE_CODES})([-_][a-z]{{2}})?(/|$)")
+LANG_SIGN_REGEX = re.compile(rf"(lang|locale|language|sprache|hl|idioma)=({LANGUAGE_CODES})")
+HEADING_REGEX = re.compile(r"(?m)^#{1,4}\s+(.+?)\s*#*\s*$")
+BOLD_LINE_REGEX = re.compile(r"\s*(\*\*|__)[^*_\n]{2,60}(\*\*|__)\s*")
 
-def search_text_near_anchor(text, anchors, max_chars=60):
-    """Searches for the first anchor in the text and returns a short fragment right after it."""
-    clean_anchors = [strip_diacritics(a.lower()) for a in anchors]
-    text_clean = strip_diacritics(text.lower())
-    for anchor in clean_anchors:
-        idx = text_clean.find(anchor)
-        if idx == -1:
-            continue
-        after = text[idx + len(anchor):idx + len(anchor) + max_chars]
-        match = re.match(r"^[:\-\s]*([A-Za-zÀ-ÿ]+)", after)
-        if match:
-            return match.group(1)
-    return None
+def strip_diacritics(text: str) -> str:
+    '''Changes characters to normalize them
 
-def strip_diacritics(text):
-    """Removes diacritics from text."""
+    Args:
+        text (str): text to be normalized
+
+    Returns:
+        str: normalized text
+    '''    
     special_map = str.maketrans({
         'ł': 'l', 'Ł': 'L',
         'ø': 'o', 'Ø': 'O',
@@ -53,18 +28,33 @@ def strip_diacritics(text):
         'ı': 'i',
     })
     text = text.translate(special_map)
-    nfkd = unicodedata.normalize('NFKD', text)
-    return ''.join(c for c in nfkd if unicodedata.category(c) != 'Mn')
+    normalized = unicodedata.normalize('NFKD', text)
+    return ''.join(char for char in normalized if unicodedata.category(char) != 'Mn')
 
-def get_anchors_for_lang(anchor_dict, lang):
-    """Returns anchors for detected language + English as fallback."""
+def get_anchors_for_lang(anchor_dict: dict, lang: str) -> list:
+    '''Takes anchors from dictionary for detected language
+
+    Args:
+        anchor_dict (dict): dictionary with all anchors
+        lang (str): language which was found on the page or in the pdf
+
+    Returns:
+        list: list of anchors in the language and in English if the language wasn't English
+    '''    
     result = list(anchor_dict.get(lang, []))
     if lang != "en":
         result += list(anchor_dict.get("en", []))
     return result
 
-def clean_pdf_text(text):
-    """Cleans text extracted from PDF: removes headers/footers, pagination, normalizes spacing."""
+def clean_pdf_text(text: str) -> str:
+    '''Cleans text extracted from PDF
+
+    Args:
+        text (str): text extracted from pdf in markdown
+
+    Returns:
+        str: cleaned text
+    '''    
     if not text:
         return ""
     text = re.sub(r'(?i)(?:strona|page)\s+\d+(?:\s*(?:z|of|/)\s*\d+)?', '', text)
@@ -76,7 +66,16 @@ def clean_pdf_text(text):
     return text.strip()
 
 
-def pdf_to_markdown(path, markdown=True):
+def pdf_to_markdown(path: str, markdown: bool = True) -> str:
+    '''Converts pdf to markdown for extraction
+
+    Args:
+        path (str): path to the pdf file
+        markdown (bool, optional): return markdown instead of plain text. Defaults to True.
+
+    Returns:
+        str: cleaned text from the pdf, plain if markdown is False or conversion fails
+    '''    
     try:
         with pymupdf.open(path) as pdf:
             if markdown:
@@ -88,3 +87,17 @@ def pdf_to_markdown(path, markdown=True):
             text = "\n".join(page.get_text() for page in pdf)
     return clean_pdf_text(text)
 
+def check_language_from_url(url: str) -> str | None:
+    '''Detects what language is on the page based on url 
+
+    Args:
+        url (str): url of the page, which is being checked
+
+    Returns:
+        str or None: language code, None if it is not found
+    '''    
+    if url is None:
+        return None
+    parts = urlparse(url.lower())
+    match = PATH_LANG_REGEX.search(parts.path) or LANG_SIGN_REGEX.search(parts.query)
+    return match.group(2) if match else None

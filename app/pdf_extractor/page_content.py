@@ -1,6 +1,7 @@
 """Input structure for web page classification (markdown + optional metadata)."""
 
 from dataclasses import dataclass, field
+from .utils import HEADING_REGEX
 import re
 
 
@@ -12,17 +13,26 @@ class PageContent:
     tables: list[list[list[str]]] = field(default_factory=list)                
 
     @classmethod
-    def from_markdown(cls, md, url=None):
-        headings = [m.group(1).strip() for m in re.finditer(r'(?m)^#{1,4}\s+(.+?)\s*#*\s*$', md)]
-        tables, cur = [], []
-        for line in md.splitlines():
+    def from_markdown(cls, markdown: str, url: str = None):
+        '''Creates PageContent from markdown with headings and tables
+
+        Args:
+            markdown (str): markdown from the page
+            url (str, optional): url of the page. Defaults to None.
+
+        Returns:
+             PageContent: page with text, url, headings and tables
+        '''        
+        headings = [match.group(1).strip() for match in HEADING_REGEX.finditer(markdown)]
+        tables, current_table = [], []
+        for line in markdown.splitlines():
             if line.strip().startswith('|'):
-                cells = [c.strip() for c in line.strip().strip('|').split('|')]
-                if not all(re.fullmatch(r':?-{2,}:?', c) for c in cells if c):
-                    cur.append(cells)
-            elif cur:
-                tables.append(cur)
-                cur = []
-        if cur:
-            tables.append(cur)
-        return cls(md, url, headings, tables)
+                cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
+                if not all(re.fullmatch(r':?-{2,}:?', cell) for cell in cells if cell):
+                    current_table.append(cells)
+            elif current_table:
+                tables.append(current_table)
+                current_table = []
+        if current_table:
+            tables.append(current_table)
+        return cls(markdown, url, headings, tables)

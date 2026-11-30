@@ -2,12 +2,9 @@
 
 import re
 import pymupdf
-import pdfplumber as pdp
 from pathlib import Path
 from .utils import strip_diacritics, get_anchors_for_lang
-from .get_subject_card import SubjectCard
-from .get_program import Program
-from .text_classifier import TextClassifier, LANG_MAP, DETECTOR, detect_lang
+from .text_classifier import TextClassifier, detect_lang
 import logging
 
 logger = logging.getLogger(__name__)
@@ -28,58 +25,63 @@ NON_CONTENT_LINK = re.compile(r"^https?://(?:[\w-]+\.)*(?:teams\.microsoft\.com|
     re.I)
 COURSE_TABLE_MIN_VOCAB = 2
 
-class PDF():
-    detector = DETECTOR
-
-    def __init__(self, doc):
-        pdf = pdp.open(str(doc)) if isinstance(doc, (str, Path)) else pdp.open(doc)
-        self.pages = pdf.pages
-        self.cached_tables = None
-        self.text = "".join(page.extract_text() or "" for page in self.pages)
-        self.text_clean = strip_diacritics(self.text.lower())
-        self.lang = self.detect_language()
-        logger.debug(f"Detected language: {self.lang}")
-
-    @property
-    def tables(self):
-        if self.cached_tables is None:
-            self.cached_tables = [t for page in self.pages for t in (page.extract_tables() or [])]
-        return self.cached_tables
-
-    def detect_language(self):
-        sample = self.text[:2500] if len(self.text) > 2500 else self.text
-        if not sample.strip(): return "en"
-        return LANG_MAP.get(self.detector.detect_language_of(sample), "en")
-
-
 class PDFChecker(TextClassifier):
     def __init__(self):
+        '''Initialization of Text Classifier'''        
         super().__init__()
         logger.info("PDFChecker initialized")
 
-    def check_pdf(self, doc, lang=None):
-        return self.inspect_pdf(doc, lang=lang)["is_card"]
+    def check_pdf(self, doc: str | Path | pymupdf.Document, lang: str | None = None) -> bool:
+        '''Checks if the pdf is a subject card or couple of cards
 
-    def inspect_pdf(self, doc, lang=None):
+        Args:
+            doc (str or Path or pymupdf.Document): open pdf or path to the file
+            lang (str, optional): Language of the pdf. Defaults to None.
+
+        Returns:
+            bool: True if is card or multi card
+        '''        
+        return self.inspect_pdf(doc, lang)["is_card"]
+
+    def inspect_pdf(self, doc: str | Path | pymupdf.Document, lang: str | None = None) -> dict:
+        '''Checks pdf 
+
+        Args:
+            doc (str or Path or pymupdf.Document): open pdf or path to the file
+            lang (str, optional): Language of the pdf. Defaults to None.
+
+        Returns:
+            dict: classification result or unreadable
+        '''        
         opened = isinstance(doc, (str, Path))
-        unreadable = {"category": "UNREADABLE", "is_card": False, "is_program": False, "links": []}
+        unreadable = {"category": "UNREADABLE", "is_card": False, "is_program": False, "links": [], "source": "error"}
         try:
-            if opened: doc = pymupdf.open(str(doc))
+            if opened:
+                doc = pymupdf.open(str(doc))
             if doc.page_count == 0:
                 return unreadable
             if not lang:
-                sample = "".join(doc.load_page(i).get_text() for i in range(min(3, doc.page_count)))
+                sample = "".join(doc.load_page(page_index).get_text() for page_index in range(min(3, doc.page_count)))
                 lang = detect_lang(sample)
-            return self.classify_pdf(doc, lang=lang)
-        except Exception as e:
-            logger.warning(f"PDF check failed ({doc}): {e}")
+            return self.classify_pdf(doc, lang)
+        except Exception as error:
+            logger.warning(f"PDF check failed ({doc}): {error}")
             return unreadable
         finally:
             if opened and isinstance(doc, pymupdf.Document):
                 doc.close()
 
     @staticmethod
-    def pdf_links(doc, text_urls=False):
+    def pdf_links(doc: pymupdf.Document, text_urls: bool = False) -> list:
+        '''Finds all links http in pdf file without social media, online meetings or forms
+
+        Args:
+            doc (pymupdf.Document): open pdf
+            text_urls (bool, optional): should urls as text be found. Defaults to False.
+
+        Returns:
+            list: found links
+        '''        
         links = []
         for page in doc:
             for link in page.get_links():
@@ -95,116 +97,166 @@ class PDFChecker(TextClassifier):
                     links.append(uri)
         return links
 
-    def course_vocabulary(self, text_clean, lang):
-        fa = self.anchors["field_presence_anchors"]
-        kws = {kw for f in ("course_name", "semester") for kw in get_anchors_for_lang(fa[f], lang)}
-        return sum(len(re.findall(r"\b" + re.escape(kw) + r"\b", text_clean)) for kw in kws)
+    def course_vocabulary(self, text_clean: str, lang: str) -> int:
+        '''Counts how many times are found anchors semester and course_name
+
+        Args:
+            text_clean (str): text without special characters and lowercase 
+            lang (str): Language of the pdf.
+
+        Returns:
+            int: number of how many times these anchors are found
+        '''        
+        field_anchors = self.anchors["field_presence_anchors"]
+        keywords = {keyword for field in ("course_name", "semester") for keyword in get_anchors_for_lang(field_anchors[field], lang)}
+        return sum(len(re.findall(r"\b" + re.escape(keyword) + r"\b", text_clean)) for keyword in keywords)
 
     @staticmethod
-    def repeated_header_count(text_clean):
+    def repeated_header_count(text_clean: str) -> int:
+        '''Counts headers after "ects" or "teacher"
+
+        Args:
+            text_clean (str): text without special characters and lowercase
+
+        Returns:
+            int: lower number from these two
+        '''        
         return min(len(ECTS_HEADER_LINE.findall(text_clean)), len(TEACHER_HEADER_LINE.findall(text_clean)))
 
     @staticmethod
-    def is_course_table(text):
+    def is_course_table(text: str) -> bool:
+        '''Checks if the text is a table with subjects like curriculum
+
+        Args:
+            text (str): raw text
+
+        Returns:
+            bool: True if the text looks like a course table
+        '''        
         lines = [line.strip() for line in text.splitlines() if line.strip()]
         if len(lines) < 30:
             return False
         numbers = sum(bool(NUMBER_LINE.match(line)) for line in lines)
         return numbers / len(lines) >= TABLE_NUMBER_RATIO
 
-    def classify_pdf(self, doc, lang="en", pdf=None):
-        text = ""
-        n = doc.page_count
+    @staticmethod
+    def sample_text(doc: pymupdf.Document) -> str:
+        '''Takes text from chosen pages of the pdf
+
+        Args:
+            doc (pymupdf.Document): open pdf
+
+        Returns:
+            str: raw text from the chosen pages
+        '''        
+        page_count = doc.page_count
         sample_pages = {0, 1, 2}
-        if n > 5:
-            sample_pages |= {round(i * (n - 1) / 8) for i in range(9)}
+        if page_count > 5:
+            sample_pages |= {round(page_index * (page_count - 1) / 8) for page_index in range(9)}
+        return "".join(doc.load_page(page_index).get_text() + "\n" for page_index in sorted(sample_pages) if page_index < page_count)
 
-        for i in sorted(sample_pages):
-            if i < doc.page_count:
-                text += doc.load_page(i).get_text() + "\n"
+    def has_many_cards(self, text_clean: str, lang: str) -> bool:
+        '''Checks if in the file there is a couple of subject cards
 
+        Args:
+            text_clean (str): text without special characters and lowercase
+            lang (str): Language of the pdf.
+
+        Returns:
+            bool: True if there is a couple of cards, False if not
+        '''        
+        return (self.repeated_label_count(text_clean, lang) >= MULTI_CARD_MIN_DESCRIPTIONS
+                or self.repeated_header_count(text_clean) >= MULTI_CARD_MIN_HEADERS)
+
+    def rule_category(self, text: str, text_clean: str, lang: str, page_count: int, page_check: bool, coverage: int, doc_coverage: int, found_sections: list) -> str | None:
+        '''Decides in which category put the pdf
+
+        Args:
+            text (str): raw text
+            text_clean (str): text without special characters and lowercase
+            lang (str): language of the pdf.
+            page_count (int): number of pages
+            page_check (bool): True if on first page there is sth which shows that this pdf is a subject card
+            coverage (int): found labels on first page
+            doc_coverage (int): found label in text
+            found_sections (list): found sections like prerequisites, content
+
+        Returns:
+            str or None: category or None if the rules don't decide
+        '''        
+        if self.has_many_cards(text_clean, lang):
+            return "MULTI_CARD"
+        if self.is_repetitive(self.repetition_counts(text_clean, lang, text_raw = text)):
+            return "MULTI_CARD" if len(found_sections) >= 2 and page_count >= 5 else "IRRELEVANT"
+        if (page_check and coverage >= 4) or (doc_coverage >= 5 and len(found_sections) >= 2):
+            return "SINGLE_CARD"
+        if coverage <= 1 and doc_coverage <= 2:
+            return "IRRELEVANT"
+        if self.is_course_table(text) and self.course_vocabulary(text_clean, lang) >= COURSE_TABLE_MIN_VOCAB:
+            return "CURRICULUM_TABLE"
+        return None
+
+    def fallback_category(self, text: str) -> tuple:
+        '''Fallback for uncertain files
+
+        Args:
+            text (str): raw text
+
+        Returns:
+            tuple (str, str): SINGLE_CARD, CURRICULUM_TABLE or IRRELEVANT and source of the decision
+        '''
+        label, source = self.uncertain_fallback(text, rerank_if_down = True, rerank_threshold = RERANK_FALLBACK_THRESHOLD)
+        return {"card": "SINGLE_CARD", "programme": "CURRICULUM_TABLE"}.get(label, "IRRELEVANT"), source
+
+    def find_link_list(self, doc: pymupdf.Document, category: str) -> tuple:
+        '''Changes category from IRRELEVANT or CURRICULUM_TABLE to LINK_LIST if there is a lot of links
+
+        Args:
+            doc (pymupdf.Document): open pdf
+            category (str): category of the document
+
+        Returns:
+            tuple: category of the document and list of links
+        '''        
+        links = self.pdf_links(doc)
+        min_links = max(LINK_LIST_MIN_LINKS, LINK_LIST_LINKS_PER_PAGE * doc.page_count)
+        if category == "IRRELEVANT" and len(links) >= min_links:
+            return "LINK_LIST", links
+        if category == "CURRICULUM_TABLE":
+            text_links = self.pdf_links(doc, text_urls = True)
+            if len(text_links) >= min_links:
+                return "LINK_LIST", text_links
+        return category, links
+
+    def classify_pdf(self, doc: pymupdf.Document, lang: str = "en") -> dict:
+        '''Classifies pdf based on signals and rules
+
+        Args:
+            doc (pymupdf.Document): open pdf
+            lang (str, optional): language of the pdf. Defaults to "en".
+
+        Returns:
+            dict: dictionary with all signals
+        '''        
+        text = self.sample_text(doc)
         first_page_text = strip_diacritics(doc.load_page(0).get_text().lower())
         text_clean = strip_diacritics(text.lower())
 
         page_check, coverage = self.check_first_page(first_page_text, lang)
         logger.debug(f"Coverage: {coverage}")
-        is_not_card = self.is_repetitive(self.repetition_counts(text_clean, lang, text_raw=text))
         found_sections = self.found_sections(text_clean, lang)
         doc_coverage = len(self.present_fields(text_clean, lang))
-        repeated_desc = (self.repeated_label_count(text_clean, lang) >= MULTI_CARD_MIN_DESCRIPTIONS or self.repeated_header_count(text_clean) >= MULTI_CARD_MIN_HEADERS)
-        data = {}
 
+        category = self.rule_category(text, text_clean, lang, doc.page_count, page_check, coverage, doc_coverage, found_sections)
         source = "rule"
+        if category is None:
+            category, source = self.fallback_category(text)
 
-        if repeated_desc:
-            category = "MULTI_CARD"
-            is_card = True
-            is_program = True
+        is_card = category in ("SINGLE_CARD", "MULTI_CARD")
+        is_program = category in ("MULTI_CARD", "CURRICULUM_TABLE")
+        category, links = self.find_link_list(doc, category)
 
-        elif is_not_card:
-            if len(found_sections) >= 2 and doc.page_count >= 5:
-                category = "MULTI_CARD"
-                is_card = True
-                is_program = True
-            else:
-                category = "IRRELEVANT"
-                is_card = False
-                is_program = False
-        else:
-            if (page_check and coverage >= 4) or (doc_coverage >= 5 and len(found_sections) >= 2):
-                category = "SINGLE_CARD"
-                is_card = True
-                is_program = False
-            elif coverage <= 1 and doc_coverage <= 2:
-                category = "IRRELEVANT"
-                is_card = False
-                is_program = False
-            elif self.is_course_table(text) and self.course_vocabulary(text_clean, lang) >= COURSE_TABLE_MIN_VOCAB:
-                category = "CURRICULUM_TABLE"
-                is_card = False
-                is_program = True
-            else:
-                source = "uncertain_fallback"
-                label = self.uncertain_fallback(text, rerank_if_down=True, rerank_threshold=RERANK_FALLBACK_THRESHOLD)
-                if label == "card":
-                    category = "SINGLE_CARD"
-                    is_card = True
-                    is_program = False
-                elif label == "programme":
-                    category = "CURRICULUM_TABLE"
-                    is_card = False
-                    is_program = True
-                else:
-                    category = "IRRELEVANT"
-                    is_card = False
-                    is_program = False
-
-
-        links = self.pdf_links(doc)
-        min_links = max(LINK_LIST_MIN_LINKS, LINK_LIST_LINKS_PER_PAGE * n)
-        if category == "IRRELEVANT" and len(links) >= min_links:
-            category = "LINK_LIST"
-        elif category == "CURRICULUM_TABLE":
-            text_links = self.pdf_links(doc, text_urls=True)
-            if len(text_links) >= min_links:
-                category = "LINK_LIST"
-                links = text_links
-
-        logger.debug(f"PDF {doc.name} pages={n} lang={lang} category={category} is_card={is_card} coverage={coverage} doc_coverage={doc_coverage} sections={len(found_sections)} links={len(links)} source={source}")
-
-        if category == "SINGLE_CARD" and pdf:
-            try:
-                card = SubjectCard(pdf, doc, self.anchors, lang=lang)
-                data = card.to_dict()
-            except Exception as e:
-                logger.warning(f"SubjectCard extraction failed: {e}")
-
-        elif category == "MULTI_CARD" and pdf:
-            try:
-                program = Program(pdf, doc, self.anchors, lang=lang)
-                data = {"courses_count": len(program.courses), "extraction_method": program.method, "courses": [c.to_dict() if hasattr(c, "to_dict") else c for c in program.courses]}
-            except Exception as e:
-                logger.warning(f"Program extraction failed: {e}")
+        logger.debug(f"PDF {doc.name} pages={doc.page_count} lang={lang} category={category} is_card={is_card} coverage={coverage} doc_coverage={doc_coverage} sections={len(found_sections)} links={len(links)} source={source}")
 
         return {
             "category": category,
@@ -214,21 +266,37 @@ class PDFChecker(TextClassifier):
             "doc_coverage": doc_coverage,
             "found_sections": found_sections,
             "links": links,
-            "data": data,
+            "source": source,
         }
 
-    def check_first_page(self, text, lang):
+    def check_first_page(self, text: str, lang: str) -> tuple:
+        '''Checks first page if anchors are found and counts how many times
+
+        Args:
+            text (str): first page text without special characters and lowercase
+            lang (str): language of the pdf.
+
+        Returns:
+            tuple (bool, int): True if a subject card phrase is found, and number of found fields
+        '''        
         doc_type_anchors = self.anchors['doc_type_anchors']
 
         positive_kw = get_anchors_for_lang(doc_type_anchors['positive_single_course'], lang)
-        first_check = any(kw in text for kw in positive_kw)
+        first_check = any(keyword in text for keyword in positive_kw)
 
         coverage = len(self.present_fields(text, lang))
         return first_check, coverage
 
-    def check_repetition(self, text, lang):
-        return self.is_repetitive(self.repetition_counts(text, lang))
 
-def check_pdf(doc, lang=None):
+def check_pdf(doc: str | Path | pymupdf.Document, lang: str | None = None) -> bool:
+    '''Creates PDFChecker and checks if the pdf is a subject card
+
+    Args:
+        doc (str or Path or pymupdf.Document): open pdf or path to the file
+        lang (str): language of the pdf. Defaults to None.
+
+    Returns:
+        bool: True if pdf is a subject card
+    '''    
     checker = PDFChecker()
-    return checker.check_pdf(doc, lang=lang)
+    return checker.check_pdf(doc, lang)
