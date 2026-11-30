@@ -1,11 +1,20 @@
 {
   "caliweb.vub.be": "Vrije Universiteit Brussel (VUB) – Faculty of Sciences and Bioengineering Sciences",
+  "ceid.upatras.gr": "University of Patras – Computer Engineering and Informatics Department (CEID)",
+  "dept.aueb.gr": "Athens University of Economics and Business (AUEB)",
+  "erasmus.uni-sofia.bg": "Sofia University St. Kliment Ohridski",
   "fer.unizg.hr": "University of Zagreb (UNIZG) – Faculty of Electrical Engineering and Computing",
   "fit.vut.cz": "Brno University of Technology (BUT) – Faculty of Information Technology",
+  "formations.enseeiht.fr": "Toulouse INP – ENSEEIHT",
   "informatik-mathematik.oth-regensburg.de": "Ostbayerische Technische Hochschule Regensburg (OTH) – Faculty of Computer Science and Mathematics",
+  "katalog.ktu.edu.tr": "Karadeniz Technical University (KTU)",
   "kurser.dtu.dk": "Technical University of Denmark (DTU) – Department of Applied Mathematics and Computer Science",
   "ntnu.edu": "Norwegian University of Science and Technology (NTNU)",
   "syllabus.centralelille.fr": "Centrale Lille Institut (Centrale Lille)",
+  "tu-dresden.de": "Dresden University of Technology (TU Dresden)",
   "uio.no": "University of Oslo (UiO)",
-  "vsb.cz": "VSB – Technical University of Ostrava (VSB-TUO) – Faculty of Electrical Engineering and Computer Science"
+  "um.edu.mt": "University of Malta (UM)",
+  "upjs.sk": "Pavol Jozef Šafárik University in Košice (UPJŠ) – Faculty of Law",
+  "vsb.cz": "VSB – Technical University of Ostrava (VSB-TUO) – Faculty of Electrical Engineering and Computer Science",
+  "vu.lt": "Vilnius University (VU)"
 }
