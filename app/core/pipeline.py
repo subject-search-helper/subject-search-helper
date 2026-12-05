@@ -14,7 +14,6 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from app import config
 from app.crawler.crawler import Crawl
-from app.offline.corpus import build_corpus, export_labels
 from app.crawler.helpers import host_of
 from app.embeddings.finetuned import get_finetuned
 from app.llm.download import wait_for_vram
@@ -31,12 +30,12 @@ logger = logging.getLogger("app.core.pipeline")
 #VRAM do zmiany, to jest dla mojego 4 GB VRAM
 MATCH_VRAM_MIB = 3700
 
-def pipeline(domains, student, save_crawl = True, skip_gpu = False, domain_config = "all"):
+def pipeline(domains, student, save_crawl = True, skip_gpu = False, domain_config = "all", switch_language = False):
     """Crawl the domains, extract course data, build catalogues and return the best matches for the student course."""
     gpu = torch.cuda.is_available()
     if not gpu and not skip_gpu:
         raise RuntimeError("No CUDA GPU found, run with --skip-gpu to crawl only")
-    found = crawl_all(domains, save_crawl, domain_config)
+    found = crawl_all(domains, save_crawl, domain_config, switch_language)
     if not gpu:
         logger.warning("No CUDA GPU, extraction and matching skipped; crawl saved in %s",
                        os.path.join(SCRAPER_DIR, "corpus"))
@@ -46,7 +45,7 @@ def pipeline(domains, student, save_crawl = True, skip_gpu = False, domain_confi
     return match_all(catalogs, student)
 
 
-def crawl_all(domains, save_crawl = True, domain_config = "all"):
+def crawl_all(domains, save_crawl = True, domain_config = "all", switch_language = False):
     """Crawl all domains with the card judge on the LLM server, return goal pages per domain."""
     if not isinstance(domains, dict):
         domains = {domain: domain_config for domain in domains}
@@ -59,7 +58,7 @@ def crawl_all(domains, save_crawl = True, domain_config = "all"):
             logger.warning("LLM not available, heuristics only: %s", e)
             os.environ["CARD_LLM"] = "off"
     try:
-        return {domain: domain_handle(domain, save_crawl, config) for domain, config in domains.items()}
+        return {domain: domain_handle(domain, save_crawl, config, switch_language) for domain, config in domains.items()}
     finally:
         server.stop()
 
@@ -68,6 +67,7 @@ def domain_handle(og_link, save_crawl = True, domain_config = "all", switch_lang
     """Crawl one domain and return its goal pages and PDFs.
     domain_config: all - all domains and subdomains, same_host - staying on same subdomain or faculty_only - staying on the same path."""
     if save_crawl:
+        from app.offline.corpus import build_corpus
         corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 5, max_pages = 300, rerun = True, rerun_pages= 500, compress = False,
                                                 domain_config = domain_config, switch_language = switch_language, run_id = None)
         if corpus.saved:
@@ -208,5 +208,5 @@ if __name__ == '__main__':
     if switch_language == "switch":
         switch_language = True
     
-
-    results = pipeline(domains, student, save_crawl = True, skip_gpu = skip_gpu, domain_config = domain_config, switch_language = switch_language)
+    save_crawl = False
+    results = pipeline(domains, student, save_crawl = save_crawl, skip_gpu = skip_gpu, domain_config = domain_config, switch_language = switch_language)

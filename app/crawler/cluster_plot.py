@@ -1,9 +1,10 @@
-from sklearn.decomposition import PCA
-from sklearn.feature_extraction import DictVectorizer
 import numpy as np
 from matplotlib.figure import Figure
-from app.crawler.clusters import dom_templates
+from sklearn.decomposition import PCA
+from sklearn.feature_extraction import DictVectorizer
+
 from app.crawler.clusters import Dom_cluster
+
 COLOURS = {"Inne": "grey", "Przodek": "orange", "Karta przedmiotu": "green"}
 
 

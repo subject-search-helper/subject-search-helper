@@ -1,7 +1,6 @@
-
-  '''
-  Inputs for crawling js window. Awaiting until DOM paths stop changing,
-  '''
+'''
+Inputs for crawling js window. Awaiting until DOM paths stop changing,
+'''
 
 INIT_JS = r"""
 {

@@ -1,28 +1,30 @@
 
 from dataclasses import dataclass, field
-from typing import Optional
+
 import numpy as np
 from numpy import ndarray
-from app.crawler.helpers import wilson_lower_bound, wilson_upper_bound
+
+from app.crawler.helpers import wilson_lower_bound
+
 
 @dataclass
 class Page_candidate:
     url: str
     text: str
     depth: int
-    parent: Optional[str] = None
-    keyword_score: Optional[float] = 0.0
-    cosine_similarity: Optional[float] = None
-    vector: Optional[ndarray] = None
-    rerank_score: Optional[float] = None
-    heuristic_score: Optional[float] = None
-    raw_md: Optional[str] = None
-    score: Optional[float] = None
-    dom_paths: Optional[list] = None
-    key: Optional[str] = None
-    child_links: Optional[list] = None
-    title: Optional[str] = None
-    time: Optional[str] = None
+    parent: str | None = None
+    keyword_score: float | None = 0.0
+    cosine_similarity: float | None = None
+    vector: ndarray | None = None
+    rerank_score: float | None = None
+    heuristic_score: float | None = None
+    raw_md: str | None = None
+    score: float | None = None
+    dom_paths: list | None = None
+    key: str | None = None
+    child_links: list | None = None
+    title: str | None = None
+    time: str | None = None
 
     def __post_init__(self):
         if isinstance(self.vector, list):
@@ -33,14 +35,14 @@ class Pdf_candidate:
     url: str
     pdf_path: str
     depth: int
-    parent: Optional[str] = None
-    university_url: Optional[str] = None
-    score: Optional[float] = None
-    key: Optional[str] = None
-    dom_paths: Optional[list] = None
-    raw_md: Optional[str] = None
-    title: Optional[str] = None
-    time: Optional[str] = None
+    parent: str | None = None
+    university_url: str | None = None
+    score: float | None = None
+    key: str | None = None
+    dom_paths: list | None = None
+    raw_md: str | None = None
+    title: str | None = None
+    time: str | None = None
 
 @dataclass
 class dom_cluster:

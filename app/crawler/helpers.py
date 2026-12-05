@@ -2,13 +2,14 @@
 import hashlib
 import json
 import logging
-import os
 import re
 from datetime import UTC, datetime
 from urllib.parse import parse_qsl, unquote_plus, urlencode, urlparse
-from app.crawler.utils import *
+
 import numpy as np
 import tldextract
+
+from app.crawler.utils import *
 
 logger = logging.getLogger(__name__)
 

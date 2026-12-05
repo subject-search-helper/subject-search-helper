@@ -1,4 +1,5 @@
 import re
+
 # config default data
 DIFF_DATA_TYPES = (".xslt", ".xml", ".jpeg", ".png", ".jpg", ".csv", ".doc", ".docs", ".svg")
 THRESHOLD = 0.7

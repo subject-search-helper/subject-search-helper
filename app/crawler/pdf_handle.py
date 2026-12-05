@@ -1,16 +1,11 @@
 
 import logging
-from collections import defaultdict
-from urllib.parse import urlparse, urljoin
-import lxml.html
-from crawl4ai import AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode
-from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
-from crawl4ai.utils import normalize_url
 import os
+
 import httpx
+
 from app.crawler.data_types import Pdf_candidate
-from typing import Callable
-from app.crawler.helpers import host_of, url_key, now, pdf_filename
+from app.crawler.helpers import host_of, now, pdf_filename, url_key
 from app.paths import PDF_DIR
 
 logger = logging.getLogger(__name__)

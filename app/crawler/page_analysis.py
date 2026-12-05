@@ -1,16 +1,11 @@
 import asyncio
 import json
 import logging
-
-from crawl4ai.content_filter_strategy import PruningContentFilterLXML
 import os
 import re
 from collections import Counter
-from dataclasses import asdict, dataclass, replace
-from typing import Any
-from urllib.parse import urlparse
-import httpx
-import numpy as np
+from dataclasses import asdict, replace
+
 from crawl4ai import (
     AsyncWebCrawler,
     BrowserConfig,
@@ -18,14 +13,14 @@ from crawl4ai import (
     DefaultMarkdownGenerator,
     PruningContentFilterLXML,
 )
+from crawl4ai.content_filter_strategy import PruningContentFilterLXML
 from numpy import ndarray
 
+from app.crawler.data_types import Page_candidate
 from app.crawler.handle_js import *
 from app.crawler.helpers import *
-from app.crawler.utils import *
-from app.crawler.data_types import Page_candidate
-from app.crawler.clusters import Dom_cluster
 from app.crawler.link_extract import Link_extract
+from app.crawler.utils import *
 from app.embeddings.run_embeddings import rerank, run_embeddings
 from app.paths import LINKS_DIR
 

@@ -5,7 +5,7 @@ from urllib.parse import urljoin, urlparse
 
 import lxml.html
 from crawl4ai.utils import normalize_url
-from app.crawler.utils import DIFF_DATA_TYPES
+
 from app.crawler.helpers import (
     DOMAIN_CONFIGS,
     SKIP_HREF,
@@ -16,6 +16,8 @@ from app.crawler.helpers import (
     strip_noise,
     url_key,
 )
+from app.crawler.utils import DIFF_DATA_TYPES
+
 logger = logging.getLogger(__name__)
 
 class Link_extract:
@@ -64,7 +66,7 @@ class Link_extract:
         '''        
         links = {}
         paths, abs_links, titles= self.get_dom_path_to_link(html, base_url)
-        for link in abs_links.keys():
+        for link in abs_links:
             url = abs_links[link]
             url = strip_noise(url)
             if url and url not in links and self.same_host(url) and not url.endswith(DIFF_DATA_TYPES):

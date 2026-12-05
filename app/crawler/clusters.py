@@ -1,11 +1,12 @@
 import logging
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from app.crawler.utils import THRESHOLD, MARGIN
+
 import numpy as np
 from numpy import ndarray
 
 from app.crawler.helpers import *
+from app.crawler.utils import MARGIN, THRESHOLD
 
 logger = logging.getLogger(__name__)
 
@@ -195,9 +196,7 @@ class dom_templates:
                     if cluster is not None]
         if not clusters:
             return True
-        if any((cluster.goal_evidence(self.margin) or cluster.ancestor_evidence(self.margin)) for cluster in clusters):
-            return True
-        return False
+        return bool(any(cluster.goal_evidence(self.margin) or cluster.ancestor_evidence(self.margin) for cluster in clusters))
 
     def update_clusters(self, candidate):
         """Updates clusters after each page download, to let cralwer learn also in the rerun.

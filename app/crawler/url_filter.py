@@ -1,3 +1,14 @@
+import json
+import logging
+import os
+from urllib.parse import urlparse
+
+from app.crawler.utils import HTML_LANG_REGEX, LANG_SIGN_REGEX, PATH_LANG_REGEX
+from app.paths import KEYWORDS_DIR
+
+logger = logging.getLogger(__name__)
+
+
 class Url_filter:
     def __init__(self, og_link):
         with open(os.path.join(KEYWORDS_DIR, "keywords.json"), encoding="utf-8") as f:
@@ -9,7 +20,7 @@ class Url_filter:
         self.anty_keywords = self.for_language(anty_keywords)
         self.site_language = self.check_language(og_link)
         logger.info(f"language: {self.domain}, keywords: {len(self.keywords)}, "
-                    f"anty keywords: {len(self.anty_keywords)}, og link language: {self.og_link_language}")
+                    f"anty keywords: {len(self.anty_keywords)}, og link language: {self.site_language}")
 
     def extract_language(self, og_link, languages):
         '''
@@ -61,11 +72,10 @@ class Url_filter:
 
         Args:
             html (_type_): _description_
-        '''        
-        p = urlparse(link.lower())
-        match = PATH_LANG_REGEX.search(p.path) or LANG_SIGN_REGEX.search(p.query)
-        if match:
-            return match.group(2)
+        '''
+        if self.site_language:
+            logger.info(f"site language: {self.site_language} (from url)")
+            return
         match = HTML_LANG_REGEX.search(html or "")
         if match:
             self.site_language = match.group(1).lower()

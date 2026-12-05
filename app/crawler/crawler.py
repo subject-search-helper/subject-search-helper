@@ -1,24 +1,22 @@
 import asyncio
-import json
 import logging
 
 # from crawl4ai.content_filter_strategy import PruningContentFilterLXML
 import os
-import re
 from dataclasses import replace
-from urllib.parse import urlparse
 
 import httpx
-from app.crawler.utils import *
+
+from app.crawler.data_types import Page_candidate, Pdf_candidate
 from app.crawler.handle_js import *
 from app.crawler.helpers import *
+from app.crawler.page_analysis import Page_analysis
 from app.crawler.pdf_handle import Pdf_download
+from app.crawler.url_filter import Url_filter
+from app.crawler.utils import *
+from app.paths import CORPUS_DIR
 from app.pdf_extractor import PageChecker, PageContent, PDFChecker
 from app.pdf_extractor.utils import pdf_to_markdown
-from app.crawler.data_types import Page_candidate, Pdf_candidate
-from app.crawler.page_analysis import Page_analysis
-from app.crawler.url_filter import Url_filter
-from app.paths import CORPUS_DIR, KEYWORDS_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -167,7 +165,7 @@ class Crawl:
                 candidates.sort(key=Page_analysis.rank_key, reverse=True)
                 self.depth += 1
                 self.all_candidates.extend(candidates)
-                self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
+                # self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
                 self.roots.append(self.next_roots(candidates, templates))
                 logger.info(f"level {self.depth} done: {len(links)} links, {len(candidates)} candidates, {len(pdfs)} pdfs, "
                             f"next roots {len(self.roots[-1])}, best: {candidates[0].url}, goals: {self.goals_found}, "
