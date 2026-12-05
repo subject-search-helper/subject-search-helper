@@ -19,7 +19,7 @@ from app.embeddings.finetuned import get_finetuned
 from app.llm.download import wait_for_vram
 from app.llm.server import LlmServer
 from app.matching import catalog, matcher
-from app.paths import CATALOG_DIR, EXTRACT_MODEL, RESULT_DIR, SCRAPER_DIR
+from app.paths import CATALOG_DIR, CORPUS_DIR, EXTRACT_MODEL, GOAL_PAGES_FILE, RESULT_DIR
 from app.scraper.extract_course_data import (
     link_extract_data,
     save_result,
@@ -30,22 +30,33 @@ logger = logging.getLogger("app.core.pipeline")
 #VRAM do zmiany, to jest dla mojego 4 GB VRAM
 MATCH_VRAM_MIB = 3700
 
-def pipeline(domains, student, save_crawl = True, skip_gpu = False, domain_config = "all", switch_language = False):
-    """Crawl the domains, extract course data, build catalogues and return the best matches for the student course."""
+def pipeline(domains, student, save_crawl = False, skip_gpu = False, domain_config = "all", switch_language = False,
+             beam = config.BEAM, threshold = config.THRESHOLD, margin = config.MARGIN, max_depth = config.MAX_DEPTH,
+             rerun_pages = config.MAX_RERUN_PAGES, on_stage = None):
+    """Crawl the domains, extract course data, build catalogues and return the best matches for the student course.
+    on_stage is an optional callback called with crawl, extract, catalogue and match when each stage starts."""
+    def stage(name):
+        if on_stage:
+            on_stage(name)
     gpu = torch.cuda.is_available()
     if not gpu and not skip_gpu:
         raise RuntimeError("No CUDA GPU found, run with --skip-gpu to crawl only")
-    found = crawl_all(domains, save_crawl, domain_config, switch_language)
+    stage("crawl")
+    found = crawl_all(domains, save_crawl, domain_config, switch_language, beam, threshold, margin, max_depth, rerun_pages)
     if not gpu:
-        logger.warning("No CUDA GPU, extraction and matching skipped; crawl saved in %s",
-                       os.path.join(SCRAPER_DIR, "corpus"))
+        logger.warning("No CUDA GPU, extraction and matching skipped; crawl saved in %s", CORPUS_DIR)
         return {}
+    stage("extract")
     extract_all(found)
+    stage("catalogue")
     catalogs = {domain: build_catalog(domain, pages) for domain, pages in found.items()}
+    stage("match")
     return match_all(catalogs, student)
 
 
-def crawl_all(domains, save_crawl = True, domain_config = "all", switch_language = False):
+def crawl_all(domains, save_crawl = True, domain_config = "all", switch_language = False,
+              beam = config.BEAM, threshold = config.THRESHOLD, margin = config.MARGIN, max_depth = config.MAX_DEPTH,
+              rerun_pages = config.MAX_RERUN_PAGES):
     """Crawl all domains with the card judge on the LLM server, return goal pages per domain."""
     if not isinstance(domains, dict):
         domains = {domain: domain_config for domain in domains}
@@ -58,42 +69,46 @@ def crawl_all(domains, save_crawl = True, domain_config = "all", switch_language
             logger.warning("LLM not available, heuristics only: %s", e)
             os.environ["CARD_LLM"] = "off"
     try:
-        return {domain: domain_handle(domain, save_crawl, config, switch_language) for domain, config in domains.items()}
+        return {domain: domain_handle(domain, save_crawl, config, switch_language, beam, threshold, margin, max_depth, rerun_pages) for domain, config in domains.items()}
     finally:
         server.stop()
 
 
-def domain_handle(og_link, save_crawl = True, domain_config = "all", switch_language = False):
+def domain_handle(og_link, save_crawl = True, domain_config = "all", switch_language = False,
+                  beam = config.BEAM, threshold = config.THRESHOLD, margin = config.MARGIN, max_depth = config.MAX_DEPTH,
+                  rerun_pages = config.MAX_RERUN_PAGES):
     """Crawl one domain and return its goal pages and PDFs.
     domain_config: all - all domains and subdomains, same_host - staying on same subdomain or faculty_only - staying on the same path."""
     if save_crawl:
-        from app.offline.corpus import build_corpus
-        corpus, templates, crawl = build_corpus(og_link, beam = 2, max_depth = 5, max_pages = 300, rerun = True, rerun_pages= 500, compress = False,
-                                                domain_config = domain_config, switch_language = switch_language, run_id = None)
-        if corpus.saved:
-            try:
-                export_labels(corpus.host, run=corpus.run_id)
-            except ValueError as e:     #no crawl ranking (first run without candidates)
-                logger.warning("Labels not exported for %s: %s", corpus.host, e)
+        from app.offline.build_corpus import build_corpus
+        corpus, templates, crawl = build_corpus(og_link, beam = beam, max_depth = max_depth, max_pages = config.MAX_RUN_PAGES, rerun = True, rerun_pages= rerun_pages, compress = False,
+                                                domain_config = domain_config, switch_language = switch_language, run_id = None,
+                                                threshold = threshold, margin = margin)
+        # if corpus.saved:
+        #     try:
+        #         export_labels(corpus.host, run=corpus.run_id)
+        #     except ValueError as e:     #no crawl ranking (first run without candidates)
+        #         logger.warning("Labels not exported for %s: %s", corpus.host, e)
         pages = crawl.goal_pages
         pdfs = [pdf for pdf in crawl.all_pdfs if pdf.score == 2]
         goal_pages = pdfs + pages
     else:
-        crawl = Crawl(og_link, beam = 2, max_depth= 5, max_pages= 300, domain_config = domain_config, switch_language = switch_language)
+        crawl = Crawl(og_link, beam = beam, max_depth= max_depth, max_pages= config.MAX_RUN_PAGES, domain_config = domain_config, switch_language = switch_language,
+                      threshold = threshold, margin = margin)
         templates = crawl.run()
-        pages, pdfs = crawl.rerun(templates, max_pages=500)
+        pages, pdfs = crawl.rerun(templates, max_pages=rerun_pages)
         goal_pages = pages + pdfs
 
-    def to_json(c):
-        d = asdict(c)
-        if "vector" in d:
-            d["vector"] = c.vector.tolist() if c.vector is not None else None
-        return d
+    # def to_json(c):
+    #     d = asdict(c)
+    #     if "vector" in d:
+    #         d["vector"] = c.vector.tolist() if c.vector is not None else None
+    #     return d
 
-    #ogarnac per domena
-    with open(os.path.join(SCRAPER_DIR, "goal_pages.json"), "w", encoding="utf-8") as f:
-        json.dump([to_json(g) for g in goal_pages], f, ensure_ascii=False, indent=2,
-                  default=lambda o: o.item() if isinstance(o, np.generic) else str(o))
+    # #ogarnac per domena
+    # with open(GOAL_PAGES_FILE, "w", encoding="utf-8") as f:
+    #     json.dump([to_json(g) for g in goal_pages], f, ensure_ascii=False, indent=2,
+    #               default=lambda o: o.item() if isinstance(o, np.generic) else str(o))
     return goal_pages
 
 

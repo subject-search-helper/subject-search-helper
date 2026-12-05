@@ -13,6 +13,7 @@ from .utils import strip_diacritics, get_anchors_for_lang, clean_pdf_text
 from app.embeddings.reranker import get_reranker
 from app.embeddings.run_embeddings import get_comparison_text
 from .llm_fallback import llm_label
+from app.paths import PDF_ANCHORS_FILE
 
 logger = logging.getLogger(__name__)
 
@@ -97,7 +98,7 @@ class TextClassifier:
             anchors_path (str, optional): path to the anchors file. Defaults to None.
         '''       
 
-        path = Path(anchors_path) if anchors_path else Path(__file__).parent / "pdf_anchors.json"
+        path = Path(anchors_path) if anchors_path else PDF_ANCHORS_FILE
         try:
             with open(path, "r", encoding="utf-8") as file:
                 self.anchors = json.load(file)

@@ -12,9 +12,94 @@ const STAGE_LABELS = {
 
 const SCOPES = [
   { value: 'all', label: 'Cała uczelnia' },
-  { value: 'same_host', label: 'Tylko ta sama domena' },
-  { value: 'faculty_only', label: 'Tylko wydział' },
+  { value: 'same_host', label: 'Tylko ta sama domena' }
 ]
+
+const ADVANCED_FIELDS = [
+  {
+    key: 'beam',
+    label: 'Szerokość wiązki przeszukiwania wstępnego',
+    info: 'Większa wartość pozwala lepiej rozpoznać strukturę serwisu uczelni, ale wydłuża działanie.',
+    min: 1, max: 30, step: 1, integer: true,
+  },
+  {
+    key: 'threshold',
+    label: 'Próg podobieństwa kosinusowego ścieżki',
+    info: 'Niższa wartość zalecana tylko dla długich regularnych spisów przedmiotów.',
+    min: 0.3, max: 0.9, step: 0.05,
+  },
+  {
+    key: 'margin',
+    label: 'Minimalna pewność klastra',
+    info: 'Niższa wartość zalecana tylko dla długich regularnych spisów przedmiotów.',
+    min: 0.1, max: 0.8, step: 0.05,
+  },
+]
+
+function InfoTip({ text }) {
+  return (
+    <span className="info_tip" tabIndex={0} role="img" aria-label={text}>
+      i
+      <span className="info_tip_text" role="tooltip">{text}</span>
+    </span>
+  )
+}
+
+const ADVANCED_DEFAULTS = { beam: '20', threshold: '0.8', margin: '0.2' }
+
+const EXTRA_FIELDS = [
+  {
+    key: 'max_depth',
+    label: 'Maksymalna głębokość przeszukiwania',
+    info: 'Maksymalna liczba kliknięć od strony startowej, na jaką crawler schodzi w głąb serwisu. Większa wartość pozwala dotrzeć do głębiej ukrytych przedmiotów, ale wydłuża działanie.',
+    min: 1, max: 10, step: 1, integer: true,
+  },
+  {
+    key: 'rerun_pages',
+    label: 'Maksymalna liczba odwiedzonych odnośników',
+    info: 'Limit odwiedzonych odnośników w ponownym przeszukaniu (rerun). Większa wartość daje pełniejszy katalog, ale znacznie wydłuża działanie.',
+    min: 50, max: 6000, step: 50, integer: true,
+  },
+]
+
+const EXTRA_DEFAULTS = { max_depth: '5', rerun_pages: '2000' }
+
+function advancedError(field, raw) {
+  if (raw.trim() === '') return 'Podaj wartość'
+  const value = Number(raw)
+  if (!Number.isFinite(value)) return 'To nie jest liczba'
+  if (field.integer && !Number.isInteger(value)) return 'Wartość musi być całkowita'
+  if (value < field.min || value > field.max) return `Dozwolony zakres: ${field.min} – ${field.max}`
+  return ''
+}
+
+function hasErrors(fields, values) {
+  return fields.some(field => advancedError(field, values[field.key]))
+}
+
+function NumberField({ field, value, onChange }) {
+  const error = advancedError(field, value)
+  return (
+    <div className="advanced_field">
+      <div className="advanced_label_row">
+        <label htmlFor={`field_${field.key}`}>{field.label}</label>
+        <InfoTip text={field.info} />
+      </div>
+      <input
+        id={`field_${field.key}`}
+        type="number"
+        min={field.min}
+        max={field.max}
+        step={field.step}
+        value={value}
+        onChange={e => onChange(field.key, e.target.value)}
+        className={error ? 'invalid' : ''}
+      />
+      <p className="field_hint">Zakres: {field.min} – {field.max}</p>
+      {error && <p className="field_error">{error}</p>}
+    </div>
+  )
+}
 
 function newCourse() {
   return { id: Date.now() + Math.random(), title: '', description: '' }
@@ -25,7 +110,8 @@ const MODES = [
   { value: 'match', label: 'Tylko dopasowanie' },
 ]
 
-function UniversityPanel({ mode, setMode, link, setLink, scope, setScope, catalog, setCatalog, catalogs }) {
+
+function UniversityPanel({ mode, setMode, link, setLink, scope, setScope, switchLanguage, setSwitchLanguage, advanced, setAdvanced, extra, setExtra, catalog, setCatalog, catalogs }) {
   return (
     <div className="control_panel">
       <h2>Tryb</h2>
@@ -73,6 +159,36 @@ function UniversityPanel({ mode, setMode, link, setLink, scope, setScope, catalo
               {option.label}
             </label>
           ))}
+          <details className="advanced_settings">
+            <summary>Ustawienia zaawansowane</summary>
+            <label className="radio_option">
+              <input
+                type="checkbox"
+                checked={switchLanguage}
+                onChange={e => setSwitchLanguage(e.target.checked)}
+              />
+              Pozwól na wyszukiwanie w różnych wersjach językowych strony
+            </label>
+            {ADVANCED_FIELDS.map(field => (
+              <NumberField
+                key={field.key}
+                field={field}
+                value={advanced[field.key]}
+                onChange={(key, value) => setAdvanced(prev => ({ ...prev, [key]: value }))}
+              />
+            ))}
+          </details>
+          <details className="advanced_settings">
+            <summary>Ustawienia dodatkowe</summary>
+            {EXTRA_FIELDS.map(field => (
+              <NumberField
+                key={field.key}
+                field={field}
+                value={extra[field.key]}
+                onChange={(key, value) => setExtra(prev => ({ ...prev, [key]: value }))}
+              />
+            ))}
+          </details>
         </>
       )}
     </div>
@@ -161,6 +277,9 @@ function App() {
   const [mode, setMode] = useState('pipeline')
   const [link, setLink] = useState('')
   const [scope, setScope] = useState('all')
+  const [switchLanguage, setSwitchLanguage] = useState(false)
+  const [advanced, setAdvanced] = useState(ADVANCED_DEFAULTS)
+  const [extra, setExtra] = useState(EXTRA_DEFAULTS)
   const [catalog, setCatalog] = useState('')
   const [catalogs, setCatalogs] = useState([])
   const [term, setTerm] = useState('winter')
@@ -204,10 +323,15 @@ function App() {
   }, [jobId])
 
   const coursesFilled = courses.every(course => course.title.trim() && course.description.trim())
+  const advancedInvalid = mode === 'pipeline' && (hasErrors(ADVANCED_FIELDS, advanced) || hasErrors(EXTRA_FIELDS, extra))
 
   async function handleRun() {
     if (mode === 'pipeline' && !link.startsWith('http')) {
       alert('Link musi zaczynać się od http:// lub https://')
+      return
+    }
+    if (advancedInvalid) {
+      alert('Popraw wartości w ustawieniach zaawansowanych.')
       return
     }
     const titles = courses.map(course => course.title.trim())
@@ -227,6 +351,12 @@ function App() {
           link,
           catalog,
           domain_config: scope,
+          switch_language: switchLanguage,
+          beam: Number(advanced.beam),
+          threshold: Number(advanced.threshold),
+          margin: Number(advanced.margin),
+          max_depth: Number(extra.max_depth),
+          rerun_pages: Number(extra.rerun_pages),
           term,
           courses: courses.map(({ title, description }) => ({ title: title.trim(), description: description.trim() })),
         }),
@@ -255,13 +385,19 @@ function App() {
           setLink={setLink}
           scope={scope}
           setScope={setScope}
+          switchLanguage={switchLanguage}
+          setSwitchLanguage={setSwitchLanguage}
+          advanced={advanced}
+          setAdvanced={setAdvanced}
+          extra={extra}
+          setExtra={setExtra}
           catalog={catalog}
           setCatalog={setCatalog}
           catalogs={catalogs}
         />
         <CoursesPanel courses={courses} setCourses={setCourses} term={term} setTerm={setTerm} />
         <div className="control_panel">
-          <button onClick={handleRun} disabled={isRunning || !coursesFilled || (mode === 'pipeline' ? !link : !catalog)}>
+          <button onClick={handleRun} disabled={isRunning || !coursesFilled || advancedInvalid || (mode === 'pipeline' ? !link : !catalog)}>
             {isRunning ? 'Wyszukiwanie trwa...' : 'Uruchom'}
           </button>
         </div>

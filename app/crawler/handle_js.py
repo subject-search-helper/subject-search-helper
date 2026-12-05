@@ -1,5 +1,6 @@
 '''
-Inputs for crawling js window. Awaiting until DOM paths stop changing,
+Inputs for crawling js window. Awaiting until there are no xhr or fetch requests and dom path does not change
+for at lease 0,5s or timeout
 '''
 
 INIT_JS = r"""

@@ -1,10 +1,8 @@
-import numpy as np
-from matplotlib.figure import Figure
 from sklearn.decomposition import PCA
 from sklearn.feature_extraction import DictVectorizer
-
+import numpy as np
+from matplotlib.figure import Figure
 from app.crawler.clusters import Dom_cluster
-
 COLOURS = {"Inne": "grey", "Przodek": "orange", "Karta przedmiotu": "green"}
 
 
@@ -15,10 +13,25 @@ class Cluster_plot:
         self.fig = Figure()
         self.ax = self.fig.subplots()
 
-    def add(self, vector, cluster, url):
+    def add(self, vector: dict[str, float], cluster: Dom_cluster, url: str) -> None:
+        '''
+        Add vector to be plotted, in colour of its cluster.
+
+        Args:
+            vector (dict[str, float]): single DOM path vector
+            cluster (Dom_cluster): vectors cluster
+            url (str): string of site link
+        '''        
         self.points.append((vector, cluster, url))
 
-    def save(self, path, clusters):
+    def save(self, path: str, clusters: list[Dom_cluster]) -> None:
+        '''
+        Save cluster pdf visualization to disc, after completed run.
+
+        Args:
+            path (str): destination path of plot.
+            clusters (list[Dom_cluster]): List of clusters with final gradings
+        '''        
         vectors = [vector for vector, _, _ in self.points] + [cluster.centroid for cluster in clusters]
         matrix = DictVectorizer(sparse=False).fit_transform(vectors)
         if min(matrix.shape) < 2:
@@ -39,7 +52,17 @@ class Cluster_plot:
         self.ax.legend()
         self.fig.savefig(path, format="pdf")
 
-    def label(self, cluster, url):
+    def label(self, cluster: Dom_cluster, url: str) -> str:
+        '''
+        Helper function used for links coloring based on their grade
+
+        Args:
+            cluster (Dom_cluster): Cluster of link
+            url (str): string of site link
+
+        Returns:
+            str: Label of vector
+        '''        
         if url in cluster.goal_links:
             return "Karta przedmiotu"
         if url in cluster.ancestor_links:

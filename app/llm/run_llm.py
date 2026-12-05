@@ -7,11 +7,9 @@ from app.llm import client
 from app.llm.prompts import CARD_SCHEMA, get_prompt
 from app.llm.server import LlmServer
 from app.matching import catalog, matcher
+from app.paths import CATALOG, QUERIES
 
 logger = logging.getLogger("app.llm.run_llm")
-
-CATALOG = config.ROOT / "app" / "data" / "catalogs" / "uio.no.jsonl"
-QUERIES = config.ROOT / "tests" / "matching_eval" / "data" / "queries_pg.jsonl"
 
 CARD_EXAMPLES = [
     ("card", "# Machine Learning\n\nCode: ML-101\nECTS: 5\nSemester: winter\n"

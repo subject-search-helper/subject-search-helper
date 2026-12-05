@@ -1,10 +1,11 @@
 import json
 import logging
 import re
-from pathlib import Path
 
 import numpy as np
 import torch
+
+from app.paths import PROMPTS_FILE
 
 from .config import ACTIVE_RERANKER, RANKING, RERANKER, USE_FINETUNED
 from .encoder import get_encoder
@@ -27,8 +28,6 @@ TLD_TO_LANG = {
     "dk": "da",
     "ee": "et",
 }
-
-PROMPTS_FILE = Path(__file__).parent / "prompts.json"
 
 def build_doc(page, text, url = "", fmt = "headings"):
     """Builds the page text for the models: title + markdown headings + link anchor texts + first 1000 chars of body."""

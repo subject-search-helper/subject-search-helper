@@ -3,11 +3,14 @@ import logging
 
 # from crawl4ai.content_filter_strategy import PruningContentFilterLXML
 import os
+from collections import defaultdict
 from dataclasses import replace
 
 import httpx
 
+from app import config
 from app.crawler.data_types import Page_candidate, Pdf_candidate
+from app.crawler.clusters import Dom_templates, level_template, Dom_cluster, create_templates
 from app.crawler.handle_js import *
 from app.crawler.helpers import *
 from app.crawler.page_analysis import Page_analysis
@@ -21,17 +24,10 @@ from app.pdf_extractor.utils import pdf_to_markdown
 logger = logging.getLogger(__name__)
 
 
-
-def load_candidates(host: str):
-    host_dir = os.path.join(CORPUS_DIR, host)
-    pdf_candidates = [Pdf_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "pdfs.jsonl"))]
-    page_candidates = [Page_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "links_clean.jsonl"))]
-    return page_candidates, pdf_candidates
-
-
 class Crawl:
-    def __init__(self, og_link, beam=5, max_depth=5, max_pages=500, goals_needed = 20, corpus=None,
-                 domain_config="all", switch_language = False, threshold = THRESHOLD, margin = MARGIN):
+    def __init__(self, og_link: str, beam: int = config.BEAM, max_depth: int = config.MAX_DEPTH, max_pages: int = config.MAX_RUN_PAGES,
+                 goals_needed: int = config.BEAM_SEARCH_GOAL_NUM, corpus = None, domain_config: str = "all",
+                 switch_language: bool = False, threshold: float = config.THRESHOLD, margin: float = config.MARGIN):
         if domain_config not in DOMAIN_CONFIGS:
             raise ValueError(f"unknown domain_config {domain_config!r}, expected one of {DOMAIN_CONFIGS}")
         self.og_link = og_link
@@ -66,31 +62,33 @@ class Crawl:
         logger.info(f"crawl init: {og_link} (beam {beam}, max depth {max_depth}, max pages {max_pages}, "
                     f"goals needed {goals_needed}, domain config {domain_config}, switch language {switch_language})")
 
-    def run(self, heuristic="dom_route"):
+
+    def run(self, heuristic: str = "dom_route") -> Dom_templates | defaultdict[int, level_template]:
         '''
-        _summary_
+        Performs beam search (start of algorithm), and creates templates for rerun (by default led by heuristics based on DOM route)
 
         Args:
-            heuristic (str, optional): _description_. Defaults to "dom_route".
+            heuristic (str, optional): h function for leading rerun queue. Defaults to "dom_route".
 
         Returns:
-            _type_: _description_
+            Dom_templates | defaultdict[int, level_template]: Initial templates for rerun
         '''
         logger.info(f"first run start: {self.og_link}")
+        self.fetch_root_links()
         self.stop_reason = self.explore()
         return self.finish(heuristic)
 
-    def explore(self, templates=None):
+
+    def explore(self, templates: Dom_templates | defaultdict[int, level_template] | None = None) -> str:
         '''
-        _summary_
+        Performs online crawling for beam search - first run (and optionally rerun is bfs based).
 
         Args:
-            templates (_type_, optional): _description_. Defaults to None.
+            templates (Dom_templates | defaultdict[int, level_template], optional): Dataclass containing all information regarding clusters. Defaults to None.
 
         Returns:
-            _type_: _description_
-        '''        
-        from app.crawler.clusters import dom_templates
+            str: stop reason of crawl
+        '''
         downloader = Pdf_download(self.og_link)
         with httpx.Client(follow_redirects=True, timeout=6, verify=False) as client:
             while True:
@@ -101,10 +99,10 @@ class Crawl:
                     return "frontier empty"
                 pdf_links = []
                 page_links = []
-                dom = templates if isinstance(templates, dom_templates) else None
+                dom = templates if isinstance(templates, Dom_templates) else None
 
                 for link in links:
-                    if self.is_relevant(link) and not link['href'].endswith(DIFF_DATA_TYPES):
+                    if self.is_relevant(link):
                         (pdf_links if is_pdf(link['href'], client) else page_links).append(link)
                     else:
                         logger.debug(f"anty keyword rejected/diff type: {link['href']}")
@@ -126,7 +124,7 @@ class Crawl:
                 pdfs = asyncio.run(downloader.run(pdf_links, self.grade_pdf, dom))
                 # self.grade_pdfs(pdfs)
                 self.all_pdfs.extend(pdfs)
-                self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
+                # self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
                 if self.is_goal_satified():
                     self.depth = self.depth +1
                     logger.info(f"level {self.depth}: goals satisfied by pdfs ({self.goals_found})")
@@ -181,50 +179,54 @@ class Crawl:
                     logger.info(f"stop: max pages {self.max_pages} reached")
                     return "max_pages"
 
-    def is_goal_satified(self):
+
+    def is_goal_satified(self) -> bool:
         '''
-        _summary_
+        Stop condition for beam search. If enough goals are found, first run stops.
 
         Returns:
-            _type_: _description_
-        '''        
+            bool: True if number of goals is sufficient
+        '''
         return self.goals_found >= self.goals_needed
 
-    def finish(self, heuristic="dom_route"):
+
+    def finish(self, heuristic: str = "dom_route") -> Dom_templates | defaultdict[int, level_template]:
         '''
-        _summary_
+        Creates initial information for rerun based on information gathered in first run. For 
+        DOM templates creates clusters initial clusters.
 
         Args:
             heuristic (str, optional): Templates for rerun, "dom_route" or "embedding". Defaults to "dom_route".
 
         Returns:
-            _type_: _description_
-        '''        
+            Dom_templates | defaultdict[int, level_template]: Dom clusters, or embedding template per height above goal.
+        '''
         reason = self.stop_reason
         self.all_candidates.sort(key=Page_analysis.rank_key, reverse=True)
-        self.analysis.save(self.all_candidates, directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
-        self.analysis.save(self.all_pdfs, "pdfs.jsonl", directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
+        # self.analysis.save(self.all_candidates, directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
+        # self.analysis.save(self.all_pdfs, "pdfs.jsonl", directory= os.path.join(CORPUS_DIR, host_of(self.og_link)))
         logger.info(f"first run stop: {reason} (levels: {self.depth}, pages: {self.pages_scraped}, "
                     f"candidates: {len(self.all_candidates)}, pdfs: {len(self.all_pdfs)}, goals: {self.goals_found}, "
                     f"root fetches: {self.root_fetches})")
-        from app.crawler.clusters import create_templates
         goal_sites = self.evaluate_links(self.all_candidates, self.all_pdfs)
         pages_by_url = {page.url: page for page in self.all_candidates}
         templates = create_templates(goal_sites, heuristic=heuristic, candidates= self.all_candidates + self.all_pdfs,
                                      pages_by_url=pages_by_url, threshold = self.threshold, margin = self.margin)
         return templates
 
-    def rerun(self, templates, max_pages=15000):
+
+    def rerun(self, templates: Dom_templates | defaultdict[int, level_template],
+              max_pages: int = config.MAX_RERUN_PAGES) -> tuple[list[Page_candidate], list[Pdf_candidate]]:
         '''
-        _summary_
+        Starting point of rerun for all heuristics.
 
         Args:
-            templates (_type_): _description_
-            max_pages (int, optional): _description_. Defaults to 15000.
+            templates (Dom_templates | defaultdict[int, level_template]): Dataclass containing all information regarding clusters.
+            max_pages (int, optional): Maximum amount of pages to be fetched. Defaults to config.MAX_RERUN_PAGES.
 
         Returns:
-            _type_: _description_
-        '''        
+            tuple[list[Page_candidate], list[Pdf_candidate]]: Gathered goals - html and pdf
+        '''
         logger.info(f"rerun start: {self.og_link} (max pages {max_pages}, "
                     f"{len(self.all_candidates)} first run pages cached)")
         self.page_cache = {url_key(page.url): page for page in self.all_candidates}
@@ -235,8 +237,8 @@ class Crawl:
         self.root_fetches = 0
         self.max_pages = max_pages
         self.goals_needed = float("inf")
-        from app.crawler.clusters import dom_templates
-        if isinstance(templates, dom_templates):
+        from app.crawler.clusters import Dom_templates
+        if isinstance(templates, Dom_templates):
             self.stop_reason = self.gbfs(templates)
         else:
             self.stop_reason = self.explore(templates)
@@ -250,15 +252,15 @@ class Crawl:
         return self.goal_pages, goal_pdfs
 
 
-    def gbfs(self, templates):
+    def gbfs(self, templates: Dom_templates) -> str:
         '''
-        _summary_
+        Rerun implementation (used with DOM), as heuristic function uses wilson lower bound.
 
         Args:
-            templates (_type_): _description_
+            templates (Dom_templates): Dataclass containing all information regarding clusters.
 
         Returns:
-            _type_: _description_
+            str: Stop reasor. Either all links from queue were resoved or max pages limit hit.
         '''
         self.queue_children(templates, self.og_link, self.links_of(self.og_link), 1)
 
@@ -287,7 +289,7 @@ class Crawl:
                     logger.info(f"downloaded pdf, {self.pages_scraped}/{self.max_pages} pages scraped")
                     page = pdfs[0] if pdfs else None
                 else:
-                    pages = self.analysis.analyse([link], self.grade_site, templates=templates, rank=False)
+                    pages = asyncio.run(self.analysis.run([link], self.grade_site, templates))
                     self.goal_pages.extend(p for p in pages if p.score == 2)
                     self.pages_scraped += len(pages)
                     logger.info(f"downloaded html, {self.pages_scraped}/{self.max_pages} pages scraped")
@@ -310,16 +312,17 @@ class Crawl:
                     return "max_pages"
 
       
-    def queue_children(self, templates, parent_url, links, depth):
+    def queue_children(self, templates: Dom_templates, parent_url: str, links: list[dict] | None, depth: int) -> None:
         '''
-        _summary_
+        Match all valid urls extracted from sites html to their clusters and
+        global queue.
 
         Args:
-            templates (_type_): _description_
-            parent_url (_type_): _description_
-            links (_type_): _description_
-            depth (_type_): _description_
-        '''        
+            templates (Dom_templates): Dataclass containing all information regarding clusters.
+            parent_url (str): url of analysed page
+            links (list[dict] | None): {"href": str, "dom_paths": list[list[str]], "parent": str, "depth": int, "title": str}
+            depth (int): depth of child links
+        '''
         if depth > self.max_depth:
             return
         for link in links or []:
@@ -334,16 +337,17 @@ class Crawl:
                 continue
             templates.queue_link(dict(link, parent=parent_url, depth=depth))
 
-    def is_relevant(self, link):
+
+    def is_relevant(self, link: dict) -> bool:
         '''
-        _summary_
+        Checks if link is valid for evaluating
 
         Args:
-            link (_type_): _description_
+            link (dict): {"href": str, "dom_paths": list[list[str]], "parent": str, "depth": int, "title": str}
 
         Returns:
-            _type_: _description_
-        '''        
+            bool: True, if link satisfies the criteria
+        '''
         if not self.switch_language and self.url_filter.is_other_language(link['href']):
             logger.debug(f"other language rejected: {link['href']}")
             return False
@@ -351,16 +355,16 @@ class Crawl:
         return not any(keyword in text for keyword in self.url_filter.anty_keywords)
 
 
-    def grade_pdf(self, pdf):
+    def grade_pdf(self, pdf: Pdf_candidate) -> bool:
         '''
-        _summary_
+        Calls grading function and markdown tranfromation and updates single pdfs dataclass
 
         Args:
-            pdf (_type_): _description_
+            pdf (Pdf_candidate): dataclass of pdf
 
         Returns:
-            _type_: _description_
-        '''        
+            bool: True, if goal graded pdf satistied goals needed run
+        '''
         pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
         if pdf.score == 2:
             self.goals_found += 1
@@ -373,16 +377,16 @@ class Crawl:
         return self.is_goal_satified()
 
 
-    def grade_site(self, site):
+    def grade_site(self, site: Page_candidate) -> bool:
         '''
-        _summary_
+        Calls grading function and updates single pdfs dataclass
 
         Args:
-            site (_type_): _description_
+            site (Page_candidate): dataclass of html site
 
         Returns:
-            _type_: _description_
-        '''        
+            bool: True, if goal graded site satistied goals needed run
+        '''
         page = PageContent.from_markdown(site.raw_md or site.text, url=site.url)
         site.score = 2 if self.page_checker.check_page(page) else 0
         if site.score == 2:
@@ -391,21 +395,24 @@ class Crawl:
             logger.info(f"goal page #{self.goals_found} (depth {site.depth}): {site.url}")
         return self.is_goal_satified()
 
-    def reuse_cached(self, cached, page_links):
+
+    def reuse_cached(self, cached: list[Page_candidate], page_links: list[dict]) -> list[Page_candidate]:
         '''
-        _summary_
+        Checks if page has already been downloaded in first run and uses its dataclass if true.
 
         Args:
-            cached (_type_): _description_
-            page_links (_type_): _description_
+            cached (list[Page_candidate]): already analysed pages
+            page_links (list[dict]): fetched links
 
         Returns:
-            _type_: _description_
-        '''        
+            list[Page_candidate]: page dataclasses of sites restored from cache
+        '''
         links_by_key = {url_key(link['href']): link for link in page_links}
         reused = []
         for page in cached:
             link = links_by_key[url_key(page.url)]
+            for child in page.child_links or []:
+                child["depth"] = link["depth"] + 1
             site = replace(page, depth=link['depth'], parent=link.get('parent'), dom_paths=link.get('dom_paths'), time = now())
             if self.corpus:
                 self.corpus.save_visit(site)
@@ -419,16 +426,17 @@ class Crawl:
                          f"{sum(site.score == 2 for site in reused)} of them goals")
         return reused
 
-    def pick_roots(self, candidates):
+
+    def pick_roots(self, candidates: list[Page_candidate]) -> list[str]:
         '''
-        _summary_
+        Chooses best graded sites from current beam to be next roots
 
         Args:
-            candidates (_type_): _description_
+            candidates (list[Page_candidate]): list of dataclasses of html pages
 
         Returns:
-            _type_: _description_
-        '''        
+            list[str]: Urls of at most beam best ranked candidates, skipping pages with duplicated text.
+        '''
         roots, texts = [], set()
         for candidate in candidates:
             if candidate.text not in texts:
@@ -439,21 +447,23 @@ class Crawl:
         logger.info(f"chosen roots ({len(roots)}/{self.beam}): {roots}")
         return roots
 
-    def next_roots(self, candidates, templates):
+
+    def next_roots(self, candidates: list[Page_candidate],
+                   templates: Dom_templates | defaultdict[int, level_template] | None) -> list[str]:
         '''
-        _summary_
+        Chooses next expanding points for bfs based approaches (main use is beam search)
 
         Args:
-            candidates (_type_): _description_
-            templates (_type_): _description_
+            candidates (list[Page_candidate]): list of dataclasses of html pages
+            templates (Dom_templates | defaultdict[int, level_template] | None): Dataclass containing all information regarding clusters.
 
         Returns:
-            _type_: _description_
-        '''        
-        from app.crawler.clusters import dom_templates
+            list[str]: urls of chosen next roots
+        '''
+        from app.crawler.clusters import Dom_templates
         if templates is None:
             return self.pick_roots(candidates) #beam
-        if isinstance(templates, dom_templates):
+        if isinstance(templates, Dom_templates):
             roots = [candidate.url for candidate in candidates if templates.allow_candidate_expand(candidate)]
             logger.info(f"templates allow expanding {len(roots)}/{len(candidates)} candidates")
             return roots
@@ -461,18 +471,20 @@ class Crawl:
         logger.info(f"embedding templates matched {len(roots)}/{len(candidates)} candidates")
         return roots
 
-    def match_template(self, candidates, templates, margin=0.05):
+
+    def match_template(self, candidates: list[Page_candidate], templates: defaultdict[int, level_template],
+                       margin: float = 0.05) -> list[Page_candidate]:
         '''
-        _summary_
+        Function used on embeddings branch, matches link to its template (created in first run).
 
         Args:
-            candidates (_type_): _description_
-            templates (_type_): _description_
-            margin (float, optional): _description_. Defaults to 0.05.
+            candidates (list[Page_candidate]): list of dataclasses of html pages
+            templates (defaultdict[int, level_template]): embedding templates for each level
+            margin (float, optional): allowed difference above tolerance of level template. Defaults to 0.05.
 
         Returns:
-            _type_: _description_
-        '''        
+            list[Page_candidate]:  Candidates matching at least one template level above goal, that can still reach a goal within max_depth.
+        '''
         from app.crawler.clusters import angle_between
         valid = []
         for candidate in candidates:
@@ -483,35 +495,41 @@ class Crawl:
         return valid
 
 
-    def links_of(self, root):
+    def links_of(self, root: str) -> list[dict]:
         '''
-        _summary_
+        Gathers child urls of a site (root) from memory.
 
         Args:
-            root (_type_): _description_
+            root (str): string of site link
 
         Returns:
-            _type_: _description_
-        '''        
+            list[dict]: child links of root page
+        '''
         key = url_key(root)
-        if key not in self.child_links:
-            self.root_fetches += 1
-            logger.debug(f"root not downloaded before, fetching: {root}")
-            self.child_links[key] = asyncio.run(self.analysis.fetch_links(root, self.depth))
-            if root == self.og_link:
-                self.url_filter.set_site_language(self.analysis.root_html)
-        return [dict(link, depth=self.depth + 1) for link in self.child_links[key]]
+        return [dict(link) for link in self.child_links[key]]
 
-    def expand(self, roots):
+
+    def fetch_root_links(self):
         '''
-        _summary_
+        Commands link fetch of root and asigns site language.
+        '''        
+        key = url_key(self.og_link)
+        self.root_fetches += 1
+        logger.debug(f"root not downloaded before, fetching: {self.og_link}")
+        self.child_links[key] = asyncio.run(self.analysis.fetch_links(self.og_link, self.depth))
+        self.url_filter.set_site_language(self.analysis.root_html)
+               
+
+    def expand(self, roots: list[str]) -> list[dict]:
+        '''
+        Reaching new links from each root of beam search.
 
         Args:
-            roots (_type_): _description_
+            roots (list[str]): Urls of currently chosen nodes to be expanded
 
         Returns:
-            _type_: _description_
-        '''        
+           links (list[dict]): {"href": str, "dom_paths": list[list[str]], "parent": str, "depth": int, "title": str}
+        '''
         per_root, seen = [], set()
         for root in roots:
             found_links = self.links_of(root)
@@ -536,16 +554,17 @@ class Crawl:
         self.visited.update(seen)
         return links
 
-    def evaluate_links(self, page_candidates, pdf_candidates):
+    def evaluate_links(self, page_candidates: list[Page_candidate],
+                       pdf_candidates: list[Pdf_candidate]) -> list[Page_candidate | Pdf_candidate]:
         '''
-        _summary_
+        Fetches links to all goals found in first run
 
         Args:
-            page_candidates (_type_): _description_
-            pdf_candidates (_type_): _description_
+            page_candidates (list[Page_candidate]): list of html pages dataclasses
+            pdf_candidates (list[Pdf_candidate]): list of pdf pages dataclasses
 
         Returns:
-            _type_: _description_
+            list[Page_candidate | Pdf_candidate]: all goals pdfs and html
         '''
         goal_sites = ([page for page in page_candidates if page.score == 2] +
                       [pdf for pdf in pdf_candidates if pdf.score == 2])
@@ -557,6 +576,7 @@ class Crawl:
 
 
 if __name__ == '__main__':
+    from app.offline.corpus import load_candidates
     crawl = Crawl("https://stojantiesiems.ktu.edu/programmes/b/", beam = 10, max_depth= 6, max_pages= 600)
     crawl.run()
     page_candidates, pdf_candidates = load_candidates("stojantiesiems.ktu.edu")

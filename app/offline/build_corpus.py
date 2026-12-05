@@ -4,24 +4,25 @@ import json
 import logging
 import os
 from datetime import datetime
-from app.crawler.utils import THRESHOLD, MARGIN
 
+from app import config
 from app.crawler.crawler import Crawl
 from app.crawler.helpers import host_of, now
 from app.offline.corpus import Corpus
+from app.paths import UNIVERSITY_LIST
 
 logger = logging.getLogger(__name__)
 
 
 def save_clusters(templates):
     '''
-    _summary_
+    Converts clusters to dictionary, to be saved in clusters.json.
 
     Args:
-        templates (_type_): _description_
+        templates (Dom_templates): Dataclass containing all information regarding clusters.
 
     Returns:
-        _type_: _description_
+        dict: threshold, margin and statistics, links and centroid of each cluster
     '''
     return {"threshold": templates.threshold, "margin": templates.margin,
             "clusters": [{"id": i,
@@ -33,28 +34,32 @@ def save_clusters(templates):
                             for i, cluster in enumerate(templates.clusters)]}
 
 
-def build_corpus(og_link, run_id = None, beam=5, max_depth=5, max_pages=500, rerun=True, rerun_pages=15000,
-                 mode="fill", compress=True, domain_config="all", switch_language = True, threshold = THRESHOLD, margin = MARGIN):
+def build_corpus(og_link, run_id = None, beam=config.BEAM, max_depth=config.MAX_DEPTH, max_pages=config.MAX_RUN_PAGES, rerun=True,
+                 rerun_pages=config.MAX_RERUN_PAGES, mode="fill", compress=True, domain_config="all", switch_language = True,
+                 threshold = config.THRESHOLD, margin = config.MARGIN):
     '''
-    _summary_
+    Crawls one university site (first run and optionally rerun) and saves visited pages, scores,
+    clusters and run metadata to corpus.
 
     Args:
-        og_link (_type_): _description_
-        run_id (_type_, optional): _description_. Defaults to None.
-        beam (int, optional): _description_. Defaults to 5.
-        max_depth (int, optional): _description_. Defaults to 5.
-        max_pages (int, optional): _description_. Defaults to 500.
-        rerun (bool, optional): _description_. Defaults to True.
-        rerun_pages (int, optional): _description_. Defaults to 15000.
-        mode (str, optional): _description_. Defaults to "fill".
-        compress (bool, optional): _description_. Defaults to True.
-        domain_config (str, optional): _description_. Defaults to "all".
-        switch_language (bool, optional): _description_. Defaults to True.
-        threshold (_type_, optional): _description_. Defaults to THRESHOLD.
-        margin (_type_, optional): _description_. Defaults to MARGIN.
+        og_link (str): url of root
+        run_id (str, optional): Name of the run directory, created from start time if None. Defaults to None.
+        beam (int, optional): Number of best candidates chosen as roots of next level in beam search. Defaults to config.BEAM.
+        max_depth (int, optional): Maximum depth of crawled pages. Defaults to config.MAX_DEPTH.
+        max_pages (int, optional): Maximum amount of pages to be fetched. Defaults to config.MAX_RUN_PAGES.
+        rerun (bool, optional): If True, rerun is performed after first run. Defaults to True.
+        rerun_pages (int, optional): Maximum amount of pages to be fetched in rerun. Defaults to config.MAX_RERUN_PAGES.
+        mode (str, optional): "fill" - a page missing from the store is fetched by the crawler and saved,
+        "offline" - only the store is used, a missing page comes back as a failure (no network). Defaults to "fill".
+        compress (bool, optional): save new records as .json.gz, reading accepts both. Defaults to True.
+        domain_config (str, optional): "all" - site domain with subdomains, "same_host" - site is not on different
+        subdomain, "faculty_only" - site continues the same url as root. Defaults to "all".
+        switch_language (bool, optional): If False, links to other language versions than root are rejected. Defaults to True.
+        threshold (float, optional): Minimum cosine similarity for vector to be added to cluster. Defaults to config.THRESHOLD.
+        margin (float, optional): Minimum value of Wilson upper bound to keep the cluster valid. Defaults to config.MARGIN.
 
     Returns:
-        _type_: _description_
+        tuple[Corpus, Dom_templates, Crawl]: corpus of the run, templates created in first run and crawler object
     '''    
     host = host_of(og_link)
     started_at = now()
@@ -107,7 +112,7 @@ def build_corpus(og_link, run_id = None, beam=5, max_depth=5, max_pages=500, rer
 
 
 if __name__ == '__main__':
-    with open("app/data/university_list.json", "r", encoding="utf-8") as file:
+    with open(UNIVERSITY_LIST, "r", encoding="utf-8") as file:
         UNIVERSITIES = [uni["link"] for uni in json.load(file)]
     logger.info(f"{len(UNIVERSITIES)} universities to crawl")
     for i, og_link in enumerate(UNIVERSITIES, 1):

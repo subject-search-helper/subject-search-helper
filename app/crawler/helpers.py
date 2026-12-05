@@ -6,65 +6,67 @@ import re
 from datetime import UTC, datetime
 from urllib.parse import parse_qsl, unquote_plus, urlencode, urlparse
 
+import httpx
 import numpy as np
 import tldextract
+from lxml.html import HtmlElement
 
 from app.crawler.utils import *
 
 logger = logging.getLogger(__name__)
 
 
-def dom_token(node):
+def dom_token(node: HtmlElement) -> str:
     '''
-    _summary_
+    Creates token of a DOM node used in dom paths - tag with its classes and id.
 
     Args:
-        node (_type_): _description_
+        node (HtmlElement): node of parsed html tree
 
     Returns:
-        _type_: _description_
-    '''    
+        str: token in format tag.class1 class2#id
+    '''
     classes = (node.get("class") or "").split() #example: <div class="course ui-widget" id="main">
     ident = (node.get("id") or "").strip()
     return node.tag + ("." + " ".join(classes) if classes else "") + ("#" + ident if ident else "")
 
 
-def scope_prefix(url):
+def scope_prefix(url: str) -> str:
     '''
-    _summary_
+    Gets directory part of url path, used for faculty_only domain config.
 
     Args:
-        url (_type_): _description_
+        url (str): string of site link
 
     Returns:
-        _type_: _description_
-    '''    
+        str: url path up to and including its last "/"
+    '''
     path = urlparse(url).path or "/"
     return path[:path.rfind("/") + 1]
 
 
-def host_of(url):
+def host_of(url: str) -> str:
     '''
-    _summary_
+    Gets host of url.
 
     Args:
-        url (_type_): _description_
+        url (str): string of site link
 
     Returns:
-        _type_: _description_
-    '''    
+        str: lowercased host without "www." prefix
+    '''
     return urlparse(url).netloc.lower().removeprefix("www.")
 
-def get_site_domain(url):
+def get_site_domain(url: str) -> str:
     '''
-    _summary_
+    Gets main domain of url (domain right under public suffix, e.g. pg.edu.pl for eti.pg.edu.pl).
 
     Args:
-        url (_type_): _description_
+        url (str): string of site link
 
     Returns:
-        _type_: _description_
-    '''    
+        str: main domain, or host if it can not be extracted
+    '''
     no_fetch_extract = tldextract.TLDExtract(suffix_list_urls=())
     ext = no_fetch_extract(url)
     main_domain = ext.top_domain_under_public_suffix
@@ -72,51 +74,32 @@ def get_site_domain(url):
         return main_domain
     return host_of(url)
 
-def in_site(url, site):
+def in_site(url: str, site: str) -> bool:
     '''
-    _summary_
+    Checks if url belongs to site domain or its subdomain.
 
     Args:
-        url (_type_): _description_
-        site (_type_): _description_
+        url (str): string of site link
+        site (str): main domain of site
 
     Returns:
-        _type_: _description_
+        bool: True if host of url is site or its subdomain
     '''    
     host = host_of(url)
     return host == site or host.endswith("." + site)
 
 
-def get_link_bigrams(link):
+
+def strip_noise(url: str) -> str:
     '''
-    _summary_
+    Removes tracking and display query parameters (NOISE_PARAMS, NOISE_PREFIXES) from url.
 
     Args:
-        link (_type_): _description_
+        url (str): string of site link
 
     Returns:
-        _type_: _description_
-    '''    
-    pairs = []
-    for part in link.split("&"):
-        if not part:
-            continue
-        key, _, value = part.partition("=")
-        value = unquote_plus(value)
-        pairs.append((unquote_plus(key), "#" if re.search(r"\d", value) else value))
-    return sorted(pairs)
-
-
-def strip_noise(url):
+        str: url without noise parameters
     '''
-    _summary_
-
-    Args:
-        url (_type_): _description_
-
-    Returns:
-        _type_: _description_
-    '''    
     p = urlparse(url)
     params = parse_qsl(p.query, keep_blank_values=True)
     query = [(k, v) for k, v in params
@@ -125,39 +108,39 @@ def strip_noise(url):
         return url
     return p._replace(query=urlencode(query)).geturl()
 
-def normalize(url):
+def normalize(url: str) -> str:
     '''
-    _summary_
+    Normalizes url for comparing links - removes noise parameters, "www.", trailing "/" and fragment.
 
     Args:
-        url (_type_): _description_
+        url (str): string of site link
 
     Returns:
-        _type_: _description_
-    '''    
+        str: normalized url
+    '''
     p = urlparse(strip_noise(url))
     return p._replace(netloc=host_of(url), path=p.path.rstrip("/") or "/", fragment="").geturl()
 
-def url_key(url):
+def url_key(url: str) -> str:
     '''
-    _summary_
+    Creates short key of url, used as identifier of pages in caches and corpus.
 
     Args:
-        url (_type_): _description_
+        url (str): string of site link
 
     Returns:
-        _type_: _description_
-    '''    
+        str: first 16 characters of sha1 hash of normalized url
+    '''
     return hashlib.sha1(normalize(url).encode("utf-8")).hexdigest()[:16]
 
-def is_pdf(url, client=None):
+def is_pdf(url: str, client: httpx.Client | None = None) -> bool:
     '''
     Checks link if it contains pdf, to determine grading function.
-    First cheaply by link ending, then by html header.
+    First cheaply by link ending, then by html content-type header.
 
     Args:
-        url (str): _description_
-        client (_type_, optional): _description_. Defaults to None.
+        url (str): string of site link
+        client (httpx.Client, optional): http connection session object. Defaults to None.
 
     Returns:
         bool: True if link contains pdf.
@@ -177,16 +160,17 @@ def is_pdf(url, client=None):
         return False
 
 
-def pdf_filename(url, max_len=120):
+def pdf_filename(url: str, max_len: int = 120) -> str:
     '''
     Compact pdf filename, because too long filenames crushed the system.
 
     Args:
-        url (_type_): _description_
-        max_len (int, optional): _description_. Defaults to 120.
+        url (str): string of site link
+        max_len (int, optional): Maximum length of filename. Defaults to 120.
 
     Returns:
-        _type_: _description_
+        str: url path as filename, or its shortened version with url hash, if it is too long,
+        has query or does not end with .pdf
     '''    
     name = urlparse(url).path.strip("/").replace("/", "_")
     if len(name) <= max_len and not urlparse(url).query and name.lower().endswith(".pdf"):
@@ -194,44 +178,35 @@ def pdf_filename(url, max_len=120):
     compact = hashlib.sha1(url.encode("utf-8")).hexdigest()[:10]
     return f"{name[:max_len - len(compact) - 5]}_{compact}.pdf"
 
-def canonical(url):
-    '''
-    _summary_
 
-    Args:
-        url (_type_): _description_
-
-    Returns:
-        _type_: _description_
-    '''    
-    p = urlparse(normalize(url))
-    return p._replace(query=urlencode(sorted(parse_qsl(p.query, keep_blank_values=True)))).geturl()
 
 def now() -> str:
     '''
-    _summary_
+    Current UTC time, used as time of visit.
 
     Returns:
-        str: _description_
-    '''    
+        str: timestamp in ISO format with seconds precision
+    '''
     return datetime.now(UTC).isoformat(timespec="seconds")
 
-def read_jsonl(path):
+
+def read_jsonl(path: str) -> list[dict]:
     '''
-    _summary_
+    Reads jsonl file, skipping empty lines.
 
     Args:
-        path (_type_): _description_
+        path (str): path to the jsonl file
 
     Returns:
-        _type_: _description_
+        list[dict]: one dictionary per line
     '''    
     with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
-def wilson_upper_bound(goals, n, z = 1.645) -> float:
+
+def wilson_upper_bound(goals: int, n: int, z: float = 1.645) -> float:
     '''
-    Function determines Wilson lower bound of cluster, to determine wheather link if worth downloading or not.
+    Function determines Wilson upper bound of cluster, to determine wheather link if worth downloading or not.
 
     Args:
         goals (int): number of goals/ancestors in cluster
@@ -239,7 +214,7 @@ def wilson_upper_bound(goals, n, z = 1.645) -> float:
         z (float, optional): Constant from wilson equation for 95% one sided bound. Defaults to 1.645.
 
     Returns:
-        upper bound (float): Wilson upper bound of cluster
+        upper_bound (float): Wilson upper bound of cluster
     '''
     if n == 0:
         return 1.0
@@ -250,7 +225,8 @@ def wilson_upper_bound(goals, n, z = 1.645) -> float:
     upper_bound = (centre_adjusted_probability + z*adjusted_standard_deviation) / denominator
     return upper_bound
 
-def wilson_lower_bound(goals, n, z = 1.645):
+
+def wilson_lower_bound(goals: int, n: int, z: float = 1.645) -> float:
     '''
     Function determines Wilson lower bound of cluster, to determine queue of link downloading.
 
@@ -260,7 +236,7 @@ def wilson_lower_bound(goals, n, z = 1.645):
         z (float, optional): Constant from wilson equation for 95% one sided bound. Defaults to 1.645.
 
     Returns:
-        lower bound (float): Wilson lower bound of cluster
+        lower_bound (float): Wilson lower bound of cluster
     '''
     if n == 0:
         return 0.0

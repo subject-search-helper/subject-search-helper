@@ -4,6 +4,7 @@ import logging
 import os
 import re
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict, replace
 
 from crawl4ai import (
@@ -16,19 +17,20 @@ from crawl4ai import (
 from crawl4ai.content_filter_strategy import PruningContentFilterLXML
 from numpy import ndarray
 
-from app.crawler.data_types import Page_candidate
+from app.crawler.clusters import Dom_templates
+from app.crawler.data_types import Page_candidate, Pdf_candidate
 from app.crawler.handle_js import *
 from app.crawler.helpers import *
 from app.crawler.link_extract import Link_extract
 from app.crawler.utils import *
 from app.embeddings.run_embeddings import rerank, run_embeddings
-from app.paths import LINKS_DIR
 
 logger = logging.getLogger(__name__)
 
 
 class Page_analysis:
-    def __init__(self, keywords, anty_keywords, corpus=None, og_link=None, domain_config="all") -> None:
+    def __init__(self, keywords: list[str], anty_keywords: list[str], corpus = None,
+                 og_link: str | None = None, domain_config: str = "all") -> None:
         self.keywords = keywords
         self.anty_keywords = anty_keywords
         self.corpus = corpus
@@ -60,23 +62,23 @@ class Page_analysis:
                 )
             ),
         )
-        os.makedirs(LINKS_DIR, exist_ok=True)
+        # os.makedirs(LINKS_DIR, exist_ok=True)
 
 
-    def analyse(self, url_list: list, grade_site, templates=None, rank = False) -> list:
+    def analyse(self, url_list: list[dict], grade_site: Callable[[Page_candidate], bool],
+                templates: Dom_templates | None = None, rank: bool = False) -> list[Page_candidate]:
         '''
-        Downloads content of a page (or pages in beam search), and sends their content for grading, 
-        if filename is given, 
+        Downloads content of a page (or pages in beam search), and sends their content for grading
 
         Args:
-            url_list (list[str]): List of links to be analysed
-            grade_site (_type_): _description_
-            raw_filename (_type_, optional): _description_. Defaults to None.
-            templates (_type_, optional): _description_. Defaults to None.
-            rank (bool, optional): _description_. Defaults to False.
+            url_list (list[dict]): List of links to be analysed
+            grade_site (Callable[[Page_candidate], bool]): Called grade_site function, (passed from crawler because it relies on its attributes)
+            templates (Dom_templates, optional): Dataclass containing all information regarding clusters. Defaults to None.
+            rank (bool, optional): If True, candidates are ranked by embeddings, reranker and keywords (beam search),
+            else their heuristic score is set to 0. Defaults to False.
 
         Returns:
-            list: _description_
+            list[Page_candidate]: list of html page candidates with filtered text
         '''        
         raw_candidates = asyncio.run(self.run(url_list, grade_site, templates))
         candidates = self.filter(raw_candidates)
@@ -88,17 +90,20 @@ class Page_analysis:
                 candidate.heuristic_score = 0.0
         return candidates
 
-    async def run(self, link_list, grade_site, templates=None)-> list:
+
+    async def run(self, link_list: list[dict], grade_site: Callable[[Page_candidate], bool],
+                  templates: Dom_templates | None = None) -> list[Page_candidate]:
         '''
-        _summary_
+        Main point of analysis of a html page. Commands download of page, extracts links and 
+        updates clusters based on pages grade.  
 
         Args:
-            link_list (_type_): _description_
-            grade_site (_type_): _description_
-            templates (_type_, optional): _description_. Defaults to None.
+            link_list (list[dict]): list of link dicts with {"href": str, "dom_paths": list[list[str]], "parent": str, "depth": int, "title": str}
+            grade_site (Callable[[Page_candidate], bool]): Called grade_site function, (passed from crawler because it relies on its attributes)
+            templates (Dom_templates, optional): Dataclass containing all information regarding clusters. Defaults to None.
 
         Returns:
-            list(Page_candidate): _description_
+            list[Page_candidate]: list of HTML page dataclass objects
         '''        
         self.skipped = 0
         async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
@@ -140,16 +145,17 @@ class Page_analysis:
                         f"{self.skipped} rejected by templates (of {len(link_list)} links)")
             return candidates
 
-    async def fetch_links(self, url, depth):# -> list:
+
+    async def fetch_links(self, url: str, depth: int) -> list[dict]:
         '''
-        _summary_
+        Fetches links from the first input page (given by user, it does not need grading).
 
         Args:
-            url (_type_): _description_
-            depth (_type_): _description_
+            url (str): string of site link
+            depth (int): depth to be passed onto Link_extract
 
         Returns:
-            _type_: _description_
+            list[dict]: Dictionaries containing data needed to save link in the queue.
         '''        
         async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
             result = await crawler.arun(url, config=self.config)
@@ -162,16 +168,16 @@ class Page_analysis:
         logger.debug(f"root fetched: {url}, {len(links)} links")
         return links
 
-    def filter(self, raw_candidates):
+
+    def filter(self, raw_candidates: list[Page_candidate]) -> list[Page_candidate]:
         '''
         Strips markdown to get closer to plain text. (currenty used only in no finetune embedding)
 
         Args:
-            candidates (_type_): _description_
-            threshold (float, optional): _description_. Defaults to 0.35.
+            raw_candidates (list[Page_candidate]): list of html page candidates with raw text
 
         Returns:
-            _type_: _description_
+            list[Page_candidate]: list of html page candidates with filtered text
         '''  
         candidates = self.strip_blocks(raw_candidates)
         candidates = self.strip_lines(candidates)
@@ -184,12 +190,12 @@ class Page_analysis:
             logger.info(f"filter: {len(candidates) - len(kept)}/{len(candidates)} pages empty after cleaning")
         return kept
 
-    def grade(self, candidates):
+    def grade(self, candidates: list[Page_candidate]) -> None:
         '''
-        _summary_
+        Grade function that leads choosing function of next roots in beam search based on embeddings
 
         Args:
-            candidates (_type_): _description_
+            candidates (list[Page_candidate]): list of html page dataclass
         '''        
         run_embeddings(candidates)
         rerank(candidates)
@@ -204,63 +210,77 @@ class Page_analysis:
                      + ", ".join(f"{c.url} ({self.rank_key(c)[1]:.3f})" for c in candidates[:3]))
 
     @staticmethod
-    def rank_key(candidate):
+    def rank_key(candidate: Page_candidate) -> tuple[bool, float | None]:
         '''
-        _summary_
+        Key for sorting candidates - reranked candidates go first, ordered by rerank score,
+        the rest is ordered by heuristic score.
 
         Args:
-            candidate (_type_): _description_
+            candidate (Page_candidate): dataclass of html page
 
         Returns:
-            _type_: _description_
+            tuple[bool, float | None]: True if candidate was reranked, and its rerank score or heuristic score
         '''        
         reranked = candidate.rerank_score is not None
         return (reranked, candidate.rerank_score if reranked else candidate.heuristic_score)
 
-    def grade_keywords(self, candidates):
+    def grade_keywords(self, candidates: list[Page_candidate]) -> None:
         '''
-        _summary_
+        Grades ratio of keyword/antykeyword scores in candidates
 
         Args:
-            candidates (_type_): _description_
+            candidates (list[Page_candidate]): list of html page dataclass
         '''        
         for candidate in candidates:
             text = candidate.text.lower()
             candidate.keyword_score = float(sum(keyword in text for keyword in self.keywords)) - float(sum(keyword in text for keyword in self.anty_keywords))
 
 
-    def save(self, candidates, filename='links_clean.jsonl', directory=LINKS_DIR):
+    # def save(self, candidates: list[Page_candidate] | list[Pdf_candidate], filename: str = 'links_clean.jsonl',
+    #          *, directory: str) -> None:
+    #     '''
+    #     _summary_
+
+    #     Args:
+    #         candidates (list[Page_candidate] | list[Pdf_candidate]): _description_
+    #         filename (str, optional): _description_. Defaults to 'links_clean.jsonl'.
+    #         directory (str): _description_.
+    #     '''        
+    #     os.makedirs(directory, exist_ok=True)
+    #     with open(os.path.join(directory, filename), 'w', encoding="utf-8") as f:
+    #         for candidate in candidates:
+    #             entry = asdict(candidate)
+    #             if isinstance(entry.get("vector"), ndarray):
+    #                 entry["vector"] = entry["vector"].tolist()
+    #             entry.pop("child_links", None)
+    #             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+    def has_letter(self, text: str) -> bool:
         '''
-        _summary_
+        Checks if a site has any letters in text
 
         Args:
-            candidates (_type_): _description_
-            filename (str, optional): _description_. Defaults to 'links_clean.jsonl'.
-            directory (_type_, optional): _description_. Defaults to LINKS_DIR.
-        '''        
-        os.makedirs(directory, exist_ok=True)
-        with open(os.path.join(directory, filename), 'w', encoding="utf-8") as f:
-            for candidate in candidates:
-                entry = asdict(candidate)
-                if isinstance(entry.get("vector"), ndarray):
-                    entry["vector"] = entry["vector"].tolist()
-                entry.pop("child_links", None)
-                f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-
-    def has_letter(self, text):
-        return any(char.isalnum() for char in text)
-
-    def find_repeated(self, candidates, separator, threshold):# -> set:
-        '''
-        _summary_
-
-        Args:
-            candidates (_type_): _description_
-            separator (_type_): _description_
-            threshold (_type_): _description_
+            text (str): parsed text from site
 
         Returns:
-            _type_: _description_
+            bool: True, if there is any text on site
+        '''        
+        return any(char.isalnum() for char in text)
+
+
+    def find_repeated(self, candidates: list[Page_candidate], separator: str, threshold: float) -> set[str]:
+        '''
+        Finds repeated parts across given candidate parts (blocks or lines)
+
+        Args:
+            candidates (list[Page_candidate]): list of dataclasses of html pages
+            separator (str): separator of blocks (\n for lines and \n\n for blocks)
+            threshold (float): threshold of how many pages in level need the same content for it
+            to be deleted.
+
+        Returns:
+            set[str]: parts of text that are frequently repeated across pages
         '''        
         freq = Counter()
         for candidate in candidates:
@@ -268,16 +288,17 @@ class Page_analysis:
         pages = len(candidates)
         return {unit for unit, count in freq.items() if (count/pages) >= threshold and count >=2}
 
-    def strip_blocks(self, candidates, threshold=0.2):
+
+    def strip_blocks(self, candidates: list[Page_candidate], threshold: float = 0.2) -> list[Page_candidate]:
         '''
-        Strips markdown from repeated lines to exclude boilerplates (menu, footer etd)
+        Strips markdown from repeated blocks to exclude boilerplates (menu, footer etd)
 
         Args:
-            candidates (_type_): _description_
+            candidates (list[Page_candidate]): list of dataclasses of html pages
             threshold (float, optional): Threshold for repeated blocks within a level. Defaults to 0.2.
 
         Returns:
-            _type_: _description_
+            list[Page_candidate]: Candidates with updated text field
         '''        
         repeated = self.find_repeated(candidates, "\n\n", threshold)
         stripped = []
@@ -287,16 +308,18 @@ class Page_analysis:
             stripped.append(replace(candidate, text="\n\n".join(blocks)))
         return stripped
 
-    def strip_lines(self, candidates, threshold=0.35):
+
+    def strip_lines(self, candidates: list[Page_candidate], threshold: float = 0.35) -> list[Page_candidate]:
         '''
-        Strips markdown lines from structure.
+        Strips markdown lines from markdown structure elements.
 
         Args:
-            candidates (_type_): _description_
-            threshold (float, optional): _description_. Defaults to 0.35.
+            candidates (list[Page_candidate]): list of dataclasses of html pages
+            threshold (float, optional): threshold of how many pages in level need the same content for it
+            to be deleted. Defaults to 0.35.
 
         Returns:
-            _type_: _description_
+            list[Page_candidate]: Candidates with updated text field
         '''        
         repeated = self.find_repeated(candidates, "\n", threshold)
         stripped = []
@@ -310,15 +333,15 @@ class Page_analysis:
             stripped.append(replace(candidate, text="\n\n".join(blocks)))
         return stripped
 
-    def clean(self, candidates) -> list:
+
+    def clean(self, candidates: list[Page_candidate]) -> list[Page_candidate]:
         '''
-        _summary_
+        Cleans up markdown text from remaining trash space signs
 
         Args:
-            candidates (_type_): _description_
-
+            candidates (list[Page_candidate]): list of dataclasses of html pages
         Returns:
-            _type_: _description_
+            list[Page_candidate]: Candidates with updated text field
         '''        
         cleaned = []
         for candidate in candidates:

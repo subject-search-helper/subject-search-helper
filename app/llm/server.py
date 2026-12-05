@@ -5,14 +5,14 @@ from pathlib import Path
 
 import httpx
 
-from app import config
+from app.paths import LLAMA_LOG_FILE, LLAMA_SERVER_BIN, LLM_PRESETS, ROOT
 
 logger = logging.getLogger(__name__)
 
 
 class LlmServer:
 
-    def __init__(self, port = 8080, models_max = 1, startup_timeout = 180, log_file = "logs/llama_server.log"):
+    def __init__(self, port = 8080, models_max = 1, startup_timeout = 180, log_file = LLAMA_LOG_FILE):
         self.startup_timeout = startup_timeout
         self.log_file = Path(log_file)
         self.port = port
@@ -31,11 +31,11 @@ class LlmServer:
         if self.is_ready():
             logger.info("LLM server is used on %s", self.base_url)
             return self
-        if not config.LLAMA_SERVER_BIN:
+        if not LLAMA_SERVER_BIN:
             raise RuntimeError("Set LLAMA_SERVER_BIN in .env (path to llama-server.exe)")
 
-        cmd = [config.LLAMA_SERVER_BIN,
-               "--models-preset", str(config.LLM_PRESETS),
+        cmd = [LLAMA_SERVER_BIN,
+               "--models-preset", str(LLM_PRESETS),
                "--models-max", str(self.models_max),
                "--host", "127.0.0.1", "--port", str(self.port),
                "--no-webui"]
@@ -43,10 +43,10 @@ class LlmServer:
         try:
             self.log_file.parent.mkdir(parents = True, exist_ok = True)
             self.log = open(self.log_file, "ab")
-            self.proc = subprocess.Popen(cmd, stdout = self.log, stderr = subprocess.STDOUT, cwd = config.ROOT)
+            self.proc = subprocess.Popen(cmd, stdout = self.log, stderr = subprocess.STDOUT, cwd = ROOT)
         except OSError as e:
             self.stop()
-            raise RuntimeError(f"Cannot start llama-server ({config.LLAMA_SERVER_BIN})") from e
+            raise RuntimeError(f"Cannot start llama-server ({LLAMA_SERVER_BIN})") from e
 
         deadline = time.monotonic() + self.startup_timeout
         while time.monotonic() < deadline:
@@ -84,7 +84,7 @@ class LlmServer:
                     return model["status"]["value"]
         except (KeyError, TypeError, ValueError, httpx.HTTPError) as e:
             raise RuntimeError(f"Unexpected error from {self.base_url}") from e
-        raise RuntimeError(f"No model '{alias}' in {config.LLM_PRESETS}")
+        raise RuntimeError(f"No model '{alias}' in {LLM_PRESETS}")
 
     def load(self, alias, timeout = 120):
         try:

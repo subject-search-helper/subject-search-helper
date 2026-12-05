@@ -11,8 +11,10 @@ import os
 import shutil
 import sys
 from collections import Counter
+from urllib.parse import parse_qsl, urlencode, urlparse
 
-from app.crawler.helpers import canonical, now, read_jsonl, url_key
+from app.crawler.data_types import Page_candidate, Pdf_candidate
+from app.crawler.helpers import normalize, now, read_jsonl, url_key
 from app.crawler.helpers import is_pdf as check_is_pdf
 from app.offline.store import Store_page
 from app.paths import CORPUS_DIR, LABELS_DIR, SAVE_DIR, TESTS_DIR
@@ -381,6 +383,15 @@ class Corpus:
         todo = sum(not row["label"] for row in rows)
         print(f"{self.host}: {len(rows)} pages in file ({added} added), {todo} to be graded")
 
+def canonical(url):
+    p = urlparse(normalize(url))
+    return p._replace(query=urlencode(sorted(parse_qsl(p.query, keep_blank_values=True)))).geturl()
+
+def load_candidates(host: str) -> tuple[list[Page_candidate], list[Pdf_candidate]]:
+    host_dir = os.path.join(CORPUS_DIR, host)
+    pdf_candidates = [Pdf_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "pdfs.jsonl"))]
+    page_candidates = [Page_candidate(**entry) for entry in read_jsonl(os.path.join(host_dir, "links_clean.jsonl"))]
+    return page_candidates, pdf_candidates
 
 if __name__ == "__main__":
     '''export - write the labels csv from the last run, stats - grading statistics of the last run.'''

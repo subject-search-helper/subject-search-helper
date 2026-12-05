@@ -22,16 +22,17 @@ logger = logging.getLogger(__name__)
 
 class Link_extract:
     
-    def __init__(self, link, depth=0, og_link=None, domain_config="all"):
+    def __init__(self, url: str, depth: int = 0, og_link: str | None = None, domain_config: str = "all"):
         if domain_config not in DOMAIN_CONFIGS:
             raise ValueError(f"unknown domain_config {domain_config!r}, expected one of {DOMAIN_CONFIGS}")
-        self.link = link
+        self.url = url
         self.depth = depth
-        self.og_link = og_link or link
+        self.og_link = og_link or url
         self.domain_config = domain_config
         self.host = get_site_domain(self.og_link)
         self.start_host = host_of(self.og_link)
         self.prefix = scope_prefix(self.og_link)
+
 
     def same_host(self, url: str) -> bool:
         '''
@@ -53,16 +54,16 @@ class Link_extract:
         return host == self.host or host.endswith("." + self.host)
 
 
-    def links_from_html(self, html:str, base_url:str) -> list:
+    def links_from_html(self, html: str, base_url: str) -> list[dict]:
         '''
-        Extracts links from pages html, used in rerun.
+        Extracts urls from pages html
 
         Args:
             html (str): HTML of extracted site
             base_url (str): Link of extracted site
 
         Returns:
-            list[(dict) :{ key(str): str}] : Dictionaries containing data needed to safe link in the queue.
+            list[dict]: Dictionaries containing data needed to safe link in the queue.
         '''        
         links = {}
         paths, abs_links, titles= self.get_dom_path_to_link(html, base_url)
@@ -75,7 +76,8 @@ class Link_extract:
         return list(links.values())
 
 
-    def get_dom_path_to_link(self, html, base_url) -> tuple[defaultdict[list], dict, dict]:
+    def get_dom_path_to_link(self, html: str, base_url: str) -> tuple[defaultdict[str, list[list[str]]],
+                                                                     dict[str, str], dict[str, str | None]]:
         '''
         Extracts all dom paths of all links found in a html with their found titles.
 
@@ -83,9 +85,9 @@ class Link_extract:
             html (str): HTML of extracted site
             base_url (str): Link of extracted site
         Returns:
-            dom_paths (dict): { key(str): list[str]}: Dom paths of one link, as it may appear multiple times.
-            links (dict): { key(str): str}: Links found in html
-            titles (dict): { key(str): str}: Titles extracted from links
+            dom_paths (defaultdict[str, list[list[str]]]): Dom paths of one link, as it may appear multiple times.
+            links (dict[str, str]): Links found in html
+            titles (dict[str, str | None]): Titles extracted from links
         '''        
         dom_paths = defaultdict(list)
         links = {}
@@ -119,7 +121,7 @@ class Link_extract:
                 continue
             steps = []
             for node in reversed(list(link_tag.iterancestors())):
-                steps.append(dom_token(node))
+                steps.append (dom_token(node))
             steps.append(dom_token(link_tag))
             try:
                 if base_tag and base_tag is not None:

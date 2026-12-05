@@ -7,7 +7,7 @@ from app.crawler.helpers import host_of
 from app.crawler.utils import MAX_RUN_PAGES
 from dataclasses import dataclass, fields, asdict
 import logging
-from app.paths import RESULTS_DIR, SAVE_DIR
+from app.paths import CONFIG_CLUSTERS_DIR, SAVE_DIR
 from app.offline.build_corpus import build_corpus
 import csv
 logger = logging.getLogger(__name__)
@@ -80,7 +80,7 @@ if __name__ =='__main__':
     # scores = bfs_corpus.final_scores("run")
     ref_goals, ref_non_goals, ref_misses = get_scores(bfs_corpus.load_scores())
     metadata = bfs_corpus.load_run_metadata()
-    dir = os.path.join(RESULTS_DIR, "config_clusters")
+    dir = CONFIG_CLUSTERS_DIR
     os.makedirs(dir, exist_ok=True)
     with open(os.path.join(dir, f"{host}.csv"), 'w', newline='', encoding="utf-8") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=[field.name for field in fields(Config_stats)])

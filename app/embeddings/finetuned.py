@@ -1,19 +1,18 @@
 """Fine-tuned page scorers: BGE FT (cross-encoder) and e5 FT (bi-encoder)."""
 
 import logging
-import os
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import torch
 
+from app.paths import FT_MODELS_DIR
+
 from .encoder import Encoder
 from .reranker import Reranker
 
 logger = logging.getLogger(__name__)
-
-FT_MODELS_DIR = Path(os.getenv("FT_MODELS_DIR") or Path(__file__).parent / "finetuned_models")
 
 FT_MODELS = {
     "bge_ft": {"file": "bge.pt", "kind": "cross"},

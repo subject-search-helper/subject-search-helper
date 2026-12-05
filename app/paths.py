@@ -1,29 +1,51 @@
 import os
+from pathlib import Path
 
-from app.config import ROOT
+from dotenv import load_dotenv
 
-SCRAPER_DIR = os.path.join(ROOT, "app", "crawler")
-LINKS_DIR = os.path.join(SCRAPER_DIR, "links")
-CORPUS_DIR = os.path.join(SCRAPER_DIR, "corpus")
-KEYWORDS_DIR = os.path.join(SCRAPER_DIR, "keywords")
-PDF_DIR = os.path.join(SCRAPER_DIR, "pdf")
+load_dotenv()
 
-SAVE_DIR = os.path.join(ROOT, "app", "offline", "store")
+ROOT = Path(__file__).resolve().parents[1]
+#crawler
+CRAWLER_DIR = ROOT / "app" / "crawler"
+KEYWORDS_DIR = CRAWLER_DIR / "keywords"
+KEYWORDS_FILE = KEYWORDS_DIR / "keywords.json"
+ANTY_KEYWORDS_FILE = KEYWORDS_DIR / "anty_keywords.json"
+PDF_DIR = CRAWLER_DIR / "pdf"
+CORPUS_DIR = CRAWLER_DIR / "corpus"
+GOAL_PAGES_FILE = CRAWLER_DIR / "goal_pages.json"
 
-LABELS_DIR = os.path.join(ROOT, "app", "data", "labels")
-TESTS_DIR = os.path.join(LABELS_DIR, "labels_tests")
-CATALOG_DIR = os.path.join(ROOT, "app", "data", "catalogs")
 
-RESULTS_DIR = os.path.join(ROOT, "app", "benchmarks", "results")
-DOM_VS_BFS_DIR = os.path.join(RESULTS_DIR, "dom_vs_bfs")
+SAVE_DIR = ROOT / "app" / "offline" / "store"
+LABELS_DIR = ROOT / "app" / "data" / "labels"
+CATALOG_DIR = ROOT / "app" / "data" / "catalogs"
+TESTS_DIR = LABELS_DIR / "labels_tests"
+BFS_DIR = LABELS_DIR / "bfs"
+UNIVERSITY_LIST = ROOT / "app" / "data" / "university_list.json"
 
+RESULTS_DIR = ROOT / "app" / "benchmarks" / "results"
+DOM_VS_BFS_DIR = RESULTS_DIR / "dom_vs_bfs"
+CONFIG_CLUSTERS_DIR = RESULTS_DIR / "config_clusters"
+
+RESULT_DIR = ROOT / "app" / "scraper" / "results"
+PAGES_DIR = ROOT / "app" / "scraper" / "pages"
 MODEL_PATH = "/data/alesloms/sgai-qwen3-1.7b"
-RESULT_DIR = os.path.join(ROOT, "app", "scraper", "results")
-PAGES_DIR = os.path.join(ROOT, "app", "scraper", "pages")
-EXTRACT_MODEL = os.environ.get("EXTRACT_MODEL", os.path.join(ROOT, "models", "sgai-qwen3-1.7b"))
+EXTRACT_MODEL = os.environ.get("EXTRACT_MODEL", str(ROOT / "models" / "sgai-qwen3-1.7b"))
 
-FT_MODELS_DIR = os.getenv("FT_MODELS_DIR") or os.path.join(ROOT, "app", "embeddings", "finetuned_models")
-PROMPTS_FILE = os.path.join(ROOT, "app", "embeddings", "prompts.json")
+LLAMA_SERVER_BIN = os.environ.get("LLAMA_SERVER_BIN")
+LLM_PRESETS = ROOT / "app" / "llm" / "models.ini"
 
-CATALOG = os.path.join(CATALOG_DIR, "uio.no.jsonl")
-QUERIES = os.path.join(ROOT, "tests", "matching_eval", "data", "queries_pg.jsonl")
+FT_MODELS_DIR = Path(os.getenv("FT_MODELS_DIR") or ROOT / "app" / "embeddings" / "finetuned_models")
+PROMPTS_FILE = ROOT / "app" / "embeddings" / "prompts.json"
+PDF_ANCHORS_FILE = ROOT / "app" / "pdf_extractor" / "pdf_anchors.json"
+
+CATALOG = CATALOG_DIR / "uio.no.jsonl"
+QUERIES = ROOT / "tests" / "matching_eval" / "data" / "queries_pg.jsonl"
+
+WEB_RESULTS_DIR = ROOT / "app" / "data" / "results"
+NAMES_PATH = ROOT / "app" / "web" / "universities.json"
+FRONTEND_DIR = ROOT / "frontend" / "dist"
+
+LOGS_DIR = ROOT / "logs"
+APP_LOG_FILE = LOGS_DIR / "app.log"
+LLAMA_LOG_FILE = LOGS_DIR / "llama_server.log"

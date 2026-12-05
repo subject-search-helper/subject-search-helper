@@ -1,19 +1,18 @@
 import json
 import logging
-import os
 from urllib.parse import urlparse
 
 from app.crawler.utils import HTML_LANG_REGEX, LANG_SIGN_REGEX, PATH_LANG_REGEX
-from app.paths import KEYWORDS_DIR
+from app.paths import ANTY_KEYWORDS_FILE, KEYWORDS_FILE
 
 logger = logging.getLogger(__name__)
 
 
 class Url_filter:
-    def __init__(self, og_link):
-        with open(os.path.join(KEYWORDS_DIR, "keywords.json"), encoding="utf-8") as f:
+    def __init__(self, og_link: str):
+        with open(KEYWORDS_FILE, encoding="utf-8") as f:
             keywords = json.load(f)
-        with open(os.path.join(KEYWORDS_DIR, "anty_keywords.json"), encoding="utf-8") as f:
+        with open(ANTY_KEYWORDS_FILE, encoding="utf-8") as f:
             anty_keywords = json.load(f)
         self.domain = self.extract_language(og_link, list(keywords.keys()))
         self.keywords = self.for_language(keywords)
@@ -22,7 +21,8 @@ class Url_filter:
         logger.info(f"language: {self.domain}, keywords: {len(self.keywords)}, "
                     f"anty keywords: {len(self.anty_keywords)}, og link language: {self.site_language}")
 
-    def extract_language(self, og_link, languages):
+
+    def extract_language(self, og_link: str, languages: list[str]) -> str:
         '''
         Checks for country domain to load keywords/antykeywords.
         Args:
@@ -38,40 +38,41 @@ class Url_filter:
                 return language
         return "fallback"
 
-    def for_language(self, table) -> list:
+
+    def for_language(self, table: dict[str, list[str]]) -> list[str]:
         '''
         Loads keywords/antykeywords for detected language site + english fallback.
 
         Args:
-            table (dict): {"language": list[str]}
+            table (dict[str, list[str]]): {"language": list[str]}: Keyword dict loaded from json file
 
         Returns:
             list[str]: A list of keywords/antykewords
         '''    
         return list(dict.fromkeys(table.get(self.domain, []) + table.get("fallback", [])))
 
-    def check_language(self, link: str) -> str | None:
+
+    def check_language(self, url: str) -> str | None:
         '''
         Finds site language.
 
         Args:
-            link (str): url of checked site.
+            url (str): url of checked site.
 
         Returns:
             str | None: Returns matched language if found else None.
         '''  
-        p = urlparse(link.lower())
+        p = urlparse(url.lower())
         match = PATH_LANG_REGEX.search(p.path) or LANG_SIGN_REGEX.search(p.query)
         return match.group(2) if match else None
 
 
-    #TODO: ogarnąć
-    def set_site_language(self, html):
+    def set_site_language(self, html: str | None) -> None:
         '''
         Sets site language as the language detected of the root.
 
         Args:
-            html (_type_): _description_
+            html (str | None): HTML of extracted site
         '''
         if self.site_language:
             logger.info(f"site language: {self.site_language} (from url)")
@@ -84,6 +85,16 @@ class Url_filter:
             source = "none"
         logger.info(f"site language: {self.site_language} (from {source})")
 
-    def is_other_language(self, link):
-        language = self.check_language(link)
+
+    def is_other_language(self, url: str) -> bool:
+        '''
+        Checks if language version of link is different than starting point.
+
+        Args:
+            url (str): url of checked site.
+
+        Returns:
+            bool: True if language of a link has changed
+        '''        
+        language = self.check_language(url)
         return bool(self.site_language and language and language != self.site_language)

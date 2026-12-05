@@ -194,6 +194,111 @@
     margin: 0;
   }
 
+  .advanced_settings {
+    margin-top: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px 16px;
+  }
+
+  .advanced_settings summary {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    cursor: pointer;
+  }
+
+  .advanced_settings[open] summary {
+    margin-bottom: 12px;
+  }
+
+  .advanced_field {
+    position: relative;
+    margin-top: 12px;
+  }
+
+  .advanced_label_row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .advanced_field label {
+    font-size: 14px;
+    color: #374151;
+  }
+
+  .info_tip {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #6b7280;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    font-style: italic;
+    font-family: Georgia, serif;
+    color: #6b7280;
+    cursor: help;
+    user-select: none;
+  }
+
+  .info_tip:hover,
+  .info_tip:focus {
+    color: #4f46e5;
+    border-color: #4f46e5;
+    outline: none;
+  }
+
+  .info_tip_text {
+    display: none;
+    position: absolute;
+    top: 26px;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: 8px 12px;
+    background-color: #1f2937;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    font-family: inherit;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .info_tip:hover .info_tip_text,
+  .info_tip:focus .info_tip_text {
+    display: block;
+  }
+
+  .advanced_field input {
+    margin-bottom: 4px;
+  }
+
+  .control_panel .advanced_field input.invalid {
+    border-color: #dc2626;
+  }
+
+  .field_hint {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 0 0 4px 0;
+  }
+
+  .field_error {
+    font-size: 12px;
+    color: #dc2626;
+    margin: 0 0 4px 0;
+  }
+
   .hint {
     font-size: 13px;
     color: #92400e;
