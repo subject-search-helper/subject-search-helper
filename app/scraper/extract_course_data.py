@@ -6,11 +6,9 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
 
 from app.crawler.helpers import host_of
+from app.paths import MODEL_PATH, PAGES_DIR, RESULT_DIR
 
 # TODO - ogarnięcie ścieżki dla modelu
-MODEL_PATH = "/data/alesloms/sgai-qwen3-1.7b"
-RESULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
-PAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages")
 # MODEL_PATH = "/models"
 
 # hf download scrapegraphai/sgai-qwen3-1.7b --local-dir MODEL_PATH
@@ -72,7 +70,7 @@ def link_extract_data(page, model, tokenizer):
 
     n_new = out.shape[-1] - inputs["input_ids"].shape[-1]
     dt = time.time() - t0
-    print(f"--- {n_new} tokenów w {dt:.1f} s ({n_new / dt:.1f} tok/s)")
+
 
 
 if __name__ == '__main__':

@@ -1,16 +1,17 @@
 
 import logging
+from collections import defaultdict
+from urllib.parse import urlparse, urljoin
+import lxml.html
+from crawl4ai import AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode
+from crawl4ai.content_scraping_strategy import LXMLWebScrapingStrategy
+from crawl4ai.utils import normalize_url
 import os
-from collections.abc import Callable
-
 import httpx
-
 from app.crawler.data_types import Pdf_candidate
-from app.crawler.helpers import (
-    PDF_DIR,
-    host_of,
-    url_key,
-)
+from typing import Callable
+from app.crawler.helpers import host_of, url_key, now, pdf_filename
+from app.paths import PDF_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -20,13 +21,13 @@ class Pdf_download:
         self.directory = os.path.join(directory, host_of(university_url))
         os.makedirs(self.directory, exist_ok=True)
 
-    async def run(self, links: list[str], grade_pdf: Callable[[Pdf_candidate], object], templates=None) -> list:
+    async def run(self, links: list[str], grade_pdf, templates=None) -> list:
         '''
         Commands download of pdfs (in beam search) or a single pdf in gbfs.
 
         Args:
             links (list[str]): list of pdfs url adresses
-            grade_pdf (Callable[Pdf_candiate]): _description_
+            grade_pdf (Callable[Pdf_candiate]): DOKONCZ
             templates (Dom_templates, optional): Dataclass of all clusters. Defaults to None.
 
         Returns:
@@ -56,9 +57,19 @@ class Pdf_download:
     def candidate(self, link, path):
         return Pdf_candidate(url=link['href'], pdf_path=path, depth=link['depth'],
                              parent=link.get('parent'), university_url=self.university_url,
-                             key=url_key(link['href']), dom_paths=link.get('dom_paths'))
+                             key=url_key(link['href']), dom_paths=link.get('dom_paths'), time = now())
 
-    async def download(self, client, link):
+    async def download(self, client: httpx.AsyncClient, link:dict) -> Pdf_candidate | None:
+        '''
+        Performs http get on link that is determined as pdf, to download files content.
+
+        Args:
+            client (AsyncClient): _description_
+            link (dict): _description_
+
+        Returns:
+            _type_: _description_
+        '''        
         url = link['href']
         path = os.path.join(self.directory, pdf_filename(url))
         if os.path.exists(path):
@@ -75,5 +86,4 @@ class Pdf_download:
             return None
         with open(path, "wb") as f:
             f.write(response.content)
-        logger.debug(f"pdf saved: {url} -> {path} ({len(response.content) // 1024} KB)")
         return self.candidate(link, path)

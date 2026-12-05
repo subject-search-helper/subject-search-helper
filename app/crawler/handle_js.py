@@ -1,4 +1,8 @@
 
+  '''
+  Inputs for crawling js window. Awaiting until DOM paths stop changing,
+  '''
+
 INIT_JS = r"""
 {
   const s = {inflight: 0, lastMut: performance.now()};

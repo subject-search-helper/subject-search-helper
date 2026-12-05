@@ -1,10 +1,12 @@
 import os
 from datetime import datetime
 
-from app import config
-from app.crawler.val_data import load_labels
+import matplotlib.pyplot as plt
 
-RESULTS_DIR = os.path.join(config.ROOT, "app", "benchmarks", "results")
+from app.crawler.helpers import canonical
+from app.offline.corpus import (
+    load_labels
+)
 
 def grade_of(label):
     return label.get("label") or label.get("score")
@@ -41,3 +43,27 @@ def load_comparison(host, ref_dir, test_dir, save_dir):
         f.writelines(f"{link.get("url")} score: {grade_of(link)} depth: {link.get("depth")}\n" for link in diff_links)
         f.write("diff grade:\n")
         f.writelines(f"{url} ref: {ref} test: {test}\n" for url, ref, test in diff_grade)
+
+# def goal_curve(host, run=None, phases=("rerun",)):
+#     root = run_dir(host, run)
+#     entries = []
+#     for phase in phases:
+#         pages, pdfs = read_phase(root, phase)
+#         entries += pages + pdfs
+#     entries.sort(key=lambda e: e["fetched_at"])
+
+#     seen, xs, ys = set(), [], []
+#     for i, entry in enumerate(entries, 1):
+#         if entry.get("score") == 2:
+#             seen.add(canonical(entry["url"]))
+#         xs.append(i)
+#         ys.append(len(seen))
+#     return xs, ys
+
+def plot_goal(host, run=None, phases=("rerun",)):
+    xs, ys = goal_curve(host, run, phases)
+    plt.step(xs, ys, where="post")
+    plt.xlabel("pobrane strony")
+    plt.ylabel("odkryte goale")
+    plt.title(host)
+    plt.show()

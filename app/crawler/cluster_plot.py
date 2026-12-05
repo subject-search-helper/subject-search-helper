@@ -1,68 +1,70 @@
-import time
-
-import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
+from sklearn.feature_extraction import DictVectorizer
 import numpy as np
 from matplotlib.figure import Figure
+from app.crawler.clusters import dom_templates
+from app.crawler.clusters import Dom_cluster
+COLOURS = {"Inne": "grey", "Przodek": "orange", "Karta przedmiotu": "green"}
 
 
-class ClusterPlot:
-    def __init__(self, live=False, interval=0.5):
+class Cluster_plot:
+
+    def __init__(self):
         self.points = []
-        self.live = live
-        self.interval = interval
-        self.last_draw = 0.0
-        if live:
-            plt.ion()
-            self.fig, self.ax = plt.subplots()
-        else:
-            self.fig = Figure()
-            self.ax = self.fig.subplots()
+        self.fig = Figure()
+        self.ax = self.fig.subplots()
 
-    def add(self, vector, cluster, clusters, url):
+    def add(self, vector, cluster, url):
         self.points.append((vector, cluster, url))
-        if self.live:
-            self.refresh(clusters)
-
-    def refresh(self, clusters, force=False):
-        if not force and time.monotonic() - self.last_draw < self.interval:
-            return
-        self.last_draw = time.monotonic()
-
-        vectors = [vector for vector, _ , _ in self.points] + [cluster.centroid for cluster in clusters]
-        vocab = {bigram: i for i, bigram in enumerate({bigram for vector in vectors for bigram in vector})}
-        matrix = np.zeros((len(vectors), len(vocab)))
-        for row, vector in enumerate(vectors):
-            for bigram, weight in vector.items():
-                matrix[row, vocab[bigram]] = weight
-        matrix -= matrix.mean(axis=0)
-        _, _, axes = np.linalg.svd(matrix, full_matrices=False)
-        if len(axes) < 2:
-            return
-        xy = matrix @ axes[:2].T
-
-        n = len(self.points)
-        self.ax.clear()
-        self.ax.scatter(xy[:n, 0], xy[:n, 1], s=36, c=[self.dot_color(cluster, url) for _, cluster, url in self.points])
-        self.ax.scatter(xy[n:, 0], xy[n:, 1], s=8, color="red")
-        self.ax.set_title(f"{len(clusters)} clusters, {n} paths")
-        if self.live:
-            plt.pause(0.001)
-
-    def show(self, clusters):
-        '''Last redraw, then keeps the window open until it is closed.'''
-        self.refresh(clusters, force=True)
-        if self.live:
-            plt.ioff()
-            plt.show()
 
     def save(self, path, clusters):
-        '''Redraws with the current cluster state and saves to path.'''
-        self.refresh(clusters, force=True)
+        vectors = [vector for vector, _, _ in self.points] + [cluster.centroid for cluster in clusters]
+        matrix = DictVectorizer(sparse=False).fit_transform(vectors)
+        if min(matrix.shape) < 2:
+            return
+        pca = PCA(n_components=2)
+        xy = pca.fit_transform(matrix)
+        ratio = pca.explained_variance_ratio_
+        n = len(self.points)
+        labels = [self.label(cluster, url) for _, cluster, url in self.points]
+        self.ax.clear()
+        for label, color in COLOURS.items():
+            idx = [i for i, point_label in enumerate(labels) if point_label == label]
+            self.ax.scatter(xy[idx, 0], xy[idx, 1], s=55, color=color, label=label)
+        self.ax.scatter(xy[n:, 0], xy[n:, 1], s=8, color="red", label="Centroid")
+        self.ax.set_xlabel(f"PC1 ({ratio[0]:.0%} wariancji)")
+        self.ax.set_ylabel(f"PC2 ({ratio[1]:.0%} wariancji)")
+        # self.ax.set_title(f"{len(clusters)} clusters, {n} paths")
+        self.ax.legend()
         self.fig.savefig(path, format="pdf")
 
-    def dot_color(self, cluster, url):
+    def label(self, cluster, url):
         if url in cluster.goal_links:
-            return "green"
+            return "Karta przedmiotu"
         if url in cluster.ancestor_links:
-            return "orange"
-        return "grey"
+            return "Przodek"
+        return "Inne"    
+
+if __name__ == '__main__':
+    rng = np.random.default_rng(0)
+    features = ["div>a", "ul>li>a", "table>tr>td>a", "nav>a", "p>a", "span>a"]
+    plot = Cluster_plot()
+    clusters = []
+    for i in range(10):
+        base = rng.integers(0, 10, size=len(features))
+        cluster = Dom_cluster(
+            centroid={f: float(v) for f, v in zip(features, base)},
+            weights_sums=1,
+        )
+        for j in range(20):
+            url = f"link{i}_{j}"
+            vector = {f: float(v + rng.normal(0, 1)) for f, v in zip(features, base)}
+            cluster.all_links.add(url)
+            roll = rng.random()
+            if roll < 0.2:
+                cluster.goal_links.add(url)
+            elif roll < 0.4:
+                cluster.ancestor_links.add(url)
+            plot.add(vector, cluster, url)
+        clusters.append(cluster)
+    plot.save("cluster_plot_test.pdf", clusters)

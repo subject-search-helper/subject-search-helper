@@ -7,8 +7,7 @@ from app.crawler.helpers import host_of
 from app.crawler.utils import MAX_RUN_PAGES
 from dataclasses import dataclass, fields, asdict
 import logging
-from app.benchmarks.helpers import RESULTS_DIR
-from app.offline.corpus import SAVE_DIR
+from app.paths import RESULTS_DIR, SAVE_DIR
 from app.offline.build_corpus import build_corpus
 import csv
 logger = logging.getLogger(__name__)
