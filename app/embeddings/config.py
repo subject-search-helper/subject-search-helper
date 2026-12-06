@@ -1,4 +1,6 @@
-"""Stores configuration for embedding and reranker models."""
+from pathlib import Path
+
+PROMPTS_FILE = Path(__file__).parent / "prompts.json"
 
 MODELS = {
     "labse": {
@@ -36,3 +38,10 @@ ACTIVE_MODELS = {
 
 RANKING = "e5_ft+bge_ft"
 USE_FINETUNED = True
+
+FT_MODELS = {
+    "bge_ft": {"file": "bge.pt", "kind": "cross"},
+    "jina_ft": {"file": "jina.pt", "kind": "cross"},
+    "e5_ft": {"file": "e5.pt", "kind": "bi", "uses_prefixes": True},
+    "labse_ft": {"file": "labse.pt", "kind": "bi", "uses_prefixes": False},
+}

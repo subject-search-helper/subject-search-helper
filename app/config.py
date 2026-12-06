@@ -1,12 +1,16 @@
 '''Do czytania env itd'''
 
 import os
-
+from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
 
-#LLM
+ROOT = Path(__file__).resolve().parents[1]
+
+FT_MODELS_DIR = Path(os.getenv("FT_MODELS_DIR") or Path(__file__).parent / "embeddings" / "finetuned_models")
+
+LLAMA_SERVER_BIN = os.environ.get("LLAMA_SERVER_BIN")
 LLM_URL = (os.environ.get("LLM_URL") or "http://127.0.0.1:8080").rstrip("/")
 LLM_TIMEOUT = float(os.environ.get("LLM_TIMEOUT") or 30)
 

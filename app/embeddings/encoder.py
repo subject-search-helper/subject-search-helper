@@ -1,8 +1,6 @@
-"""Loads local embedding model and converts texts to numerical vectors."""
-
 import logging
 from functools import lru_cache
-
+from sentence_transformers import SentenceTransformer
 import torch
 from sentence_transformers import SentenceTransformer
 
@@ -13,6 +11,12 @@ logger = logging.getLogger(__name__)
 class Encoder:
 
     def __init__(self, model_name, uses_prefixes):
+        '''Loads SentenceTransformer to use models
+
+        Args:
+            model_name (str): name of the model
+            uses_prefixes (bool): True if model needs prefixes (e5)
+        '''        
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.uses_prefixes = uses_prefixes
         logger.info(f"Initializing Encoder with model '{model_name}'. Device used: {self.device}")
@@ -30,7 +34,17 @@ class Encoder:
                 raise
 
     def encode(self, texts, is_query = False, batch_size = 32, show_progress_bar = False):
+        '''Turns a text or a list of texts into vectors
 
+        Args:
+            texts (str or list): one text or list of texts
+            is_query (bool, optional): True if there is a need to use prefix "query". Defaults to False.
+            batch_size (int, optional): size of the batch. Defaults to 32.
+            show_progress_bar (bool, optional): shows progress in terminal. Defaults to False.
+
+        Returns:
+            ndarray: for one text one vector, for a list matrix with vectors
+        '''
         is_string = isinstance(texts, str)
         if is_string:
             texts = [texts]
@@ -63,6 +77,16 @@ class Encoder:
         return vectors
 
     def encode_fragments(self, fragments, is_query = False, batch_size = 32):
+        '''Encodes candidates' text and saves vectors in their .vector attribute
+
+        Args:
+            fragments (list): list of objects with attribute text
+            is_query (bool, optional): True if there is a need to use prefix "query". Defaults to False.
+            batch_size (int, optional): size of the batch. Defaults to 32.
+
+        Returns:
+            list: list of objects with attribute vector or in case of error fragments
+        '''        
         if not fragments:
             return fragments
 
@@ -79,7 +103,14 @@ class Encoder:
 
 @lru_cache(maxsize = 4)
 def get_encoder_cached(model_key):
-    """Loads the Encoder for a model key from MODELS once and reuses it."""
+    '''Loads the Encoder for a model key from MODELS once and reuses it
+
+    Args:
+        model_key (str): key to get the model
+
+    Returns:
+        Encoder: loaded bi-encoder
+    '''    
     model = MODELS[model_key]
     logger.info(f"Selected model '{model['name']}' (key='{model_key}')")
     return Encoder(
@@ -89,7 +120,17 @@ def get_encoder_cached(model_key):
 
 
 def get_encoder(task_type):
-    """Returns one shared Encoder for a task type ("matching") or model key ("e5", "labse")."""
+    '''Returns one shared Encoder for a task type or model key
+
+    Args:
+        task_type (str): name of the task or model key
+
+    Raises:
+        ValueError: unknown task or model key
+
+    Returns:
+        Encoder: shared bi-encoder
+    '''    
     logger.debug(f"Getting encoder for: {task_type}")
     try:
         model_key = ACTIVE_MODELS.get(task_type) or (task_type if task_type in MODELS else None)

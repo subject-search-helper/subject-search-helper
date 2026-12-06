@@ -11,7 +11,7 @@ from pathlib import Path
 from lingua import Language, LanguageDetectorBuilder
 from .utils import strip_diacritics, get_anchors_for_lang, clean_pdf_text
 from app.embeddings.reranker import get_reranker
-from app.embeddings.run_embeddings import get_comparison_text
+from app.embeddings.prompts import get_comparison_text
 from .llm_fallback import llm_label
 from app.paths import PDF_ANCHORS_FILE
 
