@@ -1,12 +1,17 @@
 import logging
-import shutil
 import subprocess
 import time
+import shutil
+import app.config as config
 
 logger = logging.getLogger(__name__)
 
 def has_gpu():
-    """Return True when an NVIDIA GPU with a working driver is available."""
+    '''Checks if there is a gpu available
+
+    Returns:
+        bool: True when an NVIDIA GPU with a working driver is available, if not False
+    '''    
     if shutil.which("nvidia-smi") is None:
         return False
     try:
@@ -18,7 +23,11 @@ def has_gpu():
 
 
 def check_vram():
-    """Return (total, free) VRAM of the first GPU in MiB, or None without a GPU."""
+    '''Checks how much VRAM of the first GPU in MiB
+
+    Returns:
+        (total, free) in MiB, or None without GPU
+    '''    
     if not has_gpu():
         return None
     try:
@@ -35,7 +44,15 @@ def check_vram():
 
 
 def wait_for_vram(needed, timeout = 60):
-    """Wait until at least needed MiB of VRAM is free, return False when it is not."""
+    '''Checks if enough VRAM is free
+
+    Args:
+        needed (int): free VRAM needed in MiB
+        timeout (int, optional): seconds to wait. Defaults to 60.
+
+    Returns:
+        bool: True if there is enough MiB or no GPU, False if time is after the limit
+    '''    
     deadline = time.monotonic() + timeout
     while True:
         vram = check_vram()

@@ -24,37 +24,6 @@ Page content:
 {text}
 ---"""
 
-COURSE_JUDGE = """You compare university courses from two different universities.
-First decide what the candidate is:
-- course: a description of one course or subject with learning content.
-- thesis: a master or PhD thesis, project work, or internship.
-- exam: exam papers, grading guides, or exam instructions.
-- programme: a description of a whole degree programme, a list of courses, or a general information page.
-- other: anything else.
-
-Then rate how well the candidate covers the same content as the student course.
-Ignore the titles. Compare only the topics listed in the descriptions.
-2 = most of the topics of the student course appear in the candidate.
-1 = some topics appear in the candidate.
-0 = no shared topics.
-Give 0 to everything that is not a course.
-
-Answer only with JSON: {{"kind": "course" | "thesis" | "exam" | "programme" | "other", "rating": 0 | 1 | 2}}
-
-Student course: {student}
-Candidate: {candidate}
-"""
-
-JUDGE_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "kind": {"type": "string", "enum": ["course", "thesis", "exam", "programme", "other"]},
-        "rating": {"type": "integer", "enum": [0, 1, 2]},
-    },
-    "required": ["kind", "rating"],
-}
-
-
 CARD_SCHEMA = {
     "type": "object",
     "properties": {"label": {"type": "string", "enum": ["card", "programme", "other"]}},
@@ -63,7 +32,6 @@ CARD_SCHEMA = {
 
 PROMPTS = {
     "card_judge" : CARD,
-    "course_judge" : COURSE_JUDGE,
     "embedding" : ("Given the description of a university course, retrieve courses of another university "
                    "that cover the same content"),
     "rerank" : "Given a web search query, retrieve relevant passages that answer the query",
@@ -74,18 +42,46 @@ PREFIX = ("<|im_start|>system\nJudge whether the Document meets the requirements
 SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 
 
-def embedding_prompt(q, task = PROMPTS["embedding"]):
-    """Return the query prompt for the embedding model (documents go without it)."""
-    return f"Instruct: {task}\nQuery: {q}"
+def embedding_prompt(query, task = PROMPTS["embedding"]):
+    '''Creates a query for the embedding model
+
+    Args:
+        query (str): query with the student subject
+        task (str, optional): prompt of the task. Defaults to PROMPTS["embedding"].
+
+    Returns:
+        str: prompt
+    '''    
+    return f"Instruct: {task}\nQuery: {query}"
 
 
 def reranker_prompt(query, doc, task = PROMPTS["rerank"]):
-    """Return the full reranker prompt, the model answers "yes" or "no"."""
+    '''Creates prompt for the reranker model
+
+    Args:
+        query (str): query with the student subject
+        doc (str): course text to judge
+        task (str, optional): prompt of the task. Defaults to PROMPTS["rerank"].
+
+    Returns:
+        str: reranker prompt
+    '''    
     return f"{PREFIX}<Instruct>: {task}\n<Query>: {query}\n<Document>: {doc}{SUFFIX}"
 
 
 def get_prompt(task, **kwargs):
-    """Return the prompt for a task filled with the given data."""
+    '''Creates prompt for a task filled with the given data
+
+    Args:
+        task (str): name of the task
+        **kwargs: values for the placeholders
+
+    Raises:
+        KeyError: if the task name is not known or missing parameter
+
+    Returns:
+        str: prompt for the task
+    '''    
     if task not in PROMPTS:
         logger.error(f"Task '{task}' not found in PROMPTS. Available tasks: {list(PROMPTS.keys())}")
         raise KeyError(f"Unknown task: {task}")
