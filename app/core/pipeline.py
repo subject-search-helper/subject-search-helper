@@ -9,6 +9,20 @@ from dataclasses import asdict, replace
 from pathlib import Path
 
 import numpy as np
+from urllib.parse import urlparse, parse_qsl
+from dataclasses import dataclass, field, asdict, replace
+from typing import Optional
+from collections import Counter, defaultdict
+from app import logging_config
+from app.crawler.crawler import Crawl, SCRAPER_DIR
+from app.crawler.helpers import host_of, normalize, url_key, is_pdf, now
+from app.scraper.extract_course_data import link_extract_data, save_result, MODEL_PATH, PAGES_DIR, RESULT_DIR
+from app.embeddings.finetuned import get_finetuned
+from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
+import app.config as config
+from app.llm.server import LlmServer
+from app.llm.download import wait_for_vram
+from app.matching import catalog, matcher
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -28,7 +42,7 @@ from app.scraper.extract_course_data import (
 logger = logging.getLogger("app.core.pipeline")
 
 #VRAM do zmiany, to jest dla mojego 4 GB VRAM
-MATCH_VRAM_MIB = 3700
+MATCH_VRAM_MIB = 3500
 
 def pipeline(domains, student, save_crawl = False, skip_gpu = False, domain_config = "all", switch_language = False,
              beam = config.BEAM, threshold = config.THRESHOLD, margin = config.MARGIN, max_depth = config.MAX_DEPTH,

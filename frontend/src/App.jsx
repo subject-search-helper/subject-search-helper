@@ -243,10 +243,11 @@ function CoursesPanel({ courses, setCourses, term, setTerm }) {
   )
 }
 
-function ResultsPanel({ status, results }) {
+function ResultsPanel({ status, results, children }) {
   return (
     <div className="control_panel">
-      <h2>Wyniki</h2>
+      {children}
+      <h2 className="results_title">Wyniki</h2>
       {status && <p className="status">{status}</p>}
       {!results ? (
         <p className="no_markers">Brak wyników</p>
@@ -396,12 +397,11 @@ function App() {
           catalogs={catalogs}
         />
         <CoursesPanel courses={courses} setCourses={setCourses} term={term} setTerm={setTerm} />
-        <div className="control_panel">
-          <button onClick={handleRun} disabled={isRunning || !coursesFilled || advancedInvalid || (mode === 'pipeline' ? !link : !catalog)}>
+        <ResultsPanel status={status} results={results}>
+          <button onClick={handleRun} disabled={isRunning || !coursesFilled || (mode === 'pipeline' ? !link : !catalog)}>
             {isRunning ? 'Wyszukiwanie trwa...' : 'Uruchom'}
           </button>
-        </div>
-        <ResultsPanel status={status} results={results} />
+        </ResultsPanel>
       </div>
     </div>
   )
