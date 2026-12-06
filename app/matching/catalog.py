@@ -8,8 +8,8 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 MIN_DESCRIPTION = 5
-SCHEMA_TEXT = re.compile(r"^\s*short summary in english of the course content\s*:?", re.I)
-EMPTY_DESCRIPTION = re.compile(r"(no course (content|description)|course (content|description) (unspecified|not available))", re.I)
+SCHEMA_TEXT = re.compile(r"^\s*short summary in english of the course content\s*:?", re.IGNORECASE)
+EMPTY_DESCRIPTION = re.compile(r"(no course (content|description)|course (content|description) (unspecified|not available))", re.IGNORECASE)
 
 @dataclass
 class Course:

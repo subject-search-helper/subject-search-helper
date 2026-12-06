@@ -1,6 +1,6 @@
 import logging
 from functools import lru_cache
-from sentence_transformers import SentenceTransformer
+
 import torch
 from sentence_transformers import SentenceTransformer
 

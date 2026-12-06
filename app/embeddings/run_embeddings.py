@@ -1,5 +1,6 @@
 import logging
 import re
+
 import numpy as np
 import torch
 
@@ -7,11 +8,10 @@ from app.paths import PROMPTS_FILE
 
 from .config import ACTIVE_RERANKER, RANKING, RERANKER, USE_FINETUNED
 from .encoder import get_encoder
-from .finetuned import minmax
+from .finetuned import get_finetuned, minmax
+from .prompts import get_comparison_text
 from .reranker import get_reranker
 from .similarity import get_similarity
-from .finetuned import minmax, get_finetuned
-from .prompts import get_comparison_text
 
 logger = logging.getLogger(__name__)
 

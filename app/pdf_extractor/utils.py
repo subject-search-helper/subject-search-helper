@@ -1,8 +1,9 @@
-import unicodedata
 import re
+import unicodedata
+from urllib.parse import urlparse
+
 import pymupdf
 import pymupdf4llm
-from urllib.parse import urlparse
 
 LANGUAGE_CODES = "bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|is|it|lt|lv|mt|nb|nl|no|pl|pt|ro|ru|sk|sl|sv|tr|uk|zh"
 PATH_LANG_REGEX = re.compile(rf"^(/[^/]+)?/({LANGUAGE_CODES})([-_][a-z]{{2}})?(/|$)")

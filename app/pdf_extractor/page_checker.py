@@ -1,14 +1,20 @@
 """Heuristic classifier deciding whether a web page is a course description card."""
 
+import logging
 import re
 from collections import Counter
-from urllib.parse import urlsplit, unquote, parse_qsl
+from urllib.parse import parse_qsl, unquote, urlsplit
 
-from .text_classifier import TextClassifier, detect_lang, SECTIONS
-from .page_content import PageContent
-from .utils import strip_diacritics, get_anchors_for_lang, check_language_from_url, HEADING_REGEX, BOLD_LINE_REGEX
 from .llm_fallback import llm_is_card
-import logging
+from .page_content import PageContent
+from .text_classifier import SECTIONS, TextClassifier, detect_lang
+from .utils import (
+    BOLD_LINE_REGEX,
+    HEADING_REGEX,
+    check_language_from_url,
+    get_anchors_for_lang,
+    strip_diacritics,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -488,7 +494,7 @@ class PageChecker(TextClassifier):
         markdown = re.sub(r"\(([^()\s]*)\n\s*([^()\s]*)\)", r"(\1\2)", markdown)
         links = []
         for _, url in MD_LINK.findall(markdown):
-            if re.search(r"\.pdf(?:$|[?#])", url, re.I) and url not in links:
+            if re.search(r"\.pdf(?:$|[?#])", url, re.IGNORECASE) and url not in links:
                 links.append(url)
         return links
 

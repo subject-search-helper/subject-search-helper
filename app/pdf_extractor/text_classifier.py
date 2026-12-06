@@ -1,19 +1,21 @@
 """Text Classifier used by PDFChecker and PageChecker."""
 
-import re
 import json
 import logging
 import math
+import re
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
 from lingua import Language, LanguageDetectorBuilder
-from .utils import strip_diacritics, get_anchors_for_lang, clean_pdf_text
-from app.embeddings.reranker import get_reranker
+
 from app.embeddings.prompts import get_comparison_text
-from .llm_fallback import llm_label
+from app.embeddings.reranker import get_reranker
 from app.paths import PDF_ANCHORS_FILE
+
+from .llm_fallback import llm_label
+from .utils import clean_pdf_text, get_anchors_for_lang, strip_diacritics
 
 logger = logging.getLogger(__name__)
 

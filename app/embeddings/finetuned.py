@@ -1,15 +1,15 @@
 import logging
 from functools import lru_cache
+
 import numpy as np
 import torch
 
 from app.paths import FT_MODELS_DIR
 
-from .encoder import Encoder
-from .reranker import Reranker
 from .config import FT_MODELS
+from .encoder import Encoder
 from .prompts import get_comparison_text
-from app.config import FT_MODELS_DIR
+from .reranker import Reranker
 
 logger = logging.getLogger(__name__)
 

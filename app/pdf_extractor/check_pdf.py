@@ -1,11 +1,13 @@
 """ Checks if pdf file is a course description"""
 
-import re
-import pymupdf
-from pathlib import Path
-from .utils import strip_diacritics, get_anchors_for_lang
-from .text_classifier import TextClassifier, detect_lang
 import logging
+import re
+from pathlib import Path
+
+import pymupdf
+
+from .text_classifier import TextClassifier, detect_lang
+from .utils import get_anchors_for_lang, strip_diacritics
 
 logger = logging.getLogger(__name__)
 
@@ -16,13 +18,13 @@ LINK_LIST_MIN_LINKS = 5
 LINK_LIST_LINKS_PER_PAGE = 2
 MULTI_CARD_MIN_DESCRIPTIONS = 3
 MULTI_CARD_MIN_HEADERS = 3
-ECTS_HEADER_LINE = re.compile(r"^ects(?: credits?)?\s*:\s*\d", re.M)
-TEACHER_HEADER_LINE = re.compile(r"^(?:teachers?|course leaders?|lecturers?|instructors?|professors?|course coordinators?)\s*:", re.M)
-TEXT_URL = re.compile(r"https?://[^\s<>\"]+", re.I)
+ECTS_HEADER_LINE = re.compile(r"^ects(?: credits?)?\s*:\s*\d", re.MULTILINE)
+TEACHER_HEADER_LINE = re.compile(r"^(?:teachers?|course leaders?|lecturers?|instructors?|professors?|course coordinators?)\s*:", re.MULTILINE)
+TEXT_URL = re.compile(r"https?://[^\s<>\"]+", re.IGNORECASE)
 NON_CONTENT_LINK = re.compile(r"^https?://(?:[\w-]+\.)*(?:teams\.microsoft\.com|teams\.live\.com|meet\.google\.com|zoom\.us|webex\.com"
     r"|facebook\.com|instagram\.com|linkedin\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|tiktok\.com"
     r"|wa\.me|t\.me|tinyurl\.com|bit\.ly|t\.ly|lc\.cx|l1nk\.dev|ow\.ly|is\.gd|goo\.gl|forms\.gle)(?:[/:?#]|$)",
-    re.I)
+    re.IGNORECASE)
 COURSE_TABLE_MIN_VOCAB = 2
 
 class PDFChecker(TextClassifier):

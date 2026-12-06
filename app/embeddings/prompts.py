@@ -1,5 +1,6 @@
 import json
 import logging
+
 from .config import PROMPTS_FILE
 
 logger = logging.getLogger(__name__)

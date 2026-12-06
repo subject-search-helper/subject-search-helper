@@ -1,15 +1,18 @@
+import argparse
+import csv
+import logging
 import os
 import sys
-import argparse
-# from app.benchmarks.helpers import RESULTS_DIR, plot_goal
-from app.offline.corpus import Corpus
+from dataclasses import asdict, dataclass, fields
+
 from app.crawler.helpers import host_of
 from app.crawler.utils import MAX_RUN_PAGES
-from dataclasses import dataclass, fields, asdict
-import logging
-from app.paths import CONFIG_CLUSTERS_DIR, SAVE_DIR
 from app.offline.build_corpus import build_corpus
-import csv
+
+# from app.benchmarks.helpers import RESULTS_DIR, plot_goal
+from app.offline.corpus import Corpus
+from app.paths import CONFIG_CLUSTERS_DIR, SAVE_DIR
+
 logger = logging.getLogger(__name__)
 
 @dataclass

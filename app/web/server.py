@@ -1,12 +1,14 @@
 '''API for the frontend: starts the pipeline in the background and returns its status and results'''
 #uv run uvicorn app.web.server:app --port 8001
 import json
-import uuid
 import logging
 import threading
+import uuid
+
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+
 from app import logging_config
 from app.crawler.helpers import host_of
 from app.paths import CATALOG_DIR, FRONTEND_DIR, NAMES_PATH, WEB_RESULTS_DIR
@@ -46,8 +48,8 @@ class RunRequest(BaseModel):
 
 def match_catalog(host, students, on_stage = None):
     """Match the student courses with a saved catalogue, without crawling and extraction."""
-    from app.matching import catalog
     from app.core.pipeline import match_all
+    from app.matching import catalog
     if on_stage:
         on_stage("match")
     courses = catalog.load(CATALOG_DIR / f"{host}.jsonl")

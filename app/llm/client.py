@@ -1,7 +1,9 @@
 import json
 import logging
+
 import httpx
-import app.config as config
+
+from app import config
 
 logger = logging.getLogger(__name__)
 

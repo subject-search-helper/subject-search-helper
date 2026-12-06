@@ -1,8 +1,9 @@
 """Input structure for web page classification (markdown + optional metadata)."""
 
-from dataclasses import dataclass, field
-from .utils import HEADING_REGEX
 import re
+from dataclasses import dataclass, field
+
+from .utils import HEADING_REGEX
 
 
 @dataclass

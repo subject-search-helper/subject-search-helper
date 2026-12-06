@@ -4,10 +4,12 @@ import logging
 import os
 import re
 import time
-from .utils import HEADING_REGEX
-import app.config as config
+
+from app import config
 from app.llm import client
 from app.llm.prompts import CARD_SCHEMA, get_prompt
+
+from .utils import HEADING_REGEX
 
 logger = logging.getLogger(__name__)
 

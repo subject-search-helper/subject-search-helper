@@ -1,8 +1,10 @@
 import logging
 import math
+
 import numpy as np
 from transformers import AutoTokenizer
-import app.config as config
+
+from app import config
 from app.llm import client
 from app.llm.prompts import PROMPTS, embedding_prompt, reranker_prompt
 
