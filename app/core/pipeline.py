@@ -39,7 +39,7 @@ def pipeline(domains, students, save_crawl = False, skip_gpu = False, domain_con
     stage("crawl")
     found = crawl_all(domains, save_crawl, domain_config, switch_language, beam, threshold, margin, max_depth, rerun_pages)
     if not gpu:
-        logger.warning("No CUDA GPU, extraction and matching skipped; crawl saved in %s", CORPUS_DIR)
+        logger.warning("No CUDA GPU, extraction and matching skipped")
         return {}
     stage("extract")
     extract_all(found)

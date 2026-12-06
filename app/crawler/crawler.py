@@ -14,7 +14,7 @@ from app.crawler.clusters import Dom_templates, level_template, Dom_cluster, cre
 from app.crawler.handle_js import *
 from app.crawler.helpers import *
 from app.crawler.page_analysis import Page_analysis
-from app.crawler.pdf_handle import Pdf_download
+from app.crawler.pdf_handle import Pdf_download, open_pdf
 from app.crawler.url_filter import Url_filter
 from app.crawler.utils import *
 from app.paths import CORPUS_DIR
@@ -55,7 +55,8 @@ class Crawl:
         self.target_templates = []
         self.level_templates = []
         self.page_cache = {}
-        self.child_links = {} 
+        self.pdf_cache = {}
+        self.child_links = {}
         self.root_fetches = 0
         self.threshold = threshold
         self.margin = margin
@@ -89,7 +90,7 @@ class Crawl:
         Returns:
             str: stop reason of crawl
         '''
-        downloader = Pdf_download(self.og_link)
+        downloader = Pdf_download(self.og_link, corpus=self.corpus, cache=self.pdf_cache)
         with httpx.Client(follow_redirects=True, timeout=6, verify=False) as client:
             while True:
                 logger.info(f"level {self.depth + 1}: expanding {len(self.roots[-1])} roots")
@@ -230,6 +231,7 @@ class Crawl:
         logger.info(f"rerun start: {self.og_link} (max pages {max_pages}, "
                     f"{len(self.all_candidates)} first run pages cached)")
         self.page_cache = {url_key(page.url): page for page in self.all_candidates}
+        self.pdf_cache = {url_key(pdf.url): pdf for pdf in self.all_pdfs}
         self.roots = [[self.og_link]]
         self.visited = {normalize(self.og_link)}
         self.all_candidates, self.all_pdfs, self.goal_pages = [], [], []
@@ -265,7 +267,7 @@ class Crawl:
         self.queue_children(templates, self.og_link, self.links_of(self.og_link), 1)
 
         with httpx.Client(follow_redirects=True, timeout=6, verify=False) as client:
-            downloader = Pdf_download(self.og_link)
+            downloader = Pdf_download(self.og_link, corpus=self.corpus, cache=self.pdf_cache)
             while True:
                 link = templates.next_download_path()
                 if link is None:
@@ -355,25 +357,33 @@ class Crawl:
         return not any(keyword in text for keyword in self.url_filter.anty_keywords)
 
 
-    def grade_pdf(self, pdf: Pdf_candidate) -> bool:
+    def grade_pdf(self, pdf: Pdf_candidate, content: bytes | None = None) -> bool:
         '''
         Calls grading function and markdown tranfromation and updates single pdfs dataclass
 
         Args:
             pdf (Pdf_candidate): dataclass of pdf
+            content (bytes, optional): downloaded pdf, None if the pdf came from the rerun cache or the store. Defaults to None.
 
         Returns:
             bool: True, if goal graded pdf satistied goals needed run
         '''
-        pdf.score = 2 if self.pdf_checker.check_pdf(pdf.pdf_path) else 0
+        if pdf.score is None:
+            doc = open_pdf(content if content is not None else pdf.pdf_path)
+            try:
+                pdf.score = 2 if doc is not None and self.pdf_checker.check_pdf(doc) else 0
+                if pdf.score == 2:
+                    pdf.raw_md = pdf_to_markdown(doc)
+            finally:
+                if doc is not None:
+                    doc.close()
         if pdf.score == 2:
             self.goals_found += 1
             logger.info(f"goal pdf #{self.goals_found} (depth {pdf.depth}): {pdf.url}")
-            pdf.raw_md = pdf_to_markdown(pdf.pdf_path)
         else:
             logger.debug(f"pdf not a goal: {pdf.url}")
         if self.corpus:
-            self.corpus.save_pdf(pdf)
+            self.corpus.save_pdf(pdf, content)
         return self.is_goal_satified()
 
 

@@ -1,6 +1,0 @@
-  {
-    "name": "Vrije Universiteit Brussel",
-    "link": "https://www.vub.be/en/all-study-programmes-vub/bachelors-and-masters-programmes-vub?term_education_program_type__uuid=19935105-5de0-4104-88f5-a8f6419103ba%2Cc00bff47-bac1-4c0e-add8-a6f83c0445d1&education_page__education_theme_uuid=247b6f63-2f84-4e18-a0fe-ea247caa4296%2Ce7af04a6-d9de-4b55-bfe1-375a13cfbbad%2Cef342a17-60ce-43d9-8a2c-fdde0aa11899%2Ce6d16bca-eb2b-4eea-987f-13c740843258%2Cea02e476-75c1-4f40-ad83-765a6a73fa04%2Cb9b26994-0a0e-4b41-b18e-546a4e4a233b%2Cd263f2fa-d122-469b-81e6-01bb447324c0%2C8d037e55-37f4-40de-827e-7300c1d337af%2Ccab3b7b8-ae56-4fec-82d3-591ac83273c0%2C76be119f-ac5f-4922-ac3d-3e7d594703d7%2Cdf6eee87-f9a2-4dfc-93e4-f3b328bd628c%2C042cd8dc-de47-43f8-9c16-c648b9ea941a&study_plans__term_education_form__uuid=99976cc5-d28e-4922-8895-39ac9addcd7d%2C4d5a17e3-7f1b-4fd8-8db0-a96e54fece84&term_vub_locations__uuid=d455735c-de7d-428f-bc9e-f5eb0d8f06a6%2C991d66bd-eca4-4ae2-96f6-d599c5e5fe53%2Cd4031856-a8b6-4b93-9ade-bdcecbb7aea9%2Cbfec05ea-96ad-46e8-81e9-8ad9f6791fad"
-  }, - trzeba prosić o broszurę
-
-  

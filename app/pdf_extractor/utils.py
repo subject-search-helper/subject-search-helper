@@ -67,25 +67,27 @@ def clean_pdf_text(text: str) -> str:
     return text.strip()
 
 
-def pdf_to_markdown(path: str, markdown: bool = True) -> str:
+def pdf_to_markdown(path: str | pymupdf.Document, markdown: bool = True) -> str:
     '''Converts pdf to markdown for extraction
 
     Args:
-        path (str): path to the pdf file
+        path (str | pymupdf.Document): path to the pdf file or open pdf
         markdown (bool, optional): return markdown instead of plain text. Defaults to True.
 
     Returns:
         str: cleaned text from the pdf, plain if markdown is False or conversion fails
     '''    
+    pdf = path if isinstance(path, pymupdf.Document) else pymupdf.open(path)
     try:
-        with pymupdf.open(path) as pdf:
-            if markdown:
-                text = pymupdf4llm.to_markdown(pdf, show_progress=False)
-            else:
-                text = "\n".join(page.get_text() for page in pdf)
-    except Exception:
-        with pymupdf.open(path) as pdf:
+        if markdown:
+            text = pymupdf4llm.to_markdown(pdf, show_progress=False)
+        else:
             text = "\n".join(page.get_text() for page in pdf)
+    except Exception:
+        text = "\n".join(page.get_text() for page in pdf)
+    finally:
+        if pdf is not path:
+            pdf.close()
     return clean_pdf_text(text)
 
 def check_language_from_url(url: str) -> str | None:

@@ -31,7 +31,7 @@ class Page_candidate:
 @dataclass
 class Pdf_candidate:
     url: str
-    pdf_path: str
+    pdf_path: str | None
     depth: int
     parent: str | None = None
     university_url: str | None = None

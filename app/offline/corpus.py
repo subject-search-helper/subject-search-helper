@@ -143,15 +143,21 @@ class Corpus:
             self.store.save_failure(url, kind, status_code, error_message)
             self.failed += 1
 
-    def save_pdf(self, pdf, fetched=True):
-        '''Logs a graded pdf once per phase. fetched = downloaded in this run, so it also goes to the store.'''
+    def save_pdf(self, pdf, content=None):
+        '''Logs a graded pdf once per phase. content given = downloaded in this run, so the record and the pdf file
+        also go to the store.'''
         if pdf.url in self.saved_pdfs:
             return None
         self.saved_pdfs.add(pdf.url)
-        if fetched and self.mode == "fill":
+        if content is not None and self.mode == "fill":
             self.store.save_page(pdf)
+            self.store.save_pdf_file(pdf.key or url_key(pdf.url), content)
             self.fetched += 1
         return self.visit(self.pdfs_path, pdf)
+
+    def pdf_file(self, url):
+        path = self.store.pdf_file_path(url_key(url))
+        return path if os.path.exists(path) else None
 
     def save_visit(self, page):
         '''Logs a page the rerun took from its in-memory cache (Crawl.reuse_cached).'''

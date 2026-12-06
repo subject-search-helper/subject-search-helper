@@ -11,7 +11,6 @@ CRAWLER_DIR = ROOT / "app" / "crawler"
 KEYWORDS_DIR = CRAWLER_DIR / "keywords"
 KEYWORDS_FILE = KEYWORDS_DIR / "keywords.json"
 ANTY_KEYWORDS_FILE = KEYWORDS_DIR / "anty_keywords.json"
-PDF_DIR = CRAWLER_DIR / "pdf"
 CORPUS_DIR = CRAWLER_DIR / "corpus"
 GOAL_PAGES_FILE = CRAWLER_DIR / "goal_pages.json"
 

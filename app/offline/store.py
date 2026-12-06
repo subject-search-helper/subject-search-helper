@@ -43,6 +43,20 @@ class Store_page:
         folder = f"{kind}_failed" if failed else kind
         return os.path.join(self.dir, folder, key + ".json" + (".gz" if self.compress else ""))
 
+    def pdf_file_path(self, key):
+        return os.path.join(self.dir, "pdf", key + ".pdf")
+
+    def save_pdf_file(self, key, content):
+        path = self.pdf_file_path(key)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        try:
+            with open(path, "wb") as f:
+                f.write(content)
+        except OSError as error:
+            logger.warning(f"pdf file not saved #{key}: {error!r}")
+            return None
+        return path
+
     def write(self, path, record):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         payload = json.dumps(record, ensure_ascii=False)

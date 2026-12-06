@@ -72,6 +72,7 @@ def build_corpus(og_link, run_id = None, beam=config.BEAM, max_depth=config.MAX_
                   domain_config=domain_config, switch_language=switch_language, threshold = threshold, margin = margin)
     templates = crawl.run()
     corpus.write_scores()
+    corpus.write_ranking(candidate.key for candidate in crawl.all_candidates)
     clusters = {"first_run": save_clusters(templates)}
     templates.plot.save(os.path.join(corpus.root, "clusters_first_run.pdf"), templates.clusters)
     stats = {"depth_reached": crawl.depth, "pages_scraped": crawl.pages_scraped, "stop_reason": crawl.stop_reason,
@@ -89,7 +90,7 @@ def build_corpus(og_link, run_id = None, beam=config.BEAM, max_depth=config.MAX_
     corpus.write_run_metadata({
         "og_link": og_link, "run_id": run_id, "started_at": started_at, "finished_at": now(),
         "beam": beam, "max_depth": max_depth, "max_pages": max_pages, "domain_config": domain_config, **stats,
-        "language": crawl.url_filter.language,
+        "language": crawl.url_filter.domain,
         "run_config": crawl.analysis.config.dump(),
         "threshold": threshold,
         "margin" : margin,
