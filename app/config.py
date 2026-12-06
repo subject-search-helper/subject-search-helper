@@ -12,7 +12,8 @@ FT_MODELS_DIR = Path(os.getenv("FT_MODELS_DIR") or Path(__file__).parent / "embe
 
 LLAMA_SERVER_BIN = os.environ.get("LLAMA_SERVER_BIN")
 LLM_URL = (os.environ.get("LLM_URL") or "http://127.0.0.1:8080").rstrip("/")
-LLM_TIMEOUT = float(os.environ.get("LLM_TIMEOUT") or 30)
+LLM_TIMEOUT = 30
+LLM_PRESETS = ROOT / "app" / "llm" / "models.ini"
 
 CARD_JUDGE_MODEL = "qwen2.5-3b"
 EMB_MODEL = "qwen3-emb-0.6b"
