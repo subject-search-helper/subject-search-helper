@@ -25,10 +25,10 @@ logger = logging.getLogger("app.core.pipeline")
 #VRAM do zmiany, to jest dla mojego 4 GB VRAM
 MATCH_VRAM_MIB = 3500
 
-def pipeline(domains, student, save_crawl = False, skip_gpu = False, domain_config = "all", switch_language = False,
+def pipeline(domains, students, save_crawl = False, skip_gpu = False, domain_config = "all", switch_language = False,
              beam = config.BEAM, threshold = config.THRESHOLD, margin = config.MARGIN, max_depth = config.MAX_DEPTH,
              rerun_pages = config.MAX_RERUN_PAGES, on_stage = None):
-    """Crawl the domains, extract course data, build catalogues and return the best matches for the student course.
+    """Crawl the domains, extract course data, build catalogues and return the best matches for the student courses.
     on_stage is an optional callback called with crawl, extract, catalogue and match when each stage starts."""
     def stage(name):
         if on_stage:
@@ -46,7 +46,7 @@ def pipeline(domains, student, save_crawl = False, skip_gpu = False, domain_conf
     stage("catalogue")
     catalogs = {domain: build_catalog(domain, pages) for domain, pages in found.items()}
     stage("match")
-    return match_all(catalogs, student)
+    return match_all(catalogs, students)
 
 
 def crawl_all(domains, save_crawl = True, domain_config = "all", switch_language = False,
@@ -160,8 +160,8 @@ def build_catalog(domain, goal_pages):
     return courses
 
 
-def match_all(catalogs, student):
-    """Match the student course with each catalogue and return the best courses per domain."""
+def match_all(catalogs, students):
+    """Match each student course with each catalogue and return the best courses per domain and student course title."""
     results = {}
     catalogs = {domain: courses for domain, courses in catalogs.items() if courses}
     if not catalogs:
@@ -172,15 +172,17 @@ def match_all(catalogs, student):
     if not wait_for_vram(MATCH_VRAM_MIB):
         logger.error("Matching skipped, catalogues are saved and can be matched later")
         return results
-    query = f"{student['title']}. {student['description']}"
     try:
         with LlmServer(models_max = 2) as server:
             server.load(config.EMB_MODEL)
             server.load(config.RER_MODEL)
             for domain, courses in catalogs.items():
                 logger.info("Matching with %s", domain)
-                results[domain] = matcher.match(query, courses, term = student.get("term"))
-                logger.info("%s -> %s", student["title"], [c.title for c in results[domain]])
+                results[domain] = {}
+                for student in students:
+                    query = f"{student['title']}. {student['description']}"
+                    results[domain][student["title"]] = matcher.match(query, courses, term = student.get("term"))
+                    logger.info("%s -> %s", student["title"], [c.title for c in results[domain][student["title"]]])
     except (RuntimeError, TimeoutError) as e:
         logger.error("Matching failed: %s", e)
     return results
@@ -219,4 +221,4 @@ if __name__ == '__main__':
         switch_language = True
     
     save_crawl = False
-    results = pipeline(domains, student, save_crawl = save_crawl, skip_gpu = skip_gpu, domain_config = domain_config, switch_language = switch_language)
+    results = pipeline(domains, [student], save_crawl = save_crawl, skip_gpu = skip_gpu, domain_config = domain_config, switch_language = switch_language)
