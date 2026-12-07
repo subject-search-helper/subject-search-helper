@@ -38,7 +38,7 @@ def build_corpus(og_link, run_id = None, beam=config.BEAM, max_depth=config.MAX_
                  rerun_pages=config.MAX_RERUN_PAGES, mode="fill", compress=True, domain_config="all", switch_language = True,
                  threshold = config.THRESHOLD, margin = config.MARGIN):
     '''
-    Crawls one university site (first run and optionally rerun) and saves visited pages, scores,
+    Crawls one university site and saves visited pages, scores,
     clusters and run metadata to corpus.
 
     Args:

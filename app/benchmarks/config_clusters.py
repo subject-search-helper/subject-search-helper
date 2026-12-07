@@ -6,7 +6,7 @@ import sys
 from dataclasses import asdict, dataclass, fields
 
 from app.crawler.helpers import host_of
-from app.crawler.utils import MAX_RUN_PAGES
+from app.config import MAX_RUN_PAGES
 from app.offline.build_corpus import build_corpus
 
 # from app.benchmarks.helpers import RESULTS_DIR, plot_goal
@@ -97,7 +97,7 @@ if __name__ =='__main__':
                     # stats = Config_stats(1, 2, 3, 4,2, 3,4,4,4,4,4,4,4,4,4,4)
                     run_id = f"m{margin}_t{threshold}_b{beam}"
                     if os.path.exists(os.path.join(SAVE_DIR, host, "runs", run_id)):
-                        corpus = Corpus(host, run_id, mode= "offline")
+                        corpus = Corpus(host, run_id, mode= "fill")
                     else:
                         corpus, _, _ = build_corpus(metadata.get("og_link"), run_id = run_id, beam = beam, max_pages= MAX_RUN_PAGES, max_depth=metadata.get("max_depth"), rerun_pages=args.max_rerun_pages, mode="offline", compress=True, domain_config=metadata.get("domain_config"), switch_language = metadata.get("switch_language"), threshold = threshold, margin =margin)
                     stats = fill_stats(corpus, margin, threshold, beam, run_id, len(ref_goals))

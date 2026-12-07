@@ -4,8 +4,8 @@ import json
 import logging
 import re
 from datetime import UTC, datetime
-from urllib.parse import parse_qsl, unquote_plus, urlencode, urlparse
-
+from urllib.parse import parse_qsl, urlencode, urlparse
+from app.crawler.data_types import Fetch_result
 import httpx
 import numpy as np
 import tldextract
@@ -59,7 +59,7 @@ def host_of(url: str) -> str:
 
 def get_site_domain(url: str) -> str:
     '''
-    Gets main domain of url (domain right under public suffix, e.g. pg.edu.pl for eti.pg.edu.pl).
+    Gets main domain of url
 
     Args:
         url (str): string of site link
@@ -92,7 +92,7 @@ def in_site(url: str, site: str) -> bool:
 
 def strip_noise(url: str) -> str:
     '''
-    Removes tracking and display query parameters (NOISE_PARAMS, NOISE_PREFIXES) from url.
+    Removes tracking and display query parameters from url.
 
     Args:
         url (str): string of site link
@@ -123,7 +123,7 @@ def normalize(url: str) -> str:
 
 def url_key(url: str) -> str:
     '''
-    Creates short key of url, used as identifier of pages in caches and corpus.
+    Creates short key of url, used to identify pages in cache and offline tests
 
     Args:
         url (str): string of site link
@@ -182,10 +182,10 @@ def pdf_filename(url: str, max_len: int = 120) -> str:
 
 def now() -> str:
     '''
-    Current UTC time, used as time of visit.
+    Current time, used as time of visit.
 
     Returns:
-        str: timestamp in ISO format with seconds precision
+        str: time with seconds precision
     '''
     return datetime.now(UTC).isoformat(timespec="seconds")
 
@@ -246,3 +246,33 @@ def wilson_lower_bound(goals: int, n: int, z: float = 1.645) -> float:
     adjusted_standard_deviation = np.sqrt((p*(1 - p) + z*z / (4*n)) / n)
     lower_bound = max(0.0, (centre_adjusted_probability - z*adjusted_standard_deviation) / denominator)
     return lower_bound
+
+def from_crawl(result) -> Fetch_result:
+    '''
+    Creates dataclass object from online crawl used to save record for offline comparisons
+
+    Args:
+        result (CrawlResult): result of crawl4ai arun for one url
+
+    Returns:
+        Fetch_result: url, status, error, html, raw markdown (only for successful fetch) and page title
+    '''
+    markdown = result.markdown.raw_markdown if result.success and result.markdown else None
+    return Fetch_result(url=result.url, success=result.success, status_code=result.status_code,
+                        redirected_url=result.redirected_url, error_message=result.error_message,
+                        html=result.html, raw_md=markdown, title=(result.metadata or {}).get("title"))
+
+def from_record(record) -> Fetch_result:
+    '''
+    Creates dataclass object from fetched record from offline save
+
+    Args:
+        record (dict): stored fetch result from Corpus.load_page, needs url and success keys, other fields are optional
+
+    Returns:
+        Fetch_result: fetch result with saved score, missing fields are None
+    '''
+    return Fetch_result(url=record["url"], success=record["success"], status_code=record.get("status_code"),
+                        redirected_url=record.get("redirected_url"), error_message=record.get("error_message"),
+                        html=record.get("html"), raw_md=record.get("raw_md"), title=record.get("title"),
+                        score=record.get("score"))

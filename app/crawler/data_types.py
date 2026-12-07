@@ -2,7 +2,6 @@
 from dataclasses import dataclass, field
 import numpy as np
 from numpy import ndarray
-from app.crawler.helpers import wilson_lower_bound
 
 
 @dataclass
@@ -27,6 +26,19 @@ class Page_candidate:
     def __post_init__(self):
         if isinstance(self.vector, list):
             self.vector = np.asarray(self.vector, dtype=np.float32)
+
+@dataclass
+class Fetch_result:
+    url: str
+    success: bool
+    status_code: int | None = None
+    redirected_url: str | None = None
+    error_message: str | None = None
+    html: str | None = None
+    raw_md: str | None = None
+    title: str | None = None
+    score: float | None = None
+
 
 @dataclass
 class Pdf_candidate:

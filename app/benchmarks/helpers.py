@@ -3,8 +3,7 @@ from datetime import datetime
 
 import matplotlib.pyplot as plt
 
-from app.crawler.helpers import canonical
-from app.offline.corpus import load_labels
+from app.offline.corpus import canonical, load_labels
 
 
 def grade_of(label):

@@ -18,7 +18,7 @@ from crawl4ai.content_filter_strategy import PruningContentFilterLXML
 from numpy import ndarray
 
 from app.crawler.clusters import Dom_templates
-from app.crawler.data_types import Page_candidate, Pdf_candidate
+from app.crawler.data_types import Fetch_result, Page_candidate, Pdf_candidate
 from app.crawler.handle_js import *
 from app.crawler.helpers import *
 from app.crawler.link_extract import Link_extract
@@ -37,6 +37,7 @@ class Page_analysis:
         self.og_link = og_link
         self.domain_config = domain_config
         self.root_html = None
+        self.crawler = None
         self.config = CrawlerRunConfig(
             excluded_tags=['footer', 'nav', 'style'],
             excluded_selector= ".cky-modal, .cky-btn-revisit-wrapper",
@@ -106,7 +107,7 @@ class Page_analysis:
             list[Page_candidate]: list of HTML page dataclass objects
         '''        
         self.skipped = 0
-        async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
+        try:
             candidates = []
             failed = 0
             for link in link_list:
@@ -115,27 +116,28 @@ class Page_analysis:
                     logger.debug(f"page rejected by templates: {link['href']}")
                     continue
                 link_str = link['href']
-                result = await crawler.arun(link_str, config = self.config)
+                result, from_store = await self.fetch(link_str)
                 if not result.success:
                     failed += 1
                     logger.warning(f"page fetch failed: {link_str} "
                                    f"(status: {result.status_code}, error: {result.error_message})")
                 if result.success:
                     # text = result.markdown.fit_markdown or result.markdown.raw_markdown
-                    text = result.markdown.raw_markdown
+                    text = result.raw_md
                     child_links = Link_extract(link_str, depth=link['depth'], og_link=self.og_link,
                                                domain_config=self.domain_config).links_from_html(
-                        result.html, result.redirected_url or link_str)
-                    candidate = Page_candidate(url = link_str, text = text, raw_md=result.markdown.raw_markdown,
+                        result.html or "", result.redirected_url or link_str)
+                    candidate = Page_candidate(url = link_str, text = text, raw_md=result.raw_md,
                                                      depth = link['depth'], parent = link.get('parent'),
-                                                     dom_paths = link.get('dom_paths'),
-                                                     key = url_key(link_str), child_links = child_links, title = (result.metadata or {}).get("title"), time = now())
+                                                     dom_paths = link.get('dom_paths'), score = result.score,
+                                                     key = url_key(link_str), child_links = child_links, title = result.title, time = now())
                     candidates.append(candidate)
                     goals_done = grade_site(candidate)
                     logger.debug(f"page fetched: {link_str} (depth {link['depth']}, score {candidate.score}, "
                                  f"chars {len(text or '')}, child links {len(child_links)}, title {candidate.title!r})")
                     if self.corpus:
-                        self.corpus.save_page(result, link, candidate.score, child_links)
+                        stored = from_store and result.score is not None
+                        self.corpus.save_page(candidate, None if stored else result, child_links)
                     if templates:
                         templates.update_clusters(candidate)
                     if goals_done:
@@ -144,6 +146,42 @@ class Page_analysis:
             logger.info(f"pages: {len(candidates)} fetched, {failed} failed, "
                         f"{self.skipped} rejected by templates (of {len(link_list)} links)")
             return candidates
+        finally:
+            await self.close()
+
+
+    async def fetch(self, url: str) -> tuple[Fetch_result, bool]:
+        '''
+        Single page fetch. Online by default, optionally from offline folder if
+        --save_data flag is set
+
+        Args:
+            url (str): string of site link
+
+        Returns:
+            tuple[Fetch_result, bool]: crawler result, bool is true if page has been retrieved from store
+        '''        
+        if self.corpus:
+            stored = self.corpus.load_page(url)
+            if stored is not None:
+                logger.info(f"page from store: {url}")
+                return from_record(stored), True
+        if self.crawler is None:
+            self.crawler = AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS]))
+            await self.crawler.start()
+        result = from_crawl(await self.crawler.arun(url, config=self.config))
+        if self.corpus and not result.success:
+            self.corpus.save_failure(url, "html", result.status_code, result.error_message)
+        return result, False
+
+
+    async def close(self) -> None:
+        '''
+        Close of crawler, used in store fetches.
+        '''        
+        if self.crawler is not None:
+            await self.crawler.close()
+            self.crawler = None
 
 
     async def fetch_links(self, url: str, depth: int) -> list[dict]:
@@ -157,14 +195,20 @@ class Page_analysis:
         Returns:
             list[dict]: Dictionaries containing data needed to save link in the queue.
         '''        
-        async with AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS])) as crawler:
-            result = await crawler.arun(url, config=self.config)
+        try:
+            result, from_store = await self.fetch(url)
+        finally:
+            await self.close()
         self.root_html = result.html if result.success else None
         if not result.success:
             logger.warning(f"root fetch failed: {url} (status: {result.status_code}, error: {result.error_message})")
             return []
         links = Link_extract(url, depth=depth, og_link=self.og_link,
-                             domain_config=self.domain_config).links_from_html(result.html, result.redirected_url or url)
+                             domain_config=self.domain_config).links_from_html(result.html or "", result.redirected_url or url)
+        if self.corpus and not from_store:
+            root = Page_candidate(url=url, text=result.raw_md, depth=depth, raw_md=result.raw_md,
+                                  key=url_key(url), title=result.title, time=now())
+            self.corpus.save_root(root, result)
         logger.debug(f"root fetched: {url}, {len(links)} links")
         return links
 

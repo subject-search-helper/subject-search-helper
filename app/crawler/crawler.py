@@ -104,7 +104,7 @@ class Crawl:
 
                 for link in links:
                     if self.is_relevant(link):
-                        (pdf_links if is_pdf(link['href'], client) else page_links).append(link)
+                        (pdf_links if self.check_is_pdf(link['href'], client) else page_links).append(link)
                     else:
                         logger.debug(f"anty keyword rejected/diff type: {link['href']}")
                 possible = len(page_links) + len(pdf_links)
@@ -284,7 +284,7 @@ class Crawl:
                     self.pages_scraped += len(cached)
                     logger.info(f"cached page, {self.pages_scraped}/{self.max_pages} pages scraped")
                     page = cached[0]
-                elif is_pdf(link["href"], client):
+                elif self.check_is_pdf(link["href"], client):
                     pdfs = asyncio.run(downloader.run([link], self.grade_pdf, templates))
                     self.all_pdfs.extend(pdfs)
                     self.pages_scraped += len(pdfs)
@@ -357,6 +357,22 @@ class Crawl:
         return not any(keyword in text for keyword in self.url_filter.anty_keywords)
 
 
+    def check_is_pdf(self, url: str, client: httpx.Client) -> bool:
+        '''
+        Checks if pdf is in strore for offline option, otherwise orders 
+
+        Args:
+            url (str): _description_
+            client (httpx.Client): _description_
+
+        Returns:
+            bool: _description_
+        '''        
+        if self.corpus:
+            return self.corpus.is_pdf(url, client)
+        return is_pdf(url, client)
+
+
     def grade_pdf(self, pdf: Pdf_candidate, content: bytes | None = None) -> bool:
         '''
         Calls grading function and markdown tranfromation and updates single pdfs dataclass
@@ -397,8 +413,9 @@ class Crawl:
         Returns:
             bool: True, if goal graded site satistied goals needed run
         '''
-        page = PageContent.from_markdown(site.raw_md or site.text, url=site.url)
-        site.score = 2 if self.page_checker.check_page(page) else 0
+        if site.score is None:
+            page = PageContent.from_markdown(site.raw_md or site.text, url=site.url)
+            site.score = 2 if self.page_checker.check_page(page) else 0
         if site.score == 2:
             # self.goal_pages.append(site)
             self.goals_found += 1
