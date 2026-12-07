@@ -12,6 +12,7 @@ LLM_TIMEOUT = 30
 CARD_JUDGE_MODEL = "qwen2.5-3b"
 EMB_MODEL = "qwen3-emb-0.6b"
 RER_MODEL = "qwen3-rr-4b"
+EXTRACT_MODEL = "qwen3-1.7b"
 
 TOKENIZER = "Qwen/Qwen3-Embedding-0.6B"
 

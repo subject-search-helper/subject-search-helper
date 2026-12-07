@@ -14,7 +14,6 @@ ANTY_KEYWORDS_FILE = KEYWORDS_DIR / "anty_keywords.json"
 CORPUS_DIR = CRAWLER_DIR / "corpus"
 GOAL_PAGES_FILE = CRAWLER_DIR / "goal_pages.json"
 
-
 SAVE_DIR = ROOT / "app" / "offline" / "store"
 LABELS_DIR = ROOT / "app" / "data" / "labels"
 CATALOG_DIR = ROOT / "app" / "data" / "catalogs"
@@ -29,8 +28,6 @@ CONFIG_CLUSTERS_DIR = RESULTS_DIR / "config_clusters"
 
 RESULT_DIR = ROOT / "app" / "scraper" / "results"
 PAGES_DIR = ROOT / "app" / "scraper" / "pages"
-MODEL_PATH = "/data/alesloms/sgai-qwen3-1.7b"
-EXTRACT_MODEL = os.environ.get("EXTRACT_MODEL", str(ROOT / "models" / "sgai-qwen3-1.7b"))
 
 LLAMA_SERVER_BIN = os.environ.get("LLAMA_SERVER_BIN")
 LLM_PRESETS = ROOT / "app" / "llm" / "models.ini"

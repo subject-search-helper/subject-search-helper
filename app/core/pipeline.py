@@ -8,7 +8,6 @@ from dataclasses import replace
 from pathlib import Path
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
 
 from app import config
 from app.crawler.crawler import Crawl
@@ -17,7 +16,7 @@ from app.embeddings.finetuned import get_finetuned
 from app.llm.download import wait_for_vram
 from app.llm.server import LlmServer
 from app.matching import catalog, matcher
-from app.paths import CATALOG_DIR, CORPUS_DIR, EXTRACT_MODEL, RESULT_DIR
+from app.paths import CATALOG_DIR, CORPUS_DIR, RESULT_DIR
 from app.scraper.extract_course_data import link_extract_data, save_result
 
 logger = logging.getLogger("app.core.pipeline")
@@ -107,43 +106,40 @@ def domain_handle(og_link, save_crawl = True, domain_config = "all", switch_lang
     return goal_pages
 
 
-def extract(goal_pages, tokenizer = None, model = None):
-    """Extract course data from each goal page, or save an error when there is no model."""
-    if model is not None and tokenizer is not None:
+def extract(goal_pages, loaded = True):
+    """Extract course data from each goal page with the model on the LLM server, or save an error when the model is not loaded."""
+    if loaded:
         for page in goal_pages:
             short = replace(page, raw_md = (page.raw_md or "")[:6000])
             try:
-                link_extract_data(short, model, tokenizer)
-            except torch.OutOfMemoryError:
-                logger.warning("Out of memory while extracting %s", page.url)
-                torch.cuda.empty_cache()
-                save_result(page, {"url": page.url, "error": "out of memory", "raw_md": page.raw_md})
+                link_extract_data(short)
+            except RuntimeError as e:
+                logger.warning("Extraction failed for %s: %s", page.url, e)
+                save_result(page, {"url": page.url, "error": str(e), "raw_md": page.raw_md})
     else:
         for page in goal_pages:
             save_result(page, {"url": page.url, "error": "model not loaded", "raw_md": page.raw_md})
 
 
 def extract_all(found):
-    """Load the extraction model, extract data for all domains and free the GPU."""
+    """Load the extraction model on the LLM server, extract data for all domains and stop the server."""
     sys.stdout.reconfigure(encoding = "utf-8", errors = "replace")
     get_finetuned.cache_clear()
     gc.collect()
     torch.cuda.empty_cache()
+    server = LlmServer()
     try:
-        tokenizer = AutoTokenizer.from_pretrained(EXTRACT_MODEL)
-        model = AutoModelForCausalLM.from_pretrained(EXTRACT_MODEL, dtype=torch.bfloat16, attn_implementation="sdpa").to("cuda")
-    except Exception as e:
-        logger.error("Extraction model not loaded (%s), data extraction skipped: %r", EXTRACT_MODEL, e)
-        tokenizer = None
-        model = None
-
-    for goal_pages in found.values():
-        extract(goal_pages, tokenizer, model)
-
-    if model is not None:
-        del model
-        gc.collect()
-        torch.cuda.empty_cache()
+        server.start()
+        server.load(config.EXTRACT_MODEL)
+        loaded = True
+    except (RuntimeError, TimeoutError) as e:
+        logger.error("Extraction model %s not loaded, data extraction skipped: %s", config.EXTRACT_MODEL, e)
+        loaded = False
+    try:
+        for goal_pages in found.values():
+            extract(goal_pages, loaded)
+    finally:
+        server.stop()
 
 
 def build_catalog(domain, goal_pages):

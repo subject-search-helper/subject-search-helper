@@ -1,4 +1,3 @@
-"Helper functions used across scraping logic"
 import hashlib
 import json
 import logging
