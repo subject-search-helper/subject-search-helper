@@ -1,6 +1,6 @@
 import re
 
-DIFF_DATA_TYPES = (".xslt", ".xml", ".jpeg", ".png", ".jpg", ".csv", ".doc", ".docs", ".svg")
+DIFF_DATA_TYPES = (".xslt", ".xls", ".xml", ".jpeg", ".png", ".jpg", ".csv", ".doc", ".docs", ".svg")
 
 #regexes crawler
 LANGUAGE_CODES = "bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|is|it|lt|lv|mt|nb|nl|no|pl|pt|ro|ru|sk|sl|sv|tr|uk|zh"

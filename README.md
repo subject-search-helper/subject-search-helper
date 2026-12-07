@@ -39,7 +39,14 @@ On Windows (PowerShell): `copy .env.example .env`.
 - `HF_TOKEN` – Hugging Face token (used to download models)
 - `LLAMA_SERVER_BIN`, `LLM_URL` – see [LLM Models](#llm-models)
 
-### 4. Build the frontend
+### 4. Download checkpoints for finetuned models
+
+e5.pt and bge.pt model checkpoints are available for download under this link: \
+https://drive.google.com/drive/folders/1HfL6ZfC-D79S5Ql9wycJ49ztXwrdyYsu?usp=sharing
+
+Place them in `app/embedding/finetuned_models/` directory.
+
+### 5. Build the frontend
 
 The backend serves the built frontend from `frontend/dist`, which is not stored in the repository.
 

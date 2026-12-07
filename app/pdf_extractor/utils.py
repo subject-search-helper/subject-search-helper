@@ -80,7 +80,7 @@ def pdf_to_markdown(path: str | pymupdf.Document, markdown: bool = True) -> str:
     pdf = path if isinstance(path, pymupdf.Document) else pymupdf.open(path)
     try:
         if markdown:
-            text = pymupdf4llm.to_markdown(pdf, show_progress=False)
+            text = pymupdf4llm.to_markdown(pdf, show_progress=True)
         else:
             text = "\n".join(page.get_text() for page in pdf)
     except Exception:

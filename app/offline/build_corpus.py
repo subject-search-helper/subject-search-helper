@@ -104,6 +104,49 @@ def build_corpus(og_link, run_id = None, beam=config.BEAM, max_depth=config.MAX_
     return corpus, templates, crawl
 
 
+def build_bfs_corpus(og_link: str, max_depth: int = 2, max_pages: int = 10**9, run_id: str | None = None,
+                     domain_config: str = "all", switch_language: bool = False) -> tuple[Corpus, "Bfs_crawl"]:
+    '''
+    Crawls one university site with BFS (every page of a level is expanded, without ranking and goal limit)
+    and saves visited pages, scores and run metadata to corpus. Used as reference run in benchmarks.
+
+    Args:
+        og_link (str): url of root
+        max_depth (int, optional): Maximum depth of crawled pages. Defaults to 2.
+        max_pages (int, optional): Maximum amount of pages to be fetched, only html pages of a level are cut,
+        pdfs are always downloaded. Defaults to 10**9.
+        run_id (str | None, optional): Name of the run directory, created from start time and max depth if None. Defaults to None.
+        domain_config (str, optional): "all" - site domain with subdomains, "same_host" - site is not on different
+        subdomain, "faculty_only" - site continues the same url as root. Defaults to "all".
+        switch_language (bool, optional): If False, links to other language versions than root are rejected. Defaults to False.
+
+    Returns:
+        tuple[Corpus, Bfs_crawl]: corpus of the run and crawler object
+    '''
+    host = host_of(og_link)
+    started_at = now()
+    if run_id is None:
+        run_id = f"{datetime.fromisoformat(started_at).strftime('%Y-%m-%d_%H%M%S')}_bfs_L{max_depth}"
+    corpus = Corpus(host, run_id)
+    corpus.set_phase("run")
+    from app.benchmarks.bfs import Bfs_crawl
+    crawl = Bfs_crawl(og_link, max_depth=max_depth, max_pages=max_pages, corpus=corpus,
+                      domain_config=domain_config, switch_language=switch_language)
+    crawl.run()
+    corpus.write_scores()
+    corpus.write_run_metadata({
+        "og_link": og_link, "run_id": run_id, "variant": "bfs", "started_at": started_at, "finished_at": now(),
+        "beam": None, "max_depth": max_depth, "max_pages": max_pages, "domain_config": domain_config,
+        "switch_language": switch_language, "depth_reached": crawl.depth, "pages_scraped": crawl.pages_scraped,
+        "stop_reason": crawl.stop_reason, "root_fetches": crawl.root_fetches, "goals": crawl.goals_found,
+        "language": crawl.url_filter.domain, "run_config": crawl.analysis.config.dump(),
+        "threshold": None, "margin": None
+    })
+    logger.info(f"{host}: bfs run {run_id} saved in {corpus.root}, {corpus.counters()}, finished in "
+                f"{datetime.fromisoformat(now()) - datetime.fromisoformat(started_at)}")
+    return corpus, crawl
+
+
 # UNIVERSITIES = [
 #     # "https://www.pg.edu.pl/",
 #     "https://www.uah.es/en/estudios/estudios-oficiales/grados/",
