@@ -1,0 +1,13 @@
+{
+  "domains": [
+    "https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml?dswid=8593&dsrid=898"
+  ],
+  "students": [
+    {
+      "title": "Analiza matematyczna I",
+      "term": "winter",
+      "ects": 6.0,
+      "description": "Całka nieoznaczona, własności. Metody całkowania. Całkowanie przez części i przez podstawienie. Całkowanie funkcji wymiernych. Całkowanie funkcji trygonometrycznych. Całkowanie funkcji niewymiernych. Metody obliczania całek oznaczonych. Zastosowania całek oznaczonych. Całki niewłaściwe. Zastosowania całek niewłaściwych. Funkcje wielu zmiennych. Definicja, przykłady. Granica funkcji wielu zmiennych. Pochodne cząstkowe. Ekstrema funkcji dwóch zmiennych. Całka podwójna po prostokącie i obszarze normalnym. Zamiana zmiennych w całce podwójnej. Zastosowania całek podwójnych. Całka potrójna po prostopadłościanie i obszarze normalnym. Zamiana zmiennych w całce potrójnej. Zastosowania całek potrójnych. Funkcja zespolona zmiennej zespolonej. Różniczkowalność funkcji zespolonej. Warunki Cauchy-Riemanna. Całkowanie funkcji zespolonych. Transformata Laplace`a."
+    }
+  ]
+}

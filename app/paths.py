@@ -21,6 +21,7 @@ CATALOG_DIR = ROOT / "app" / "data" / "catalogs"
 TESTS_DIR = LABELS_DIR / "labels_tests"
 BFS_DIR = LABELS_DIR / "bfs"
 UNIVERSITY_LIST = ROOT / "app" / "data" / "university_list.json"
+EXAMPLE_INPUT = ROOT / "app" / "data" / "example_input.json"
 
 RESULTS_DIR = ROOT / "app" / "benchmarks" / "results"
 DOM_VS_BFS_DIR = RESULTS_DIR / "dom_vs_bfs"
