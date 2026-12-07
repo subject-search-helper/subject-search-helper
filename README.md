@@ -120,6 +120,7 @@ See [Using multiple models](https://github.com/ggml-org/llama.cpp/blob/master/to
 | `qwen2.5-3b` | `qwen2.5-3b-instruct-q4_k_m.gguf` | [Qwen/Qwen2.5-3B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF) |
 | `qwen3-emb-0.6b` | `Qwen3-Embedding-0.6B-Q8_0.gguf` | [Qwen/Qwen3-Embedding-0.6B-GGUF](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) |
 | `qwen3-rr-4b` | `Qwen.Qwen3-Reranker-4B.Q4_K_M.gguf` | [DevQuasar/Qwen.Qwen3-Reranker-4B-GGUF](https://huggingface.co/DevQuasar/Qwen.Qwen3-Reranker-4B-GGUF) |
+|`qwen3-1.7b`| `model-f16.gguf` | [scrapegraphai/sgai-qwen3-1.7b-gguf](https://huggingface.co/scrapegraphai/sgai-qwen3-1.7b-gguf/blob/main/model-f16.gguf)
 
 The `hf` command comes from `huggingface_hub`, which is installed with the project dependencies, so run it through uv:
 
@@ -127,4 +128,5 @@ The `hf` command comes from `huggingface_hub`, which is installed with the proje
 uv run hf download Qwen/Qwen2.5-3B-Instruct-GGUF qwen2.5-3b-instruct-q4_k_m.gguf --local-dir models
 uv run hf download Qwen/Qwen3-Embedding-0.6B-GGUF Qwen3-Embedding-0.6B-Q8_0.gguf --local-dir models
 uv run hf download DevQuasar/Qwen.Qwen3-Reranker-4B-GGUF Qwen.Qwen3-Reranker-4B.Q4_K_M.gguf --local-dir models
+hf download scrapegraphai/sgai-qwen3-1.7b-gguf --local-dir models
 ```
