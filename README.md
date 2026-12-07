@@ -128,5 +128,5 @@ The `hf` command comes from `huggingface_hub`, which is installed with the proje
 uv run hf download Qwen/Qwen2.5-3B-Instruct-GGUF qwen2.5-3b-instruct-q4_k_m.gguf --local-dir models
 uv run hf download Qwen/Qwen3-Embedding-0.6B-GGUF Qwen3-Embedding-0.6B-Q8_0.gguf --local-dir models
 uv run hf download DevQuasar/Qwen.Qwen3-Reranker-4B-GGUF Qwen.Qwen3-Reranker-4B.Q4_K_M.gguf --local-dir models
-hf download scrapegraphai/sgai-qwen3-1.7b-gguf --local-dir models
+uv run hf download scrapegraphai/sgai-qwen3-1.7b-gguf --local-dir models
 ```
