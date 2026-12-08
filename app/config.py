@@ -8,6 +8,7 @@ load_dotenv()
 
 LLM_URL = (os.environ.get("LLM_URL") or "http://127.0.0.1:8080").rstrip("/")
 LLM_TIMEOUT = 30
+MATCH_VRAM_MIB = 3500
 
 CARD_JUDGE_MODEL = "qwen2.5-3b"
 EMB_MODEL = "qwen3-emb-0.6b"
