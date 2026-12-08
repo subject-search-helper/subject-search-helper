@@ -1,7 +1,3 @@
-'''
-File contains helper functions used for crawl storage for offline tests.
-File some of file contents were modified by AI.
-'''
 #uv run python -m app.offline.corpus export pg.edu.pl
 import csv
 import io

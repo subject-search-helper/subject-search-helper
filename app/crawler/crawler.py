@@ -17,7 +17,6 @@ from app.crawler.page_analysis import Page_analysis
 from app.crawler.pdf_handle import Pdf_download, open_pdf
 from app.crawler.url_filter import Url_filter
 from app.crawler.utils import *
-from app.paths import CORPUS_DIR
 from app.pdf_extractor import PageChecker, PageContent, PDFChecker
 from app.pdf_extractor.utils import pdf_to_markdown
 

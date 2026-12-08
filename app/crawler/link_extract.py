@@ -121,7 +121,7 @@ class Link_extract:
                 continue
             steps = []
             for node in reversed(list(link_tag.iterancestors())):
-                steps.append (dom_token(node))
+                steps.append(dom_token(node))
             steps.append(dom_token(link_tag))
             try:
                 if base_tag and base_tag is not None:
