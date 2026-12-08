@@ -16,13 +16,11 @@ from app.embeddings.finetuned import get_finetuned
 from app.llm.download import wait_for_vram
 from app.llm.server import LlmServer
 from app.matching import catalog, matcher
-from app.paths import CATALOG_DIR, CORPUS_DIR, RESULT_DIR
+from app.paths import CATALOG_DIR, RESULT_DIR
 from app.scraper.extract_course_data import link_extract_data, save_result
-
+from app.config import MATCH_VRAM_MIB
 logger = logging.getLogger("app.core.pipeline")
 
-#VRAM do zmiany, to jest dla mojego 4 GB VRAM
-MATCH_VRAM_MIB = 3500
 
 def pipeline(domains, students, save_crawl = False, skip_gpu = False, domain_config = "all", switch_language = False,
              beam = config.BEAM, threshold = config.THRESHOLD, margin = config.MARGIN, max_depth = config.MAX_DEPTH,
