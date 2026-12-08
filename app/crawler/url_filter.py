@@ -17,7 +17,7 @@ class Url_filter:
         self.domain = self.extract_language(og_link, list(keywords.keys()))
         self.keywords = self.for_language(keywords)
         self.anty_keywords = self.for_language(anty_keywords)
-        self.site_language = self.check_language(og_link)
+        self.site_language = check_language(og_link)
         logger.info(f"language: {self.domain}, keywords: {len(self.keywords)}, "
                     f"anty keywords: {len(self.anty_keywords)}, og link language: {self.site_language}")
 
@@ -52,19 +52,19 @@ class Url_filter:
         return list(dict.fromkeys(table.get(self.domain, []) + table.get("fallback", [])))
 
 
-    def check_language(self, url: str) -> str | None:
-        '''
-        Finds site language.
+    # def check_language(self, url: str) -> str | None:
+    #     '''
+    #     Finds site language.
 
-        Args:
-            url (str): url of checked site.
+    #     Args:
+    #         url (str): url of checked site.
 
-        Returns:
-            str | None: Returns matched language if found else None.
-        '''  
-        p = urlparse(url.lower())
-        match = PATH_LANG_REGEX.search(p.path) or LANG_SIGN_REGEX.search(p.query)
-        return match.group(2) if match else None
+    #     Returns:
+    #         str | None: Returns matched language if found else None.
+    #     '''  
+    #     p = urlparse(url.lower())
+    #     match = PATH_LANG_REGEX.search(p.path) or LANG_SIGN_REGEX.search(p.query)
+    #     return match.group(2) if match else None
 
 
     def set_site_language(self, html: str | None) -> None:
@@ -96,5 +96,20 @@ class Url_filter:
         Returns:
             bool: True if language of a link has changed
         '''        
-        language = self.check_language(url)
+        language = check_language(url)
         return bool(self.site_language and language and language != self.site_language)
+
+
+def check_language(url: str) -> str | None:
+    '''
+    Finds site language.
+
+    Args:
+        url (str): url of checked site.
+
+    Returns:
+        str | None: Returns matched language if found else None.
+    '''  
+    p = urlparse(url.lower())
+    match = PATH_LANG_REGEX.search(p.path) or LANG_SIGN_REGEX.search(p.query)
+    return match.group(2) if match else None
