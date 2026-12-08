@@ -1,7 +1,3 @@
-from pathlib import Path
-
-PROMPTS_FILE = Path(__file__).parent / "prompts.json"
-
 MODELS = {
     "labse": {
         "name": "sentence-transformers/LaBSE",

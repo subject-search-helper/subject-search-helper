@@ -1,7 +1,7 @@
 import json
 import logging
 
-from .config import PROMPTS_FILE
+from app.paths import PROMPTS_FILE
 
 logger = logging.getLogger(__name__)
 

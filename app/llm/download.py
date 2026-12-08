@@ -3,8 +3,6 @@ import shutil
 import subprocess
 import time
 
-from app import config
-
 logger = logging.getLogger(__name__)
 
 def has_gpu():

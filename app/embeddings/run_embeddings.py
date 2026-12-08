@@ -4,8 +4,6 @@ import re
 import numpy as np
 import torch
 
-from app.paths import PROMPTS_FILE
-
 from .config import ACTIVE_RERANKER, RANKING, RERANKER, USE_FINETUNED
 from .encoder import get_encoder
 from .finetuned import get_finetuned, minmax
