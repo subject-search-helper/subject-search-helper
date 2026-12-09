@@ -7,9 +7,7 @@ import sys
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
-
 import torch
-
 from app import config
 from app.config import MATCH_VRAM_MIB
 from app.crawler.crawler import Crawl
@@ -252,7 +250,7 @@ def match_all(catalogs: dict[str, list[Course]], students: list[dict]) -> dict[s
         return results
     gc.collect()
     torch.cuda.empty_cache()
-    if not wait_for_vram(MATCH_VRAM_MIB):
+    if not wait_for_vram(config.MATCH_VRAM_MIB):
         logger.error("Matching skipped, catalogues are saved and can be matched later")
         return results
     try:

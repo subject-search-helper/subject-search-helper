@@ -46,3 +46,5 @@ FRONTEND_DIR = ROOT / "frontend" / "dist"
 LOGS_DIR = ROOT / "logs"
 APP_LOG_FILE = LOGS_DIR / "app.log"
 LLAMA_LOG_FILE = LOGS_DIR / "llama_server.log"
+
+BENCH_PDF_DIR = ROOT / "app" / "benchmarks" / "pdf"

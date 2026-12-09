@@ -25,3 +25,4 @@ app/scraper/labels/
 *.gguf
 app/offline/store
 app/benchmarks/results
+app/benchmarks/pdf
