@@ -29,11 +29,25 @@ class Config_stats:
     misses: float | None
     stop_reason: str | None
 
-def fill_stats(corpus, margin, threshold, beam, run_id, ref_goals):
+def fill_stats(corpus: Corpus, margin: float, threshold: float, beam: int, run_id: str, ref_goals: int) -> Config_stats:
+    '''
+    summarises the rerun phase of one saved run as a row of the config table.
+
+
+    Args:
+        corpus (Corpus): Saved run of the configuration that is evaluated
+        margin (float): wilson upper bound
+        threshold (float): cosine similarity threshold
+        beam (int): beam search beam
+        run_id (str): run id 
+        ref_goals (int): number of goals found by the BFS reference run
+
+    Returns:
+        Config_stats: Row with page counts, goals, recall, precision and stop reason.
+    '''
     data = corpus.load_run_metadata()
     pages, pdfs = corpus.read_phase("rerun")
     rerun = data.get("rerun") or {}
-    # visits = sorted(pages + pdfs, key=lambda link: link["time"])
     scores = corpus.final_scores("rerun")
     goals = {key for key, score in scores.items() if score == 2}
     non_goals = {key for key, score in scores.items() if score != 2}
@@ -55,7 +69,16 @@ def fill_stats(corpus, margin, threshold, beam, run_id, ref_goals):
     )
     return stats
 
-def get_scores(scores):
+def get_scores(scores: dict[str, int]) -> tuple[set[str], set[str], set[str]]:
+    '''
+    split page scores into goals, nongoals and misses.
+
+    Args:
+        scores (dict[str, int]): score of a 
+
+    Returns:
+        tuple[set[str], set[str], set[str]]: 
+    '''
     goals = {key for key, score in scores.items() if score == 2}
     non_goals =  {key for key, score in scores.items() if score != 2}
     misses = {key for key, score in scores.items() if score == 0}
@@ -90,7 +113,6 @@ if __name__ =='__main__':
         for beam in beams:
             for margin in margins:
                 for threshold in thresholds:
-                    # stats = Config_stats(1, 2, 3, 4,2, 3,4,4,4,4,4,4,4,4,4,4)
                     run_id = f"m{margin}_t{threshold}_b{beam}"
                     if os.path.exists(os.path.join(SAVE_DIR, host, "runs", run_id)):
                         corpus = Corpus(host, run_id, mode= "fill")

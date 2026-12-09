@@ -2,7 +2,7 @@ import re
 import unicodedata
 import pymupdf
 import pymupdf4llm
-
+from app.logging_config import logger
 HEADING_REGEX = re.compile(r"(?m)^#{1,4}\s+(.+?)\s*#*\s*$")
 BOLD_LINE_REGEX = re.compile(r"\s*(\*\*|__)[^*_\n]{2,60}(\*\*|__)\s*")
 
@@ -75,7 +75,8 @@ def pdf_to_markdown(path: str | pymupdf.Document, markdown: bool = True) -> str:
     pdf = path if isinstance(path, pymupdf.Document) else pymupdf.open(path)
     try:
         if markdown:
-            text = pymupdf4llm.to_markdown(pdf, show_progress=False)
+            text = pymupdf4llm.to_markdown(pdf, show_progress=True, use_ocr = False)
+            logger.info("pdf extracted")
         else:
             text = "\n".join(page.get_text() for page in pdf)
     except Exception:

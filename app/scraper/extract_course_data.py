@@ -1,20 +1,56 @@
 import json
 import os
-
+from pathlib import Path
+from unidecode import unidecode
 from app import config
+from app.crawler.data_types import Page_candidate, Pdf_candidate
 from app.crawler.helpers import host_of
+from app.pdf_extractor.utils import strip_diacritics
 from app.llm import client
 from app.paths import PAGES_DIR, RESULT_DIR
 
 
-def save_result(page, data, out_dir=RESULT_DIR):
+def save_result(page: Page_candidate | Pdf_candidate, data: dict, out_dir: Path = RESULT_DIR) -> None:
+    '''
+    Saves extracted json of course description as out_dir/host/key.json.
+
+    Args:
+        page (Page_candidate | Pdf_candidate): dataclass of html or pdf page
+        data (dict): extracted course data or error info.
+        out_dir (Path, optional): result directory. Defaults to RESULT_DIR.
+    '''   
     path = os.path.join(out_dir, host_of(page.url))
     os.makedirs(path, exist_ok=True)
     with open(os.path.join(path, f"{page.key}.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2, default=str)
 
+def clean_nonunicode(text: str) -> str:
+    '''
+    Cleans up non unicode characters for the model to perform better
 
-def link_extract_data(page):
+    Args:
+        text (str): markdown of the page
+
+    Returns:
+        str: cleaned up markdown
+    '''  
+    try:  
+        text_clean = unidecode(text)
+    except Exception:
+        text_clean = strip_diacritics(text)
+    return text_clean
+
+def link_extract_data(page: Page_candidate | Pdf_candidate) -> None:
+    '''
+    extracts course data from markdown of a page (html or pdf) with finetuned
+    qwen3-1.7b. If the answer is not valid json, saves the error and the raw answer.
+
+    Args:
+        page (Page_candidate | Pdf_candidate): dataclass of page or pdf with filled raw_md attribute.
+
+    Raises:
+        RuntimeError: if the request to the LLM server fails or the response is unexpected.
+    '''   
 
     schema = json.dumps({
         "type": "object",
@@ -34,7 +70,8 @@ def link_extract_data(page):
         "required": ["course_title", "ECTS", "semester", "course_description"],
     }, ensure_ascii=False)
 
-    content = page.raw_md
+    content_raw = page.raw_md
+    content = clean_nonunicode(content_raw)
 
     prompt = f"""Extract data from the content according to the JSON schema.
     Schema: {schema}
@@ -53,7 +90,7 @@ def link_extract_data(page):
 
 
 if __name__ == '__main__':
-    #uv run python -m app.scraper.generate_schema
+    #uv run python -m app.scraper.extract_course_data
     from types import SimpleNamespace
 
     from app.llm.server import LlmServer
