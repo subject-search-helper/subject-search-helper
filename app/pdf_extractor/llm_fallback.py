@@ -1,5 +1,3 @@
-"""Local LLM that decides UNCERTAIN cases of PageChecker / PDFChecker. """
-
 import logging
 import os
 import re
@@ -15,7 +13,6 @@ logger = logging.getLogger(__name__)
 
 MAX_CHARS = 4000
 RETRY_AFTER = 60
-HEADING = re.compile(r"(?m)^#{1,4}\s+(.+?)\s*#*\s*$")
 OUTLINE_CHARS = 800
 LIST_BLOCK_MIN = 400
 LIST_BLOCK_PUNCT = 250

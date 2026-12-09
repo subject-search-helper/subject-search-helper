@@ -1,5 +1,3 @@
-""" Checks if pdf file is a course description"""
-
 import logging
 import re
 from pathlib import Path

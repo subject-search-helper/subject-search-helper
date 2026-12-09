@@ -1,13 +1,8 @@
 import re
 import unicodedata
-from urllib.parse import urlparse
-
 import pymupdf
 import pymupdf4llm
 
-LANGUAGE_CODES = "bg|cs|da|de|el|en|es|et|fi|fr|ga|hr|hu|is|it|lt|lv|mt|nb|nl|no|pl|pt|ro|ru|sk|sl|sv|tr|uk|zh"
-PATH_LANG_REGEX = re.compile(rf"^(/[^/]+)?/({LANGUAGE_CODES})([-_][a-z]{{2}})?(/|$)")
-LANG_SIGN_REGEX = re.compile(rf"(lang|locale|language|sprache|hl|idioma)=({LANGUAGE_CODES})")
 HEADING_REGEX = re.compile(r"(?m)^#{1,4}\s+(.+?)\s*#*\s*$")
 BOLD_LINE_REGEX = re.compile(r"\s*(\*\*|__)[^*_\n]{2,60}(\*\*|__)\s*")
 
@@ -80,7 +75,7 @@ def pdf_to_markdown(path: str | pymupdf.Document, markdown: bool = True) -> str:
     pdf = path if isinstance(path, pymupdf.Document) else pymupdf.open(path)
     try:
         if markdown:
-            text = pymupdf4llm.to_markdown(pdf, show_progress=True)
+            text = pymupdf4llm.to_markdown(pdf, show_progress=False)
         else:
             text = "\n".join(page.get_text() for page in pdf)
     except Exception:
@@ -89,18 +84,3 @@ def pdf_to_markdown(path: str | pymupdf.Document, markdown: bool = True) -> str:
         if pdf is not path:
             pdf.close()
     return clean_pdf_text(text)
-
-def check_language_from_url(url: str) -> str | None:
-    '''Detects what language is on the page based on url 
-
-    Args:
-        url (str): url of the page, which is being checked
-
-    Returns:
-        str or None: language code, None if it is not found
-    '''    
-    if url is None:
-        return None
-    parts = urlparse(url.lower())
-    match = PATH_LANG_REGEX.search(parts.path) or LANG_SIGN_REGEX.search(parts.query)
-    return match.group(2) if match else None

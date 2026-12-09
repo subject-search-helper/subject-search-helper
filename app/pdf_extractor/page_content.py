@@ -1,10 +1,6 @@
-"""Input structure for web page classification (markdown + optional metadata)."""
-
 import re
 from dataclasses import dataclass, field
-
 from .utils import HEADING_REGEX
-
 
 @dataclass
 class PageContent:
@@ -14,7 +10,7 @@ class PageContent:
     tables: list[list[list[str]]] = field(default_factory=list)                
 
     @classmethod
-    def from_markdown(cls, markdown: str, url: str = None):
+    def from_markdown(cls, markdown: str, url: str | None = None):
         '''Creates PageContent from markdown with headings and tables
 
         Args:

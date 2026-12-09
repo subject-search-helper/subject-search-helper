@@ -110,6 +110,8 @@ def check_language(url: str) -> str | None:
     Returns:
         str | None: Returns matched language if found else None.
     '''  
+    if url is None:
+        return None
     p = urlparse(url.lower())
     match = PATH_LANG_REGEX.search(p.path) or LANG_SIGN_REGEX.search(p.query)
     return match.group(2) if match else None

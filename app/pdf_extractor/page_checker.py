@@ -1,17 +1,14 @@
-"""Heuristic classifier deciding whether a web page is a course description card."""
-
 import logging
 import re
 from collections import Counter
 from urllib.parse import parse_qsl, unquote, urlsplit
-
+from app.crawler.url_filter import check_language
 from .llm_fallback import llm_is_card
 from .page_content import PageContent
 from .text_classifier import SECTIONS, TextClassifier, detect_lang
 from .utils import (
     BOLD_LINE_REGEX,
     HEADING_REGEX,
-    check_language_from_url,
     get_anchors_for_lang,
     strip_diacritics,
 )
@@ -406,7 +403,7 @@ class PageChecker(TextClassifier):
             return lang, self.label_hits(candidates, lang)
         lang = detect_lang(page.text)
         hits = self.label_hits(candidates, lang)
-        for other_lang in (detect_lang(self.label_text(page), default = lang), check_language_from_url(page.url)):
+        for other_lang in (detect_lang(self.label_text(page), default = lang), check_language(page.url)):
             if not other_lang or other_lang == lang:
                 continue
             other_hits = self.label_hits(candidates, other_lang)
@@ -480,8 +477,8 @@ class PageChecker(TextClassifier):
         links = self.pdf_links(page.text) if category == "STUB_CARD" else []
         return {"category": category, "is_card": category in ("SINGLE_CARD", "MULTI_CARD"), "links": links, "features": features}
 
-    @classmethod
-    def pdf_links(cls, markdown):
+    @staticmethod
+    def pdf_links(markdown):
         '''Finds links to pdf files
 
         Args:

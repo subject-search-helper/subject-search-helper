@@ -1,5 +1,3 @@
-"""Text Classifier used by PDFChecker and PageChecker."""
-
 import json
 import logging
 import math
@@ -7,9 +5,7 @@ import re
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
-
 from lingua import Language, LanguageDetectorBuilder
-
 from app.embeddings.prompts import get_comparison_text
 from app.embeddings.reranker import get_reranker
 from app.paths import PDF_ANCHORS_FILE
