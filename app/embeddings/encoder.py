@@ -1,10 +1,9 @@
 import logging
 from functools import lru_cache
-
 import torch
 from sentence_transformers import SentenceTransformer
-
-from .config import ACTIVE_MODELS, MODELS
+from .config import MODELS
+from app.config import ACTIVE_ENCODER
 
 logger = logging.getLogger(__name__)
 
@@ -119,24 +118,25 @@ def get_encoder_cached(model_key):
     )
 
 
-def get_encoder(task_type):
-    '''Returns one shared Encoder for a task type or model key
+def get_encoder(model_key = None):
+    '''Returns one shared Encoder for a model key
 
     Args:
-        task_type (str): name of the task or model key
+        model_key (str, optional): model key. Defaults to None (ACTIVE_ENCODER).
 
     Raises:
-        ValueError: unknown task or model key
+        ValueError: unknown model key
 
     Returns:
         Encoder: shared bi-encoder
     '''    
-    logger.debug(f"Getting encoder for: {task_type}")
+    logger.debug(f"Getting encoder for: {model_key}")
     try:
-        model_key = ACTIVE_MODELS.get(task_type) or (task_type if task_type in MODELS else None)
-        if not model_key:
-            raise ValueError(f"Unknown task type or model key: {task_type}")
+        if model_key is None: 
+            model_key = ACTIVE_ENCODER
+        if model_key not in MODELS:
+            raise ValueError(f"Unknown model key: {model_key}")
         return get_encoder_cached(model_key)
     except Exception as e:
-        logger.error(f"Failed to initialize encoder for '{task_type}': {e}", exc_info = True)
+        logger.error(f"Failed to initialize encoder for '{model_key}': {e}", exc_info = True)
         raise

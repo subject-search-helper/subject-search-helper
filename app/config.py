@@ -10,6 +10,11 @@ LLM_URL = (os.environ.get("LLM_URL") or "http://127.0.0.1:8080").rstrip("/")
 LLM_TIMEOUT = 30
 MATCH_VRAM_MIB = 3500
 
+ACTIVE_RERANKER = "bge"
+ACTIVE_ENCODER = "e5"
+RANKING = "e5_ft+bge_ft"
+USE_FINETUNED = True
+
 CARD_JUDGE_MODEL = "qwen2.5-3b"
 EMB_MODEL = "qwen3-emb-0.6b"
 RER_MODEL = "qwen3-rr-4b"

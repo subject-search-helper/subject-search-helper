@@ -1,13 +1,13 @@
+from app.config import ACTIVE_RERANKER
+
 MODELS = {
     "labse": {
         "name": "sentence-transformers/LaBSE",
         "uses_prefixes": False,
-        "task_types": ["field_recognition", "matching"],
     },
     "e5": {
         "name": "intfloat/multilingual-e5-large",
         "uses_prefixes": True,
-        "task_types": ["matching"],
     },
 }
 
@@ -24,16 +24,7 @@ RERANKER_MODELS = {
     },
 }
 
-ACTIVE_RERANKER = "bge"
 RERANKER = RERANKER_MODELS[ACTIVE_RERANKER]
-
-ACTIVE_MODELS = {
-    "field_recognition": "labse",
-    "matching": "e5",
-}
-
-RANKING = "e5_ft+bge_ft"
-USE_FINETUNED = True
 
 FT_MODELS = {
     "bge_ft": {"file": "bge.pt", "kind": "cross"},

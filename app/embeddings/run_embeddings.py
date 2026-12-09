@@ -3,8 +3,8 @@ import re
 
 import numpy as np
 import torch
-
-from .config import ACTIVE_RERANKER, RANKING, RERANKER, USE_FINETUNED
+from .config import RERANKER
+from app.config import ACTIVE_RERANKER, RANKING, USE_FINETUNED
 from .encoder import get_encoder
 from .finetuned import get_finetuned, minmax
 from .prompts import get_comparison_text
@@ -79,7 +79,7 @@ def run_embeddings(candidates, query = None, lang = "en", batch_size = 32):
 
     try:
         logger.info(f"Running embeddings on {len(candidates)} candidates (lang={lang})")
-        encoder = get_encoder("matching")
+        encoder = get_encoder()
         query_vector = encoder.encode(query_text, is_query = True)
 
         candidates = encoder.encode_fragments(candidates, is_query = False, batch_size = batch_size)

@@ -3,8 +3,8 @@ from functools import lru_cache
 
 import torch
 from sentence_transformers import CrossEncoder
-
-from .config import ACTIVE_RERANKER, RERANKER_MODELS
+from app.config import ACTIVE_RERANKER
+from .config import RERANKER_MODELS
 
 try:
     from transformers.models.xlm_roberta import modeling_xlm_roberta

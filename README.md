@@ -44,7 +44,7 @@ On Windows (PowerShell): `copy .env.example .env`.
 e5.pt and bge.pt model checkpoints are available for download under this link: \
 https://drive.google.com/drive/folders/1HfL6ZfC-D79S5Ql9wycJ49ztXwrdyYsu?usp=sharing
 
-Place them in `app/embedding/finetuned_models/` directory.
+Place them in `app/embeddings/finetuned_models/` directory.
 
 ### 5. Build the frontend
 

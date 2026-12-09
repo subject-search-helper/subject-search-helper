@@ -1,6 +1,4 @@
 import logging
-
-import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 
 logger = logging.getLogger(__name__)
