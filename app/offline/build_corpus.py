@@ -147,13 +147,6 @@ def build_bfs_corpus(og_link: str, max_depth: int = 2, max_pages: int = 10**9, r
     return corpus, crawl
 
 
-# UNIVERSITIES = [
-#     # "https://www.pg.edu.pl/",
-#     "https://www.uah.es/en/estudios/estudios-oficiales/grados/",
-#     "https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml?dswid=8593&dsrid=898",
-#     # TODO: uzupelnic partnerami z lista_umow_erasmus.pdf
-# ]
-
 
 if __name__ == '__main__':
     with open(UNIVERSITY_LIST, "r", encoding="utf-8") as file:

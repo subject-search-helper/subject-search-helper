@@ -1,15 +1,15 @@
 import hashlib
 import json
 import logging
-import re
 from datetime import UTC, datetime
 from urllib.parse import parse_qsl, urlencode, urlparse
-from app.crawler.data_types import Fetch_result
+
 import httpx
 import numpy as np
 import tldextract
 from lxml.html import HtmlElement
 
+from app.crawler.data_types import Fetch_result
 from app.crawler.utils import *
 
 logger = logging.getLogger(__name__)

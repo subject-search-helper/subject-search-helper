@@ -1,11 +1,9 @@
 import asyncio
-import json
 import logging
-import os
 import re
 from collections import Counter
 from collections.abc import Callable
-from dataclasses import asdict, replace
+from dataclasses import replace
 
 from crawl4ai import (
     AsyncWebCrawler,
@@ -15,10 +13,9 @@ from crawl4ai import (
     PruningContentFilterLXML,
 )
 from crawl4ai.content_filter_strategy import PruningContentFilterLXML
-from numpy import ndarray
 
 from app.crawler.clusters import Dom_templates
-from app.crawler.data_types import Fetch_result, Page_candidate, Pdf_candidate
+from app.crawler.data_types import Fetch_result, Page_candidate
 from app.crawler.handle_js import *
 from app.crawler.helpers import *
 from app.crawler.link_extract import Link_extract
@@ -47,6 +44,7 @@ class Page_analysis:
             exclude_external_links=True,
             flatten_shadow_dom=True,
             page_timeout = 20000,
+            check_robots_txt=True,
             wait_for=QUIET_WAIT,
             wait_for_timeout=QUIET_TIMEOUT,
             markdown_generator=DefaultMarkdownGenerator(
@@ -63,7 +61,6 @@ class Page_analysis:
                 )
             ),
         )
-        # os.makedirs(LINKS_DIR, exist_ok=True)
 
 
     def analyse(self, url_list: list[dict], grade_site: Callable[[Page_candidate], bool],
@@ -122,7 +119,6 @@ class Page_analysis:
                     logger.warning(f"page fetch failed: {link_str} "
                                    f"(status: {result.status_code}, error: {result.error_message})")
                 if result.success:
-                    # text = result.markdown.fit_markdown or result.markdown.raw_markdown
                     text = result.raw_md
                     child_links = Link_extract(link_str, depth=link['depth'], og_link=self.og_link,
                                                domain_config=self.domain_config).links_from_html(
@@ -279,25 +275,6 @@ class Page_analysis:
             text = candidate.text.lower()
             candidate.keyword_score = float(sum(keyword in text for keyword in self.keywords)) - float(sum(keyword in text for keyword in self.anty_keywords))
 
-
-    # def save(self, candidates: list[Page_candidate] | list[Pdf_candidate], filename: str = 'links_clean.jsonl',
-    #          *, directory: str) -> None:
-    #     '''
-    #     _summary_
-
-    #     Args:
-    #         candidates (list[Page_candidate] | list[Pdf_candidate]): _description_
-    #         filename (str, optional): _description_. Defaults to 'links_clean.jsonl'.
-    #         directory (str): _description_.
-    #     '''        
-    #     os.makedirs(directory, exist_ok=True)
-    #     with open(os.path.join(directory, filename), 'w', encoding="utf-8") as f:
-    #         for candidate in candidates:
-    #             entry = asdict(candidate)
-    #             if isinstance(entry.get("vector"), ndarray):
-    #                 entry["vector"] = entry["vector"].tolist()
-    #             entry.pop("child_links", None)
-    #             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
     def has_letter(self, text: str) -> bool:

@@ -1,10 +1,8 @@
 import argparse
 import logging
-from datetime import datetime
 
 from app.crawler.crawler import Crawl
 from app.crawler.data_types import Page_candidate
-from app.crawler.helpers import host_of, now
 from app.crawler.page_analysis import Page_analysis
 from app.crawler.utils import DOMAIN_CONFIGS
 from app.offline.build_corpus import build_bfs_corpus
@@ -60,7 +58,6 @@ class Bfs_crawl(Crawl):
 
 
 if __name__ == '__main__':
-    from app import logging_config
     parser = argparse.ArgumentParser()
     parser.add_argument("url", type = str)
     parser.add_argument("--max_depth", type = int, default = 2)

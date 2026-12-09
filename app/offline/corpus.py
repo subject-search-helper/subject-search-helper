@@ -1,4 +1,7 @@
 #uv run python -m app.offline.corpus export pg.edu.pl
+''' 
+Helper funtions used to save state of crawl for offline analysis.
+'''
 import csv
 import io
 import json
@@ -6,12 +9,11 @@ import logging
 import os
 import shutil
 import sys
-from collections import Counter
 from urllib.parse import parse_qsl, urlencode, urlparse
 
 from app.crawler.data_types import Page_candidate, Pdf_candidate
-from app.crawler.helpers import normalize, now, read_jsonl, url_key
 from app.crawler.helpers import is_pdf as check_is_pdf
+from app.crawler.helpers import normalize, now, read_jsonl, url_key
 from app.offline.store import Store_page
 from app.paths import CORPUS_DIR, LABELS_DIR, SAVE_DIR, TESTS_DIR
 
@@ -172,7 +174,6 @@ class Corpus:
         self.store.save_is_pdf(url, value)
         return value
 
-    # ------------------------------------------------------------------ run log
 
     def set_phase(self, phase):
         '''Starts writing a phase: truncates its manifest and pdf log. Only build_corpus calls it.'''

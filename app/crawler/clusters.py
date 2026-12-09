@@ -1,9 +1,11 @@
 import logging
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from app import config
+
 import numpy as np
 from numpy import ndarray
+
+from app import config
 from app.crawler.data_types import Page_candidate, Pdf_candidate
 from app.crawler.helpers import *
 

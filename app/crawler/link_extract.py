@@ -92,7 +92,6 @@ class Link_extract:
         dom_paths = defaultdict(list)
         links = {}
         titles = {}
-        # diff_node_links = {}
         if not html:
             logger.debug(f"{base_url}: empty html, no links")
             return dom_paths, links, titles
@@ -134,9 +133,6 @@ class Link_extract:
             except Exception as error:
                 logger.debug(f"{base_url}: skipped href {relative_link!r} ({error!r})")
                 continue
-            # if link_tag.tag in ("area", "frame", "iframe"):
-            #     diff_link_node = True
-            # if diff_link_node:
             if steps not in dom_paths[key]:
                 dom_paths[key].append(steps)
         return dom_paths, links, titles

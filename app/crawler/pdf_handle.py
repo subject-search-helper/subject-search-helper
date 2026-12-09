@@ -14,6 +14,16 @@ logger = logging.getLogger(__name__)
 
 
 def open_pdf(source: bytes | str | None) -> pymupdf.Document | None:
+    '''
+    Opens pdf from file for offline crawl and passes opened pdf 
+    for online crawl (so no pdf is downoaded)
+
+    Args:
+        source (bytes | str | None): either path to pdf or bytes of opened one
+
+    Returns:
+        pymupdf.Document | None: pymupdf object
+    '''    
     if source is None:
         return None
     try:

@@ -2,11 +2,10 @@ import argparse
 import csv
 import logging
 import os
-import sys
 from dataclasses import asdict, dataclass, fields
 
-from app.crawler.helpers import host_of
 from app.config import MAX_RUN_PAGES
+from app.crawler.helpers import host_of
 from app.offline.build_corpus import build_corpus
 
 # from app.benchmarks.helpers import RESULTS_DIR, plot_goal
@@ -78,9 +77,6 @@ if __name__ =='__main__':
         raise Exception("No run found under id")
     bfs_corpus = Corpus(host, args.bfs_run_id)
     data = bfs_corpus.load_run_metadata()
-    # pages, pdfs = bfs_corpus.read_phase("run")
-    # # visits = sorted(pages + pdfs, key=lambda link: link["time"])
-    # scores = bfs_corpus.final_scores("run")
     ref_goals, ref_non_goals, ref_misses = get_scores(bfs_corpus.load_scores())
     metadata = bfs_corpus.load_run_metadata()
     dir = CONFIG_CLUSTERS_DIR
