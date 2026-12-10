@@ -26,6 +26,7 @@ logger = logging.getLogger(__name__)
 
 
 class Page_analysis:
+    # one request is sent at the time, which proofed to be save for most university websides, without additional limiting
     def __init__(self, keywords: list[str], anty_keywords: list[str], corpus = None,
                  og_link: str | None = None, domain_config: str = "all") -> None:
         self.keywords = keywords
@@ -110,11 +111,16 @@ class Page_analysis:
             for link in link_list:
                 if templates and not templates.allow_link_download(link.get("dom_paths")):
                     self.skipped += 1
-                    logger.debug(f"page rejected by templates: {link['href']}")
+                    logger.debug(f"page rejected: {link['href']}")
                     continue
                 link_str = link['href']
                 result, from_store = await self.fetch(link_str)
                 if not result.success:
+                    if templates:
+                        empty = Page_candidate(url=link_str, text="", depth=link['depth'], parent=link.get('parent'),
+                            dom_paths=link.get('dom_paths'), score=0, key=url_key(link_str), child_links=[])
+                        candidates.append(empty)
+                        templates.update_clusters(empty)
                     failed += 1
                     logger.warning(f"page fetch failed: {link_str} "
                                    f"(status: {result.status_code}, error: {result.error_message})")
@@ -139,8 +145,8 @@ class Page_analysis:
                     if goals_done:
                         logger.info("goals satisfied during page download, stopping")
                         break
-            logger.info(f"pages: {len(candidates)} fetched, {failed} failed, "
-                        f"{self.skipped} rejected by templates (of {len(link_list)} links)")
+            url = f"{candidates[0].url} " if len(candidates) == 1 else ""
+            logger.info(f"pages: {url} {len(candidates)} fetched, {failed} failed (of {len(link_list)} links)")
             return candidates
         finally:
             await self.close()
@@ -163,7 +169,7 @@ class Page_analysis:
                 logger.info(f"page from store: {url}")
                 return from_record(stored), True
         if self.crawler is None:
-            self.crawler = AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS]))
+            self.crawler = AsyncWebCrawler(config=BrowserConfig(init_scripts=[INIT_JS], verbose= False))
             await self.crawler.start()
         result = from_crawl(await self.crawler.arun(url, config=self.config))
         if self.corpus and not result.success:

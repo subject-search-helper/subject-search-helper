@@ -104,27 +104,20 @@ class Crawl:
                 for link in links:
                     if self.is_relevant(link):
                         (pdf_links if self.check_is_pdf(link['href'], client) else page_links).append(link)
-                    else:
-                        logger.debug(f"anty keyword rejected/diff type: {link['href']}")
                 possible = len(page_links) + len(pdf_links)
-                logger.info(f"level {self.depth + 1}: {len(links)} new links, {len(links) - possible} anty keyword "
-                            f"rejected, {len(page_links)} pages, {len(pdf_links)} pdfs")
+                logger.info(f"level {self.depth + 1}: {len(links)} new links, {len(links) - possible} rejected, "
+                            f"{len(page_links)} pages, {len(pdf_links)} pdfs")
                 rank = True
                 if dom:
                     page_links = [link for link in page_links if dom.allow_link_download(link.get("dom_paths"))]
                     pdf_links = [link for link in pdf_links if dom.allow_link_download(link.get("dom_paths"))]
                     rank = False
-                rejected = possible - len(page_links) - len(pdf_links)
-                if dom:
-                    logger.info(f"level {self.depth + 1}: templates rejected {rejected}/{possible} links before download")
                 budget = max(0, self.max_pages - self.pages_scraped)
                 if len(page_links) > budget:
                     logger.info(f"level {self.depth + 1}: page budget cuts {len(page_links)} pages to {budget}")
                 page_links = page_links[:budget]
                 pdfs = asyncio.run(downloader.run(pdf_links, self.grade_pdf, dom))
-                # self.grade_pdfs(pdfs)
                 self.all_pdfs.extend(pdfs)
-                # self.analysis.save(pdfs, f"pdfs_L{self.depth + 1}.jsonl")
                 if self.is_goal_satified():
                     self.depth = self.depth +1
                     logger.info(f"level {self.depth}: goals satisfied by pdfs ({self.goals_found})")
@@ -138,7 +131,6 @@ class Crawl:
                     candidates = self.analysis.analyse(new_links, self.grade_site, templates=dom, rank= rank)
                 else:
                     candidates = []
-                # self.grade_sites(candidates)
                 self.goal_pages.extend(candidate for candidate in candidates if candidate.score == 2)
 
                 self.pages_scraped += len(candidates) + len(pdfs) + len(cached_links)
@@ -154,16 +146,12 @@ class Crawl:
                         templates.update_clusters(cache)
                     for cluster in templates.clusters:
                         cluster.expanded |= cluster.all_links & parents
-                    rejected += downloader.skipped + (self.analysis.skipped if new_links else 0)
-                    self.rejected, self.possible = self.rejected + rejected, self.possible + possible
-                    logger.info(f"rerun level {self.depth + 1}: rejected {rejected}/{possible} links")
                 if not candidates:
                     logger.info(f"level {self.depth + 1}: no candidates survived filtering, stopping")
                     return "no candidates survived filtering"
                 candidates.sort(key=Page_analysis.rank_key, reverse=True)
                 self.depth += 1
                 self.all_candidates.extend(candidates)
-                # self.analysis.save(candidates, f"links_L{self.depth}.jsonl")
                 self.roots.append(self.next_roots(candidates, templates))
                 logger.info(f"level {self.depth} done: {len(links)} links, {len(candidates)} candidates, {len(pdfs)} pdfs, "
                             f"next roots {len(self.roots[-1])}, best: {candidates[0].url}, goals: {self.goals_found}, "
@@ -234,7 +222,8 @@ class Crawl:
         self.roots = [[self.og_link]]
         self.visited = {normalize(self.og_link)}
         self.all_candidates, self.all_pdfs, self.goal_pages = [], [], []
-        self.pages_scraped = self.goals_found = self.depth = self.rejected = self.possible = 0
+        self.pages_scraped = self.goals_found = self.depth = 0
+        self.possible = self.rejected = 0
         self.root_fetches = 0
         self.max_pages = max_pages
         self.goals_needed = float("inf")
@@ -244,10 +233,9 @@ class Crawl:
         else:
             self.stop_reason = self.explore(templates)
 
-        logger.info(f"rerun stop: {self.stop_reason} (levels: {self.depth}, pages: {self.pages_scraped}, "
-                    f"goals: {self.goals_found}, root fetches: {self.root_fetches})")
-        logger.info(f"rerun rejected {self.rejected}/{self.possible} links "
-                    f"({100 * self.rejected / max(1, self.possible):.0f}%)")
+        logger.info(f"rerun stop: {self.stop_reason} (pages: {self.pages_scraped}, "
+                    f"goals: {self.goals_found})")
+        logger.info(f"rerun links: {self.possible} found, {self.rejected} rejected")
         goal_pdfs = [pdf for pdf in self.all_pdfs if pdf.score == 2]
         logger.info(f"rerun goals: {len(self.goal_pages)} pages, {len(goal_pdfs)} pdfs")
         return self.goal_pages, goal_pdfs
@@ -273,6 +261,7 @@ class Crawl:
                     logger.info("frontier empty, stopping")
                     return "frontier empty"
                 if not templates.allow_link_download(link.get("dom_paths")): 
+                    logger.debug(f"page rejected: {link['href']}")
                     self.rejected += 1
                     continue
                 page = None
@@ -333,7 +322,6 @@ class Crawl:
             self.visited.add(key)
             self.possible += 1
             if not self.is_relevant(link):
-                logger.debug(f"anty keyword rejected: {link['href']}")
                 self.rejected += 1
                 continue
             templates.queue_link(dict(link, parent=parent_url, depth=depth))
@@ -350,10 +338,13 @@ class Crawl:
             bool: True, if link satisfies the criteria
         '''
         if not self.switch_language and self.url_filter.is_other_language(link['href']):
-            logger.debug(f"other language rejected: {link['href']}")
+            logger.debug(f"page rejected: {link['href']}")
             return False
         text = f"{link['href']} {link.get('text') or ''} {link.get('title') or ''}".lower()
-        return not any(keyword in text for keyword in self.url_filter.anty_keywords)
+        if any(keyword in text for keyword in self.url_filter.anty_keywords):
+            logger.debug(f"page rejected: {link['href']}")
+            return False
+        return True
 
 
     def check_is_pdf(self, url: str, client: httpx.Client) -> bool:

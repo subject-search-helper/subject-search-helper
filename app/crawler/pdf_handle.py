@@ -61,7 +61,7 @@ class Pdf_download:
             for link in links:
                 if templates and not templates.allow_link_download(link.get("dom_paths")):
                     self.skipped += 1
-                    logger.debug(f"pdf rejected by templates: {link['href']}")
+                    logger.debug(f"page rejected: {link['href']}")
                     continue
                 pdf, content = await self.download(client, link)
                 if pdf:
@@ -72,8 +72,12 @@ class Pdf_download:
                     if goals_done:
                         logger.info("goals satisfied during pdf download, stopping")
                         break
+                elif templates:
+                    empty = self.candidate(link, stored={"score": 0})
+                    pdfs.append(empty)
+                    templates.update_clusters(empty)
         if links:
-            logger.info(f"pdfs: {len(pdfs)}/{len(links)} downloaded, {self.skipped} rejected by templates")
+            logger.info(f"pdfs: {len(pdfs)}/{len(links)} downloaded")
         return pdfs
 
 
