@@ -22,9 +22,11 @@ Dependency management is handled by **uv lock** – a technology significantly f
 
 ```bash
 uv sync
+uv run crawl4ai-setup
 ```
 
 The `uv sync` command reads the `uv.lock` file and installs the exact same package versions on every machine.
+The `crawl4ai-setup` command installs the browser used by the crawler.
 
 ### 3. Configure `.env`
 
@@ -127,7 +129,9 @@ See [Using multiple models](https://github.com/ggml-org/llama.cpp/blob/master/to
 | `qwen2.5-3b` | `qwen2.5-3b-instruct-q4_k_m.gguf` | [Qwen/Qwen2.5-3B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF) |
 | `qwen3-emb-0.6b` | `Qwen3-Embedding-0.6B-Q8_0.gguf` | [Qwen/Qwen3-Embedding-0.6B-GGUF](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) |
 | `qwen3-rr-4b` | `Qwen.Qwen3-Reranker-4B.Q4_K_M.gguf` | [DevQuasar/Qwen.Qwen3-Reranker-4B-GGUF](https://huggingface.co/DevQuasar/Qwen.Qwen3-Reranker-4B-GGUF) |
-|`qwen3-1.7b`| `model-f16.gguf` | [scrapegraphai/sgai-qwen3-1.7b-gguf](https://huggingface.co/scrapegraphai/sgai-qwen3-1.7b-gguf/blob/main/model-f16.gguf)
+| `qwen3-1.7b` | `model-q8_0.gguf` | [scrapegraphai/sgai-qwen3-1.7b-gguf](https://huggingface.co/scrapegraphai/sgai-qwen3-1.7b-gguf) |
+
+With more VRAM you can use `model-f16.gguf` instead: download it and change the `model` line of `[qwen3-1.7b]` in `models.ini`.
 
 The `hf` command comes from `huggingface_hub`, which is installed with the project dependencies, so run it through uv:
 
@@ -135,5 +139,5 @@ The `hf` command comes from `huggingface_hub`, which is installed with the proje
 uv run hf download Qwen/Qwen2.5-3B-Instruct-GGUF qwen2.5-3b-instruct-q4_k_m.gguf --local-dir models
 uv run hf download Qwen/Qwen3-Embedding-0.6B-GGUF Qwen3-Embedding-0.6B-Q8_0.gguf --local-dir models
 uv run hf download DevQuasar/Qwen.Qwen3-Reranker-4B-GGUF Qwen.Qwen3-Reranker-4B.Q4_K_M.gguf --local-dir models
-uv run hf download scrapegraphai/sgai-qwen3-1.7b-gguf --local-dir models
+uv run hf download scrapegraphai/sgai-qwen3-1.7b-gguf model-q8_0.gguf --local-dir models
 ```
