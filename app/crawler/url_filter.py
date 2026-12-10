@@ -85,13 +85,13 @@ class Url_filter:
         return bool(self.site_language and language and language != self.site_language)
 
 
-    def html_in_other_language(self, response) -> None | bool:
+    def html_in_other_language(self, response:str) -> bool:
         '''
         checks site language from html, it is already taken from download queue but 
         can be cut to not give its children to queue
 
         Args:
-            response (Response): http get response
+            response (str): html of a page
 
         Returns:
             None | bool:  if site is in other language
@@ -120,5 +120,5 @@ def check_language(url: str) -> str | None:
     if url is None:
         return None
     p = urlparse(url.lower())
-    match = PATH_LANG_REGEX.search(p.path) or LANG_SIGN_REGEX.search(p.query)
+    match = LANG_SIGN_REGEX.search(p.query) or PATH_LANG_REGEX.search(p.path)
     return match.group(2) if match else None

@@ -249,7 +249,7 @@ def create_templates(goal_sites: list[Page_candidate | Pdf_candidate], heuristic
         candidates (list[Page_candidate | Pdf_candidate], optional): Dom route only, all pages and pdfs of the first run. Defaults to None.
         pages_by_url (dict[str, Page_candidate], optional): Embedding only, {url: Page_candidate} to walk goal ancestors. Defaults to None.
         threshold (float): Minimum cosine similarity for vector to be added to cluster. 
-        margin (float): Minimun Wilson lower bound of cluster to be taken into account
+        margin (float): Minimun Wilson upper bound of cluster to be taken into account
 
     Returns:
         Dom_templates | defaultdict[int, level_template]: Dom clusters, or embedding template per height above goal.

@@ -350,8 +350,8 @@ class Crawl:
 
     def check_is_pdf(self, url: str, client: httpx.Client) -> bool:
         '''
-        Checks if pdf is in strore for offline option, otherwise orders 
-
+        Checks if pdf is in store for offline option, otherwise orders 
+        check type
         Args:
             url (str): link of a site
             client (httpx.Client): opened  http client
@@ -396,7 +396,7 @@ class Crawl:
 
     def grade_site(self, site: Page_candidate) -> bool:
         '''
-        Calls grading function and updates single pdfs dataclass
+        Calls grading function and updates single html dataclass
 
         Args:
             site (Page_candidate): dataclass of html site

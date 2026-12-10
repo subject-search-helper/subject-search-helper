@@ -74,7 +74,7 @@ def get_scores(scores: dict[str, int]) -> tuple[set[str], set[str], set[str]]:
     split page scores into goals, nongoals and misses.
 
     Args:
-        scores (dict[str, int]): score of a 
+        scores (dict[str, int]): scores of sites
 
     Returns:
         tuple[set[str], set[str], set[str]]: 

@@ -54,7 +54,7 @@ def build_corpus(og_link, run_id = None, beam=config.BEAM, max_depth=config.MAX_
         compress (bool, optional): save new records as .json.gz, reading accepts both. Defaults to True.
         domain_config (str, optional): "all" - site domain with subdomains, "same_host" - site is not on different
         subdomain, "faculty_only" - site continues the same url as root. Defaults to "all".
-        switch_language (bool, optional): If False, links to other language versions than root are rejected. Defaults to True.
+        switch_language (bool, optional): If False, links to other language versions than root are rejected. Defaults to False.
         threshold (float, optional): Minimum cosine similarity for vector to be added to cluster. Defaults to config.THRESHOLD.
         margin (float, optional): Minimum value of Wilson upper bound to keep the cluster valid. Defaults to config.MARGIN.
 

@@ -128,7 +128,7 @@ class Corpus:
         return self.visit(self.manifest_path, candidate, children)
 
     def save_root(self, candidate, result):
-        '''A page fetched only for its links (Crawl.links_of -> Page_analysis.fetch_links): stored with score None,
+        '''A page fetched only for its links stored with score None,
         so a later visit of the same url still grades it; not in the run log.'''
         if self.mode == "fill":
             self.store.save_page(candidate, result)
@@ -301,10 +301,8 @@ class Corpus:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 frozen = json.load(f)
-            # written by write_ranking (no started_at) or frozen from links_clean by an earlier call
             if isinstance(frozen, dict) and frozen.get("started_at") in (None, started_at):
                 return frozen["keys"]
-        # Crawl.finish() saves the first-run ranking per host, next to the run folders
         clean_path = os.path.join(CORPUS_DIR, self.host, "links_clean.jsonl")
         keys = [candidate.get("key") for candidate in read_jsonl(clean_path)] if os.path.exists(clean_path) else []
         if not keys or not all(key in manifest for key in keys):
