@@ -39,7 +39,8 @@ class Crawl:
         self.switch_language = switch_language
         self.url_filter = Url_filter(og_link)
         self.analysis = Page_analysis(self.url_filter.keywords, self.url_filter.anty_keywords,
-                                      corpus=corpus, og_link=og_link, domain_config=domain_config)
+                                      corpus=corpus, og_link=og_link, domain_config=domain_config,
+                                      url_filter=None if switch_language else self.url_filter)
         self.roots = [[og_link]]
         self.visited = {normalize(og_link)}
         self.all_candidates = []
@@ -352,11 +353,11 @@ class Crawl:
         Checks if pdf is in strore for offline option, otherwise orders 
 
         Args:
-            url (str): _description_
-            client (httpx.Client): _description_
+            url (str): link of a site
+            client (httpx.Client): opened  http client
 
         Returns:
-            bool: _description_
+            bool: true, if page is a pdf
         '''        
         if self.corpus:
             return self.corpus.is_pdf(url, client)
@@ -479,6 +480,8 @@ class Crawl:
         '''
         from app.crawler.clusters import Dom_templates
         if templates is None:
+            if self.analysis.url_filter:
+                candidates = [candidate for candidate in candidates if candidate.child_links]
             return self.pick_roots(candidates) #beam
         if isinstance(templates, Dom_templates):
             roots = [candidate.url for candidate in candidates if templates.allow_candidate_expand(candidate)]

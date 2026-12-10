@@ -2,7 +2,7 @@ import json
 import logging
 from urllib.parse import urlparse
 
-from app.crawler.utils import HTML_LANG_REGEX, LANG_SIGN_REGEX, PATH_LANG_REGEX
+from app.crawler.utils import HTML_LANG_REGEX, LANG_SIGN_REGEX, PATH_LANG_REGEX, LANGUAGE_CODES
 from app.paths import ANTY_KEYWORDS_FILE, KEYWORDS_FILE
 
 logger = logging.getLogger(__name__)
@@ -52,21 +52,6 @@ class Url_filter:
         return list(dict.fromkeys(table.get(self.domain, []) + table.get("fallback", [])))
 
 
-    # def check_language(self, url: str) -> str | None:
-    #     '''
-    #     Finds site language.
-
-    #     Args:
-    #         url (str): url of checked site.
-
-    #     Returns:
-    #         str | None: Returns matched language if found else None.
-    #     '''  
-    #     p = urlparse(url.lower())
-    #     match = PATH_LANG_REGEX.search(p.path) or LANG_SIGN_REGEX.search(p.query)
-    #     return match.group(2) if match else None
-
-
     def set_site_language(self, html: str | None) -> None:
         '''
         Sets site language as the language detected of the root.
@@ -98,6 +83,28 @@ class Url_filter:
         '''        
         language = check_language(url)
         return bool(self.site_language and language and language != self.site_language)
+
+
+    def html_in_other_language(self, response) -> None | bool:
+        '''
+        checks site language from html, it is already taken from download queue but 
+        can be cut to not give its children to queue
+
+        Args:
+            response (Response): http get response
+
+        Returns:
+            None | bool:  if site is in other language
+        '''        
+        if response is False:
+            return False
+        match = HTML_LANG_REGEX.search(response or "")
+        if match:
+            language = match.group(1).lower()
+            if language in LANGUAGE_CODES.split("|") and self.site_language:
+                if language != self.site_language and {language, self.site_language} != {"no", "nb"}:
+                    return True
+        return False
 
 
 def check_language(url: str) -> str | None:

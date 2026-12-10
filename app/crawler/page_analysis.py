@@ -4,6 +4,7 @@ import re
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import replace
+from urllib.parse import urlparse
 
 from crawl4ai import (
     AsyncWebCrawler,
@@ -19,6 +20,7 @@ from app.crawler.data_types import Fetch_result, Page_candidate
 from app.crawler.handle_js import *
 from app.crawler.helpers import *
 from app.crawler.link_extract import Link_extract
+from app.crawler.url_filter import Url_filter, check_language
 from app.crawler.utils import *
 from app.embeddings.run_embeddings import rerank, run_embeddings
 
@@ -28,12 +30,13 @@ logger = logging.getLogger(__name__)
 class Page_analysis:
     # one request is sent at the time, which proofed to be save for most university websides, without additional limiting
     def __init__(self, keywords: list[str], anty_keywords: list[str], corpus = None,
-                 og_link: str | None = None, domain_config: str = "all") -> None:
+                 og_link: str | None = None, domain_config: str = "all", url_filter: Url_filter | None = None) -> None:
         self.keywords = keywords
         self.anty_keywords = anty_keywords
         self.corpus = corpus
         self.og_link = og_link
         self.domain_config = domain_config
+        self.url_filter = url_filter
         self.root_html = None
         self.crawler = None
         self.config = CrawlerRunConfig(
@@ -129,6 +132,11 @@ class Page_analysis:
                     child_links = Link_extract(link_str, depth=link['depth'], og_link=self.og_link,
                                                domain_config=self.domain_config).links_from_html(
                         result.html or "", result.redirected_url or link_str)
+                    if (self.url_filter and check_language(link_str) is None
+                            and not urlparse(link_str).path.lower().endswith((".xhtml", ".php"))
+                            and self.url_filter.html_in_other_language(result.html)):
+                        logger.debug(f"other html language, {len(child_links)} child links cut: {link_str}")
+                        child_links = []
                     candidate = Page_candidate(url = link_str, text = text, raw_md=result.raw_md,
                                                      depth = link['depth'], parent = link.get('parent'),
                                                      dom_paths = link.get('dom_paths'), score = result.score,
